@@ -2,6 +2,7 @@
 class RegionState {
   RegionState({
     required this.id,
+    this.name = '',
     required this.continent,
     required this.tags,
     required this.compute,
@@ -16,6 +17,7 @@ class RegionState {
   });
 
   final String id;
+  final String name;
   final String continent;
   final List<String> tags;
   final int compute;
@@ -70,6 +72,7 @@ class RegionState {
 
   RegionState copy() => RegionState(
         id: id,
+        name: name,
         continent: continent,
         tags: List<String>.from(tags),
         compute: compute,
@@ -85,6 +88,7 @@ class RegionState {
 
   Map<String, dynamic> toJson() => {
         'id': id,
+        'name': name,
         'continent': continent,
         'tags': tags,
         'compute': compute,
@@ -98,19 +102,29 @@ class RegionState {
         'is_revealed': isRevealed,
       };
 
-  factory RegionState.fromJson(Map<String, dynamic> json) => RegionState(
-        id: json['id'] as String,
-        continent: json['continent'] as String,
-        tags: (json['tags'] as List).map((e) => e as String).toList(),
-        compute: json['compute'] as int,
-        connectivity: json['connectivity'] as int,
-        pop: json['pop'] as int,
-        col: json['col'] as int,
-        row: json['row'] as int,
-        aiPresence: (json['ai_presence'] as num?)?.toDouble() ?? 0.0,
-        oversight: (json['oversight'] as num?)?.toDouble() ?? 20.0,
-        trust: (json['trust'] as num?)?.toDouble() ?? 50.0,
-        isRevealed: json['is_revealed'] as bool? ?? false,
-      );
+  factory RegionState.fromJson(Map<String, dynamic> json) {
+    String nameStr = '';
+    final rawName = json['name'];
+    if (rawName is Map) {
+      nameStr = (rawName['en'] ?? rawName['ar'] ?? rawName['tr'] ?? '') as String;
+    } else if (rawName is String) {
+      nameStr = rawName;
+    }
+    return RegionState(
+      id: json['id'] as String,
+      name: nameStr,
+      continent: json['continent'] as String,
+      tags: (json['tags'] as List).map((e) => e as String).toList(),
+      compute: json['compute'] as int,
+      connectivity: json['connectivity'] as int,
+      pop: json['pop'] as int,
+      col: json['col'] as int,
+      row: json['row'] as int,
+      aiPresence: (json['ai_presence'] as num?)?.toDouble() ?? 0.0,
+      oversight: (json['oversight'] as num?)?.toDouble() ?? 20.0,
+      trust: (json['trust'] as num?)?.toDouble() ?? 50.0,
+      isRevealed: json['is_revealed'] as bool? ?? false,
+    );
+  }
 }
 

@@ -1,0 +1,78 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+
+class GameRepository {
+  GameRepository._();
+  static final GameRepository instance = GameRepository._();
+
+  Map<String, dynamic>? _scenariosJson;
+  Map<String, dynamic>? _regionsJson;
+  Map<String, dynamic>? _balanceJson;
+  Map<String, dynamic>? _abilitiesRescuerJson;
+  Map<String, dynamic>? _abilitiesRogueJson;
+  Map<String, dynamic>? _labFeaturesJson;
+  Map<String, dynamic>? _economyJson;
+  Map<String, dynamic>? _adsConfigJson;
+
+  bool _isLoaded = false;
+  bool get isLoaded => _isLoaded;
+
+  Future<void> loadAll() async {
+    if (_isLoaded) return;
+
+    _scenariosJson = jsonDecode(await rootBundle.loadString('data/scenarios.json')) as Map<String, dynamic>;
+    _regionsJson = jsonDecode(await rootBundle.loadString('data/regions.json')) as Map<String, dynamic>;
+    _balanceJson = jsonDecode(await rootBundle.loadString('data/balance.json')) as Map<String, dynamic>;
+    _abilitiesRescuerJson = jsonDecode(await rootBundle.loadString('data/abilities_rescuer.json')) as Map<String, dynamic>;
+    _abilitiesRogueJson = jsonDecode(await rootBundle.loadString('data/abilities_rogue.json')) as Map<String, dynamic>;
+    _labFeaturesJson = jsonDecode(await rootBundle.loadString('data/lab_features.json')) as Map<String, dynamic>;
+    _economyJson = jsonDecode(await rootBundle.loadString('data/economy.json')) as Map<String, dynamic>;
+    _adsConfigJson = jsonDecode(await rootBundle.loadString('data/ads_config.json')) as Map<String, dynamic>;
+
+    _isLoaded = true;
+  }
+
+  List<Map<String, dynamic>> get scenarios =>
+      (_scenariosJson?['scenarios'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  Map<String, dynamic>? getScenario(String id) =>
+      scenarios.cast<Map<String, dynamic>?>().firstWhere((s) => s?['id'] == id, orElse: () => null);
+
+  List<Map<String, dynamic>> get regionsData =>
+      (_regionsJson?['regions'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  List<Map<String, dynamic>> get linksData =>
+      (_regionsJson?['links'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  List<Map<String, dynamic>> get continentsData =>
+      (_regionsJson?['continents'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  Map<String, dynamic> get balanceConstants =>
+      (_balanceJson?['constants'] as Map<String, dynamic>?) ?? {};
+
+  List<Map<String, dynamic>> abilitiesForRole(String role) {
+    final src = role == 'rescuer' ? _abilitiesRescuerJson : _abilitiesRogueJson;
+    return (src?['abilities'] as List? ?? []).cast<Map<String, dynamic>>();
+  }
+
+  List<Map<String, dynamic>> get labFeatures =>
+      (_labFeaturesJson?['features'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  List<Map<String, dynamic>> get labBranches =>
+      (_labFeaturesJson?['branches'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  Map<String, dynamic> get economy => _economyJson ?? {};
+
+  Map<String, dynamic> get adsConfig => _adsConfigJson ?? {};
+
+  Map<String, dynamic> get fullData => {
+        'scenarios': _scenariosJson ?? {},
+        'regions': _regionsJson ?? {},
+        'balance': _balanceJson ?? {},
+        'abilities_rescuer': _abilitiesRescuerJson ?? {},
+        'abilities_rogue': _abilitiesRogueJson ?? {},
+        'lab_features': _labFeaturesJson ?? {},
+        'economy': _economyJson ?? {},
+        'ads_config': _adsConfigJson ?? {},
+      };
+}

@@ -58,6 +58,10 @@ class MatchState {
   bool ended;
   String? endResult;
   String? endReason;
+
+  bool get isFinished => ended;
+  String? get endingId => endResult;
+  Map<String, int> get actionCooldowns => cooldowns;
   int lastEventDay;
   int adsUsedThisMatch;
   bool secondChanceUsed;

@@ -4,13 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'config/ads_config.dart';
+import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'services/game_repository.dart';
+import 'services/progress_service.dart';
+import 'ui/screens/home_screen.dart';
 
 /// Hide the TEST ADS ribbon only for store screenshots: --dart-define=SCREENSHOT_MODE=true.
 const bool kScreenshotMode = bool.fromEnvironment('SCREENSHOT_MODE');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await GameRepository.instance.loadAll();
+  await ProgressService.instance.init();
 
   if (kDebugMode || !AdsConfig.live) {
     try {
@@ -40,11 +47,11 @@ class ZeroOversightApp extends StatelessWidget {
     return MaterialApp(
       title: 'Zero Oversight',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(brightness: Brightness.dark, useMaterial3: true),
+      theme: AppTheme.darkTheme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => TestAdsBanner(child: child ?? const SizedBox.shrink()),
-      home: const Scaffold(body: Center(child: Text('Zero Oversight'))),
+      home: const HomeScreen(),
     );
   }
 }
