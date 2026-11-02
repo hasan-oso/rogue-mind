@@ -5,6 +5,8 @@ import '../../core/theme.dart';
 import '../../core/icons.dart';
 import 'economy_log_screen.dart';
 
+import '../../services/audio_service.dart';
+
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -13,7 +15,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _sfxEnabled = true;
+  bool _sfxEnabled = AudioService.instance.sfxEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +43,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         title: const Text('Sound Effects (SFX)'),
                         subtitle: const Text('Kenney interface audio'),
                         value: _sfxEnabled,
-                        onChanged: (val) => setState(() => _sfxEnabled = val),
+                        onChanged: (val) {
+                          setState(() {
+                            _sfxEnabled = val;
+                            AudioService.instance.sfxEnabled = val;
+                          });
+                        },
                       ),
                     ],
                   ),

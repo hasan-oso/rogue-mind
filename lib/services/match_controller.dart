@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:engine/engine.dart';
+import 'audio_service.dart';
 import 'game_repository.dart';
 
 class MatchController extends ChangeNotifier {
@@ -68,12 +69,16 @@ class MatchController extends ChangeNotifier {
   }
 
   void buyAbility(String abilityId) {
-    _engine.apply(BuyAbility(abilityId));
+    final res = _engine.apply(BuyAbility(abilityId));
+    if (res.every((e) => e is! CommandRejected)) {
+      AudioService.instance.playBuy();
+    }
     notifyListeners();
   }
 
   void chooseEventChoice(String eventId, int choiceIndex) {
     _engine.apply(ChooseEvent(eventId, choiceIndex));
+    AudioService.instance.playTap();
     _pendingEvent = null;
     if (_speed > 0 && !isFinished) {
       _startTicker();
@@ -83,16 +88,21 @@ class MatchController extends ChangeNotifier {
 
   void collectBubble(String bubbleId) {
     _engine.apply(CollectBubble(bubbleId));
+    AudioService.instance.playBubble();
     notifyListeners();
   }
 
   void useDirectedAction({required String abilityId, required String regionId}) {
-    _engine.apply(UseAction(abilityId: abilityId, regionId: regionId));
+    final res = _engine.apply(UseAction(abilityId: abilityId, regionId: regionId));
+    if (res.every((e) => e is! CommandRejected)) {
+      AudioService.instance.playBuy();
+    }
     notifyListeners();
   }
 
   void applyAdReward(String hookId) {
     _engine.apply(ApplyAdReward(hookId));
+    AudioService.instance.playBuy();
     notifyListeners();
   }
 
@@ -105,6 +115,11 @@ class MatchController extends ChangeNotifier {
     _ticker = Timer.periodic(Duration(milliseconds: intervalMs), (_) {
       if (isFinished) {
         _ticker?.cancel();
+        if (endingId == 'win' || endingId == 'narrowWin') {
+          AudioService.instance.playWin();
+        } else {
+          AudioService.instance.playLose();
+        }
         notifyListeners();
         return;
       }
@@ -125,6 +140,7 @@ class MatchController extends ChangeNotifier {
           final choices = ev['choices'] as List? ?? [];
           if (choices.isNotEmpty && _pendingEvent == null) {
             _pendingEvent = ev;
+            AudioService.instance.playEvent();
             _ticker?.cancel();
             break;
           }
