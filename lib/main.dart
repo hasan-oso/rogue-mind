@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'package:engine/engine.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'ads/admob_ad_service.dart';
 
 import 'config/ads_config.dart';
 import 'core/theme.dart';
@@ -18,6 +21,17 @@ Future<void> main() async {
 
   await GameRepository.instance.loadAll();
   await ProgressService.instance.init();
+
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    try {
+      // Initialize AdMob & UMP (safe no-throw wrapper)
+      // ignore: unused_local_variable
+      final adService = AdMobAdService();
+      unawaited(adService.init());
+    } catch (e) {
+      debugPrint('AdService init note: $e');
+    }
+  }
 
   if (kDebugMode || !AdsConfig.live) {
     try {
