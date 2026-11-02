@@ -80,13 +80,12 @@ if (-not $SkipBuild) {
     if (Test-Path (Join-Path $repoRoot "tool/gen_arb.dart")) {
         & dart run tool/gen_arb.dart
         if ($LASTEXITCODE -ne 0) { Write-Error "gen_arb failed"; exit 1 }
+        & flutter gen-l10n
+        if ($LASTEXITCODE -ne 0) { Write-Error "flutter gen-l10n failed"; exit 1 }
     }
-    if (Test-Path (Join-Path $repoRoot "packages/engine/bin/validate.dart")) {
-        Push-Location (Join-Path $repoRoot "packages/engine")
-        & dart run bin/validate.dart ../../data
-        $v = $LASTEXITCODE
-        Pop-Location
-        if ($v -ne 0) { Write-Error "Data validator failed"; exit 1 }
+    if (Test-Path (Join-Path $repoRoot "tool/validate_data.dart")) {
+        & dart run tool/validate_data.dart data
+        if ($LASTEXITCODE -ne 0) { Write-Error "Data validator failed"; exit 1 }
     }
 
     $dartDefines = @()

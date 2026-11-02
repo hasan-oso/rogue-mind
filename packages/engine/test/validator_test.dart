@@ -1,0 +1,162 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:engine/engine.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('DataValidator Real Data', () {
+    test('all current real data files pass validation with 0 errors', () {
+      final dataDir = Directory('../../data');
+      final scenariosFile = File('../../data/scenarios.json');
+      expect(scenariosFile.existsSync(), isTrue);
+
+      final scenariosRaw = scenariosFile.readAsStringSync();
+      final validator = DataValidator.fromDirectorySync(dataDir);
+      final result = validator.validateAll(scenariosRawContent: scenariosRaw);
+
+      if (!result.isValid) {
+        for (final e in result.errors) {
+          // ignore: avoid_print
+          print('VALIDATION ERROR: $e');
+        }
+      }
+      expect(result.isValid, isTrue);
+      expect(result.errors, isEmpty);
+    });
+  });
+
+  group('DataValidator Failure Cases', () {
+    late Map<String, dynamic> validBaseData;
+
+    setUp(() {
+      final dataDir = Directory('../../data');
+      final validator = DataValidator.fromDirectorySync(dataDir);
+      // Deep copy base data
+      validBaseData = jsonDecode(jsonEncode(validator.data)) as Map<String, dynamic>;
+    });
+
+    test('fails when scenarios.json hash does not match', () {
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll(scenariosRawContent: 'corrupted content');
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('hash mismatch')), isTrue);
+    });
+
+    test('fails when ability name exceeds limit (24)', () {
+      final abilities = validBaseData['abilities_rescuer']['abilities'] as List;
+      abilities[0]['name']['en'] = 'This Ability Name Is Way Too Long For The Field';
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('exceeds length limit 24')), isTrue);
+    });
+
+    test('fails when ability description exceeds limit (80)', () {
+      final abilities = validBaseData['abilities_rogue']['abilities'] as List;
+      abilities[0]['description']['tr'] = 'Bu açıklama seksen karakter sınırını fazlasıyla aşıyor çünkü çok uzun yazıldı ve test için buraya kondu.';
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('exceeds length limit 80')), isTrue);
+    });
+
+    test('fails when translation is empty', () {
+      final abilities = validBaseData['abilities_rescuer']['abilities'] as List;
+      abilities[0]['name']['ar'] = '';
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('missing non-empty "ar" text')), isTrue);
+    });
+
+    test('fails on asymmetric conflict', () {
+      final abilities = validBaseData['abilities_rescuer']['abilities'] as List;
+      final ab0 = abilities[0] as Map<String, dynamic>;
+      final ab1 = abilities[1] as Map<String, dynamic>;
+      ab0['conflicts'] = [ab1['id']];
+      ab1['conflicts'] = []; // Not mutual!
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('Asymmetric conflict')), isTrue);
+    });
+
+    test('fails when rateCaps sum exceeded', () {
+      final abilities = validBaseData['abilities_rescuer']['abilities'] as List;
+      for (final ab in abilities) {
+        final rates = ab['rates'] as Map<String, dynamic>? ?? {};
+        rates['containment_progress'] = 50.0;
+        ab['rates'] = rates;
+      }
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('RateKey sum exceeded')), isTrue);
+    });
+
+    test('fails when lab power cap exceeded', () {
+      final features = validBaseData['lab_features']['features'] as List;
+      for (final f in features) {
+        f['powerPct'] = 10.0;
+      }
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('powerPct for rescuer exceeded cap')), isTrue);
+    });
+
+    test('fails when region coordinate is duplicated', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      regions[1]['col'] = regions[0]['col'];
+      regions[1]['row'] = regions[0]['row'];
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('Duplicate coordinate')), isTrue);
+    });
+
+    test('fails when region tag count < 3', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      // remove 'island_network' from all but 1 region
+      var count = 0;
+      for (final r in regions) {
+        final tags = (r['tags'] as List).cast<String>();
+        if (tags.contains('island_network')) {
+          count++;
+          if (count > 1) {
+            tags.remove('island_network');
+            tags.add('dense_megacity');
+          }
+        }
+      }
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('minimum 3 required')), isTrue);
+    });
+
+    test('fails when total scenario unlock cost != 80', () {
+      validBaseData['economy']['scenarioUnlock']['s2_open_weights'] = 99;
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('Total scenario unlock cost must equal 80')), isTrue);
+    });
+
+    test('fails when forbidden live ad unit exists', () {
+      validBaseData['ads_config']['caps']['testNotice'] = 'ca-app-pub-9999888877776666/1234567890';
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('Live ad unit found in data')), isTrue);
+    });
+
+    test('fails when balance.json is missing mandatory constant', () {
+      (validBaseData['balance']['constants'] as Map).remove('spreadBase');
+      final validator = DataValidator(validBaseData);
+      final result = validator.validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('missing mandatory constant: spreadBase')), isTrue);
+    });
+  });
+}

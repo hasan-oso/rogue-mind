@@ -1,0 +1,389 @@
+{
+  "@@locale": "en",
+  "appName": "Zero Oversight",
+  "commonOkBtn": "OK",
+  "commonCancelBtn": "Cancel",
+  "commonBackBtn": "Back",
+  "commonContinueBtn": "Continue",
+  "commonConfirmBtn": "Confirm",
+  "commonCloseBtn": "Close",
+  "commonYesBtn": "Yes",
+  "commonNoBtn": "No",
+  "commonLocked": "Locked",
+  "commonFree": "Free",
+  "commonOwned": "Owned",
+  "commonDay": "Day",
+  "commonPoints": "Points",
+  "commonFiles": "Files",
+  "commonResearch": "Researches",
+  "commonLoading": "Loading…",
+  "commonError": "Something went wrong",
+  "homePlayBtn": "Play",
+  "homeDailyBtn": "Daily Challenge",
+  "homeLabBtn": "The Lab",
+  "homeSettingsBtn": "Settings",
+  "homeResumeBtn": "Resume Match",
+  "homeStreak": "{n}-day streak",
+  "@homeStreak": {
+    "description": "home.streak",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "roleRescuer": "Rescuer",
+  "roleRogueAi": "Rogue AI",
+  "scenarioTitle": "Choose a Scenario",
+  "scenarioTier": "Tier {n}",
+  "@scenarioTier": {
+    "description": "scenario.tier",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "scenarioUnlockBtn": "Unlock for {n} files",
+  "@scenarioUnlockBtn": {
+    "description": "scenario.unlock.btn",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "scenarioUnlockConfirm": "Spend {n} files to unlock this scenario?",
+  "@scenarioUnlockConfirm": {
+    "description": "scenario.unlock.confirm",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "scenarioUnlockNotenough": "Not enough files. Earn them by finishing matches.",
+  "scenarioDifficultyNormal": "Normal",
+  "scenarioDifficultyHard": "Hard",
+  "scenarioDifficultyExpert": "Expert",
+  "scenarioDifficultyLockedhint": "Win the previous level to unlock",
+  "prematchTitle": "Mission Briefing",
+  "prematchModifiers": "Special Conditions",
+  "prematchAdaptive": "Opponent adapts +{n}%",
+  "@prematchAdaptive": {
+    "description": "prematch.adaptive",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "prematchStartBtn": "Start",
+  "matchPauseBtn": "Pause",
+  "matchSpeed1Btn": "×1",
+  "matchSpeed2Btn": "×2",
+  "matchSpeed4Btn": "×4",
+  "matchAbilitiesBtn": "Abilities",
+  "matchMenuBtn": "Menu",
+  "matchQuitConfirm": "Quitting now forfeits the match reward. Quit?",
+  "matchDayof": "Day {d} of {t}",
+  "@matchDayof": {
+    "description": "match.dayOf",
+    "placeholders": {
+      "d": {
+        "type": "Object"
+      },
+      "t": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchWarningLoss": "Warning: close to the loss limit",
+  "statLossOfControl": "Loss of Control",
+  "statPublicTrust": "Public Trust",
+  "statOversightGlobal": "Oversight",
+  "statAiCapability": "Capability",
+  "statAiStealth": "Stealth",
+  "statAttention": "Attention",
+  "statContainmentProgress": "Containment",
+  "statAutonomyProgress": "Autonomy",
+  "statCountermeasureProgress": "Countermeasures",
+  "regionAiPresence": "AI Presence",
+  "regionOversight": "Oversight",
+  "regionTrust": "Trust",
+  "regionCompute": "Compute",
+  "regionConnectivity": "Connectivity",
+  "regionFogged": "Estimated data",
+  "regionRangeLow": "Low",
+  "regionRangeMid": "Medium",
+  "regionRangeHigh": "High",
+  "regionActionRespondBtn": "Respond ({n})",
+  "@regionActionRespondBtn": {
+    "description": "region.action.respond.btn",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionActionSpreadBtn": "Spread ({n})",
+  "@regionActionSpreadBtn": {
+    "description": "region.action.spread.btn",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionActionCooldown": "Ready in {n} days",
+  "@regionActionCooldown": {
+    "description": "region.action.cooldown",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionActionNotadjacent": "Needs presence in a neighbouring region",
+  "tagComputeHub": "Compute Hub",
+  "tagResearchCluster": "Research Cluster",
+  "tagIndustrialBelt": "Industrial Belt",
+  "tagEmergingMarket": "Emerging Market",
+  "tagIslandNetwork": "Island Network",
+  "tagRemoteArea": "Remote Area",
+  "tagFinancialCenter": "Financial Centre",
+  "tagDenseMegacity": "Megacity",
+  "tagEnergyRich": "Energy Rich",
+  "tagLowConnectivity": "Low Connectivity",
+  "eventKindNews": "News",
+  "eventKindCrisis": "Crisis",
+  "eventKindOpportunity": "Opportunity",
+  "eventKindDecision": "Decision",
+  "eventCost": "Cost: {n} points",
+  "@eventCost": {
+    "description": "event.cost",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "eventNotenoughpoints": "Not enough points",
+  "eventMilestone": "Milestone",
+  "eventUpcoming": "Crisis in {n} days",
+  "@eventUpcoming": {
+    "description": "event.upcoming",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilityTitle": "Ability Tree",
+  "abilityBuyBtn": "Buy ({n})",
+  "@abilityBuyBtn": {
+    "description": "ability.buy.btn",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilityRequires": "Requires: {x}",
+  "@abilityRequires": {
+    "description": "ability.requires",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilityConflicts": "Conflicts with: {x}",
+  "@abilityConflicts": {
+    "description": "ability.conflicts",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilityConflictlocked": "Locked by a conflict",
+  "catResearch": "Research",
+  "catGovernance": "Governance",
+  "catInfrastructure": "Infrastructure",
+  "catSociety": "Society",
+  "catResponse": "Response",
+  "catReplication": "Replication",
+  "catStealth": "Stealth",
+  "catCapability": "Capability",
+  "catInfluence": "Influence",
+  "catResilience": "Resilience",
+  "bubblePoints": "+{n} points",
+  "@bubblePoints": {
+    "description": "bubble.points",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "bubbleAlert": "Alert",
+  "resultWin": "Victory",
+  "resultNarrowwin": "Narrow Victory",
+  "resultLose": "Defeat",
+  "resultNarrowlose": "Narrow Defeat",
+  "resultDays": "Days: {n}",
+  "@resultDays": {
+    "description": "result.days",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "resultPeak": "Peak: {n}",
+  "@resultPeak": {
+    "description": "result.peak",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "resultReward": "Reward",
+  "resultDoubled": "Doubled!",
+  "resultAgainBtn": "Play Again",
+  "resultShareBtn": "Share",
+  "resultHomeBtn": "Menu",
+  "resultHardunlocked": "Hard level unlocked!",
+  "resultExpertunlocked": "Expert level unlocked!",
+  "adOptional": "Optional reward",
+  "adWatchBtn": "Watch & earn",
+  "adNothanksBtn": "No thanks",
+  "adUnavailable": "Not available right now",
+  "adCooldown": "Available in {n}s",
+  "@adCooldown": {
+    "description": "ad.cooldown",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "adLimitreached": "Limit reached for this match",
+  "adDailylimit": "Daily limit reached",
+  "adFailed": "The video didn't finish. Nothing was spent.",
+  "adHookResearchBoost": "Point Boost",
+  "adHookDelayOpponent": "Delay Opponent",
+  "adHookIntelReport": "Intel Report",
+  "adHookQuickResponse": "Quick Response",
+  "adHookEventReroll": "Reroll Event",
+  "adAdvisor": "Temporary Advisor",
+  "adAdvisorDesc": "+30% points for 3 minutes",
+  "adDoubleReward": "Double Reward",
+  "adSecondChance": "Second Chance",
+  "adSecondChanceDesc": "Return to the match from the brink (once)",
+  "adRewardedinterstitialIntro": "A short video for +1 research?",
+  "labTitle": "The Lab",
+  "labSubtitle": "Permanent features for every match",
+  "labCost": "{n} research",
+  "@labCost": {
+    "description": "lab.cost",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "labAdsprogress": "Ads {a}/{b}",
+  "@labAdsprogress": {
+    "description": "lab.adsProgress",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      },
+      "b": {
+        "type": "Object"
+      }
+    }
+  },
+  "labWatchBtn": "Watch",
+  "labUnlockBtn": "Unlock",
+  "labNeedresearch": "Needs {n} research first",
+  "@labNeedresearch": {
+    "description": "lab.needResearch",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "labDiscounthint": "You doubled your last match: one video is enough",
+  "labProgressexpired": "Progress expired",
+  "labPowertotal": "Total ease: {n}%",
+  "@labPowertotal": {
+    "description": "lab.powerTotal",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyTitle": "Daily Challenge",
+  "dailyModifier": "Today's twist",
+  "dailyBest": "Best result",
+  "dailyDone": "Today's challenge done",
+  "dailyStreakbonus": "Streak bonus +{n}",
+  "@dailyStreakbonus": {
+    "description": "daily.streakBonus",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyStartBtn": "Start Challenge",
+  "shareCaption": "{role} — {result} on day {d}",
+  "@shareCaption": {
+    "description": "share.caption",
+    "placeholders": {
+      "role": {
+        "type": "Object"
+      },
+      "result": {
+        "type": "Object"
+      },
+      "d": {
+        "type": "Object"
+      }
+    }
+  },
+  "shareCta": "Can you stop the AI?",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsSound": "Sound effects",
+  "settingsMusic": "Music",
+  "settingsVibration": "Vibration",
+  "settingsPrivacyoptionsBtn": "Privacy Options",
+  "settingsPrivacypolicyBtn": "Privacy Policy",
+  "settingsCreditsBtn": "Credits & Licences",
+  "settingsVersion": "Version {v}",
+  "@settingsVersion": {
+    "description": "settings.version",
+    "placeholders": {
+      "v": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsEconomylogBtn": "Economy Log",
+  "settingsResetprogressBtn": "Reset Progress",
+  "settingsResetconfirm": "All progress will be erased permanently. Are you sure?",
+  "tutorialSkipBtn": "Skip Tutorial",
+  "tutorialNextBtn": "Got it",
+  "creditsFonts": "Fonts",
+  "creditsSounds": "Sounds",
+  "creditsIcons": "Icons",
+  "consentTitle": "Privacy",
+  "consentIntro": "This game is free and shows optional ads. You can change your choices in Settings."
+}

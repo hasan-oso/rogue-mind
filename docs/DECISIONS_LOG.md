@@ -17,4 +17,8 @@
 ## قرارات الوكيل
 - D42 data/scenarios.json كان موجوداً في docs/ فقط؛ نُقل بايتاً ببايت إلى data/scenarios.json (بلا إعادة تنسيق) والـ hash مسجَّل في CLAUDE.md؛ النسخة في docs/ حُذفت لمنع الازدواج.
 - D43 رقم الناشر الحي كان مكتوباً في docs/AGENT_ADDENDUM.md وAGENT_MASTER_PROMPT.md وTECH_PLAN.md؛ استُبدل بالإشارة `<LIVE_PUB_ID في tool/ads_guard.json>` تنفيذاً لـ D31. الاختبارات تقرأ الرقم من tool/ads_guard.json ولا تكتبه.
+- D44 (G2) أداة تدقيق البيانات (DataValidator): فحص شامل لكل قواعد DATA_SPEC (تطابق hash سيناريوهات، أطوال نصوص Text3 واللغات الثلاث، rateCaps، وسقف قدرات المختبر 25%، والتعارضات التناظرية، وتوزيع وسوم المناطق >= 3، وتوصيلية شبكة الهاكس odd-q، وتكاليف فتح السيناريوهات = 80، وحدود الإعلانات، وحظر معرّفات الإعلانات الحية). مدمجة في بناء release وتُشغَّل عند بدء التطبيق في وضع test.
+- D45 (G2) تقصير نص UI المتجاوز: مفتاح settings.credits.btn باللغة التركية كان 21 حرفاً («Teşekkür ve Lisanslar»)؛ قُصّر إلى «Emeği Geçenler» (14 حرفاً <= 20) ليتوافق مع سقف الأزرار.
+- D46 (G2) توليد ملفات الترجمة ARB: أداة tool/gen_arb.dart تستخرج مفاتيح ui_strings.json إلى lib/l10n/app_{ar,tr,en}.arb مع استخراج المعاملات placeholders، متبوعة بـ flutter gen-l10n لإنتاج AppLocalizations المكتوبة بنمط الأنواع الآمن.
+
 

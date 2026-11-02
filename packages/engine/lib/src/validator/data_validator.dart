@@ -1,0 +1,765 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:crypto/crypto.dart';
+
+class ValidationResult {
+  ValidationResult({this.errors = const [], this.warnings = const []});
+  final List<String> errors;
+  final List<String> warnings;
+
+  bool get isValid => errors.isEmpty;
+
+  @override
+  String toString() {
+    final sb = StringBuffer();
+    sb.writeln('ValidationResult: ${isValid ? "VALID" : "INVALID"} (${errors.length} errors, ${warnings.length} warnings)');
+    for (final e in errors) {
+      sb.writeln('  [ERROR] $e');
+    }
+    for (final w in warnings) {
+      sb.writeln('  [WARN]  $w');
+    }
+    return sb.toString();
+  }
+}
+
+class DataValidator {
+  DataValidator(this.data);
+
+  final Map<String, dynamic> data;
+
+  static const expectedScenariosHash =
+      '73dd317ef4babc0fa3bd76d6e24f7722baa7ff862c9e782a7101bb9704b792a4';
+
+  static const allowedTags = {
+    'compute_hub',
+    'research_cluster',
+    'industrial_belt',
+    'emerging_market',
+    'island_network',
+    'remote_area',
+    'financial_center',
+    'dense_megacity',
+    'energy_rich',
+    'low_connectivity',
+  };
+
+  static const rescuerCategories = {
+    'research',
+    'governance',
+    'infrastructure',
+    'society',
+    'response',
+  };
+
+  static const rogueCategories = {
+    'replication',
+    'stealth',
+    'capability',
+    'influence',
+    'resilience',
+  };
+
+  static const validLabEffectKinds = {
+    'start_points_add',
+    'points_pct',
+    'bubble_chance_pct',
+    'bubble_value_add',
+    'visibility_pct_add',
+    'ability_cost_pct',
+    'opponent_speed_pct',
+    'start_var_add',
+    'reveal_on_start',
+    'event_warning_days',
+    'second_chance_strength',
+    'advisor_duration_sec',
+    'reward_files_add',
+    'reward_research_add',
+    'progress_rate_pct',
+    'stealth_floor',
+    'trust_floor',
+  };
+
+  /// Factory to load all JSON files from a directory synchronously.
+  static DataValidator fromDirectorySync(Directory dir, {String? scenariosRawContent}) {
+    final map = <String, dynamic>{};
+    final files = [
+      'scenarios.json',
+      'balance.json',
+      'regions.json',
+      'abilities_rescuer.json',
+      'abilities_rogue.json',
+      'lab_features.json',
+      'economy.json',
+      'ads_config.json',
+      'ui_strings.json',
+    ];
+
+    for (final f in files) {
+      final file = File('${dir.path}/$f');
+      if (file.existsSync()) {
+        final content = file.readAsStringSync();
+        final key = f.replaceAll('.json', '');
+        map[key] = jsonDecode(content);
+      }
+    }
+
+    return DataValidator(map);
+  }
+
+  /// Factory to load all JSON files asynchronously using an asset loader.
+  static Future<DataValidator> fromAssetLoader(
+    Future<String> Function(String path) loader, {
+    String prefix = 'data/',
+  }) async {
+    final map = <String, dynamic>{};
+    final files = [
+      'scenarios.json',
+      'balance.json',
+      'regions.json',
+      'abilities_rescuer.json',
+      'abilities_rogue.json',
+      'lab_features.json',
+      'economy.json',
+      'ads_config.json',
+      'ui_strings.json',
+    ];
+
+    for (final f in files) {
+      try {
+        final content = await loader('$prefix$f');
+        final key = f.replaceAll('.json', '');
+        map[key] = jsonDecode(content);
+      } catch (_) {
+        // Ignored or handled in validateAll
+      }
+    }
+
+    return DataValidator(map);
+  }
+
+  ValidationResult validateAll({String? scenariosRawContent}) {
+    final errors = <String>[];
+    final warnings = <String>[];
+
+    // 1. scenarios.json
+    _validateScenarios(errors, warnings, scenariosRawContent: scenariosRawContent);
+
+    // 2. balance.json
+    _validateBalance(errors, warnings);
+
+    // 3. regions.json
+    _validateRegions(errors, warnings);
+
+    // 4. abilities
+    _validateAbilities(errors, warnings, role: 'rescuer');
+    _validateAbilities(errors, warnings, role: 'rogue_ai');
+
+    // 5. lab_features.json
+    _validateLabFeatures(errors, warnings);
+
+    // 6. economy.json
+    _validateEconomy(errors, warnings);
+
+    // 7. ads_config.json
+    _validateAdsConfig(errors, warnings);
+
+    // 8. ui_strings.json
+    _validateUiStrings(errors, warnings);
+
+    return ValidationResult(errors: errors, warnings: warnings);
+  }
+
+  void _validateScenarios(
+    List<String> errors,
+    List<String> warnings, {
+    String? scenariosRawContent,
+  }) {
+    if (scenariosRawContent != null) {
+      final hash = sha256.convert(utf8.encode(scenariosRawContent)).toString().toLowerCase();
+      if (hash != expectedScenariosHash) {
+        errors.add('scenarios.json hash mismatch: expected $expectedScenariosHash, got $hash');
+      }
+    }
+
+    final scData = data['scenarios'] as Map<String, dynamic>?;
+    if (scData == null) {
+      errors.add('Missing scenarios.json data');
+      return;
+    }
+
+    final glossary = scData['glossary'] as List? ?? [];
+    if (glossary.length != 16) {
+      errors.add('glossary must contain exactly 16 terms, found ${glossary.length}');
+    }
+
+    final scenarios = scData['scenarios'] as List? ?? [];
+    if (scenarios.length != 6) {
+      errors.add('scenarios.json must contain exactly 6 scenarios, found ${scenarios.length}');
+    }
+
+    for (var i = 0; i < scenarios.length; i++) {
+      final sc = scenarios[i] as Map<String, dynamic>;
+      final order = sc['order'] as int?;
+      if (order != i + 1) {
+        errors.add('Scenario ${sc['id']} order mismatch: expected ${i + 1}, got $order');
+      }
+
+      _checkText3(sc['name'], maxLen: 24, field: 'scenario.${sc['id']}.name', errors: errors);
+      _checkText3(sc['tagline'], maxLen: 60, field: 'scenario.${sc['id']}.tagline', errors: errors);
+      _checkText3(sc['briefing'], maxLen: 280, field: 'scenario.${sc['id']}.briefing', errors: errors);
+
+      final adHooksStartDay = sc['adHooksStartDay'] as int? ?? 0;
+      if (adHooksStartDay < 30) {
+        errors.add('Scenario ${sc['id']} adHooksStartDay must be >= 30, got $adHooksStartDay');
+      }
+
+      // Milestones text <= 90
+      final milestones = sc['milestones'] as List? ?? [];
+      for (final ms in milestones) {
+        _checkText3(ms['text'], maxLen: 90, field: 'milestone.${ms['id']}.text', errors: errors);
+      }
+
+      // Events text <= 110, choice label <= 40, adHookOffer <= 40
+      final events = sc['events'] as List? ?? [];
+      for (final ev in events) {
+        _checkText3(ev['text'], maxLen: 110, field: 'event.${ev['id']}.text', errors: errors);
+        final choices = ev['choices'] as List? ?? [];
+        if (choices.isNotEmpty && (choices.length < 2 || choices.length > 3)) {
+          errors.add('Event ${ev['id']} choices count must be 2..3, got ${choices.length}');
+        }
+        for (var c = 0; c < choices.length; c++) {
+          _checkText3(choices[c]['label'], maxLen: 40, field: 'event.${ev['id']}.choice$c.label', errors: errors);
+        }
+        if (ev['adHook'] != null) {
+          if (ev['adHookOffer'] == null) {
+            errors.add('Event ${ev['id']} has adHook but missing adHookOffer');
+          } else {
+            _checkText3(ev['adHookOffer'], maxLen: 40, field: 'event.${ev['id']}.adHookOffer', errors: errors);
+          }
+        }
+      }
+
+      // Endings text <= 200
+      final endings = sc['endings'] as Map<String, dynamic>? ?? {};
+      for (final eKey in ['win', 'narrowWin', 'lose', 'narrowLose']) {
+        if (!endings.containsKey(eKey)) {
+          errors.add('Scenario ${sc['id']} missing ending: $eKey');
+        } else {
+          _checkText3(endings[eKey], maxLen: 200, field: 'scenario.${sc['id']}.ending.$eKey', errors: errors);
+        }
+      }
+
+      // Tutorial steps text <= 120
+      final tutorials = sc['tutorialSteps'] as List? ?? [];
+      for (final tut in tutorials) {
+        _checkText3(tut['text'], maxLen: 120, field: 'tutorial.${sc['id']}.${tut['id']}.text', errors: errors);
+      }
+    }
+  }
+
+  void _validateBalance(List<String> errors, List<String> warnings) {
+    final bal = data['balance'] as Map<String, dynamic>?;
+    if (bal == null) {
+      errors.add('Missing balance.json data');
+      return;
+    }
+    final c = bal['constants'] as Map<String, dynamic>? ?? {};
+    final requiredKeys = [
+      'spreadBase', 'growthBase', 'decayBase', 'detBase', 'alarmDecayBase',
+      'ovBase', 'ovErosion', 'regionalPull', 'locBase', 'locRecover',
+      'contBase', 'capBase', 'stealthCut', 'ptsBase', 'autBase',
+      'cmBase', 'cmReg', 'capBaseR', 'stealthRegen', 'stealthLoss',
+      'trustDrift', 'trustHit', 'locRogue', 'ptsBaseR', 'bubbleChance',
+      'bubbleMax', 'bubbleValueMin', 'bubbleValueMax', 'bubbleLifeDays',
+      'randomEventChance', 'randomEventChanceStarved', 'randomStarveDays',
+      'opponentMovePeriodDays', 'humanCampaignPeriodDays',
+      'difficultyOpponentMult', 'difficultyCostMult', 'dayDurationSec',
+      'rateCaps', 'labPowerCapPct',
+    ];
+    for (final k in requiredKeys) {
+      if (!c.containsKey(k)) {
+        errors.add('balance.json missing mandatory constant: $k');
+      }
+    }
+
+    final rateCaps = c['rateCaps'] as Map<String, dynamic>? ?? {};
+    final expectedRateCaps = [
+      'containment_progress', 'autonomy', 'reveal', 'points_pct',
+      'loc_reduce_pct', 'spread_cut_pct', 'trust_regen', 'oversight_regen',
+      'capability_pct', 'stealth_pct', 'cm_reduce_pct', 'growth_pct',
+      'attention_decay_pct'
+    ];
+    for (final rc in expectedRateCaps) {
+      if (!rateCaps.containsKey(rc)) {
+        errors.add('balance.json rateCaps missing: $rc');
+      }
+    }
+  }
+
+  void _validateRegions(List<String> errors, List<String> warnings) {
+    final regData = data['regions'] as Map<String, dynamic>?;
+    if (regData == null) {
+      errors.add('Missing regions.json data');
+      return;
+    }
+    final regions = regData['regions'] as List? ?? [];
+    if (regions.length < 36 || regions.length > 48) {
+      errors.add('regions count must be 36..48, got ${regions.length}');
+    }
+
+    // Continent colors uniqueness
+    final continents = regData['continents'] as List? ?? [];
+    final continentColors = <String>{};
+    for (final c in continents) {
+      final color = c['color'] as String? ?? '';
+      if (continentColors.contains(color)) {
+        errors.add('Duplicate continent color: $color');
+      }
+      continentColors.add(color);
+    }
+
+    final tagCounts = <String, int>{};
+    final coords = <String, String>{};
+    final regionIds = <String>{};
+    final adjacency = <String, Set<String>>{};
+
+    for (final r in regions) {
+      final id = r['id'] as String;
+      regionIds.add(id);
+      adjacency[id] = <String>{};
+
+      final name = r['name'];
+      _checkText3(name, maxLen: 16, field: 'region.$id.name', errors: errors);
+
+      final tags = (r['tags'] as List? ?? []).cast<String>();
+      if (tags.isEmpty || tags.length > 2) {
+        errors.add('Region $id must have 1..2 tags, got ${tags.length}');
+      }
+      for (final t in tags) {
+        if (!allowedTags.contains(t)) {
+          errors.add('Unknown tag "$t" in region $id');
+        }
+        tagCounts[t] = (tagCounts[t] ?? 0) + 1;
+      }
+
+      final coord = '${r['col']},${r['row']}';
+      if (coords.containsKey(coord)) {
+        errors.add('Duplicate coordinate (col, row): $coord for regions ${coords[coord]} and $id');
+      }
+      coords[coord] = id;
+    }
+
+    // Check odd-q hex grid neighbors
+    for (final r in regions) {
+      final id = r['id'] as String;
+      final c = r['col'] as int;
+      final row = r['row'] as int;
+      final isEven = c % 2 == 0;
+
+      final neighborCoords = isEven
+          ? [
+              [c - 1, row - 1], [c + 1, row - 1],
+              [c - 1, row],     [c + 1, row],
+              [c, row - 1],     [c, row + 1],
+            ]
+          : [
+              [c - 1, row],     [c + 1, row],
+              [c - 1, row + 1], [c + 1, row + 1],
+              [c, row - 1],     [c, row + 1],
+            ];
+
+      for (final nc in neighborCoords) {
+        final neighborId = coords['${nc[0]},${nc[1]}'];
+        if (neighborId != null) {
+          adjacency[id]!.add(neighborId);
+          adjacency[neighborId]!.add(id);
+        }
+      }
+    }
+
+    // Extra links
+    final links = regData['links'] as List? ?? [];
+    for (final l in links) {
+      final a = l['a'] as String;
+      final b = l['b'] as String;
+      if (!regionIds.contains(a) || !regionIds.contains(b)) {
+        errors.add('Link between unknown regions: $a <-> $b');
+      } else {
+        adjacency[a]!.add(b);
+        adjacency[b]!.add(a);
+      }
+    }
+
+    // Connectivity check: every region has >= 1 link & graph is connected
+    for (final id in regionIds) {
+      if (adjacency[id]!.isEmpty) {
+        errors.add('Region $id has no connections (isolated)');
+      }
+    }
+
+    if (regionIds.isNotEmpty) {
+      final visited = <String>{};
+      final queue = [regionIds.first];
+      visited.add(regionIds.first);
+
+      while (queue.isNotEmpty) {
+        final current = queue.removeAt(0);
+        for (final neighbor in adjacency[current]!) {
+          if (!visited.contains(neighbor)) {
+            visited.add(neighbor);
+            queue.add(neighbor);
+          }
+        }
+      }
+
+      if (visited.length != regionIds.length) {
+        errors.add('Regions graph is not connected: reached ${visited.length} of ${regionIds.length} regions');
+      }
+    }
+
+    for (final t in allowedTags) {
+      final count = tagCounts[t] ?? 0;
+      if (count < 3) {
+        errors.add('Tag "$t" appears in only $count regions (minimum 3 required)');
+      }
+    }
+  }
+
+  void _validateAbilities(List<String> errors, List<String> warnings, {required String role}) {
+    final key = role == 'rescuer' ? 'abilities_rescuer' : 'abilities_rogue';
+    final abData = data[key] as Map<String, dynamic>?;
+    if (abData == null) {
+      errors.add('Missing $key.json data');
+      return;
+    }
+    final abilities = abData['abilities'] as List? ?? [];
+    if (abilities.length < 26 || abilities.length > 30) {
+      errors.add('$key abilities count must be 26..30, got ${abilities.length}');
+    }
+
+    final validCats = role == 'rescuer' ? rescuerCategories : rogueCategories;
+    final catCounts = <String, int>{};
+    final catTiers = <String, Set<int>>{};
+    final abMap = <String, Map<String, dynamic>>{};
+    final rateSums = <String, double>{};
+
+    for (final c in validCats) {
+      catCounts[c] = 0;
+      catTiers[c] = <int>{};
+    }
+
+    for (final ab in abilities) {
+      final id = ab['id'] as String;
+      abMap[id] = ab;
+      final cat = ab['category'] as String;
+      if (!validCats.contains(cat)) {
+        errors.add('Ability $id has invalid category: $cat');
+      } else {
+        catCounts[cat] = (catCounts[cat] ?? 0) + 1;
+        catTiers[cat]!.add(ab['tier'] as int);
+      }
+
+      _checkText3(ab['name'], maxLen: 24, field: 'ability.$id.name', errors: errors);
+      _checkText3(ab['description'], maxLen: 80, field: 'ability.$id.description', errors: errors);
+
+      final tier = ab['tier'] as int;
+      final baseCost = ab['baseCost'] as int;
+      if (tier == 1 && (baseCost < 8 || baseCost > 14)) {
+        errors.add('Ability $id tier 1 cost out of range 8..14: $baseCost');
+      } else if (tier == 2 && (baseCost < 16 || baseCost > 26)) {
+        errors.add('Ability $id tier 2 cost out of range 16..26: $baseCost');
+      } else if (tier == 3 && (baseCost < 28 || baseCost > 40)) {
+        errors.add('Ability $id tier 3 cost out of range 28..40: $baseCost');
+      }
+
+      final rates = ab['rates'] as Map<String, dynamic>? ?? {};
+      for (final e in rates.entries) {
+        rateSums[e.key] = (rateSums[e.key] ?? 0.0) + (e.value as num).toDouble();
+      }
+    }
+
+    // Category counts must be 5..6, each tier present
+    for (final c in validCats) {
+      final cnt = catCounts[c] ?? 0;
+      if (cnt < 5 || cnt > 6) {
+        errors.add('Category $c in $key has $cnt abilities (expected 5..6)');
+      }
+      for (var t = 1; t <= 3; t++) {
+        if (!catTiers[c]!.contains(t)) {
+          errors.add('Category $c in $key missing tier $t');
+        }
+      }
+    }
+
+    // Check requires: must exist and have lower tier
+    for (final ab in abilities) {
+      final id = ab['id'] as String;
+      final tier = ab['tier'] as int;
+      final requires = (ab['requires'] as List? ?? []).cast<String>();
+      for (final reqId in requires) {
+        final reqAb = abMap[reqId];
+        if (reqAb == null) {
+          errors.add('Ability $id requires unknown ability: $reqId');
+        } else {
+          final reqTier = reqAb['tier'] as int;
+          if (reqTier >= tier) {
+            errors.add('Ability $id (tier $tier) requires $reqId with equal or higher tier ($reqTier)');
+          }
+        }
+      }
+    }
+
+    // Mutual conflicts (D28)
+    for (final ab in abilities) {
+      final id = ab['id'] as String;
+      final conflicts = (ab['conflicts'] as List? ?? []).cast<String>();
+      for (final cId in conflicts) {
+        final other = abMap[cId];
+        if (other == null) {
+          errors.add('Ability $id conflicts with unknown ability: $cId');
+        } else {
+          final otherConflicts = (other['conflicts'] as List? ?? []).cast<String>();
+          if (!otherConflicts.contains(id)) {
+            errors.add('Asymmetric conflict: $id conflicts with $cId, but $cId does not list $id');
+          }
+        }
+      }
+    }
+
+    // rateCaps check against balance.json
+    final rateCaps = (data['balance']['constants']['rateCaps'] as Map<String, dynamic>?) ?? {};
+    for (final entry in rateSums.entries) {
+      final cap = (rateCaps[entry.key] as num?)?.toDouble();
+      if (cap != null && entry.value > cap + 0.001) {
+        errors.add('RateKey sum exceeded for "${entry.key}": ${entry.value} > cap $cap');
+      }
+    }
+  }
+
+  void _validateLabFeatures(List<String> errors, List<String> warnings) {
+    final lab = data['lab_features'] as Map<String, dynamic>?;
+    if (lab == null) {
+      errors.add('Missing lab_features.json data');
+      return;
+    }
+    final branches = lab['branches'] as List? ?? [];
+    if (branches.length != 4) {
+      errors.add('lab_features branches count must be 4, got ${branches.length}');
+    }
+
+    final features = lab['features'] as List? ?? [];
+    if (features.length < 20 || features.length > 24) {
+      errors.add('lab_features count must be 20..24, got ${features.length}');
+    }
+
+    final featMap = <String, Map<String, dynamic>>{};
+    final branchFeatures = <String, List<Map<String, dynamic>>>{};
+
+    var rescuerPower = 0.0;
+    var roguePower = 0.0;
+
+    for (final f in features) {
+      final id = f['id'] as String;
+      featMap[id] = f;
+      final b = f['branch'] as String;
+      branchFeatures.putIfAbsent(b, () => []).add(f);
+
+      _checkText3(f['name'], maxLen: 24, field: 'lab.$id.name', errors: errors);
+      _checkText3(f['description'], maxLen: 80, field: 'lab.$id.description', errors: errors);
+
+      final cost = f['costResearch'] as int;
+      if (cost <= 6) {
+        errors.add('Lab feature $id costResearch must be > 6, got $cost');
+      }
+
+      final power = (f['powerPct'] as num).toDouble();
+      final eff = f['effect'] as Map<String, dynamic>;
+      final kind = eff['kind'] as String;
+      if (!validLabEffectKinds.contains(kind)) {
+        errors.add('Lab feature $id has invalid effect kind: $kind');
+      }
+
+      final val = (eff['value'] as num).toDouble();
+      if (val < 0 && kind != 'ability_cost_pct' && kind != 'opponent_speed_pct') {
+        errors.add('Lab feature $id has unexpected negative value: $val for kind $kind');
+      }
+
+      final role = eff['role'] as String?;
+      if (role == null || role == 'rescuer') rescuerPower += power;
+      if (role == null || role == 'rogue_ai') roguePower += power;
+    }
+
+    // Check requires within same branch and lower tier
+    for (final f in features) {
+      final id = f['id'] as String;
+      final tier = f['tier'] as int;
+      final branch = f['branch'] as String;
+      final requires = (f['requires'] as List? ?? []).cast<String>();
+
+      for (final reqId in requires) {
+        final reqF = featMap[reqId];
+        if (reqF == null) {
+          errors.add('Lab feature $id requires unknown feature: $reqId');
+        } else {
+          if (reqF['branch'] != branch) {
+            errors.add('Lab feature $id requires $reqId from different branch (${reqF['branch']} != $branch)');
+          }
+          if ((reqF['tier'] as int) >= tier) {
+            errors.add('Lab feature $id (tier $tier) requires $reqId of equal/higher tier (${reqF['tier']})');
+          }
+        }
+      }
+    }
+
+    // Check cost ascending within branch
+    for (final entry in branchFeatures.entries) {
+      final list = entry.value;
+      for (var i = 0; i < list.length - 1; i++) {
+        final c1 = list[i]['costResearch'] as int;
+        final c2 = list[i + 1]['costResearch'] as int;
+        if (c2 < c1) {
+          errors.add('Lab branch ${entry.key} costs not ascending: ${list[i]['id']} ($c1) > ${list[i + 1]['id']} ($c2)');
+        }
+      }
+    }
+
+    final cap = (data['balance']['constants']['labPowerCapPct'] as num).toDouble();
+    if (rescuerPower > cap + 0.001) {
+      errors.add('Lab features total powerPct for rescuer exceeded cap: $rescuerPower > $cap');
+    }
+    if (roguePower > cap + 0.001) {
+      errors.add('Lab features total powerPct for rogue_ai exceeded cap: $roguePower > $cap');
+    }
+  }
+
+  void _validateEconomy(List<String> errors, List<String> warnings) {
+    final eco = data['economy'] as Map<String, dynamic>?;
+    if (eco == null) {
+      errors.add('Missing economy.json data');
+      return;
+    }
+
+    final currencies = eco['currencies'] as Map<String, dynamic>? ?? {};
+    final filesMax = currencies['files']?['max'] as int?;
+    final researchMax = currencies['research']?['max'] as int?;
+    if (filesMax != 999) errors.add('currencies.files.max must be 999, got $filesMax');
+    if (researchMax != 9999) errors.add('currencies.research.max must be 9999, got $researchMax');
+
+    final scenarioUnlock = eco['scenarioUnlock'] as Map<String, dynamic>? ?? {};
+    final scenarios = (data['scenarios']['scenarios'] as List).cast<Map<String, dynamic>>();
+
+    var unlockSum = 0;
+    for (final s in scenarios) {
+      final id = s['id'] as String;
+      final free = s['free'] as bool? ?? false;
+      if (!free) {
+        final expectedCost = s['unlockCostFiles'] as int;
+        final ecoCost = scenarioUnlock[id] as int?;
+        if (ecoCost != expectedCost) {
+          errors.add('Economy unlock cost mismatch for $id: expected $expectedCost, got $ecoCost');
+        }
+        if (ecoCost != null) {
+          unlockSum += ecoCost;
+          if (ecoCost <= 4) {
+            errors.add('Scenario unlock cost for $id must be > 4 (double win reward), got $ecoCost');
+          }
+        }
+      }
+    }
+    if (unlockSum != 80) {
+      errors.add('Total scenario unlock cost must equal 80, got $unlockSum');
+    }
+
+    final daily = eco['dailyChallenge'] as Map<String, dynamic>? ?? {};
+    final parity = daily['scenarioByDayParity'] as Map<String, dynamic>? ?? {};
+    if (parity['even'] != 's1_first_signal' || parity['odd'] != 's2_open_weights') {
+      errors.add('dailyChallenge.scenarioByDayParity must map even->s1_first_signal and odd->s2_open_weights (D36)');
+    }
+  }
+
+  void _validateAdsConfig(List<String> errors, List<String> warnings) {
+    final ads = data['ads_config'] as Map<String, dynamic>?;
+    if (ads == null) {
+      errors.add('Missing ads_config.json data');
+      return;
+    }
+
+    final caps = ads['caps'] as Map<String, dynamic>? ?? {};
+    final perMatch = caps['rewardedPerMatch'] as int? ?? 0;
+    final perDay = caps['rewardedPerDay'] as int? ?? 0;
+    final cooldown = caps['globalCooldownSec'] as int? ?? 0;
+    final gap = caps['fullscreenGapSec'] as int? ?? 0;
+
+    if (perMatch > 8) errors.add('rewardedPerMatch must be <= 8, got $perMatch');
+    if (perDay > 16) errors.add('rewardedPerDay must be <= 16, got $perDay');
+    if (cooldown < 45) errors.add('globalCooldownSec must be >= 45, got $cooldown');
+    if (gap < 240) errors.add('fullscreenGapSec must be >= 240, got $gap');
+
+    // Forbidden live pattern in any stringified data
+    final unitRegex = RegExp(r'ca-app-pub-\d{16}/\d{10}');
+    final jsonStr = jsonEncode(data);
+    for (final m in unitRegex.allMatches(jsonStr)) {
+      if (!m.group(0)!.contains('3940256099942544/')) {
+        errors.add('Live ad unit found in data: ${m.group(0)}');
+      }
+    }
+
+    // Check that every adHook in scenarios has a definition in rewarded
+    final rewarded = ads['rewarded'] as Map<String, dynamic>? ?? {};
+    final scData = data['scenarios'] as Map<String, dynamic>? ?? {};
+    final scenarios = scData['scenarios'] as List? ?? [];
+    for (final sc in scenarios) {
+      final events = sc['events'] as List? ?? [];
+      for (final ev in events) {
+        final hook = ev['adHook'] as String?;
+        if (hook != null && !rewarded.containsKey(hook)) {
+          errors.add('Event ${ev['id']} references adHook "$hook" not found in ads_config.rewarded');
+        }
+      }
+    }
+  }
+
+  void _validateUiStrings(List<String> errors, List<String> warnings) {
+    final ui = data['ui_strings'] as Map<String, dynamic>?;
+    if (ui == null) {
+      errors.add('Missing ui_strings.json data');
+      return;
+    }
+    final keys = ui['keys'] as Map<String, dynamic>? ?? {};
+
+    for (final entry in keys.entries) {
+      final k = entry.key;
+      final val = entry.value;
+
+      int maxLen = 120;
+      if (k.endsWith('.btn') || k.startsWith('btn.')) {
+        maxLen = 20;
+      } else if (k.endsWith('.title') || k.endsWith('.name')) {
+        maxLen = 32;
+      }
+
+      _checkText3(val, maxLen: maxLen, field: 'ui_string.$k', errors: errors);
+    }
+  }
+
+  void _checkText3(
+    dynamic text3, {
+    required int maxLen,
+    required String field,
+    required List<String> errors,
+  }) {
+    if (text3 is! Map<String, dynamic>) {
+      errors.add('$field is not a Text3 map');
+      return;
+    }
+    for (final lang in ['ar', 'tr', 'en']) {
+      final str = text3[lang];
+      if (str == null || str is! String || str.isEmpty) {
+        errors.add('$field missing non-empty "$lang" text');
+      } else if (str.length > maxLen) {
+        errors.add('$field ($lang) exceeds length limit $maxLen: length=${str.length} ("$str")');
+      }
+    }
+  }
+}
