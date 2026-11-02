@@ -32,6 +32,8 @@
 - D57 (G6) توليد المؤثرات الصوتية الإجرائية (Procedural Sound Generation): تم إنشاء tool/gen_sounds.dart لتوليد 6 مؤثرات صوتية بصيغة WAV نقية (16-bit PCM mono 22050Hz): ui_tap.wav, ui_buy.wav, ui_event.wav, ui_bubble.wav, ui_win.wav, ui_lose.wav بحجم إجمالي ~145 KB (أقل بكثير من سقف 2 ميغابايت) وبلا أي حزم موسيقى في 1.0 تنفيذاً لـ A8/D37.
 - D58 (G6) ربط خدمة الصوت والتفاعل اللمسي (AudioService): تم إنشاء lib/services/audio_service.dart مع ميزة التفعيل/التعطيل، ودعم HapticFeedback.lightImpact()، وربط أحداث الشراء والنقر والأحداث والفقاعات والنتائج في MatchController وشاشة الإعدادات.
 - D59 (G6) التحقق الأمني وبناء حزمة المرحلة G6: اجتياز جميع الاختبارات (182 اختباراً)، وdart analyze بصفر أخطاء أو تحذيرات، وبناء AAB برقم versionCode 8 واجتياز verify_apk_ads.py بـ 12 وحدة تجريبية و0 وحدة حية.
+- D60 (G7) تجهيز مرحلة الاختبار الداخلي ودليل الاختبار المغلق (14 يوماً / 12 مختبراً): ترقية الإصدار إلى 0.5.0-test برقم versionCode 9 في pubspec.yaml وtool/version.txt، وإنشاء وثيقة docs/INTERNAL_TEST.md شاملة خطوات الرفع على Google Play Console لمسار Internal Testing (بلا كلمات مرور تنفيذاً للقاعدة 9)، وخطة الـ 14 يوماً مع 12 مختبراً (A11/D40)، ونموذج استبيان الملاحظات، وإرشادات Play Vitals، وبناء AAB بحجم 44.3MB واجتياز الفحص الأمني التام.
+
 
 
 
