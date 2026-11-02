@@ -1,0 +1,621 @@
+import 'dart:math' as math;
+
+import 'commands.dart';
+import 'model/active_effect.dart';
+import 'model/global_vars.dart';
+import 'model/lab_effects.dart';
+import 'model/match_state.dart';
+import 'model/region_state.dart';
+import 'rng.dart';
+import 'rules/effects.dart';
+import 'rules/endings.dart';
+import 'rules/events.dart';
+import 'rules/opponent.dart';
+import 'rules/roles.dart';
+import 'rules/spread.dart';
+
+class Engine {
+  Engine({
+    required this.data,
+    required this.scenarioId,
+    this.difficulty = 'normal',
+    LabEffects? labEffects,
+    int? seed,
+    this.ownedLabFeaturesCount = 0,
+  })  : labEffects = labEffects ?? LabEffects(),
+        seed = seed ?? DateTime.now().millisecondsSinceEpoch {
+    _initNewMatch();
+  }
+
+  Engine.fromState({
+    required this.data,
+    required this.state,
+  })  : scenarioId = state.scenarioId,
+        difficulty = state.difficulty,
+        labEffects = state.labEffects,
+        seed = state.seed,
+        ownedLabFeaturesCount = 0 {
+    _initRules();
+  }
+
+  final Map<String, dynamic> data;
+  final String scenarioId;
+  final String difficulty;
+  final LabEffects labEffects;
+  final int seed;
+  final int ownedLabFeaturesCount;
+
+  late MatchState state;
+  late SpreadSimulator _spreadSim;
+  late RoleStepSimulator _roleSim;
+  late OpponentSimulator _opponentSim;
+  late EventSimulator _eventSim;
+  late EndingEvaluator _endingEvaluator;
+
+  // Active opponent parameters after difficulty & adaptive scaling
+  double _oppParam1 = 1.0;
+  double _oppParam2 = 1.0;
+  double _oppParam3 = 1.0;
+  double _oppParam4 = 1.0;
+
+  Map<String, dynamic> get scenarioJson {
+    final list = data['scenarios']['scenarios'] as List;
+    return list.firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
+  }
+
+  Map<String, dynamic> get balanceConstants =>
+      data['balance']['constants'] as Map<String, dynamic>;
+
+  void _initRules() {
+    final regionList = (data['regions']['regions'] as List)
+        .map((r) => RegionState.fromJson(r as Map<String, dynamic>))
+        .toList();
+    final links = SpreadSimulator.buildGraph(
+      regionList,
+      data['regions']['links'] as List,
+    );
+
+    _spreadSim = SpreadSimulator(links: links, constants: balanceConstants);
+    _roleSim = RoleStepSimulator(balanceConstants);
+    _opponentSim = OpponentSimulator(constants: balanceConstants, links: links);
+    _eventSim = EventSimulator(
+      eventsJson: scenarioJson['events'] as List,
+      milestonesJson: scenarioJson['milestones'] as List? ?? const [],
+      tutorialStepsJson: scenarioJson['tutorialSteps'] as List? ?? const [],
+      constants: balanceConstants,
+    );
+    _endingEvaluator = EndingEvaluator(balanceConstants);
+
+    _calcOpponentParams();
+  }
+
+  void _calcOpponentParams() {
+    final opp = scenarioJson['opponent'] as Map<String, dynamic>;
+    final role = scenarioJson['role'] as String;
+
+    // Difficulty multiplier
+    final diffMults = balanceConstants['difficultyOpponentMult'] as List;
+    double diffMult;
+    switch (difficulty) {
+      case 'expert':
+        diffMult = (diffMults[2] as num).toDouble();
+        break;
+      case 'hard':
+        diffMult = (diffMults[1] as num).toDouble();
+        break;
+      default:
+        diffMult = (diffMults[0] as num).toDouble();
+        break;
+    }
+
+    // Adaptive difficulty (D15)
+    final adaptive = scenarioJson['adaptiveDifficulty'] as Map<String, dynamic>?;
+    var adaptMult = 1.0;
+    if (adaptive != null && ownedLabFeaturesCount > 0) {
+      final perOwned = (adaptive['perOwnedFeaturePct'] as num).toDouble();
+      final capPct = (adaptive['capPct'] as num).toDouble();
+      final addedPct = math.min(capPct, ownedLabFeaturesCount * perOwned);
+      adaptMult = 1.0 + (addedPct / 100.0);
+    }
+
+    // Opponent speed reduction from labEffects
+    var labSpeedMult = 1.0;
+    if (labEffects.opponentSpeedPct != 0) {
+      labSpeedMult += labEffects.opponentSpeedPct / 100.0;
+    }
+
+    final totalMult = diffMult * adaptMult * labSpeedMult;
+
+    if (role == 'rescuer') {
+      _oppParam1 = (opp['ai_growth_rate'] as num).toDouble() * totalMult;
+      _oppParam2 = (opp['ai_stealth_base'] as num).toDouble() * totalMult;
+      _oppParam3 = (opp['ai_adaptation'] as num).toDouble() * totalMult;
+      _oppParam4 = (opp['ai_spread_rate'] as num).toDouble() * totalMult;
+    } else {
+      _oppParam1 = (opp['human_response_rate'] as num).toDouble() * totalMult;
+      _oppParam2 = (opp['detection_sensitivity'] as num).toDouble() * totalMult;
+      _oppParam3 = (opp['regulation_speed'] as num).toDouble() * totalMult;
+      _oppParam4 = (opp['public_alarm_decay'] as num).toDouble() * totalMult;
+    }
+  }
+
+  void _initNewMatch() {
+    final sc = scenarioJson;
+    final rng = Rng(seed);
+    final role = sc['role'] as String;
+
+    // 1. Initial global variables
+    final startCond = sc['startConditions'] as Map<String, dynamic>;
+    final globalStart = startCond['globalStart'] as Map<String, dynamic>;
+    final gVars = GlobalVars(
+      lossOfControl: (globalStart['loss_of_control'] as num?)?.toDouble() ?? 0.0,
+      publicTrust: (globalStart['public_trust'] as num?)?.toDouble() ?? 50.0,
+      oversightGlobal: (globalStart['oversight_global'] as num?)?.toDouble() ?? 20.0,
+      aiCapability: (globalStart['ai_capability'] as num?)?.toDouble() ?? 10.0,
+      aiStealth: (globalStart['ai_stealth'] as num?)?.toDouble() ?? 30.0,
+      attention: (globalStart['attention'] as num?)?.toDouble() ?? 0.0,
+      containmentProgress: (globalStart['containment_progress'] as num?)?.toDouble() ?? 0.0,
+      autonomyProgress: (globalStart['autonomy_progress'] as num?)?.toDouble() ?? 0.0,
+      countermeasureProgress: (globalStart['countermeasure_progress'] as num?)?.toDouble() ?? 0.0,
+      points: ((startCond['startPoints'] as num?)?.toDouble() ?? 10.0) +
+          labEffects.startPointsAdd.toDouble(),
+    );
+
+    // Apply startVarAdd from labEffects
+    for (final entry in labEffects.startVarAdd.entries) {
+      gVars.setByName(entry.key, gVars.getByName(entry.key) + entry.value);
+    }
+
+    // 2. Load regions
+    final regionsMap = <String, RegionState>{};
+    for (final raw in (data['regions']['regions'] as List)) {
+      final r = RegionState.fromJson(raw as Map<String, dynamic>);
+      regionsMap[r.id] = r;
+    }
+
+    // 3. Visibility
+    final baseVis = (startCond['visibilityPct'] as num).toInt();
+    final totalVis = math.min(100, baseVis + labEffects.visibilityPctAdd);
+    final allRegionList = regionsMap.values.toList();
+
+    if (role == 'rogue_ai' || totalVis >= 100) {
+      for (final r in allRegionList) {
+        r.isRevealed = true;
+      }
+    } else {
+      final countToReveal = math.min(
+        allRegionList.length,
+        ((allRegionList.length * totalVis) / 100).ceil() + labEffects.revealOnStart,
+      );
+      final shuffled = List<RegionState>.from(allRegionList);
+      // Fisher-Yates with deterministic RNG
+      for (var i = shuffled.length - 1; i > 0; i--) {
+        final j = rng.nextInt(i + 1);
+        final tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+      }
+      for (var i = 0; i < countToReveal; i++) {
+        shuffled[i].isRevealed = true;
+      }
+    }
+
+    // 4. Start regions
+    final startRegionsList = startCond['startRegions'] as List;
+    for (final sr in startRegionsList) {
+      final tag = sr['tag'] as String;
+      final count = sr['count'] as int;
+      final pres = (sr['ai_presence'] as num).toDouble();
+
+      final matching = allRegionList.where((r) => r.tags.contains(tag)).toList();
+      matching.sort((a, b) => a.id.compareTo(b.id)); // Deterministic sort before shuffle
+      for (var i = matching.length - 1; i > 0; i--) {
+        final j = rng.nextInt(i + 1);
+        final tmp = matching[i];
+        matching[i] = matching[j];
+        matching[j] = tmp;
+      }
+      for (var i = 0; i < math.min(count, matching.length); i++) {
+        matching[i].aiPresence = pres;
+      }
+    }
+
+    state = MatchState(
+      scenarioId: scenarioId,
+      difficulty: difficulty,
+      role: role,
+      seed: seed,
+      rng: rng,
+      globalVars: gVars,
+      regions: regionsMap,
+      labEffects: labEffects,
+      day: 0,
+    );
+
+    _initRules();
+
+    // 5. Apply scenario modifiers on Day 0
+    final mods = sc['modifiers'] as List? ?? const [];
+    for (final m in mods) {
+      final effects = m['effects'] as List;
+      EffectApplier.applyAll(state, effects, source: 'modifier', sourceId: m['id'] as String);
+    }
+  }
+
+  /// Applies a player command. Returns list of emitted events or [CommandRejected].
+  List<EngineEvent> apply(Command cmd) {
+    if (state.ended) {
+      return [const CommandRejected('Match has already ended')];
+    }
+
+    switch (cmd) {
+      case AdvanceDay():
+        return step();
+
+      case BuyAbility(abilityId: final id):
+        return _applyBuyAbility(id);
+
+      case ChooseEvent(eventId: final eId, choiceIndex: final cIdx):
+        return _applyChooseEvent(eId, cIdx);
+
+      case CollectBubble(bubbleId: final bId):
+        return _applyCollectBubble(bId);
+
+      case UseAction(abilityId: final abId, regionId: final regId):
+        return _applyUseAction(abId, regId);
+
+      case ApplyAdReward(hookId: final hId, payload: final p):
+        return _applyAdReward(hId, p);
+    }
+  }
+
+  List<EngineEvent> _applyBuyAbility(String abilityId) {
+    if (state.ownedAbilityIds.contains(abilityId)) {
+      return [const CommandRejected('Ability already owned')];
+    }
+
+    final abilitiesList = (state.role == 'rescuer'
+        ? data['abilities_rescuer']['abilities']
+        : data['abilities_rogue']['abilities']) as List;
+
+    final ab = abilitiesList.cast<Map<String, dynamic>?>().firstWhere(
+          (a) => a?['id'] == abilityId,
+          orElse: () => null,
+        );
+
+    if (ab == null) return [CommandRejected('Ability not found: $abilityId')];
+
+    // Check prerequisites
+    final requires = ab['requires'] as List? ?? const [];
+    for (final req in requires) {
+      if (!state.ownedAbilityIds.contains(req as String)) {
+        return [CommandRejected('Missing prerequisite: $req')];
+      }
+    }
+
+    // Check conflicts (D28)
+    final conflicts = ab['conflicts'] as List? ?? const [];
+    for (final conf in conflicts) {
+      if (state.ownedAbilityIds.contains(conf as String)) {
+        return [CommandRejected('Conflicting ability already owned: $conf')];
+      }
+    }
+
+    // Calculate cost (GAME_DESIGN §8)
+    final baseCost = (ab['baseCost'] as num).toDouble();
+    final cat = ab['category'] as String;
+    final catMults = scenarioJson['categoryCostMultipliers'] as Map<String, dynamic>;
+    final catMult = (catMults[cat] as num?)?.toDouble() ?? 1.0;
+
+    final diffMults = balanceConstants['difficultyCostMult'] as List;
+    double diffCostMult;
+    switch (difficulty) {
+      case 'expert':
+        diffCostMult = (diffMults[2] as num).toDouble();
+        break;
+      case 'hard':
+        diffCostMult = (diffMults[1] as num).toDouble();
+        break;
+      default:
+        diffCostMult = (diffMults[0] as num).toDouble();
+        break;
+    }
+
+    var cost = (baseCost * catMult * diffCostMult).round();
+    if (labEffects.abilityCostPct != 0) {
+      cost = (cost * (1.0 + labEffects.abilityCostPct / 100.0)).round();
+    }
+    if (cost < 1) cost = 1;
+
+    if (state.globalVars.points < cost) {
+      return [CommandRejected('Not enough points: need $cost, have ${state.globalVars.points}')];
+    }
+
+    state.globalVars.points -= cost;
+    state.ownedAbilityIds.add(abilityId);
+
+    // Apply immediate effects
+    final effects = ab['effects'] as List? ?? const [];
+    EffectApplier.applyAll(state, effects, source: 'ability', sourceId: abilityId);
+
+    // Accumulate rates
+    final rates = ab['rates'] as Map<String, dynamic>? ?? const {};
+    for (final entry in rates.entries) {
+      final key = entry.key;
+      final val = (entry.value as num).toDouble();
+      state.rates[key] = (state.rates[key] ?? 0.0) + val;
+
+      // Reveal unrevealed regions immediately if reveal rate (DATA_SPEC §4)
+      if (key == 'reveal') {
+        final toReveal = val.ceil();
+        final unrevealed = state.regions.values.where((r) => !r.isRevealed).toList();
+        for (var i = 0; i < math.min(toReveal, unrevealed.length); i++) {
+          unrevealed[i].isRevealed = true;
+        }
+      }
+    }
+
+    return [AbilityBought(abilityId)];
+  }
+
+  List<EngineEvent> _applyChooseEvent(String eventId, int choiceIndex) {
+    if (state.pendingEvent == null || state.pendingEvent!['id'] != eventId) {
+      return [const CommandRejected('No such pending event')];
+    }
+
+    final choices = state.pendingEvent!['choices'] as List;
+    if (choiceIndex < 0 || choiceIndex >= choices.length) {
+      return [const CommandRejected('Invalid choice index')];
+    }
+
+    final choice = choices[choiceIndex] as Map<String, dynamic>;
+    final costPoints = choice['costPoints'] as int? ?? 0;
+    if (state.globalVars.points < costPoints) {
+      return [const CommandRejected('Not enough points for choice')];
+    }
+
+    state.globalVars.points -= costPoints;
+
+    // Apply event effects first, then choice effects (GAME_DESIGN §9)
+    final eventEffects = state.pendingEvent!['effects'] as List? ?? const [];
+    EffectApplier.applyAll(state, eventEffects, source: 'event', sourceId: eventId);
+
+    final choiceEffects = choice['effects'] as List? ?? const [];
+    EffectApplier.applyAll(
+      state,
+      choiceEffects,
+      source: 'choice',
+      sourceId: '${eventId}_c$choiceIndex',
+    );
+
+    state.pendingEvent = null;
+    return [];
+  }
+
+  List<EngineEvent> _applyCollectBubble(String bubbleId) {
+    final idx = state.bubbles.indexWhere((b) => b.id == bubbleId);
+    if (idx < 0) return [const CommandRejected('Bubble not found')];
+
+    final b = state.bubbles.removeAt(idx);
+    if (b.isAlert) {
+      if (state.role == 'rescuer') {
+        state.globalVars.attention += b.value;
+      } else {
+        state.globalVars.attention -= b.value;
+      }
+    } else {
+      state.globalVars.points += b.value;
+    }
+
+    return [];
+  }
+
+  List<EngineEvent> _applyUseAction(String abilityId, String regionId) {
+    if (!state.ownedAbilityIds.contains(abilityId)) {
+      return [const CommandRejected('Ability not owned')];
+    }
+    final target = state.regions[regionId];
+    if (target == null) return [const CommandRejected('Region not found')];
+
+    final cd = state.cooldowns['action_$abilityId'] ?? 0;
+    if (cd > 0) return [const CommandRejected('Action is on cooldown')];
+
+    // Find ability
+    final abilitiesList = (state.role == 'rescuer'
+        ? data['abilities_rescuer']['abilities']
+        : data['abilities_rogue']['abilities']) as List;
+    final ab = abilitiesList.cast<Map<String, dynamic>>().firstWhere(
+          (a) => a['id'] == abilityId,
+        );
+
+    final act = ab['action'] as Map<String, dynamic>?;
+    if (act == null) return [const CommandRejected('Ability has no action')];
+
+    final cost = act['costPoints'] as int;
+    if (state.globalVars.points < cost) {
+      return [const CommandRejected('Not enough points for action')];
+    }
+
+    final adjRequired = act['adjacencyRequired'] as bool? ?? false;
+    if (adjRequired) {
+      // Must be adjacent to an active presence region
+      final incoming = _spreadSim.links[regionId] ?? const [];
+      final hasActiveNeighbor = incoming.any((l) => state.regions[l.targetId]!.aiPresence > 10);
+      if (!hasActiveNeighbor) {
+        return [const CommandRejected('Action requires adjacency to an active presence region')];
+      }
+    }
+
+    state.globalVars.points -= cost;
+    final cdDays = act['cooldownDays'] as int;
+    state.cooldowns['action_$abilityId'] = cdDays;
+
+    final varName = act['var'] as String;
+    final val = (act['value'] as num).toDouble();
+    final cur = target.getByName(varName);
+    target.setByName(varName, cur + val);
+
+    return [ActionUsedEvent(abilityId: abilityId, regionId: regionId)];
+  }
+
+  List<EngineEvent> _applyAdReward(String hookId, Map<String, dynamic>? payload) {
+    final adsCfg = data['ads_config'] as Map<String, dynamic>;
+    final caps = adsCfg['caps'] as Map<String, dynamic>;
+    final maxPerMatch = caps['rewardedPerMatch'] as int;
+
+    if (state.adsUsedThisMatch >= maxPerMatch) {
+      return [const CommandRejected('Max rewarded ads per match reached')];
+    }
+
+    final rewardedHooks = adsCfg['rewarded'] as Map<String, dynamic>;
+    if (!rewardedHooks.containsKey(hookId)) {
+      return [CommandRejected('Unknown rewarded hook: $hookId')];
+    }
+
+    final hook = rewardedHooks[hookId] as Map<String, dynamic>;
+    if (hook['enabled'] != true) {
+      return [const CommandRejected('Ad hook is disabled')];
+    }
+
+    state.adsUsedThisMatch++;
+    final eff = hook['effect'] as Map<String, dynamic>;
+    final kind = eff['kind'] as String;
+    final val = (eff['value'] as num).toDouble();
+
+    switch (kind) {
+      case 'points_add':
+        state.globalVars.points += val;
+        break;
+      case 'opponent_pause_days':
+        final cur = state.cooldowns['opponent_paused_days'] ?? 0;
+        state.cooldowns['opponent_paused_days'] = cur + val.toInt();
+        break;
+      case 'reveal_regions_and_next_event':
+        final unrev = state.regions.values.where((r) => !r.isRevealed).toList();
+        for (var i = 0; i < math.min(val.toInt(), unrev.length); i++) {
+          unrev[i].isRevealed = true;
+        }
+        break;
+      case 'presence_shift_best_region':
+        if (state.role == 'rescuer') {
+          // Cut presence in region with highest presence
+          final highest = state.regions.values.toList()
+            ..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
+          highest.first.aiPresence -= val;
+          if (highest.first.aiPresence < 0) highest.first.aiPresence = 0;
+        } else {
+          // Boost presence in region with highest compute
+          final highest = state.regions.values.toList()
+            ..sort((a, b) => b.compute.compareTo(a.compute));
+          highest.first.aiPresence += val;
+        }
+        break;
+      case 'points_pct':
+        // Advisor
+        final durationSec = eff['durationSec'] as int? ?? 180;
+        // In simulation, advisor gives 3 minutes (≈ 60 game days at 3s/day)
+        state.rates['points_pct'] = (state.rates['points_pct'] ?? 0.0) + val;
+        state.activeEffects.add(
+          ActiveEffect(
+            id: 'advisor_boost',
+            target: 'global',
+            variable: 'points',
+            op: 'add',
+            value: 0,
+            remainingDays: (durationSec / 3.0).ceil(),
+          ),
+        );
+        break;
+    }
+
+    return [];
+  }
+
+  /// Advances the match by one day (D04).
+  List<EngineEvent> step() {
+    if (state.ended) return [];
+    if (state.pendingEvent != null) {
+      return [const CommandRejected('Cannot advance day while event choice is pending')];
+    }
+
+    final emitted = <EngineEvent>[];
+    state.day++;
+    emitted.add(DayAdvanced(state.day));
+
+    // Decrement action cooldowns at day start
+    for (final k in state.cooldowns.keys.toList()) {
+      if (k.startsWith('action_')) {
+        final cur = state.cooldowns[k]!;
+        if (cur > 0) state.cooldowns[k] = cur - 1;
+      }
+    }
+
+    // 1. Scripted events, Milestones, Tutorial, Random Event (D04)
+    final eventEvents = _eventSim.step(state);
+    emitted.addAll(eventEvents);
+
+    // If an event fired that requires player choice, pause day progression
+    if (state.pendingEvent != null) {
+      return emitted;
+    }
+
+    // 3. Opponent move (D04)
+    _opponentSim.step(
+      state,
+      aiAdaptation: _oppParam3,
+      humanResponseRate: _oppParam1,
+    );
+
+    // 4. Spread simulation step (D04)
+    _spreadSim.step(
+      state,
+      aiSpreadRate: state.role == 'rescuer' ? _oppParam4 : 1.0,
+      aiGrowthRate: state.role == 'rescuer' ? _oppParam1 : 1.0,
+      detectionSensitivity: state.role == 'rogue_ai' ? _oppParam2 : 1.0,
+      publicAlarmDecay: state.role == 'rogue_ai' ? _oppParam4 : 1.0,
+      regulationSpeed: state.role == 'rogue_ai' ? _oppParam3 : 1.0,
+    );
+
+    // 5. Role growth and rewards step (D04)
+    _roleSim.step(
+      state,
+      opponentParam1: _oppParam1,
+      opponentParam2: _oppParam2,
+      opponentParam3: _oppParam3,
+    );
+
+    // 6. Clamping (0..100, points 0..pointsMax) (D04)
+    final pointsMax = (balanceConstants['pointsMax'] as num).toDouble();
+    state.globalVars.clampAll(pointsMax);
+    for (final r in state.regions.values) {
+      r.clampAll();
+    }
+
+    // 7. Tick active effects (D03/D04)
+    EffectApplier.tickActiveEffects(state);
+
+    // 8. Loss warning at 90% (D04)
+    final lossWarn = (balanceConstants['lossWarningPct'] as num).toDouble();
+    if (state.role == 'rescuer' && state.globalVars.lossOfControl >= (0.80 * lossWarn)) {
+      if (!state.firedEventIds.contains('warn_loss_of_control')) {
+        state.firedEventIds.add('warn_loss_of_control');
+        emitted.add(const WarningEmitted('loss_of_control_90'));
+      }
+    } else if (state.role == 'rogue_ai' && state.globalVars.countermeasureProgress >= lossWarn) {
+      if (!state.firedEventIds.contains('warn_countermeasure')) {
+        state.firedEventIds.add('warn_countermeasure');
+        emitted.add(const WarningEmitted('countermeasure_90'));
+      }
+    }
+
+    // 9. End condition evaluation (D06)
+    final durationDays = scenarioJson['durationDays'] as int? ?? 240;
+    final endEv = _endingEvaluator.evaluate(state, durationDays: durationDays);
+    if (endEv != null) {
+      emitted.add(endEv);
+    }
+
+    return emitted;
+  }
+}
+

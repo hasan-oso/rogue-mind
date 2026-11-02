@@ -1,0 +1,102 @@
+import 'model/bubble.dart';
+
+/// Sealed hierarchy of player commands sent to the Engine.
+sealed class Command {
+  const Command();
+}
+
+class BuyAbility extends Command {
+  const BuyAbility(this.abilityId);
+  final String abilityId;
+}
+
+class ChooseEvent extends Command {
+  const ChooseEvent(this.eventId, this.choiceIndex);
+  final String eventId;
+  final int choiceIndex;
+}
+
+class CollectBubble extends Command {
+  const CollectBubble(this.bubbleId);
+  final String bubbleId;
+}
+
+class UseAction extends Command {
+  const UseAction({required this.abilityId, required this.regionId});
+  final String abilityId;
+  final String regionId;
+}
+
+class ApplyAdReward extends Command {
+  const ApplyAdReward(this.hookId, [this.payload]);
+  final String hookId;
+  final Map<String, dynamic>? payload;
+}
+
+class AdvanceDay extends Command {
+  const AdvanceDay();
+}
+
+/// Events emitted by the Engine after applying a command or advancing a step.
+sealed class EngineEvent {
+  const EngineEvent();
+}
+
+class DayAdvanced extends EngineEvent {
+  const DayAdvanced(this.day);
+  final int day;
+}
+
+class EventFired extends EngineEvent {
+  const EventFired({required this.eventId, required this.needsPause});
+  final String eventId;
+  final bool needsPause;
+}
+
+class MilestoneReached extends EngineEvent {
+  const MilestoneReached(this.id);
+  final String id;
+}
+
+class TutorialStepFired extends EngineEvent {
+  const TutorialStepFired(this.id);
+  final String id;
+}
+
+class BubbleSpawned extends EngineEvent {
+  const BubbleSpawned(this.bubble);
+  final Bubble bubble;
+}
+
+class BubbleExpired extends EngineEvent {
+  const BubbleExpired(this.bubbleId);
+  final String bubbleId;
+}
+
+class AbilityBought extends EngineEvent {
+  const AbilityBought(this.abilityId);
+  final String abilityId;
+}
+
+class ActionUsedEvent extends EngineEvent {
+  const ActionUsedEvent({required this.abilityId, required this.regionId});
+  final String abilityId;
+  final String regionId;
+}
+
+class MatchEnded extends EngineEvent {
+  const MatchEnded({required this.result, required this.endingKey});
+  final String result;
+  final String endingKey;
+}
+
+class WarningEmitted extends EngineEvent {
+  const WarningEmitted(this.kind);
+  final String kind;
+}
+
+class CommandRejected extends EngineEvent {
+  const CommandRejected(this.reason);
+  final String reason;
+}
+

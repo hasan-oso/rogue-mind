@@ -1,0 +1,135 @@
+// ignore_for_file: non_constant_identifier_names
+import '../model/match_state.dart';
+import 'spread.dart';
+
+class OpponentSimulator {
+  OpponentSimulator({
+    required this.constants,
+    required this.links,
+  });
+
+  final Map<String, dynamic> constants;
+  final Map<String, List<HexLink>> links;
+
+  void step(
+    MatchState state, {
+    required double aiAdaptation,
+    required double humanResponseRate,
+  }) {
+    if (state.role == 'rescuer') {
+      _stepRescuerOpponent(state, aiAdaptation: aiAdaptation);
+    } else {
+      _stepRogueOpponent(state, humanResponseRate: humanResponseRate);
+    }
+  }
+
+  void _stepRescuerOpponent(MatchState state, {required double aiAdaptation}) {
+    // Check pause days from delay_opponent hook
+    final pauseDays = state.cooldowns['opponent_paused_days'] ?? 0;
+    if (pauseDays > 0) {
+      state.cooldowns['opponent_paused_days'] = pauseDays - 1;
+      return;
+    }
+
+    // Determine period based on difficulty
+    final periods = constants['opponentMovePeriodDays'] as List;
+    int period;
+    switch (state.difficulty) {
+      case 'expert':
+        period = periods[2] as int;
+        break;
+      case 'hard':
+        period = periods[1] as int;
+        break;
+      default:
+        period = periods[0] as int;
+        break;
+    }
+
+    state.opponentTimer++;
+    if (state.opponentTimer < period) return;
+    state.opponentTimer = 0;
+
+    final totalCompute = state.regions.values.fold<int>(0, (sum, r) => sum + r.compute);
+    var P_c = 0.0;
+    for (final r in state.regions.values) {
+      P_c += (r.compute / totalCompute) * (r.aiPresence / 100.0);
+    }
+
+    final attTrigger = (constants['opponentStealthTriggerAttention'] as num).toDouble();
+    final pcTrigger = (constants['opponentSpreadTriggerPc'] as num).toDouble();
+
+    if (state.globalVars.attention >= attTrigger) {
+      // Stealth move
+      final stealthMove = (constants['opponentStealthMove'] as num).toDouble();
+      state.globalVars.aiStealth += stealthMove * aiAdaptation;
+    } else if (P_c < pcTrigger) {
+      // Spread move: highest compute neighbor adjacent to a region with P > 20 that has lowest oversight
+      final highPRegions = state.regions.values.where((r) => r.aiPresence > 20).toList();
+      final candidateIds = <String>{};
+      for (final hr in highPRegions) {
+        final neighbors = links[hr.id] ?? const [];
+        for (final n in neighbors) {
+          candidateIds.add(n.targetId);
+        }
+      }
+
+      if (candidateIds.isNotEmpty) {
+        final candidates = candidateIds.map((id) => state.regions[id]!).toList();
+        candidates.sort((a, b) {
+          final cmpCompute = b.compute.compareTo(a.compute);
+          if (cmpCompute != 0) return cmpCompute;
+          return a.oversight.compareTo(b.oversight);
+        });
+
+        final target = candidates.first;
+        final spreadMove = (constants['opponentSpreadMove'] as num).toDouble();
+        target.aiPresence += spreadMove;
+      } else {
+        // Fallback to highest compute region
+        final sorted = state.regions.values.toList()..sort((a, b) => b.compute.compareTo(a.compute));
+        final spreadMove = (constants['opponentSpreadMove'] as num).toDouble();
+        sorted.first.aiPresence += spreadMove;
+      }
+    } else {
+      // Capability move
+      final capMove = (constants['opponentCapabilityMove'] as num).toDouble();
+      state.globalVars.aiCapability += capMove;
+    }
+  }
+
+  void _stepRogueOpponent(MatchState state, {required double humanResponseRate}) {
+    final pauseDays = state.cooldowns['opponent_paused_days'] ?? 0;
+    if (pauseDays > 0) {
+      state.cooldowns['opponent_paused_days'] = pauseDays - 1;
+      return;
+    }
+
+    final period = constants['humanCampaignPeriodDays'] as int;
+    state.opponentTimer++;
+    if (state.opponentTimer < period) return;
+    state.opponentTimer = 0;
+
+    final threshold = (constants['exposedPresenceThreshold'] as num).toDouble();
+    final S = state.globalVars.aiStealth;
+
+    final exposed = state.regions.values.where((r) {
+      final effectiveP = r.aiPresence * (1.0 - S / 100.0);
+      return effectiveP >= threshold;
+    }).toList();
+
+    if (exposed.isNotEmpty) {
+      exposed.sort((a, b) {
+        final expA = a.aiPresence * (1.0 - S / 100.0);
+        final expB = b.aiPresence * (1.0 - S / 100.0);
+        return expB.compareTo(expA);
+      });
+
+      final target = exposed.first;
+      final cut = (constants['humanCampaignCut'] as num).toDouble();
+      target.aiPresence -= cut * humanResponseRate;
+      if (target.aiPresence < 0) target.aiPresence = 0;
+    }
+  }
+}
+
