@@ -1,0 +1,161 @@
+{
+    "schemaVersion": 1,
+    "mode": {
+        "default": "test",
+        "allowed": [
+            "off",
+            "test",
+            "live"
+        ],
+        "liveRequires": {
+            "ADS_MODE": "live",
+            "ALLOW_LIVE": "YES"
+        }
+    },
+    "testIds": {
+        "appId": "ca-app-pub-3940256099942544~3347511713",
+        "rewarded": "ca-app-pub-3940256099942544/5224354917",
+        "interstitial": "ca-app-pub-3940256099942544/1033173712",
+        "rewardedInterstitial": "ca-app-pub-3940256099942544/5354046379"
+    },
+    "caps": {
+        "rewardedPerMatch": 8,
+        "rewardedPerDay": 16,
+        "globalCooldownSec": 45,
+        "oneAtATime": true,
+        "fullscreenGapSec": 240,
+        "rewardOnlyOnCompletion": true,
+        "failureConsumesNothing": true
+    },
+    "rewarded": {
+        "research_boost": {
+            "enabled": true,
+            "label": "ad.hook.research_boost",
+            "minDay": null,
+            "cooldownSec": 120,
+            "oncePerMatch": false,
+            "maxPerMatch": 2,
+            "effect": {
+                "kind": "points_add",
+                "value": 10
+            }
+        },
+        "delay_opponent": {
+            "enabled": true,
+            "label": "ad.hook.delay_opponent",
+            "minDay": null,
+            "cooldownSec": 180,
+            "oncePerMatch": false,
+            "maxPerMatch": 2,
+            "effect": {
+                "kind": "opponent_pause_days",
+                "value": 7
+            }
+        },
+        "intel_report": {
+            "enabled": true,
+            "label": "ad.hook.intel_report",
+            "minDay": null,
+            "cooldownSec": 180,
+            "oncePerMatch": false,
+            "maxPerMatch": 2,
+            "effect": {
+                "kind": "reveal_regions_and_next_event",
+                "value": 4
+            }
+        },
+        "quick_response": {
+            "enabled": true,
+            "label": "ad.hook.quick_response",
+            "minDay": null,
+            "cooldownSec": 150,
+            "oncePerMatch": false,
+            "maxPerMatch": 2,
+            "effect": {
+                "kind": "presence_shift_best_region",
+                "value": 12
+            }
+        },
+        "event_reroll": {
+            "enabled": false,
+            "label": "ad.hook.event_reroll",
+            "minDay": null,
+            "cooldownSec": 300,
+            "oncePerMatch": true,
+            "maxPerMatch": 1,
+            "effect": {
+                "kind": "reroll_random_event",
+                "value": 1
+            }
+        },
+        "advisor": {
+            "enabled": true,
+            "label": "ad.advisor",
+            "minDay": 30,
+            "cooldownSec": 240,
+            "oncePerMatch": false,
+            "maxPerMatch": 3,
+            "effect": {
+                "kind": "points_pct",
+                "value": 30,
+                "durationSec": 180
+            }
+        }
+    },
+    "hookMinDayRule": "minDay null ⇒ use scenario.adHooksStartDay",
+    "endOfMatch": {
+        "doubleReward": {
+            "enabled": true,
+            "label": "ad.double_reward",
+            "oncePerMatch": true,
+            "setsLastMatchDoubled": true
+        },
+        "secondChance": {
+            "enabled": true,
+            "label": "ad.second_chance",
+            "oncePerMatch": true,
+            "minDay": 30,
+            "effect": {
+                "kind": "second_chance",
+                "lossOfControlResetTo": 70,
+                "countermeasureCut": 20
+            }
+        }
+    },
+    "interstitial": {
+        "placement": "after_result_only",
+        "minGapSec": 240,
+        "alternate": [
+            "standard",
+            "rewarded_interstitial"
+        ],
+        "rewardedInterstitialIntro": true,
+        "rewardedInterstitialNoThanksVisible": true,
+        "rewardedInterstitialDeclineFallbackAfter": 2,
+        "rewardedInterstitialReward": {
+            "kind": "research_add",
+            "value": 1
+        },
+        "neverOn": [
+            "app_open",
+            "in_match",
+            "back_button",
+            "exit",
+            "open_dialog"
+        ],
+        "skipIfRewardedShownWithinSec": 240,
+        "showOn": [
+            "result_continue",
+            "result_home"
+        ],
+        "minSecSinceLastTap": 3,
+        "loadFailRetrySec": 60,
+        "endOfMatchAdButtonGapDp": 16
+    },
+    "consent": {
+        "umpBeforeFirstAd": true,
+        "privacyOptionsButton": true,
+        "testDeviceFromOwner": true
+    },
+    "valueLimitsNote": "Each rewarded effect ≈ 10–15% of the resource at that moment: +10 points ≈ 12% of a typical 80-point bank; 7-day pause ≈ 3% of match time; 12 presence ≈ one response action; advisor +30% for 3 min ≈ +12 points."
+}

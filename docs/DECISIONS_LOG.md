@@ -1,0 +1,20 @@
+# سجل القرارات (يكمل D01–D26 في 00_INDEX.md وD27–D29 في DECISIONS_ADDENDUM.md)
+
+## قرارات المالك الملزمة (A1–A12)
+- D30 (A1) الاسم: «Zero Oversight» يحل محل «Last Signal» في كل نص مرئي ووثائق المتجر وARB وandroid:label: en «Zero Oversight» · ar «انعدام الرقابة» · tr «Sıfır Gözetim». الحزمة com.zirave.zerooversight (تلغي D18 وcom.zirave.lastsignal). عناوين المتجر: en «Zero Oversight: AI Strategy» · ar «انعدام الرقابة: استراتيجية» · tr «Sıfır Gözetim: Yapay Zekâ». الوصف القصير ar: «احتوِ ذكاءً خارجاً عن السيطرة أو كن أنت الذكاء. استراتيجية قصيرة على الخريطة.» فحص تشابه الاسم في G8 يُسجَّل فقط؛ لا تغيير دون إذن المالك. مفتاح الرفع: `%USERPROFILE%\keys\zerooversight-upload.jks`.
+- D31 (A2) النسخ من game-classic قراءة فقط؛ ممنوع تعديل game-classic أو game؛ ممنوع نسخ android/ وkeystore و*.jks وkey.properties والأسرار و.git والسجلات. كل معرّف إعلان حي يُحذف عند النسخ. AndroidManifest = معرّف Google التجريبي فقط. رقم الناشر الحي لا يظهر إلا في tool/verify_apk_ads.py وtool/ads_guard.json؛ فحص آلي في ad_security_test.dart وtool/build_release.ps1.
+- D32 (A3) المحاكي لا يُفترض. نتيجة فحص G0 (2026-11-02): `flutter emulators` يعرض AVD «omranha_test»، و`adb devices` بلا أجهزة متصلة. القياس على الأجهزة اختياري؛ الأساس اختبارات + golden + أداء بلا واجهة. إن تعذّر تشغيل المحاكي: «قياس الأداء الفعلي بانتظار هاتف المالك».
+- D33 (A4) البيني: عند مغادرة شاشة النتيجة فقط («متابعة»/القائمة)، لا خلال 3 ث من آخر نقرة، لا إن ظهر مكافِئ خلال 240 ث (`interstitial.skipIfRewardedShownWithinSec`)، لا والنافذة مفتوحة. «ضاعف الجائزة» و«فرصة ثانية» تبعد ≥ 16dp عن أزرار التنقل وعليها علامة AD. البيني بمكافأة: شاشة تمهيدية + «لا شكراً» فعّال. فشل التحميل يؤجل 60 ث بصمت. الأرقام 3 و60 تُضاف إلى ads_config.json (`interstitial.minSecSinceLastTap`, `interstitial.loadFailRetrySec`).
+- D34 (A5) لا طلبات شبكة من كود اللعبة؛ الاتصال الوحيد عبر google_mobile_ads/UMP. لا حزمة http ولا HttpClient — اختبار بحث آلي في test/.
+- D35 (A6) سلامة البيانات من game-classic/docs/data-safety.md: عبر AdMob: الموقع التقريبي، التفاعل مع التطبيق، التشخيص، معرّفات الجهاز؛ الأغراض: الإعلانات، التحليلات، منع الاحتيال؛ معرّف الإعلان: نعم. يلغي STORE_KIT §6. صفحة خصوصية جديدة بقالب game-classic باسم التطبيق.
+- D36 (A7) التحدي اليومي: s1 للأيام الزوجية وs2 للفردية، مجاناً دون فتح (يؤكد D13). قرار المالك، لا يتغيّر.
+- D37 (A8) لا موسيقى في 1.0: أصوات واجهة فقط (Kenney Interface Sounds + Kenney UI Audio، CC0). music_ambient يبقى في assets_manifest اختيارياً ولا يُحزَّم؛ يُزال من audioTargets.files المحزومة.
+- D38 (A9) حُذف سطرا «=== FILE/END FILE ===» من docs/00_INDEX.md وdocs/DECISIONS_ADDENDUM.md (نُفِّذ). بقية الوثائق التي تحمل السطرين لم تُمسّ (لا تؤثر في المدقّق).
+- D39 (A10) قُصّرت 20 حقلاً في abilities_rescuer/rogue لتلتزم بالاسم ≤ 24 والوصف ≤ 80 مع حفظ المعنى والمعرّفات والأرقام (نُفِّذ). التركية: «Açık Hesaplama Şartı»، «Farkındalık Kampanyası»، وsözleşme → şart في وصف r_gov_2.
+- D40 (A11) الاختبار المغلق 14 يوماً بـ 12 مختبراً يكفي لطلب الإنتاج؛ Internal testing اختياري.
+- D41 (A12) هذا السجل هو موضع القرارات الجديدة من D30 فصاعداً.
+
+## قرارات الوكيل
+- D42 data/scenarios.json كان موجوداً في docs/ فقط؛ نُقل بايتاً ببايت إلى data/scenarios.json (بلا إعادة تنسيق) والـ hash مسجَّل في CLAUDE.md؛ النسخة في docs/ حُذفت لمنع الازدواج.
+- D43 رقم الناشر الحي كان مكتوباً في docs/AGENT_ADDENDUM.md وAGENT_MASTER_PROMPT.md وTECH_PLAN.md؛ استُبدل بالإشارة `<LIVE_PUB_ID في tool/ads_guard.json>` تنفيذاً لـ D31. الاختبارات تقرأ الرقم من tool/ads_guard.json ولا تكتبه.
+

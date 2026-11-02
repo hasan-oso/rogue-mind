@@ -1,0 +1,139 @@
+{
+    "schemaVersion": 1,
+    "currencies": {
+        "files": {
+            "max": 999
+        },
+        "research": {
+            "max": 9999
+        }
+    },
+    "matchRewards": {
+        "win": {
+            "files": 2,
+            "research": 3
+        },
+        "lose": {
+            "files": 1,
+            "research": 1
+        },
+        "quitBeforeDay": 60,
+        "quit": {
+            "files": 0,
+            "research": 0
+        },
+        "difficultyBonus": {
+            "normal": {
+                "files": 0,
+                "research": 0
+            },
+            "hard": {
+                "files": 1,
+                "research": 1
+            },
+            "expert": {
+                "files": 2,
+                "research": 2
+            }
+        },
+        "doubleWithAd": true,
+        "doubleAppliesTo": [
+            "files",
+            "research"
+        ],
+        "doubleExcludes": [
+            "reward_research_add"
+        ]
+    },
+    "scenarioUnlock": {
+        "s2_open_weights": 8,
+        "s3_brownout": 12,
+        "s4_silent_partner": 16,
+        "s5_broken_trust": 20,
+        "s6_the_leap": 24
+    },
+    "labUnlock": {
+        "adsRequiredDefault": 2,
+        "adsRequiredIfLastMatchDoubled": 1,
+        "lastMatchDoubledConsumedOnUse": true,
+        "pendingDiscountCap": 1,
+        "perFeatureProgressMax": 2,
+        "perFeatureProgressExpiryHours": 24,
+        "requireFullResearchBeforeAds": true,
+        "researchReservedWhileWatching": true,
+        "purchaseCompletesOnLastAd": true,
+        "refundOnPurchaseFail": false,
+        "adsCountTowardDailyCap": true
+    },
+    "dailyChallenge": {
+        "reward": {
+            "files": 1,
+            "research": 2
+        },
+        "streakBonusEvery": 7,
+        "streakBonus": {
+            "files": 0,
+            "research": 2
+        },
+        "doubleWithAd": true,
+        "scenarioByDayParity": {
+            "even": "s1_first_signal",
+            "odd": "s2_open_weights"
+        },
+        "seedFormat": "yyyy-MM-dd UTC → FNV-1a 32-bit",
+        "modifiers": [
+            {
+                "id": "dc_fog",
+                "name": {
+                    "ar": "ضباب",
+                    "tr": "Sis",
+                    "en": "Fog"
+                },
+                "kind": "visibility_pct_add",
+                "value": -20
+            },
+            {
+                "id": "dc_bubble_season",
+                "name": {
+                    "ar": "موسم الفقاعات",
+                    "tr": "Baloncuk Mevsimi",
+                    "en": "Bubble Season"
+                },
+                "kind": "bubble_chance_pct",
+                "value": 100
+            },
+            {
+                "id": "dc_hasty",
+                "name": {
+                    "ar": "خصم متسرع",
+                    "tr": "Aceleci Rakip",
+                    "en": "Hasty Opponent"
+                },
+                "kind": "opponent_speed_pct",
+                "value": 10
+            },
+            {
+                "id": "dc_tight",
+                "name": {
+                    "ar": "ميزانية ضيقة",
+                    "tr": "Dar Bütçe",
+                    "en": "Tight Budget"
+                },
+                "kind": "start_points_add",
+                "value": -5
+            }
+        ],
+        "modifierPickRule": "seed % modifiers.length"
+    },
+    "difficultyUnlock": {
+        "hard": "win_normal",
+        "expert": "win_hard"
+    },
+    "unlockTimeTargets": {
+        "allScenariosWinsDoubled": 20,
+        "allLabFeaturesWinsDoubled": 63,
+        "labTotalResearch": 380,
+        "scenarioTotalFiles": 80,
+        "estimatedHoursAllContent": 12.6
+    }
+}

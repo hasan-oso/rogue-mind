@@ -1,0 +1,875 @@
+{
+    "schemaVersion": 1,
+    "keys": {
+        "app.name": {
+            "ar": "انعدام الرقابة",
+            "tr": "Sıfır Gözetim",
+            "en": "Zero Oversight"
+        },
+        "common.ok.btn": {
+            "ar": "حسناً",
+            "tr": "Tamam",
+            "en": "OK"
+        },
+        "common.cancel.btn": {
+            "ar": "إلغاء",
+            "tr": "İptal",
+            "en": "Cancel"
+        },
+        "common.back.btn": {
+            "ar": "رجوع",
+            "tr": "Geri",
+            "en": "Back"
+        },
+        "common.continue.btn": {
+            "ar": "متابعة",
+            "tr": "Devam",
+            "en": "Continue"
+        },
+        "common.confirm.btn": {
+            "ar": "تأكيد",
+            "tr": "Onayla",
+            "en": "Confirm"
+        },
+        "common.close.btn": {
+            "ar": "إغلاق",
+            "tr": "Kapat",
+            "en": "Close"
+        },
+        "common.yes.btn": {
+            "ar": "نعم",
+            "tr": "Evet",
+            "en": "Yes"
+        },
+        "common.no.btn": {
+            "ar": "لا",
+            "tr": "Hayır",
+            "en": "No"
+        },
+        "common.locked": {
+            "ar": "مقفل",
+            "tr": "Kilitli",
+            "en": "Locked"
+        },
+        "common.free": {
+            "ar": "مجاني",
+            "tr": "Ücretsiz",
+            "en": "Free"
+        },
+        "common.owned": {
+            "ar": "مملوك",
+            "tr": "Sahipsin",
+            "en": "Owned"
+        },
+        "common.day": {
+            "ar": "اليوم",
+            "tr": "Gün",
+            "en": "Day"
+        },
+        "common.points": {
+            "ar": "نقاط",
+            "tr": "Puan",
+            "en": "Points"
+        },
+        "common.files": {
+            "ar": "الملفات",
+            "tr": "Dosyalar",
+            "en": "Files"
+        },
+        "common.research": {
+            "ar": "الأبحاث",
+            "tr": "Araştırmalar",
+            "en": "Researches"
+        },
+        "common.loading": {
+            "ar": "جارٍ التحميل…",
+            "tr": "Yükleniyor…",
+            "en": "Loading…"
+        },
+        "common.error": {
+            "ar": "حدث خطأ",
+            "tr": "Bir hata oluştu",
+            "en": "Something went wrong"
+        },
+        "home.play.btn": {
+            "ar": "العب",
+            "tr": "Oyna",
+            "en": "Play"
+        },
+        "home.daily.btn": {
+            "ar": "التحدي اليومي",
+            "tr": "Günlük Görev",
+            "en": "Daily Challenge"
+        },
+        "home.lab.btn": {
+            "ar": "المختبر",
+            "tr": "Laboratuvar",
+            "en": "The Lab"
+        },
+        "home.settings.btn": {
+            "ar": "الإعدادات",
+            "tr": "Ayarlar",
+            "en": "Settings"
+        },
+        "home.resume.btn": {
+            "ar": "استئناف المباراة",
+            "tr": "Maça Devam",
+            "en": "Resume Match"
+        },
+        "home.streak": {
+            "ar": "سلسلة {n} أيام",
+            "tr": "{n} günlük seri",
+            "en": "{n}-day streak"
+        },
+        "role.rescuer": {
+            "ar": "المنقذ",
+            "tr": "Kurtarıcı",
+            "en": "Rescuer"
+        },
+        "role.rogue_ai": {
+            "ar": "الذكاء الخارج",
+            "tr": "Başıboş Yapay Zekâ",
+            "en": "Rogue AI"
+        },
+        "scenario.title": {
+            "ar": "اختر سيناريو",
+            "tr": "Senaryo Seç",
+            "en": "Choose a Scenario"
+        },
+        "scenario.tier": {
+            "ar": "الطبقة {n}",
+            "tr": "Kademe {n}",
+            "en": "Tier {n}"
+        },
+        "scenario.unlock.btn": {
+            "ar": "افتح بـ {n} ملفات",
+            "tr": "{n} dosyayla aç",
+            "en": "Unlock for {n} files"
+        },
+        "scenario.unlock.confirm": {
+            "ar": "هل تنفق {n} ملفات لفتح هذا السيناريو؟",
+            "tr": "Bu senaryoyu açmak için {n} dosya harcansın mı?",
+            "en": "Spend {n} files to unlock this scenario?"
+        },
+        "scenario.unlock.notEnough": {
+            "ar": "لا تكفي الملفات. اكسبها بإنهاء المباريات.",
+            "tr": "Yeterli dosya yok. Maçları bitirerek kazan.",
+            "en": "Not enough files. Earn them by finishing matches."
+        },
+        "scenario.difficulty.normal": {
+            "ar": "عادي",
+            "tr": "Normal",
+            "en": "Normal"
+        },
+        "scenario.difficulty.hard": {
+            "ar": "صعب",
+            "tr": "Zor",
+            "en": "Hard"
+        },
+        "scenario.difficulty.expert": {
+            "ar": "خبير",
+            "tr": "Uzman",
+            "en": "Expert"
+        },
+        "scenario.difficulty.lockedHint": {
+            "ar": "افتحه بالفوز بالمستوى السابق",
+            "tr": "Önceki seviyeyi kazanarak aç",
+            "en": "Win the previous level to unlock"
+        },
+        "prematch.title": {
+            "ar": "إحاطة المهمة",
+            "tr": "Görev Brifingi",
+            "en": "Mission Briefing"
+        },
+        "prematch.modifiers": {
+            "ar": "الظروف الخاصة",
+            "tr": "Özel Koşullar",
+            "en": "Special Conditions"
+        },
+        "prematch.adaptive": {
+            "ar": "تكيّف الخصم +{n}%",
+            "tr": "Rakip uyumu +%{n}",
+            "en": "Opponent adapts +{n}%"
+        },
+        "prematch.start.btn": {
+            "ar": "ابدأ",
+            "tr": "Başla",
+            "en": "Start"
+        },
+        "match.pause.btn": {
+            "ar": "إيقاف",
+            "tr": "Duraklat",
+            "en": "Pause"
+        },
+        "match.speed1.btn": {
+            "ar": "×1",
+            "tr": "×1",
+            "en": "×1"
+        },
+        "match.speed2.btn": {
+            "ar": "×2",
+            "tr": "×2",
+            "en": "×2"
+        },
+        "match.speed4.btn": {
+            "ar": "×4",
+            "tr": "×4",
+            "en": "×4"
+        },
+        "match.abilities.btn": {
+            "ar": "القدرات",
+            "tr": "Yetenekler",
+            "en": "Abilities"
+        },
+        "match.menu.btn": {
+            "ar": "القائمة",
+            "tr": "Menü",
+            "en": "Menu"
+        },
+        "match.quit.confirm": {
+            "ar": "الانسحاب الآن يُلغي مكافأة المباراة. هل تنسحب؟",
+            "tr": "Şimdi çıkmak maç ödülünü iptal eder. Çıkılsın mı?",
+            "en": "Quitting now forfeits the match reward. Quit?"
+        },
+        "match.dayOf": {
+            "ar": "اليوم {d} من {t}",
+            "tr": "Gün {d} / {t}",
+            "en": "Day {d} of {t}"
+        },
+        "match.warning.loss": {
+            "ar": "تنبيه: اقتربت من حد الخسارة",
+            "tr": "Uyarı: kaybetme sınırına yaklaştın",
+            "en": "Warning: close to the loss limit"
+        },
+        "stat.loss_of_control": {
+            "ar": "فقدان السيطرة",
+            "tr": "Kontrol Kaybı",
+            "en": "Loss of Control"
+        },
+        "stat.public_trust": {
+            "ar": "الثقة العامة",
+            "tr": "Kamu Güveni",
+            "en": "Public Trust"
+        },
+        "stat.oversight_global": {
+            "ar": "الرقابة",
+            "tr": "Gözetim",
+            "en": "Oversight"
+        },
+        "stat.ai_capability": {
+            "ar": "القدرة",
+            "tr": "Yetenek",
+            "en": "Capability"
+        },
+        "stat.ai_stealth": {
+            "ar": "التخفي",
+            "tr": "Gizlilik",
+            "en": "Stealth"
+        },
+        "stat.attention": {
+            "ar": "الانتباه",
+            "tr": "Dikkat",
+            "en": "Attention"
+        },
+        "stat.containment_progress": {
+            "ar": "الاحتواء",
+            "tr": "Sınırlama",
+            "en": "Containment"
+        },
+        "stat.autonomy_progress": {
+            "ar": "الاستقلال",
+            "tr": "Özerklik",
+            "en": "Autonomy"
+        },
+        "stat.countermeasure_progress": {
+            "ar": "الإجراءات المضادة",
+            "tr": "Karşı Önlemler",
+            "en": "Countermeasures"
+        },
+        "region.ai_presence": {
+            "ar": "الحضور",
+            "tr": "Varlık",
+            "en": "AI Presence"
+        },
+        "region.oversight": {
+            "ar": "الرقابة",
+            "tr": "Gözetim",
+            "en": "Oversight"
+        },
+        "region.trust": {
+            "ar": "الثقة",
+            "tr": "Güven",
+            "en": "Trust"
+        },
+        "region.compute": {
+            "ar": "القدرة الحاسوبية",
+            "tr": "Hesaplama Gücü",
+            "en": "Compute"
+        },
+        "region.connectivity": {
+            "ar": "الاتصال",
+            "tr": "Bağlantı",
+            "en": "Connectivity"
+        },
+        "region.fogged": {
+            "ar": "بيانات تقديرية",
+            "tr": "Tahmini veri",
+            "en": "Estimated data"
+        },
+        "region.range.low": {
+            "ar": "منخفض",
+            "tr": "Düşük",
+            "en": "Low"
+        },
+        "region.range.mid": {
+            "ar": "متوسط",
+            "tr": "Orta",
+            "en": "Medium"
+        },
+        "region.range.high": {
+            "ar": "مرتفع",
+            "tr": "Yüksek",
+            "en": "High"
+        },
+        "region.action.respond.btn": {
+            "ar": "استجابة ({n})",
+            "tr": "Müdahale ({n})",
+            "en": "Respond ({n})"
+        },
+        "region.action.spread.btn": {
+            "ar": "انتشار ({n})",
+            "tr": "Yayıl ({n})",
+            "en": "Spread ({n})"
+        },
+        "region.action.cooldown": {
+            "ar": "جاهز بعد {n} أيام",
+            "tr": "{n} gün sonra hazır",
+            "en": "Ready in {n} days"
+        },
+        "region.action.notAdjacent": {
+            "ar": "يلزم حضور في منطقة مجاورة",
+            "tr": "Komşu bölgede varlık gerekli",
+            "en": "Needs presence in a neighbouring region"
+        },
+        "tag.compute_hub": {
+            "ar": "مركز حاسوبي",
+            "tr": "Hesaplama Merkezi",
+            "en": "Compute Hub"
+        },
+        "tag.research_cluster": {
+            "ar": "عنقود بحثي",
+            "tr": "Araştırma Kümesi",
+            "en": "Research Cluster"
+        },
+        "tag.industrial_belt": {
+            "ar": "حزام صناعي",
+            "tr": "Sanayi Kuşağı",
+            "en": "Industrial Belt"
+        },
+        "tag.emerging_market": {
+            "ar": "سوق ناشئة",
+            "tr": "Yükselen Pazar",
+            "en": "Emerging Market"
+        },
+        "tag.island_network": {
+            "ar": "شبكة جزر",
+            "tr": "Ada Ağı",
+            "en": "Island Network"
+        },
+        "tag.remote_area": {
+            "ar": "منطقة نائية",
+            "tr": "Uzak Bölge",
+            "en": "Remote Area"
+        },
+        "tag.financial_center": {
+            "ar": "مركز مالي",
+            "tr": "Finans Merkezi",
+            "en": "Financial Centre"
+        },
+        "tag.dense_megacity": {
+            "ar": "مدينة كبرى",
+            "tr": "Megakent",
+            "en": "Megacity"
+        },
+        "tag.energy_rich": {
+            "ar": "غنية بالطاقة",
+            "tr": "Enerji Zengini",
+            "en": "Energy Rich"
+        },
+        "tag.low_connectivity": {
+            "ar": "ضعيفة الاتصال",
+            "tr": "Zayıf Bağlantı",
+            "en": "Low Connectivity"
+        },
+        "event.kind.news": {
+            "ar": "خبر",
+            "tr": "Haber",
+            "en": "News"
+        },
+        "event.kind.crisis": {
+            "ar": "أزمة",
+            "tr": "Kriz",
+            "en": "Crisis"
+        },
+        "event.kind.opportunity": {
+            "ar": "فرصة",
+            "tr": "Fırsat",
+            "en": "Opportunity"
+        },
+        "event.kind.decision": {
+            "ar": "قرار",
+            "tr": "Karar",
+            "en": "Decision"
+        },
+        "event.cost": {
+            "ar": "التكلفة: {n} نقاط",
+            "tr": "Maliyet: {n} puan",
+            "en": "Cost: {n} points"
+        },
+        "event.notEnoughPoints": {
+            "ar": "لا تكفي النقاط",
+            "tr": "Yeterli puan yok",
+            "en": "Not enough points"
+        },
+        "event.milestone": {
+            "ar": "معلم",
+            "tr": "Dönüm Noktası",
+            "en": "Milestone"
+        },
+        "event.upcoming": {
+            "ar": "أزمة بعد {n} أيام",
+            "tr": "{n} gün sonra kriz",
+            "en": "Crisis in {n} days"
+        },
+        "ability.title": {
+            "ar": "شجرة القدرات",
+            "tr": "Yetenek Ağacı",
+            "en": "Ability Tree"
+        },
+        "ability.buy.btn": {
+            "ar": "شراء ({n})",
+            "tr": "Satın al ({n})",
+            "en": "Buy ({n})"
+        },
+        "ability.requires": {
+            "ar": "يتطلب: {x}",
+            "tr": "Gerekli: {x}",
+            "en": "Requires: {x}"
+        },
+        "ability.conflicts": {
+            "ar": "يتعارض مع: {x}",
+            "tr": "Çelişir: {x}",
+            "en": "Conflicts with: {x}"
+        },
+        "ability.conflictLocked": {
+            "ar": "مقفل بسبب تعارض",
+            "tr": "Çelişki nedeniyle kilitli",
+            "en": "Locked by a conflict"
+        },
+        "cat.research": {
+            "ar": "بحث",
+            "tr": "Araştırma",
+            "en": "Research"
+        },
+        "cat.governance": {
+            "ar": "حوكمة",
+            "tr": "Yönetişim",
+            "en": "Governance"
+        },
+        "cat.infrastructure": {
+            "ar": "بنية",
+            "tr": "Altyapı",
+            "en": "Infrastructure"
+        },
+        "cat.society": {
+            "ar": "مجتمع",
+            "tr": "Toplum",
+            "en": "Society"
+        },
+        "cat.response": {
+            "ar": "استجابة",
+            "tr": "Müdahale",
+            "en": "Response"
+        },
+        "cat.replication": {
+            "ar": "تكرار",
+            "tr": "Çoğalma",
+            "en": "Replication"
+        },
+        "cat.stealth": {
+            "ar": "تخفٍّ",
+            "tr": "Gizlilik",
+            "en": "Stealth"
+        },
+        "cat.capability": {
+            "ar": "قدرة",
+            "tr": "Yetenek",
+            "en": "Capability"
+        },
+        "cat.influence": {
+            "ar": "تأثير",
+            "tr": "Etki",
+            "en": "Influence"
+        },
+        "cat.resilience": {
+            "ar": "صمود",
+            "tr": "Dayanıklılık",
+            "en": "Resilience"
+        },
+        "bubble.points": {
+            "ar": "+{n} نقاط",
+            "tr": "+{n} puan",
+            "en": "+{n} points"
+        },
+        "bubble.alert": {
+            "ar": "تنبيه",
+            "tr": "Uyarı",
+            "en": "Alert"
+        },
+        "result.win": {
+            "ar": "فوز",
+            "tr": "Zafer",
+            "en": "Victory"
+        },
+        "result.narrowWin": {
+            "ar": "فوز بصعوبة",
+            "tr": "Zor Zafer",
+            "en": "Narrow Victory"
+        },
+        "result.lose": {
+            "ar": "خسارة",
+            "tr": "Yenilgi",
+            "en": "Defeat"
+        },
+        "result.narrowLose": {
+            "ar": "خسارة بفارق ضئيل",
+            "tr": "Kıl Payı Yenilgi",
+            "en": "Narrow Defeat"
+        },
+        "result.days": {
+            "ar": "الأيام: {n}",
+            "tr": "Gün: {n}",
+            "en": "Days: {n}"
+        },
+        "result.peak": {
+            "ar": "الذروة: {n}",
+            "tr": "Zirve: {n}",
+            "en": "Peak: {n}"
+        },
+        "result.reward": {
+            "ar": "المكافأة",
+            "tr": "Ödül",
+            "en": "Reward"
+        },
+        "result.doubled": {
+            "ar": "مضاعفة!",
+            "tr": "İkiye katlandı!",
+            "en": "Doubled!"
+        },
+        "result.again.btn": {
+            "ar": "العب مجدداً",
+            "tr": "Tekrar Oyna",
+            "en": "Play Again"
+        },
+        "result.share.btn": {
+            "ar": "شارك",
+            "tr": "Paylaş",
+            "en": "Share"
+        },
+        "result.home.btn": {
+            "ar": "القائمة",
+            "tr": "Menü",
+            "en": "Menu"
+        },
+        "result.hardUnlocked": {
+            "ar": "فُتح المستوى الصعب!",
+            "tr": "Zor seviye açıldı!",
+            "en": "Hard level unlocked!"
+        },
+        "result.expertUnlocked": {
+            "ar": "فُتح مستوى الخبير!",
+            "tr": "Uzman seviyesi açıldı!",
+            "en": "Expert level unlocked!"
+        },
+        "ad.optional": {
+            "ar": "مكافأة اختيارية",
+            "tr": "İsteğe bağlı ödül",
+            "en": "Optional reward"
+        },
+        "ad.watch.btn": {
+            "ar": "شاهد واحصل",
+            "tr": "İzle ve kazan",
+            "en": "Watch & earn"
+        },
+        "ad.noThanks.btn": {
+            "ar": "لا شكراً",
+            "tr": "Hayır, teşekkürler",
+            "en": "No thanks"
+        },
+        "ad.unavailable": {
+            "ar": "غير متاح الآن",
+            "tr": "Şu an kullanılamıyor",
+            "en": "Not available right now"
+        },
+        "ad.cooldown": {
+            "ar": "متاح بعد {n} ث",
+            "tr": "{n} sn sonra",
+            "en": "Available in {n}s"
+        },
+        "ad.limitReached": {
+            "ar": "بلغت الحد لهذه المباراة",
+            "tr": "Bu maç için sınıra ulaştın",
+            "en": "Limit reached for this match"
+        },
+        "ad.dailyLimit": {
+            "ar": "بلغت الحد اليومي",
+            "tr": "Günlük sınıra ulaştın",
+            "en": "Daily limit reached"
+        },
+        "ad.failed": {
+            "ar": "لم يكتمل العرض. لم يُخصم شيء.",
+            "tr": "Gösterim tamamlanmadı. Hiçbir şey harcanmadı.",
+            "en": "The video didn't finish. Nothing was spent."
+        },
+        "ad.hook.research_boost": {
+            "ar": "دفعة نقاط",
+            "tr": "Puan Desteği",
+            "en": "Point Boost"
+        },
+        "ad.hook.delay_opponent": {
+            "ar": "تأخير الخصم",
+            "tr": "Rakibi Geciktir",
+            "en": "Delay Opponent"
+        },
+        "ad.hook.intel_report": {
+            "ar": "تقرير استخباري",
+            "tr": "İstihbarat Raporu",
+            "en": "Intel Report"
+        },
+        "ad.hook.quick_response": {
+            "ar": "استجابة سريعة",
+            "tr": "Hızlı Müdahale",
+            "en": "Quick Response"
+        },
+        "ad.hook.event_reroll": {
+            "ar": "إعادة الحدث",
+            "tr": "Olayı Yenile",
+            "en": "Reroll Event"
+        },
+        "ad.advisor": {
+            "ar": "مستشار مؤقت",
+            "tr": "Geçici Danışman",
+            "en": "Temporary Advisor"
+        },
+        "ad.advisor.desc": {
+            "ar": "+30% نقاط لثلاث دقائق",
+            "tr": "3 dakika boyunca +%30 puan",
+            "en": "+30% points for 3 minutes"
+        },
+        "ad.double_reward": {
+            "ar": "ضاعف الجائزة",
+            "tr": "Ödülü İkiye Katla",
+            "en": "Double Reward"
+        },
+        "ad.second_chance": {
+            "ar": "فرصة ثانية",
+            "tr": "İkinci Şans",
+            "en": "Second Chance"
+        },
+        "ad.second_chance.desc": {
+            "ar": "عد إلى المباراة من حافة الخسارة (مرة واحدة)",
+            "tr": "Kaybın kıyısından maça dön (bir kez)",
+            "en": "Return to the match from the brink (once)"
+        },
+        "ad.rewardedInterstitial.intro": {
+            "ar": "فيديو قصير مقابل +1 أبحاث؟",
+            "tr": "+1 araştırma için kısa bir video?",
+            "en": "A short video for +1 research?"
+        },
+        "lab.title": {
+            "ar": "المختبر",
+            "tr": "Laboratuvar",
+            "en": "The Lab"
+        },
+        "lab.subtitle": {
+            "ar": "ميزات دائمة لكل المباريات",
+            "tr": "Tüm maçlar için kalıcı özellikler",
+            "en": "Permanent features for every match"
+        },
+        "lab.cost": {
+            "ar": "{n} أبحاث",
+            "tr": "{n} araştırma",
+            "en": "{n} research"
+        },
+        "lab.adsProgress": {
+            "ar": "الإعلانات {a}/{b}",
+            "tr": "Reklamlar {a}/{b}",
+            "en": "Ads {a}/{b}"
+        },
+        "lab.watch.btn": {
+            "ar": "شاهد",
+            "tr": "İzle",
+            "en": "Watch"
+        },
+        "lab.unlock.btn": {
+            "ar": "افتح",
+            "tr": "Aç",
+            "en": "Unlock"
+        },
+        "lab.needResearch": {
+            "ar": "يلزم {n} أبحاث أولاً",
+            "tr": "Önce {n} araştırma gerekli",
+            "en": "Needs {n} research first"
+        },
+        "lab.discountHint": {
+            "ar": "ضاعفت آخر مباراة: إعلان واحد يكفي",
+            "tr": "Son maçı ikiye katladın: tek reklam yeter",
+            "en": "You doubled your last match: one video is enough"
+        },
+        "lab.progressExpired": {
+            "ar": "انتهت صلاحية التقدم",
+            "tr": "İlerleme süresi doldu",
+            "en": "Progress expired"
+        },
+        "lab.powerTotal": {
+            "ar": "إجمالي التسهيل: {n}%",
+            "tr": "Toplam kolaylık: %{n}",
+            "en": "Total ease: {n}%"
+        },
+        "daily.title": {
+            "ar": "التحدي اليومي",
+            "tr": "Günlük Görev",
+            "en": "Daily Challenge"
+        },
+        "daily.modifier": {
+            "ar": "معدِّل اليوم",
+            "tr": "Günün koşulu",
+            "en": "Today's twist"
+        },
+        "daily.best": {
+            "ar": "أفضل نتيجة",
+            "tr": "En iyi sonuç",
+            "en": "Best result"
+        },
+        "daily.done": {
+            "ar": "أنجزت تحدي اليوم",
+            "tr": "Bugünün görevi tamam",
+            "en": "Today's challenge done"
+        },
+        "daily.streakBonus": {
+            "ar": "مكافأة السلسلة +{n}",
+            "tr": "Seri bonusu +{n}",
+            "en": "Streak bonus +{n}"
+        },
+        "daily.start.btn": {
+            "ar": "ابدأ التحدي",
+            "tr": "Göreve Başla",
+            "en": "Start Challenge"
+        },
+        "share.caption": {
+            "ar": "{role} — {result} في اليوم {d}",
+            "tr": "{role} — {d}. günde {result}",
+            "en": "{role} — {result} on day {d}"
+        },
+        "share.cta": {
+            "ar": "هل تستطيع إيقاف الذكاء؟",
+            "tr": "Yapay zekâyı durdurabilir misin?",
+            "en": "Can you stop the AI?"
+        },
+        "settings.title": {
+            "ar": "الإعدادات",
+            "tr": "Ayarlar",
+            "en": "Settings"
+        },
+        "settings.language": {
+            "ar": "اللغة",
+            "tr": "Dil",
+            "en": "Language"
+        },
+        "settings.sound": {
+            "ar": "المؤثرات",
+            "tr": "Ses efektleri",
+            "en": "Sound effects"
+        },
+        "settings.music": {
+            "ar": "الموسيقى",
+            "tr": "Müzik",
+            "en": "Music"
+        },
+        "settings.vibration": {
+            "ar": "الاهتزاز",
+            "tr": "Titreşim",
+            "en": "Vibration"
+        },
+        "settings.privacyOptions.btn": {
+            "ar": "خيارات الخصوصية",
+            "tr": "Gizlilik Seçenekleri",
+            "en": "Privacy Options"
+        },
+        "settings.privacyPolicy.btn": {
+            "ar": "سياسة الخصوصية",
+            "tr": "Gizlilik Politikası",
+            "en": "Privacy Policy"
+        },
+        "settings.credits.btn": {
+            "ar": "الشكر والتراخيص",
+            "tr": "Teşekkür ve Lisanslar",
+            "en": "Credits & Licences"
+        },
+        "settings.version": {
+            "ar": "الإصدار {v}",
+            "tr": "Sürüm {v}",
+            "en": "Version {v}"
+        },
+        "settings.economyLog.btn": {
+            "ar": "سجل الاقتصاد",
+            "tr": "Ekonomi Günlüğü",
+            "en": "Economy Log"
+        },
+        "settings.resetProgress.btn": {
+            "ar": "مسح التقدم",
+            "tr": "İlerlemeyi Sil",
+            "en": "Reset Progress"
+        },
+        "settings.resetConfirm": {
+            "ar": "سيُمسح كل التقدم نهائياً. متأكد؟",
+            "tr": "Tüm ilerleme kalıcı olarak silinecek. Emin misin?",
+            "en": "All progress will be erased permanently. Are you sure?"
+        },
+        "tutorial.skip.btn": {
+            "ar": "تخطي التعليم",
+            "tr": "Eğitimi Atla",
+            "en": "Skip Tutorial"
+        },
+        "tutorial.next.btn": {
+            "ar": "فهمت",
+            "tr": "Anladım",
+            "en": "Got it"
+        },
+        "credits.fonts": {
+            "ar": "الخطوط",
+            "tr": "Yazı tipleri",
+            "en": "Fonts"
+        },
+        "credits.sounds": {
+            "ar": "الأصوات",
+            "tr": "Sesler",
+            "en": "Sounds"
+        },
+        "credits.icons": {
+            "ar": "الأيقونات",
+            "tr": "Simgeler",
+            "en": "Icons"
+        },
+        "consent.title": {
+            "ar": "الخصوصية",
+            "tr": "Gizlilik",
+            "en": "Privacy"
+        },
+        "consent.intro": {
+            "ar": "هذه اللعبة مجانية وتعرض إعلانات اختيارية. يمكنك تغيير اختياراتك من الإعدادات.",
+            "tr": "Bu oyun ücretsizdir ve isteğe bağlı reklamlar gösterir. Seçimlerini ayarlardan değiştirebilirsin.",
+            "en": "This game is free and shows optional ads. You can change your choices in Settings."
+        }
+    }
+}

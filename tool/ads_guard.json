@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "note": "Read by the build script only. Never ship inside the app. The live publisher id must not appear in any shipped file.",
+  "livePublisherId": "6126894734327762",
+  "liveIdForbiddenPattern": "ca-app-pub-6126894734327762/[0-9]{10}"
+}

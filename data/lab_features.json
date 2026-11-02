@@ -1,0 +1,585 @@
+{
+    "schemaVersion": 1,
+    "branches": [
+        {
+            "id": "insight",
+            "name": {
+                "ar": "الاستبصار",
+                "tr": "İçgörü",
+                "en": "Insight"
+            },
+            "description": {
+                "ar": "رؤية أوضح للخريطة والأحداث",
+                "tr": "Harita ve olaylara daha net bakış",
+                "en": "Clearer view of the map and events"
+            }
+        },
+        {
+            "id": "economy",
+            "name": {
+                "ar": "الاقتصاد",
+                "tr": "Ekonomi",
+                "en": "Economy"
+            },
+            "description": {
+                "ar": "نقاط أكثر وقدرات أرخص",
+                "tr": "Daha çok puan, daha ucuz yetenekler",
+                "en": "More points, cheaper abilities"
+            }
+        },
+        {
+            "id": "resilience",
+            "name": {
+                "ar": "الصمود",
+                "tr": "Dayanıklılık",
+                "en": "Resilience"
+            },
+            "description": {
+                "ar": "بداية أقوى وحدود أمان",
+                "tr": "Daha güçlü başlangıç ve güvenlik tabanları",
+                "en": "Stronger start and safety floors"
+            }
+        },
+        {
+            "id": "tempo",
+            "name": {
+                "ar": "الإيقاع",
+                "tr": "Tempo",
+                "en": "Tempo"
+            },
+            "description": {
+                "ar": "خصم أبطأ وتقدم أسرع",
+                "tr": "Daha yavaş rakip, daha hızlı ilerleme",
+                "en": "Slower opponent, faster progress"
+            }
+        }
+    ],
+    "features": [
+        {
+            "id": "lab_ins_1",
+            "branch": "insight",
+            "tier": 1,
+            "name": {
+                "ar": "خرائط أوضح",
+                "tr": "Daha Net Haritalar",
+                "en": "Clearer Maps"
+            },
+            "description": {
+                "ar": "المنقذ يبدأ بمناطق مكشوفة أكثر بنسبة 10%.",
+                "tr": "Kurtarıcı %10 daha fazla açık bölgeyle başlar.",
+                "en": "The rescuer starts with 10% more revealed regions."
+            },
+            "costResearch": 7,
+            "requires": [],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "visibility_pct_add",
+                "value": 10,
+                "role": "rescuer"
+            }
+        },
+        {
+            "id": "lab_ins_2",
+            "branch": "insight",
+            "tier": 1,
+            "name": {
+                "ar": "إنذار الأحداث",
+                "tr": "Olay Uyarısı",
+                "en": "Event Warning"
+            },
+            "description": {
+                "ar": "الأزمات المجدولة تظهر في الشريط قبل 3 أيام.",
+                "tr": "Planlı krizler 3 gün önceden çubukta görünür.",
+                "en": "Scripted crises appear on the bar 3 days early."
+            },
+            "costResearch": 8,
+            "requires": [],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "event_warning_days",
+                "value": 3
+            }
+        },
+        {
+            "id": "lab_ins_3",
+            "branch": "insight",
+            "tier": 2,
+            "name": {
+                "ar": "كشف مبكر",
+                "tr": "Erken Açığa Çıkarma",
+                "en": "Early Reveal"
+            },
+            "description": {
+                "ar": "3 مناطق ضبابية إضافية تُكشف عند البداية.",
+                "tr": "Başlangıçta 3 ek sisli bölge açılır.",
+                "en": "3 extra fogged regions are revealed at the start."
+            },
+            "costResearch": 14,
+            "requires": [
+                "lab_ins_1"
+            ],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "reveal_on_start",
+                "value": 3,
+                "role": "rescuer"
+            }
+        },
+        {
+            "id": "lab_ins_4",
+            "branch": "insight",
+            "tier": 2,
+            "name": {
+                "ar": "رادار الفقاعات",
+                "tr": "Baloncuk Radarı",
+                "en": "Bubble Radar"
+            },
+            "description": {
+                "ar": "الفقاعات تظهر أكثر بنسبة 20%.",
+                "tr": "Baloncuklar %20 daha sık belirir.",
+                "en": "Bubbles appear 20% more often."
+            },
+            "costResearch": 16,
+            "requires": [
+                "lab_ins_2"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "bubble_chance_pct",
+                "value": 20
+            }
+        },
+        {
+            "id": "lab_ins_5",
+            "branch": "insight",
+            "tier": 3,
+            "name": {
+                "ar": "شبكة استشعار",
+                "tr": "Algılama Ağı",
+                "en": "Sensor Grid"
+            },
+            "description": {
+                "ar": "المنقذ يبدأ بمناطق مكشوفة أكثر بنسبة 15% إضافية.",
+                "tr": "Kurtarıcı %15 daha fazla açık bölgeyle başlar.",
+                "en": "The rescuer starts with another 15% revealed regions."
+            },
+            "costResearch": 24,
+            "requires": [
+                "lab_ins_3"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "visibility_pct_add",
+                "value": 15,
+                "role": "rescuer"
+            }
+        },
+        {
+            "id": "lab_ins_6",
+            "branch": "insight",
+            "tier": 3,
+            "name": {
+                "ar": "أرضية التخفي",
+                "tr": "Gizlilik Tabanı",
+                "en": "Stealth Floor"
+            },
+            "description": {
+                "ar": "تخفي الذكاء لا ينزل تحت 20.",
+                "tr": "Yapay zekânın gizliliği 20'nin altına inmez.",
+                "en": "The AI's stealth never drops below 20."
+            },
+            "costResearch": 26,
+            "requires": [
+                "lab_ins_4"
+            ],
+            "powerPct": 2.5,
+            "effect": {
+                "kind": "stealth_floor",
+                "value": 20,
+                "role": "rogue_ai"
+            }
+        },
+        {
+            "id": "lab_eco_1",
+            "branch": "economy",
+            "tier": 1,
+            "name": {
+                "ar": "ميزانية افتتاحية",
+                "tr": "Açılış Bütçesi",
+                "en": "Opening Budget"
+            },
+            "description": {
+                "ar": "+5 نقاط عند بداية كل مباراة.",
+                "tr": "Her maçın başında +5 puan.",
+                "en": "+5 points at the start of every match."
+            },
+            "costResearch": 7,
+            "requires": [],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "start_points_add",
+                "value": 5
+            }
+        },
+        {
+            "id": "lab_eco_2",
+            "branch": "economy",
+            "tier": 1,
+            "name": {
+                "ar": "فقاعات أغنى",
+                "tr": "Daha Zengin Baloncuklar",
+                "en": "Richer Bubbles"
+            },
+            "description": {
+                "ar": "كل فقاعة نقاط تعطي +1.",
+                "tr": "Her puan baloncuğu +1 verir.",
+                "en": "Every point bubble gives +1."
+            },
+            "costResearch": 8,
+            "requires": [],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "bubble_value_add",
+                "value": 1
+            }
+        },
+        {
+            "id": "lab_eco_3",
+            "branch": "economy",
+            "tier": 2,
+            "name": {
+                "ar": "دخل محسّن",
+                "tr": "Gelişmiş Gelir",
+                "en": "Improved Income"
+            },
+            "description": {
+                "ar": "دخل النقاط اليومي +5%.",
+                "tr": "Günlük puan geliri +%5.",
+                "en": "Daily point income +5%."
+            },
+            "costResearch": 14,
+            "requires": [
+                "lab_eco_1"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "points_pct",
+                "value": 5
+            }
+        },
+        {
+            "id": "lab_eco_4",
+            "branch": "economy",
+            "tier": 2,
+            "name": {
+                "ar": "خصم المختبر",
+                "tr": "Laboratuvar İndirimi",
+                "en": "Lab Discount"
+            },
+            "description": {
+                "ar": "القدرات أرخص بنسبة 5%.",
+                "tr": "Yetenekler %5 daha ucuz.",
+                "en": "Abilities cost 5% less."
+            },
+            "costResearch": 16,
+            "requires": [
+                "lab_eco_2"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "ability_cost_pct",
+                "value": -5
+            }
+        },
+        {
+            "id": "lab_eco_5",
+            "branch": "economy",
+            "tier": 3,
+            "name": {
+                "ar": "دخل متقدم",
+                "tr": "İleri Gelir",
+                "en": "Advanced Income"
+            },
+            "description": {
+                "ar": "دخل النقاط اليومي +5% إضافية.",
+                "tr": "Günlük puan geliri ek +%5.",
+                "en": "Daily point income another +5%."
+            },
+            "costResearch": 26,
+            "requires": [
+                "lab_eco_3"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "points_pct",
+                "value": 5
+            }
+        },
+        {
+            "id": "lab_eco_6",
+            "branch": "economy",
+            "tier": 3,
+            "name": {
+                "ar": "شراء بالجملة",
+                "tr": "Toplu Alım",
+                "en": "Bulk Purchase"
+            },
+            "description": {
+                "ar": "القدرات أرخص بنسبة 5% إضافية.",
+                "tr": "Yetenekler ek %5 daha ucuz.",
+                "en": "Abilities cost another 5% less."
+            },
+            "costResearch": 28,
+            "requires": [
+                "lab_eco_4"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "ability_cost_pct",
+                "value": -5
+            }
+        },
+        {
+            "id": "lab_res_1",
+            "branch": "resilience",
+            "tier": 1,
+            "name": {
+                "ar": "سمعة طيبة",
+                "tr": "İyi İtibar",
+                "en": "Good Reputation"
+            },
+            "description": {
+                "ar": "الثقة العامة تبدأ أعلى بخمس نقاط.",
+                "tr": "Kamu güveni beş puan daha yüksek başlar.",
+                "en": "Public trust starts five points higher."
+            },
+            "costResearch": 8,
+            "requires": [],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "start_var_add",
+                "var": "public_trust",
+                "value": 5
+            }
+        },
+        {
+            "id": "lab_res_2",
+            "branch": "resilience",
+            "tier": 2,
+            "name": {
+                "ar": "رقابة جاهزة",
+                "tr": "Hazır Gözetim",
+                "en": "Oversight Ready"
+            },
+            "description": {
+                "ar": "المنقذ يبدأ برقابة عالمية أعلى بخمس نقاط.",
+                "tr": "Kurtarıcı beş puan daha yüksek küresel gözetimle başlar.",
+                "en": "The rescuer starts with global oversight five points higher."
+            },
+            "costResearch": 14,
+            "requires": [
+                "lab_res_1"
+            ],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "start_var_add",
+                "var": "oversight_global",
+                "value": 5,
+                "role": "rescuer"
+            }
+        },
+        {
+            "id": "lab_res_3",
+            "branch": "resilience",
+            "tier": 2,
+            "name": {
+                "ar": "غطاء أولي",
+                "tr": "İlk Örtü",
+                "en": "Initial Cover"
+            },
+            "description": {
+                "ar": "الذكاء يبدأ بتخفٍّ أعلى بخمس نقاط.",
+                "tr": "Yapay zekâ beş puan daha yüksek gizlilikle başlar.",
+                "en": "The AI starts with stealth five points higher."
+            },
+            "costResearch": 14,
+            "requires": [
+                "lab_res_1"
+            ],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "start_var_add",
+                "var": "ai_stealth",
+                "value": 5,
+                "role": "rogue_ai"
+            }
+        },
+        {
+            "id": "lab_res_4",
+            "branch": "resilience",
+            "tier": 3,
+            "name": {
+                "ar": "أرضية الثقة",
+                "tr": "Güven Tabanı",
+                "en": "Trust Floor"
+            },
+            "description": {
+                "ar": "الثقة العامة للمنقذ لا تنزل تحت 25.",
+                "tr": "Kurtarıcının kamu güveni 25'in altına inmez.",
+                "en": "The rescuer's public trust never drops below 25."
+            },
+            "costResearch": 24,
+            "requires": [
+                "lab_res_2"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "trust_floor",
+                "value": 25,
+                "role": "rescuer"
+            }
+        },
+        {
+            "id": "lab_res_5",
+            "branch": "resilience",
+            "tier": 3,
+            "name": {
+                "ar": "فرصة أقوى",
+                "tr": "Daha Güçlü Fırsat",
+                "en": "Stronger Chance"
+            },
+            "description": {
+                "ar": "فرصة الإنقاذ عند الخسارة تعطي 10 نقاط إضافية.",
+                "tr": "Kaybederken ikinci şans 10 puan daha fazla verir.",
+                "en": "The second chance on defeat gives 10 extra points."
+            },
+            "costResearch": 26,
+            "requires": [
+                "lab_res_3"
+            ],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "second_chance_strength",
+                "value": 10
+            }
+        },
+        {
+            "id": "lab_tmp_1",
+            "branch": "tempo",
+            "tier": 1,
+            "name": {
+                "ar": "تباطؤ الخصم",
+                "tr": "Rakip Yavaşlaması",
+                "en": "Opponent Slowdown"
+            },
+            "description": {
+                "ar": "معاملات الخصم أبطأ بنسبة 3%.",
+                "tr": "Rakip çarpanları %3 daha yavaş.",
+                "en": "Opponent multipliers are 3% slower."
+            },
+            "costResearch": 10,
+            "requires": [],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "opponent_speed_pct",
+                "value": -3
+            }
+        },
+        {
+            "id": "lab_tmp_2",
+            "branch": "tempo",
+            "tier": 2,
+            "name": {
+                "ar": "زخم التقدم",
+                "tr": "İlerleme İvmesi",
+                "en": "Progress Momentum"
+            },
+            "description": {
+                "ar": "تقدم الدور (الاحتواء أو الاستقلال) أسرع بنسبة 4%.",
+                "tr": "Rol ilerlemesi (sınırlama ya da özerklik) %4 daha hızlı.",
+                "en": "Role progress (containment or autonomy) is 4% faster."
+            },
+            "costResearch": 16,
+            "requires": [
+                "lab_tmp_1"
+            ],
+            "powerPct": 1.5,
+            "effect": {
+                "kind": "progress_rate_pct",
+                "value": 4
+            }
+        },
+        {
+            "id": "lab_tmp_3",
+            "branch": "tempo",
+            "tier": 2,
+            "name": {
+                "ar": "مستشار أطول",
+                "tr": "Daha Uzun Danışman",
+                "en": "Longer Advisor"
+            },
+            "description": {
+                "ar": "مكافأة المستشار تدوم 60 ثانية إضافية.",
+                "tr": "Danışman bonusu 60 saniye daha uzun sürer.",
+                "en": "The advisor bonus lasts 60 seconds longer."
+            },
+            "costResearch": 16,
+            "requires": [
+                "lab_tmp_1"
+            ],
+            "powerPct": 1.0,
+            "effect": {
+                "kind": "advisor_duration_sec",
+                "value": 60
+            }
+        },
+        {
+            "id": "lab_tmp_4",
+            "branch": "tempo",
+            "tier": 3,
+            "name": {
+                "ar": "تباطؤ أعمق",
+                "tr": "Daha Derin Yavaşlama",
+                "en": "Deeper Slowdown"
+            },
+            "description": {
+                "ar": "معاملات الخصم أبطأ بنسبة 4% إضافية.",
+                "tr": "Rakip çarpanları ek %4 daha yavaş.",
+                "en": "Opponent multipliers another 4% slower."
+            },
+            "costResearch": 28,
+            "requires": [
+                "lab_tmp_2"
+            ],
+            "powerPct": 2.0,
+            "effect": {
+                "kind": "opponent_speed_pct",
+                "value": -4
+            }
+        },
+        {
+            "id": "lab_tmp_5",
+            "branch": "tempo",
+            "tier": 3,
+            "name": {
+                "ar": "منحة الأبحاث",
+                "tr": "Araştırma Hibesi",
+                "en": "Research Grant"
+            },
+            "description": {
+                "ar": "كل مباراة تعطي +1 أبحاث إضافية (لا تُضاعف).",
+                "tr": "Her maç +1 ek araştırma verir (ikiye katlanmaz).",
+                "en": "Every match gives +1 extra research (not doubled)."
+            },
+            "costResearch": 30,
+            "requires": [
+                "lab_tmp_3"
+            ],
+            "powerPct": 0.0,
+            "effect": {
+                "kind": "reward_research_add",
+                "value": 1
+            }
+        }
+    ]
+}

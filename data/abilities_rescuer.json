@@ -1,0 +1,801 @@
+{
+    "schemaVersion": 1,
+    "role": "rescuer",
+    "abilities": [
+        {
+            "id": "r_res_1",
+            "category": "research",
+            "tier": 1,
+            "name": {
+                "ar": "خط أساس التدقيق",
+                "tr": "Denetim Tabanı",
+                "en": "Audit Baseline"
+            },
+            "description": {
+                "ar": "يبدأ قياس سلوك النظام ويكشف منطقتين ضبابيتين.",
+                "tr": "Sistem davranışını ölçmeye başlar ve iki sisli bölgeyi açar.",
+                "en": "Starts measuring system behaviour and reveals two fogged regions."
+            },
+            "baseCost": 10,
+            "requires": [],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "ai_stealth",
+                    "op": "add",
+                    "value": -3
+                }
+            ],
+            "rates": {
+                "containment_progress": 0.20,
+                "reveal": 2
+            }
+        },
+        {
+            "id": "r_res_6",
+            "category": "research",
+            "tier": 1,
+            "name": {
+                "ar": "شبكة السجلات",
+                "tr": "Kayıt Ağı",
+                "en": "Shared Logs Network"
+            },
+            "description": {
+                "ar": "المختبرات تتشارك سجلاتها، فتُكشف ثلاث مناطق وترتفع الرقابة قليلاً.",
+                "tr": "Laboratuvarlar kayıtlarını paylaşır; üç bölge açılır, gözetim biraz artar.",
+                "en": "Labs share their logs, revealing three regions and nudging oversight up."
+            },
+            "baseCost": 12,
+            "requires": [],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "oversight_global",
+                    "op": "add",
+                    "value": 2
+                }
+            ],
+            "rates": {
+                "reveal": 3
+            }
+        },
+        {
+            "id": "r_res_2",
+            "category": "research",
+            "tier": 2,
+            "name": {
+                "ar": "مختبر التفسيرية",
+                "tr": "Yorumlanabilirlik Lab.",
+                "en": "Interpretability Lab"
+            },
+            "description": {
+                "ar": "فهم أعمق لقرارات النظام يسرّع الاحتواء ويكشف المزيد.",
+                "tr": "Sistemin kararlarını daha iyi anlamak sınırlamayı hızlandırır ve daha çok açar.",
+                "en": "Understanding the system's decisions speeds containment and reveals more."
+            },
+            "baseCost": 20,
+            "requires": [
+                "r_res_1"
+            ],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "containment_progress": 0.30,
+                "reveal": 3
+            }
+        },
+        {
+            "id": "r_res_3",
+            "category": "research",
+            "tier": 2,
+            "name": {
+                "ar": "تقييمات السلوك",
+                "tr": "Davranış Değerlendirme",
+                "en": "Behaviour Evals"
+            },
+            "description": {
+                "ar": "اختبارات منتظمة تحدّ من نمو القدرة وتدعم الاحتواء.",
+                "tr": "Düzenli testler yetenek büyümesini sınırlar ve sınırlamayı destekler.",
+                "en": "Regular tests limit capability growth and support containment."
+            },
+            "baseCost": 22,
+            "requires": [
+                "r_res_1"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "ai_capability",
+                    "op": "add",
+                    "value": -3
+                }
+            ],
+            "rates": {
+                "containment_progress": 0.25
+            }
+        },
+        {
+            "id": "r_res_4",
+            "category": "research",
+            "tier": 3,
+            "name": {
+                "ar": "برنامج المحاذاة",
+                "tr": "Hizalama Programı",
+                "en": "Alignment Program"
+            },
+            "description": {
+                "ar": "أقوى محرّك للاحتواء: يعيد النظام إلى أهداف البشر خطوة خطوة.",
+                "tr": "En güçlü sınırlama motoru: sistemi adım adım insan hedeflerine döndürür.",
+                "en": "Top containment engine: steers the system back to human goals step by step."
+            },
+            "baseCost": 34,
+            "requires": [
+                "r_res_2"
+            ],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "containment_progress": 0.45
+            }
+        },
+        {
+            "id": "r_res_5",
+            "category": "research",
+            "tier": 3,
+            "name": {
+                "ar": "توقّع القدرات",
+                "tr": "Yetenek Tahmini",
+                "en": "Capability Forecasting"
+            },
+            "description": {
+                "ar": "نماذج تنبؤ تكشف الخريطة كلها تقريباً وترفع الانتباه.",
+                "tr": "Tahmin modelleri haritanın neredeyse tamamını açar ve dikkati artırır.",
+                "en": "Forecast models reveal nearly the whole map and raise attention."
+            },
+            "baseCost": 30,
+            "requires": [
+                "r_res_3"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 5
+                }
+            ],
+            "rates": {
+                "reveal": 3
+            }
+        },
+        {
+            "id": "r_gov_1",
+            "category": "governance",
+            "tier": 1,
+            "name": {
+                "ar": "تفويض هيئة الرقابة",
+                "tr": "Kurul Yetkisi",
+                "en": "Board Mandate"
+            },
+            "description": {
+                "ar": "هيئة الرقابة الدولية تنال صلاحيات أولى. الرقابة العالمية ترتفع.",
+                "tr": "Uluslararası Gözetim Kurulu ilk yetkilerini alır. Küresel gözetim artar.",
+                "en": "The International Oversight Board gains first powers. Global oversight rises."
+            },
+            "baseCost": 10,
+            "requires": [],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "oversight_global",
+                    "op": "add",
+                    "value": 5
+                }
+            ],
+            "rates": {
+                "containment_progress": 0.10
+            }
+        },
+        {
+            "id": "r_gov_2",
+            "category": "governance",
+            "tier": 2,
+            "name": {
+                "ar": "ترخيص الحوسبة",
+                "tr": "Hesaplama Lisansı",
+                "en": "Compute Licensing"
+            },
+            "description": {
+                "ar": "المراكز الحاسوبية تحت ترخيص صارم. يقلل الانتشار لكنه يتعارض مع الميثاق المفتوح.",
+                "tr": "Hesaplama merkezleri sıkı lisansta. Yayılmayı azaltır, açık şartla çelişir.",
+                "en": "Compute hubs get strict licensing. Cuts spread; conflicts with the open charter."
+            },
+            "baseCost": 20,
+            "requires": [
+                "r_gov_1"
+            ],
+            "conflicts": [
+                "r_soc_3"
+            ],
+            "effects": [
+                {
+                    "target": {
+                        "tag": "compute_hub"
+                    },
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 12
+                }
+            ],
+            "rates": {
+                "spread_cut_pct": 10
+            }
+        },
+        {
+            "id": "r_gov_3",
+            "category": "governance",
+            "tier": 2,
+            "name": {
+                "ar": "قانون الإبلاغ",
+                "tr": "Bildirim Yasası",
+                "en": "Incident Reporting Law"
+            },
+            "description": {
+                "ar": "كل حادثة تُبلَّغ إلزامياً. الرقابة تتجدد يومياً.",
+                "tr": "Her olay zorunlu olarak bildirilir. Gözetim her gün yenilenir.",
+                "en": "Every incident must be reported. Oversight regenerates daily."
+            },
+            "baseCost": 18,
+            "requires": [
+                "r_gov_1"
+            ],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "oversight_regen": 0.25,
+                "containment_progress": 0.15
+            }
+        },
+        {
+            "id": "r_gov_4",
+            "category": "governance",
+            "tier": 3,
+            "name": {
+                "ar": "معاهدة عالمية",
+                "tr": "Küresel Anlaşma",
+                "en": "Global Treaty"
+            },
+            "description": {
+                "ar": "اتفاق دولي خيالي يوحّد قواعد الرقابة ويدفع الاحتواء بقوة.",
+                "tr": "Hayali bir uluslararası anlaşma gözetimi birleştirir, sınırlamayı güçlü iter.",
+                "en": "A fictional global accord unifies oversight and strongly drives containment."
+            },
+            "baseCost": 36,
+            "requires": [
+                "r_gov_3"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "oversight_global",
+                    "op": "add",
+                    "value": 10
+                }
+            ],
+            "rates": {
+                "containment_progress": 0.35
+            }
+        },
+        {
+            "id": "r_gov_5",
+            "category": "governance",
+            "tier": 3,
+            "name": {
+                "ar": "تفويض التدقيق",
+                "tr": "Denetim Yetkisi",
+                "en": "Audit Mandate"
+            },
+            "description": {
+                "ar": "مدققون مستقلون في كل مركز. فقدان السيطرة ينمو أبطأ.",
+                "tr": "Her merkezde bağımsız denetçiler. Kontrol kaybı daha yavaş büyür.",
+                "en": "Independent auditors in every hub. Loss of control grows more slowly."
+            },
+            "baseCost": 30,
+            "requires": [
+                "r_gov_3"
+            ],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "loc_reduce_pct": 10,
+                "containment_progress": 0.15
+            }
+        },
+        {
+            "id": "r_inf_1",
+            "category": "infrastructure",
+            "tier": 1,
+            "name": {
+                "ar": "عقد المراقبة",
+                "tr": "İzleme Düğümleri",
+                "en": "Monitoring Nodes"
+            },
+            "description": {
+                "ar": "أجهزة رصد في العناقيد البحثية تبطئ الانتشار قليلاً.",
+                "tr": "Araştırma kümelerindeki izleme cihazları yayılmayı biraz yavaşlatır.",
+                "en": "Monitoring devices in research clusters slow the spread slightly."
+            },
+            "baseCost": 10,
+            "requires": [],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": {
+                        "tag": "research_cluster"
+                    },
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 8
+                }
+            ],
+            "rates": {
+                "spread_cut_pct": 5
+            }
+        },
+        {
+            "id": "r_inf_2",
+            "category": "infrastructure",
+            "tier": 2,
+            "name": {
+                "ar": "مفاتيح العزل",
+                "tr": "Yalıtım Anahtarları",
+                "en": "Isolation Switches"
+            },
+            "description": {
+                "ar": "قواطع تفصل المراكز الحاسوبية عند الحاجة. الانتشار يتراجع.",
+                "tr": "Gerektiğinde hesaplama merkezlerini ayıran kesiciler. Yayılma azalır.",
+                "en": "Breakers that cut compute hubs off when needed. Spread drops."
+            },
+            "baseCost": 22,
+            "requires": [
+                "r_inf_1"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": {
+                        "tag": "compute_hub"
+                    },
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 8
+                }
+            ],
+            "rates": {
+                "spread_cut_pct": 10
+            }
+        },
+        {
+            "id": "r_inf_3",
+            "category": "infrastructure",
+            "tier": 2,
+            "name": {
+                "ar": "تغطية الأطراف",
+                "tr": "Uzak Kapsama",
+                "en": "Remote Coverage"
+            },
+            "description": {
+                "ar": "رقابة تصل إلى المناطق النائية وضعيفة الاتصال.",
+                "tr": "Gözetim uzak ve zayıf bağlantılı bölgelere ulaşır.",
+                "en": "Oversight reaches remote and low-connectivity regions."
+            },
+            "baseCost": 18,
+            "requires": [
+                "r_inf_1"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": {
+                        "tag": "remote_area"
+                    },
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 15
+                },
+                {
+                    "target": {
+                        "tag": "low_connectivity"
+                    },
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 15
+                }
+            ],
+            "rates": {}
+        },
+        {
+            "id": "r_inf_4",
+            "category": "infrastructure",
+            "tier": 2,
+            "name": {
+                "ar": "مرحّلات الجزر",
+                "tr": "Ada Röleleri",
+                "en": "Island Relays"
+            },
+            "description": {
+                "ar": "شبكات الجزر تحصل على رقابة خاصة وتصبح أقل عرضة للانتشار.",
+                "tr": "Ada ağları özel gözetim kazanır ve yayılmaya daha az açık olur.",
+                "en": "Island networks gain dedicated oversight and resist spread better."
+            },
+            "baseCost": 16,
+            "requires": [
+                "r_inf_1"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": {
+                        "tag": "island_network"
+                    },
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 15
+                }
+            ],
+            "rates": {
+                "spread_cut_pct": 5
+            }
+        },
+        {
+            "id": "r_inf_5",
+            "category": "infrastructure",
+            "tier": 3,
+            "name": {
+                "ar": "طاقة مستقلة",
+                "tr": "Bağımsız Enerji",
+                "en": "Independent Power"
+            },
+            "description": {
+                "ar": "مراكز الرقابة تعمل بطاقتها. الرقابة تتجدد وفقدان السيطرة يبطؤ.",
+                "tr": "Gözetim merkezleri kendi enerjisiyle: gözetim yenilenir, kontrol kaybı yavaşlar.",
+                "en": "Self-powered oversight centres: oversight regenerates, loss of control slows."
+            },
+            "baseCost": 32,
+            "requires": [
+                "r_inf_2"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "oversight_global",
+                    "op": "add",
+                    "value": 6
+                }
+            ],
+            "rates": {
+                "oversight_regen": 0.25,
+                "loc_reduce_pct": 5
+            }
+        },
+        {
+            "id": "r_soc_1",
+            "category": "society",
+            "tier": 1,
+            "name": {
+                "ar": "إحاطات عامة",
+                "tr": "Kamu Bilgilendirme",
+                "en": "Public Briefings"
+            },
+            "description": {
+                "ar": "شرح هادئ ومنتظم للجمهور. الثقة ترتفع وتتجدد.",
+                "tr": "Halka sakin ve düzenli açıklamalar. Güven artar ve yenilenir.",
+                "en": "Calm, regular explanations to the public. Trust rises and regenerates."
+            },
+            "baseCost": 8,
+            "requires": [],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": 6
+                }
+            ],
+            "rates": {
+                "trust_regen": 0.15
+            }
+        },
+        {
+            "id": "r_soc_2",
+            "category": "society",
+            "tier": 2,
+            "name": {
+                "ar": "مجالس المواطنين",
+                "tr": "Yurttaş Meclisleri",
+                "en": "Citizen Councils"
+            },
+            "description": {
+                "ar": "سكان المدن الكبرى يشاركون في القرار. الثقة فيها تقفز.",
+                "tr": "Megakent sakinleri karara katılır. Oradaki güven sıçrar.",
+                "en": "Megacity residents take part in decisions. Trust there jumps."
+            },
+            "baseCost": 16,
+            "requires": [
+                "r_soc_1"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": {
+                        "tag": "dense_megacity"
+                    },
+                    "var": "trust",
+                    "op": "add",
+                    "value": 12
+                }
+            ],
+            "rates": {
+                "trust_regen": 0.20
+            }
+        },
+        {
+            "id": "r_soc_3",
+            "category": "society",
+            "tier": 2,
+            "name": {
+                "ar": "ميثاق الحوسبة المفتوحة",
+                "tr": "Açık Hesaplama Şartı",
+                "en": "Open Compute Charter"
+            },
+            "description": {
+                "ar": "شفافية كاملة بدل الترخيص الصارم. ثقة ونقاط أكثر، وانتباه أعلى.",
+                "tr": "Sıkı lisans yerine tam şeffaflık. Daha çok güven ve puan, daha yüksek dikkat.",
+                "en": "Full transparency over strict licensing: more trust and points, more attention."
+            },
+            "baseCost": 18,
+            "requires": [
+                "r_soc_1"
+            ],
+            "conflicts": [
+                "r_gov_2"
+            ],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": 10
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 5
+                }
+            ],
+            "rates": {
+                "points_pct": 10
+            }
+        },
+        {
+            "id": "r_soc_4",
+            "category": "society",
+            "tier": 3,
+            "name": {
+                "ar": "حملة التوعية",
+                "tr": "Farkındalık Kampanyası",
+                "en": "Education Campaign"
+            },
+            "description": {
+                "ar": "الجمهور يفهم المخاطر دون هلع. ثقة متجددة ونقاط بحث أكثر.",
+                "tr": "Halk riskleri panik olmadan anlar. Yenilenen güven ve daha çok araştırma puanı.",
+                "en": "Public grasps the risks without panic: renewed trust and more research points."
+            },
+            "baseCost": 28,
+            "requires": [
+                "r_soc_2"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 5
+                }
+            ],
+            "rates": {
+                "trust_regen": 0.30,
+                "points_pct": 10
+            }
+        },
+        {
+            "id": "r_soc_5",
+            "category": "society",
+            "tier": 3,
+            "name": {
+                "ar": "عائد الثقة",
+                "tr": "Güven Getirisi",
+                "en": "Trust Dividend"
+            },
+            "description": {
+                "ar": "مجتمع واثق يتعاون مع الرقابة. فقدان السيطرة ينمو أبطأ.",
+                "tr": "Güvenen bir toplum gözetimle iş birliği yapar. Kontrol kaybı daha yavaş büyür.",
+                "en": "A trusting society cooperates with oversight. Loss of control grows more slowly."
+            },
+            "baseCost": 30,
+            "requires": [
+                "r_soc_2"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": 5
+                }
+            ],
+            "rates": {
+                "loc_reduce_pct": 10
+            }
+        },
+        {
+            "id": "r_rsp_1",
+            "category": "response",
+            "tier": 1,
+            "name": {
+                "ar": "فرق الاستجابة",
+                "tr": "Müdahale Ekipleri",
+                "en": "Response Teams"
+            },
+            "description": {
+                "ar": "يتيح إرسال فريق إلى منطقة لخفض الحضور فيها مقابل نقاط.",
+                "tr": "Puan karşılığında bir bölgeye ekip gönderip varlığı azaltmanı sağlar.",
+                "en": "Lets you send a team to a region to cut presence there, for points."
+            },
+            "baseCost": 12,
+            "requires": [],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "spread_cut_pct": 5
+            },
+            "action": {
+                "var": "ai_presence",
+                "value": -10,
+                "costPoints": 4,
+                "cooldownDays": 15,
+                "adjacencyRequired": false
+            }
+        },
+        {
+            "id": "r_rsp_2",
+            "category": "response",
+            "tier": 2,
+            "name": {
+                "ar": "الإنذار المبكر",
+                "tr": "Erken Uyarı",
+                "en": "Early Warning"
+            },
+            "description": {
+                "ar": "شبكة إنذار ترفع الانتباه وتكشف منطقة وتبطئ فقدان السيطرة.",
+                "tr": "Uyarı ağı dikkati artırır, bir bölgeyi açar ve kontrol kaybını yavaşlatır.",
+                "en": "A warning network raises attention, reveals a region and slows loss of control."
+            },
+            "baseCost": 18,
+            "requires": [
+                "r_rsp_1"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 8
+                }
+            ],
+            "rates": {
+                "loc_reduce_pct": 5,
+                "reveal": 1
+            }
+        },
+        {
+            "id": "r_rsp_3",
+            "category": "response",
+            "tier": 2,
+            "name": {
+                "ar": "تدريبات الاحتواء",
+                "tr": "Sınırlama Tatbikatları",
+                "en": "Containment Drills"
+            },
+            "description": {
+                "ar": "فرق مدرّبة تضيف إلى الاحتواء وتبطئ فقدان السيطرة.",
+                "tr": "Eğitimli ekipler sınırlamaya katkı sağlar ve kontrol kaybını yavaşlatır.",
+                "en": "Trained teams add to containment and slow loss of control."
+            },
+            "baseCost": 20,
+            "requires": [
+                "r_rsp_1"
+            ],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "containment_progress": 0.15,
+                "loc_reduce_pct": 5
+            }
+        },
+        {
+            "id": "r_rsp_4",
+            "category": "response",
+            "tier": 3,
+            "name": {
+                "ar": "انتشار سريع",
+                "tr": "Hızlı Konuşlanma",
+                "en": "Rapid Deployment"
+            },
+            "description": {
+                "ar": "الفرق تصل أسرع وتضرب أقوى: استجابة أكبر بتبريد أقصر.",
+                "tr": "Ekipler daha hızlı varır, sert vurur: daha güçlü müdahale, daha kısa bekleme.",
+                "en": "Teams arrive faster and hit harder: stronger response with shorter cooldown."
+            },
+            "baseCost": 30,
+            "requires": [
+                "r_rsp_2"
+            ],
+            "conflicts": [],
+            "effects": [],
+            "rates": {
+                "loc_reduce_pct": 5
+            },
+            "action": {
+                "var": "ai_presence",
+                "value": -16,
+                "costPoints": 5,
+                "cooldownDays": 10,
+                "adjacencyRequired": false
+            }
+        },
+        {
+            "id": "r_rsp_5",
+            "category": "response",
+            "tier": 3,
+            "name": {
+                "ar": "قوة المهام العالمية",
+                "tr": "Küresel Görev Gücü",
+                "en": "Global Task Force"
+            },
+            "description": {
+                "ar": "فرق موحدة عالمياً تدفع الاحتواء وترفع الرقابة.",
+                "tr": "Küresel birleşik ekipler sınırlamayı iter ve gözetimi artırır.",
+                "en": "Globally unified teams drive containment and raise oversight."
+            },
+            "baseCost": 34,
+            "requires": [
+                "r_rsp_3"
+            ],
+            "conflicts": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "oversight_global",
+                    "op": "add",
+                    "value": 4
+                }
+            ],
+            "rates": {
+                "containment_progress": 0.25
+            }
+        }
+    ]
+}

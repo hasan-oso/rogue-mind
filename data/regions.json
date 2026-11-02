@@ -1,0 +1,897 @@
+{
+    "schemaVersion": 1,
+    "hexLayout": "odd-q",
+    "continents": [
+        {
+            "id": "auren",
+            "name": {
+                "ar": "أورين",
+                "tr": "Auren",
+                "en": "Auren"
+            },
+            "color": "#3F6F8E"
+        },
+        {
+            "id": "vesk",
+            "name": {
+                "ar": "فيسك",
+                "tr": "Vesk",
+                "en": "Vesk"
+            },
+            "color": "#5B8A5A"
+        },
+        {
+            "id": "taranne",
+            "name": {
+                "ar": "تارانّ",
+                "tr": "Taranne",
+                "en": "Taranne"
+            },
+            "color": "#B07A3C"
+        },
+        {
+            "id": "hollin",
+            "name": {
+                "ar": "هولين",
+                "tr": "Hollin",
+                "en": "Hollin"
+            },
+            "color": "#7A5C9E"
+        },
+        {
+            "id": "kareth",
+            "name": {
+                "ar": "كاريث",
+                "tr": "Kareth",
+                "en": "Kareth"
+            },
+            "color": "#A8553F"
+        },
+        {
+            "id": "mirova",
+            "name": {
+                "ar": "ميروفا",
+                "tr": "Mirova",
+                "en": "Mirova"
+            },
+            "color": "#4F8F8C"
+        },
+        {
+            "id": "sulane",
+            "name": {
+                "ar": "سولان",
+                "tr": "Sulane",
+                "en": "Sulane"
+            },
+            "color": "#8E8A3F"
+        }
+    ],
+    "regions": [
+        {
+            "id": "veldra",
+            "name": {
+                "ar": "فيلدرا",
+                "tr": "Veldra",
+                "en": "Veldra"
+            },
+            "continent": "auren",
+            "tags": [
+                "compute_hub"
+            ],
+            "compute": 92,
+            "connectivity": 88,
+            "pop": 5,
+            "col": 0,
+            "row": 0
+        },
+        {
+            "id": "oskary",
+            "name": {
+                "ar": "أوسكاري",
+                "tr": "Oskary",
+                "en": "Oskary"
+            },
+            "continent": "auren",
+            "tags": [
+                "research_cluster"
+            ],
+            "compute": 72,
+            "connectivity": 82,
+            "pop": 4,
+            "col": 1,
+            "row": 0
+        },
+        {
+            "id": "brenmoor",
+            "name": {
+                "ar": "برينمور",
+                "tr": "Brenmoor",
+                "en": "Brenmoor"
+            },
+            "continent": "auren",
+            "tags": [
+                "industrial_belt"
+            ],
+            "compute": 55,
+            "connectivity": 66,
+            "pop": 6,
+            "col": 2,
+            "row": 0
+        },
+        {
+            "id": "talow",
+            "name": {
+                "ar": "تالو",
+                "tr": "Talow",
+                "en": "Talow"
+            },
+            "continent": "auren",
+            "tags": [
+                "financial_center"
+            ],
+            "compute": 66,
+            "connectivity": 92,
+            "pop": 5,
+            "col": 0,
+            "row": 1
+        },
+        {
+            "id": "hesmark",
+            "name": {
+                "ar": "هيسمارك",
+                "tr": "Hesmark",
+                "en": "Hesmark"
+            },
+            "continent": "auren",
+            "tags": [
+                "dense_megacity"
+            ],
+            "compute": 62,
+            "connectivity": 86,
+            "pop": 9,
+            "col": 1,
+            "row": 1
+        },
+        {
+            "id": "corvane",
+            "name": {
+                "ar": "كورفان",
+                "tr": "Corvane",
+                "en": "Corvane"
+            },
+            "continent": "auren",
+            "tags": [
+                "remote_area"
+            ],
+            "compute": 14,
+            "connectivity": 30,
+            "pop": 2,
+            "col": 2,
+            "row": 1
+        },
+        {
+            "id": "ardasca",
+            "name": {
+                "ar": "أرداسكا",
+                "tr": "Ardasca",
+                "en": "Ardasca"
+            },
+            "continent": "vesk",
+            "tags": [
+                "compute_hub"
+            ],
+            "compute": 90,
+            "connectivity": 84,
+            "pop": 4,
+            "col": 5,
+            "row": 0
+        },
+        {
+            "id": "lumenne",
+            "name": {
+                "ar": "لومين",
+                "tr": "Lumenne",
+                "en": "Lumenne"
+            },
+            "continent": "vesk",
+            "tags": [
+                "research_cluster"
+            ],
+            "compute": 70,
+            "connectivity": 80,
+            "pop": 3,
+            "col": 6,
+            "row": 0
+        },
+        {
+            "id": "perrow",
+            "name": {
+                "ar": "بيرّو",
+                "tr": "Perrow",
+                "en": "Perrow"
+            },
+            "continent": "vesk",
+            "tags": [
+                "financial_center",
+                "dense_megacity"
+            ],
+            "compute": 68,
+            "connectivity": 94,
+            "pop": 10,
+            "col": 7,
+            "row": 0
+        },
+        {
+            "id": "dunvar",
+            "name": {
+                "ar": "دونفار",
+                "tr": "Dunvar",
+                "en": "Dunvar"
+            },
+            "continent": "vesk",
+            "tags": [
+                "industrial_belt"
+            ],
+            "compute": 52,
+            "connectivity": 62,
+            "pop": 6,
+            "col": 5,
+            "row": 1
+        },
+        {
+            "id": "sarnol",
+            "name": {
+                "ar": "سارنول",
+                "tr": "Sarnol",
+                "en": "Sarnol"
+            },
+            "continent": "vesk",
+            "tags": [
+                "energy_rich"
+            ],
+            "compute": 50,
+            "connectivity": 52,
+            "pop": 3,
+            "col": 6,
+            "row": 1
+        },
+        {
+            "id": "ithmar",
+            "name": {
+                "ar": "إيثمار",
+                "tr": "Ithmar",
+                "en": "Ithmar"
+            },
+            "continent": "vesk",
+            "tags": [
+                "remote_area"
+            ],
+            "compute": 16,
+            "connectivity": 28,
+            "pop": 2,
+            "col": 7,
+            "row": 1
+        },
+        {
+            "id": "kessol",
+            "name": {
+                "ar": "كيسّول",
+                "tr": "Kessol",
+                "en": "Kessol"
+            },
+            "continent": "taranne",
+            "tags": [
+                "emerging_market"
+            ],
+            "compute": 36,
+            "connectivity": 56,
+            "pop": 7,
+            "col": 10,
+            "row": 0
+        },
+        {
+            "id": "marrabel",
+            "name": {
+                "ar": "مارابيل",
+                "tr": "Marrabel",
+                "en": "Marrabel"
+            },
+            "continent": "taranne",
+            "tags": [
+                "dense_megacity"
+            ],
+            "compute": 58,
+            "connectivity": 84,
+            "pop": 9,
+            "col": 11,
+            "row": 0
+        },
+        {
+            "id": "oyonde",
+            "name": {
+                "ar": "أويوندي",
+                "tr": "Oyonde",
+                "en": "Oyonde"
+            },
+            "continent": "taranne",
+            "tags": [
+                "energy_rich"
+            ],
+            "compute": 48,
+            "connectivity": 50,
+            "pop": 4,
+            "col": 12,
+            "row": 0
+        },
+        {
+            "id": "tivara",
+            "name": {
+                "ar": "تيفارا",
+                "tr": "Tivara",
+                "en": "Tivara"
+            },
+            "continent": "taranne",
+            "tags": [
+                "low_connectivity"
+            ],
+            "compute": 24,
+            "connectivity": 18,
+            "pop": 4,
+            "col": 10,
+            "row": 1
+        },
+        {
+            "id": "qasserin",
+            "name": {
+                "ar": "قاصرين",
+                "tr": "Kasserin",
+                "en": "Qasserin"
+            },
+            "continent": "taranne",
+            "tags": [
+                "compute_hub"
+            ],
+            "compute": 88,
+            "connectivity": 82,
+            "pop": 4,
+            "col": 11,
+            "row": 1
+        },
+        {
+            "id": "elune",
+            "name": {
+                "ar": "إيلون",
+                "tr": "Elune",
+                "en": "Elune"
+            },
+            "continent": "taranne",
+            "tags": [
+                "research_cluster"
+            ],
+            "compute": 74,
+            "connectivity": 78,
+            "pop": 3,
+            "col": 12,
+            "row": 1
+        },
+        {
+            "id": "nerrick",
+            "name": {
+                "ar": "نيريك",
+                "tr": "Nerrick",
+                "en": "Nerrick"
+            },
+            "continent": "hollin",
+            "tags": [
+                "industrial_belt"
+            ],
+            "compute": 54,
+            "connectivity": 64,
+            "pop": 6,
+            "col": 1,
+            "row": 4
+        },
+        {
+            "id": "falreach",
+            "name": {
+                "ar": "فالريتش",
+                "tr": "Falreach",
+                "en": "Falreach"
+            },
+            "continent": "hollin",
+            "tags": [
+                "emerging_market"
+            ],
+            "compute": 34,
+            "connectivity": 54,
+            "pop": 7,
+            "col": 2,
+            "row": 4
+        },
+        {
+            "id": "grestad",
+            "name": {
+                "ar": "غريستاد",
+                "tr": "Grestad",
+                "en": "Grestad"
+            },
+            "continent": "hollin",
+            "tags": [
+                "financial_center"
+            ],
+            "compute": 64,
+            "connectivity": 90,
+            "pop": 5,
+            "col": 3,
+            "row": 4
+        },
+        {
+            "id": "solwyn",
+            "name": {
+                "ar": "سولوين",
+                "tr": "Solwyn",
+                "en": "Solwyn"
+            },
+            "continent": "hollin",
+            "tags": [
+                "research_cluster"
+            ],
+            "compute": 70,
+            "connectivity": 80,
+            "pop": 3,
+            "col": 1,
+            "row": 5
+        },
+        {
+            "id": "umbrad",
+            "name": {
+                "ar": "أومبراد",
+                "tr": "Umbrad",
+                "en": "Umbrad"
+            },
+            "continent": "hollin",
+            "tags": [
+                "remote_area",
+                "low_connectivity"
+            ],
+            "compute": 12,
+            "connectivity": 16,
+            "pop": 2,
+            "col": 2,
+            "row": 5
+        },
+        {
+            "id": "haldis",
+            "name": {
+                "ar": "هالديس",
+                "tr": "Haldis",
+                "en": "Haldis"
+            },
+            "continent": "hollin",
+            "tags": [
+                "dense_megacity"
+            ],
+            "compute": 60,
+            "connectivity": 84,
+            "pop": 9,
+            "col": 3,
+            "row": 5
+        },
+        {
+            "id": "zorane",
+            "name": {
+                "ar": "زوران",
+                "tr": "Zorane",
+                "en": "Zorane"
+            },
+            "continent": "kareth",
+            "tags": [
+                "compute_hub"
+            ],
+            "compute": 94,
+            "connectivity": 86,
+            "pop": 5,
+            "col": 6,
+            "row": 4
+        },
+        {
+            "id": "mitlan",
+            "name": {
+                "ar": "ميتلان",
+                "tr": "Mitlan",
+                "en": "Mitlan"
+            },
+            "continent": "kareth",
+            "tags": [
+                "emerging_market"
+            ],
+            "compute": 38,
+            "connectivity": 58,
+            "pop": 7,
+            "col": 7,
+            "row": 4
+        },
+        {
+            "id": "baskoy",
+            "name": {
+                "ar": "باسكوي",
+                "tr": "Baskoy",
+                "en": "Baskoy"
+            },
+            "continent": "kareth",
+            "tags": [
+                "industrial_belt"
+            ],
+            "compute": 56,
+            "connectivity": 66,
+            "pop": 6,
+            "col": 8,
+            "row": 4
+        },
+        {
+            "id": "rhoden",
+            "name": {
+                "ar": "رودين",
+                "tr": "Rhoden",
+                "en": "Rhoden"
+            },
+            "continent": "kareth",
+            "tags": [
+                "energy_rich"
+            ],
+            "compute": 52,
+            "connectivity": 48,
+            "pop": 3,
+            "col": 6,
+            "row": 5
+        },
+        {
+            "id": "alvessa",
+            "name": {
+                "ar": "ألفيسا",
+                "tr": "Alvessa",
+                "en": "Alvessa"
+            },
+            "continent": "kareth",
+            "tags": [
+                "financial_center"
+            ],
+            "compute": 66,
+            "connectivity": 92,
+            "pop": 5,
+            "col": 7,
+            "row": 5
+        },
+        {
+            "id": "tunrick",
+            "name": {
+                "ar": "تونريك",
+                "tr": "Tunrick",
+                "en": "Tunrick"
+            },
+            "continent": "kareth",
+            "tags": [
+                "low_connectivity"
+            ],
+            "compute": 22,
+            "connectivity": 20,
+            "pop": 4,
+            "col": 8,
+            "row": 5
+        },
+        {
+            "id": "yelvane",
+            "name": {
+                "ar": "يلفان",
+                "tr": "Yelvane",
+                "en": "Yelvane"
+            },
+            "continent": "mirova",
+            "tags": [
+                "dense_megacity"
+            ],
+            "compute": 60,
+            "connectivity": 86,
+            "pop": 9,
+            "col": 11,
+            "row": 4
+        },
+        {
+            "id": "dorsan",
+            "name": {
+                "ar": "دورسان",
+                "tr": "Dorsan",
+                "en": "Dorsan"
+            },
+            "continent": "mirova",
+            "tags": [
+                "emerging_market"
+            ],
+            "compute": 36,
+            "connectivity": 56,
+            "pop": 7,
+            "col": 12,
+            "row": 4
+        },
+        {
+            "id": "kresmir",
+            "name": {
+                "ar": "كريسمير",
+                "tr": "Kresmir",
+                "en": "Kresmir"
+            },
+            "continent": "mirova",
+            "tags": [
+                "research_cluster"
+            ],
+            "compute": 72,
+            "connectivity": 80,
+            "pop": 3,
+            "col": 13,
+            "row": 4
+        },
+        {
+            "id": "pollarn",
+            "name": {
+                "ar": "بولارن",
+                "tr": "Pollarn",
+                "en": "Pollarn"
+            },
+            "continent": "mirova",
+            "tags": [
+                "industrial_belt"
+            ],
+            "compute": 54,
+            "connectivity": 64,
+            "pop": 6,
+            "col": 11,
+            "row": 5
+        },
+        {
+            "id": "wendrel",
+            "name": {
+                "ar": "ويندريل",
+                "tr": "Wendrel",
+                "en": "Wendrel"
+            },
+            "continent": "mirova",
+            "tags": [
+                "remote_area"
+            ],
+            "compute": 15,
+            "connectivity": 32,
+            "pop": 2,
+            "col": 12,
+            "row": 5
+        },
+        {
+            "id": "soriq",
+            "name": {
+                "ar": "سوريق",
+                "tr": "Sorik",
+                "en": "Soriq"
+            },
+            "continent": "mirova",
+            "tags": [
+                "energy_rich",
+                "low_connectivity"
+            ],
+            "compute": 46,
+            "connectivity": 22,
+            "pop": 3,
+            "col": 13,
+            "row": 5
+        },
+        {
+            "id": "lirren",
+            "name": {
+                "ar": "ليرين",
+                "tr": "Lirren",
+                "en": "Lirren"
+            },
+            "continent": "sulane",
+            "tags": [
+                "island_network"
+            ],
+            "compute": 42,
+            "connectivity": 72,
+            "pop": 3,
+            "col": 4,
+            "row": 8
+        },
+        {
+            "id": "amavi",
+            "name": {
+                "ar": "أمافي",
+                "tr": "Amavi",
+                "en": "Amavi"
+            },
+            "continent": "sulane",
+            "tags": [
+                "island_network"
+            ],
+            "compute": 40,
+            "connectivity": 70,
+            "pop": 3,
+            "col": 6,
+            "row": 8
+        },
+        {
+            "id": "tessane",
+            "name": {
+                "ar": "تيسان",
+                "tr": "Tessane",
+                "en": "Tessane"
+            },
+            "continent": "sulane",
+            "tags": [
+                "island_network",
+                "compute_hub"
+            ],
+            "compute": 86,
+            "connectivity": 76,
+            "pop": 3,
+            "col": 8,
+            "row": 8
+        },
+        {
+            "id": "orlocay",
+            "name": {
+                "ar": "أورلوكاي",
+                "tr": "Orlocay",
+                "en": "Orlocay"
+            },
+            "continent": "sulane",
+            "tags": [
+                "island_network"
+            ],
+            "compute": 38,
+            "connectivity": 68,
+            "pop": 2,
+            "col": 5,
+            "row": 10
+        },
+        {
+            "id": "nurmak",
+            "name": {
+                "ar": "نورماك",
+                "tr": "Nurmak",
+                "en": "Nurmak"
+            },
+            "continent": "sulane",
+            "tags": [
+                "remote_area"
+            ],
+            "compute": 14,
+            "connectivity": 34,
+            "pop": 2,
+            "col": 7,
+            "row": 10
+        },
+        {
+            "id": "isbrae",
+            "name": {
+                "ar": "إسبراي",
+                "tr": "Isbrae",
+                "en": "Isbrae"
+            },
+            "continent": "sulane",
+            "tags": [
+                "low_connectivity",
+                "emerging_market"
+            ],
+            "compute": 30,
+            "connectivity": 24,
+            "pop": 4,
+            "col": 9,
+            "row": 10
+        }
+    ],
+    "links": [
+        {
+            "a": "brenmoor",
+            "b": "ardasca",
+            "w": 0.8
+        },
+        {
+            "a": "hesmark",
+            "b": "perrow",
+            "w": 1.0
+        },
+        {
+            "a": "perrow",
+            "b": "kessol",
+            "w": 0.9
+        },
+        {
+            "a": "talow",
+            "b": "nerrick",
+            "w": 0.8
+        },
+        {
+            "a": "talow",
+            "b": "alvessa",
+            "w": 0.9
+        },
+        {
+            "a": "sarnol",
+            "b": "zorane",
+            "w": 0.7
+        },
+        {
+            "a": "ithmar",
+            "b": "mitlan",
+            "w": 0.5
+        },
+        {
+            "a": "elune",
+            "b": "kresmir",
+            "w": 0.8
+        },
+        {
+            "a": "oyonde",
+            "b": "dorsan",
+            "w": 0.6
+        },
+        {
+            "a": "grestad",
+            "b": "zorane",
+            "w": 0.9
+        },
+        {
+            "a": "baskoy",
+            "b": "yelvane",
+            "w": 0.8
+        },
+        {
+            "a": "haldis",
+            "b": "lirren",
+            "w": 0.7
+        },
+        {
+            "a": "rhoden",
+            "b": "amavi",
+            "w": 0.6
+        },
+        {
+            "a": "pollarn",
+            "b": "tessane",
+            "w": 0.7
+        },
+        {
+            "a": "lirren",
+            "b": "amavi",
+            "w": 0.8
+        },
+        {
+            "a": "amavi",
+            "b": "tessane",
+            "w": 0.8
+        },
+        {
+            "a": "lirren",
+            "b": "orlocay",
+            "w": 0.7
+        },
+        {
+            "a": "amavi",
+            "b": "nurmak",
+            "w": 0.6
+        },
+        {
+            "a": "tessane",
+            "b": "isbrae",
+            "w": 0.6
+        },
+        {
+            "a": "orlocay",
+            "b": "nurmak",
+            "w": 0.5
+        },
+        {
+            "a": "nurmak",
+            "b": "isbrae",
+            "w": 0.5
+        }
+    ]
+}
