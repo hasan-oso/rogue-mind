@@ -103,9 +103,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
     final isRescuer = widget.role == 'rescuer';
     final themeAccent = isRescuer ? AppColors.primary : AppColors.secondary;
 
-    return Container(
-      width: double.infinity,
-      height: MediaQuery.of(context).size.height,
+    return Material(
       color: AppColors.sea,
       child: SafeArea(
         child: Column(
@@ -196,15 +194,15 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                         itemBuilder: (context, idx) {
                           final a = categoryAbilities[idx];
                           final id = a['id'] as String;
-                          final tier = a['tier'] as int;
-                          final cost = a['cost'] as int;
+                          final tier = (a['tier'] as int?) ?? 1;
+                          final cost = (a['baseCost'] as int?) ?? (a['cost'] as int?) ?? 10;
                           final name = _getLocalized(a['name'], langCode, id);
                           final isOwned = widget.ownedAbilities.contains(id);
                           final isSelected = id == _selectedAbilityId;
                           final canAfford = widget.points >= cost;
 
                           // Prerequisites check
-                          final prereqs = (a['prerequisites'] as List?)?.cast<String>() ?? [];
+                          final prereqs = ((a['requires'] ?? a['prerequisites']) as List?)?.cast<String>() ?? [];
                           final prereqsMet = prereqs.isEmpty || prereqs.every((p) => widget.ownedAbilities.contains(p));
                           final isAvailable = !isOwned && prereqsMet;
 
@@ -326,14 +324,14 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                           : Builder(
                               builder: (context) {
                                 final id = activeAbility['id'] as String;
-                                final tier = activeAbility['tier'] as int;
-                                final cost = activeAbility['cost'] as int;
+                                final tier = (activeAbility['tier'] as int?) ?? 1;
+                                final cost = (activeAbility['baseCost'] as int?) ?? (activeAbility['cost'] as int?) ?? 10;
                                 final name = _getLocalized(activeAbility['name'], langCode, id);
                                 final desc = _getLocalized(activeAbility['description'], langCode, '');
                                 final isOwned = widget.ownedAbilities.contains(id);
                                 final canAfford = widget.points >= cost;
 
-                                final prereqs = (activeAbility['prerequisites'] as List?)?.cast<String>() ?? [];
+                                final prereqs = ((activeAbility['requires'] ?? activeAbility['prerequisites']) as List?)?.cast<String>() ?? [];
                                 final prereqsMet = prereqs.isEmpty || prereqs.every((p) => widget.ownedAbilities.contains(p));
                                 final isAvailable = !isOwned && prereqsMet;
 
@@ -343,18 +341,21 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                     // Header: Tier Badge & Category
                                     Row(
                                       children: [
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                          decoration: BoxDecoration(
-                                            color: themeAccent.withValues(alpha: 0.2),
-                                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                          ),
-                                          child: Text(
-                                            'TIER $tier • ${_selectedCategory.toUpperCase()}',
-                                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: themeAccent),
+                                        Expanded(
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                            decoration: BoxDecoration(
+                                              color: themeAccent.withValues(alpha: 0.2),
+                                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                            ),
+                                            child: Text(
+                                              'TIER $tier • ${_selectedCategory.toUpperCase()}',
+                                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: themeAccent),
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
                                           ),
                                         ),
-                                        const Spacer(),
+                                        const SizedBox(width: AppSizes.space8),
                                         Text(
                                           '$cost PTS',
                                           style: const TextStyle(
