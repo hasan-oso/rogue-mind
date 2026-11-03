@@ -15,6 +15,13 @@ class LabScreen extends StatefulWidget {
 class _LabScreenState extends State<LabScreen> {
   String _selectedBranch = 'insight';
 
+  String _getLocalized(dynamic textObj, String langCode, String fallback) {
+    if (textObj is Map) {
+      return (textObj[langCode] ?? textObj['en'] ?? fallback) as String;
+    }
+    return fallback;
+  }
+
   @override
   Widget build(BuildContext context) {
     final repo = GameRepository.instance;
@@ -25,9 +32,15 @@ class _LabScreenState extends State<LabScreen> {
         .toList()
       ..sort((a, b) => (a['tier'] as int).compareTo(b['tier'] as int));
 
+    final langCode = Localizations.localeOf(context).languageCode;
+    final isArabic = langCode == 'ar';
+    final isTurkish = langCode == 'tr';
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Research Lab'),
+        title: Text(
+          isArabic ? 'مختبر الأبحاث الدائمة' : (isTurkish ? 'Araştırma Laboratuvarı' : 'Research Laboratory'),
+        ),
         leading: IconButton(
           icon: const Icon(AppIcons.back),
           onPressed: () => Navigator.of(context).pop(),
@@ -41,10 +54,10 @@ class _LabScreenState extends State<LabScreen> {
                 builder: (context, _) => Row(
                   children: [
                     const Icon(AppIcons.currencyResearch, size: AppSizes.iconSmall, color: AppColors.secondary),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 6),
                     Text(
                       '${progress.research}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody, color: AppColors.secondary),
                     ),
                   ],
                 ),
@@ -54,138 +67,200 @@ class _LabScreenState extends State<LabScreen> {
         ],
       ),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-            child: Column(
-              children: [
-                // Branches Selector
-                SizedBox(
-                  height: 52,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16, vertical: 8),
-                    itemCount: branches.length,
-                    separatorBuilder: (_, _) => const SizedBox(width: AppSizes.space8),
-                    itemBuilder: (context, index) {
-                      final b = branches[index];
-                      final id = b['id'] as String;
-                      final name = (b['name'] as Map<String, dynamic>?)?['en'] ?? id;
-                      final isSelected = id == _selectedBranch;
+        child: Row(
+          children: [
+            // Left Pane: Branches List (35% width)
+            Expanded(
+              flex: 4,
+              child: ListView.separated(
+                padding: const EdgeInsets.all(AppSizes.space12),
+                itemCount: branches.length,
+                separatorBuilder: (_, _) => const SizedBox(height: AppSizes.space8),
+                itemBuilder: (context, index) {
+                  final b = branches[index];
+                  final id = b['id'] as String;
+                  final name = _getLocalized(b['name'], langCode, id);
+                  final desc = _getLocalized(b['description'], langCode, '');
+                  final isSelected = id == _selectedBranch;
 
-                      return ChoiceChip(
-                        label: Text(
-                          name.toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                            color: isSelected ? AppColors.sea : AppColors.text,
+                  // Calculate owned count in branch
+                  final branchFeatures = repo.labFeatures.where((f) => f['branch'] == id);
+                  final ownedInBranch = branchFeatures.where((f) => progress.isFeatureOwned(f['id'] as String)).length;
+
+                  return InkWell(
+                    onTap: () {
+                      setState(() {
+                        _selectedBranch = id;
+                      });
+                    },
+                    borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+                    child: Container(
+                      padding: const EdgeInsets.all(AppSizes.space12),
+                      decoration: BoxDecoration(
+                        color: isSelected ? AppColors.surfaceElevated : AppColors.card,
+                        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+                        border: Border.all(
+                          color: isSelected ? AppColors.secondary : AppColors.cardBorder,
+                          width: isSelected ? 2.0 : 1.0,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(AppIcons.upgrade, size: 16, color: isSelected ? AppColors.secondary : AppColors.primary),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  name.toUpperCase(),
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: AppSizes.fontBody,
+                                    color: isSelected ? AppColors.text : AppColors.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                '$ownedInBranch/${branchFeatures.length}',
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              ),
+                            ],
+                          ),
+                          if (desc.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              desc,
+                              style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            Container(width: 1, color: AppColors.surfaceElevated),
+
+            // Right Pane: Features List for Active Branch (65% width)
+            Expanded(
+              flex: 6,
+              child: ListenableBuilder(
+                listenable: progress,
+                builder: (context, _) {
+                  return ListView.separated(
+                    padding: const EdgeInsets.all(AppSizes.space16),
+                    itemCount: features.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: AppSizes.space12),
+                    itemBuilder: (context, index) {
+                      final f = features[index];
+                      final id = f['id'] as String;
+                      final tier = f['tier'] as int;
+                      final cost = f['costResearch'] as int;
+                      final name = _getLocalized(f['name'], langCode, id);
+                      final desc = _getLocalized(f['description'], langCode, '');
+
+                      final isOwned = progress.isFeatureOwned(id);
+                      final requires = (f['requires'] as List? ?? []).cast<String>();
+                      final hasPrereqs = requires.every((req) => progress.isFeatureOwned(req));
+                      final canAfford = progress.research >= cost;
+                      final canUnlock = !isOwned && hasPrereqs && canAfford;
+
+                      return Container(
+                        padding: const EdgeInsets.all(AppSizes.space12),
+                        decoration: BoxDecoration(
+                          color: isOwned ? AppColors.surfaceElevated : AppColors.card,
+                          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+                          border: Border.all(
+                            color: isOwned ? AppColors.success.withValues(alpha: 0.5) : AppColors.cardBorder,
                           ),
                         ),
-                        selected: isSelected,
-                        selectedColor: AppColors.primary,
-                        backgroundColor: AppColors.surfaceElevated,
-                        onSelected: (val) {
-                          if (val) setState(() => _selectedBranch = id);
-                        },
-                      );
-                    },
-                  ),
-                ),
+                        child: Row(
+                          children: [
+                            // Tier Circle
+                            CircleAvatar(
+                              radius: 16,
+                              backgroundColor: isOwned ? AppColors.success.withValues(alpha: 0.2) : AppColors.surface,
+                              child: isOwned
+                                  ? const Icon(Icons.check, size: 16, color: AppColors.success)
+                                  : Text(
+                                      'T$tier',
+                                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.secondary),
+                                    ),
+                            ),
+                            const SizedBox(width: AppSizes.space12),
 
-                // Features List
-                Expanded(
-                  child: ListenableBuilder(
-                    listenable: progress,
-                    builder: (context, _) {
-                      return ListView.builder(
-                        padding: const EdgeInsets.all(AppSizes.space16),
-                        itemCount: features.length,
-                        itemBuilder: (context, index) {
-                          final f = features[index];
-                          final id = f['id'] as String;
-                          final tier = f['tier'] as int;
-                          final cost = f['costResearch'] as int;
-                          final name = (f['name'] as Map<String, dynamic>?)?['en'] ?? id;
-                          final desc = (f['description'] as Map<String, dynamic>?)?['en'] ?? '';
-
-                          final isOwned = progress.isFeatureOwned(id);
-
-                          // Prereqs
-                          final requires = (f['requires'] as List? ?? []).cast<String>();
-                          final hasPrereqs = requires.every((req) => progress.isFeatureOwned(req));
-                          final canAfford = progress.research >= cost;
-                          final canUnlock = !isOwned && hasPrereqs && canAfford;
-
-                          return Card(
-                            margin: const EdgeInsets.only(bottom: AppSizes.space12),
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSizes.space16),
+                            // Name & Description
+                            Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.surface,
-                                          borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                        ),
-                                        child: Text('T$tier', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
-                                      ),
-                                      const SizedBox(width: AppSizes.space8),
-                                      Expanded(
-                                        child: Text(
-                                          name,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: AppSizes.fontBodyLarge,
-                                            color: isOwned ? AppColors.success : AppColors.text,
-                                          ),
-                                        ),
-                                      ),
-                                      if (isOwned)
-                                        const Icon(Icons.check_circle, color: AppColors.success, size: AppSizes.iconMedium)
-                                      else
-                                        ElevatedButton(
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: AppColors.secondary,
-                                            foregroundColor: Colors.white,
-                                            padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16, vertical: 8),
-                                          ),
-                                          onPressed: canUnlock
-                                              ? () => progress.unlockLabFeature(id, cost)
-                                              : null,
-                                          child: Text('$cost Research'),
-                                        ),
-                                    ],
+                                  Text(
+                                    name,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: AppSizes.fontBody,
+                                      color: AppColors.text,
+                                    ),
                                   ),
-                                  const SizedBox(height: AppSizes.space8),
+                                  const SizedBox(height: 2),
                                   Text(
                                     desc,
-                                    style: const TextStyle(color: AppColors.textSecondary, fontSize: AppSizes.fontBody),
+                                    style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary),
                                   ),
-                                  if (!isOwned && !hasPrereqs)
-                                    const Padding(
-                                      padding: EdgeInsets.only(top: AppSizes.space4),
-                                      child: Text(
-                                        'Requires lower tier feature in this branch',
-                                        style: TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
-                                      ),
-                                    ),
                                 ],
                               ),
                             ),
-                          );
-                        },
+                            const SizedBox(width: AppSizes.space12),
+
+                            // Buy / Owned Button
+                            if (isOwned)
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: AppColors.success.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                ),
+                                child: Text(
+                                  isArabic ? 'مملوك' : (isTurkish ? 'Sahipsin' : 'OWNED'),
+                                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.success),
+                                ),
+                              )
+                            else
+                              ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: canUnlock ? AppColors.secondary : AppColors.surfaceElevated,
+                                  foregroundColor: canUnlock ? AppColors.sea : AppColors.textSecondary,
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                  ),
+                                ),
+                                onPressed: canUnlock
+                                    ? () {
+                                        progress.unlockLabFeature(id, cost);
+                                      }
+                                    : null,
+                                child: Text(
+                                  !hasPrereqs
+                                      ? (isArabic ? 'مقفل' : 'LOCKED')
+                                      : '$cost ${isArabic ? "أبحاث" : "RES"}',
+                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
+                                ),
+                              ),
+                          ],
+                        ),
                       );
                     },
-                  ),
-                ),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

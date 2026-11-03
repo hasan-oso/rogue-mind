@@ -6,6 +6,7 @@ import '../../core/icons.dart';
 import 'economy_log_screen.dart';
 
 import '../../services/audio_service.dart';
+import '../../services/progress_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -34,6 +35,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: ListView(
               padding: const EdgeInsets.all(AppSizes.space16),
               children: [
+                // Language Section
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSizes.space16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.language, color: AppColors.primary),
+                            SizedBox(width: AppSizes.space12),
+                            Text(
+                              'Language / اللغة / Dil',
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSizes.space12),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            _buildLangChoice('en', 'English'),
+                            _buildLangChoice('ar', 'العربية'),
+                            _buildLangChoice('tr', 'Türkçe'),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: AppSizes.space16),
+
                 // Audio Section
                 Card(
                   child: Column(
@@ -117,6 +151,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildLangChoice(String code, String name) {
+    final current = ProgressService.instance.languageCode ??
+        Localizations.localeOf(context).languageCode;
+    final isSelected = current == code;
+
+    return ChoiceChip(
+      label: Text(name),
+      selected: isSelected,
+      selectedColor: AppColors.primary.withAlpha(80),
+      onSelected: (_) {
+        ProgressService.instance.setLanguageCode(code);
+        setState(() {});
+      },
     );
   }
 

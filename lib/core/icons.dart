@@ -46,6 +46,7 @@ abstract final class AppIcons {
   static const IconData lock = Icons.lock;
   static const IconData check = Icons.check;
   static const IconData info = Icons.info_outline;
+  static const IconData upgrade = Icons.upgrade;
 
   /// Helper to get category icon from category id
   static IconData forCategory(String category) {

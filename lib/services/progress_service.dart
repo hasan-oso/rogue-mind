@@ -52,6 +52,7 @@ class ProgressService extends ChangeNotifier {
   final Map<String, Set<String>> _completedDifficulties = {};
   int _dailyStreak = 0;
   String? _dailyLastDate;
+  String? _languageCode;
 
   final List<EconomyLogEntry> _economyLog = [];
 
@@ -61,7 +62,14 @@ class ProgressService extends ChangeNotifier {
   Set<String> get ownedFeatures => Set.unmodifiable(_ownedFeatures);
   int get dailyStreak => _dailyStreak;
   String? get dailyLastDate => _dailyLastDate;
+  String? get languageCode => _languageCode;
   List<EconomyLogEntry> get economyLog => List.unmodifiable(_economyLog);
+
+  Future<void> setLanguageCode(String? code) async {
+    _languageCode = code;
+    await save();
+    notifyListeners();
+  }
 
   bool isScenarioUnlocked(String id) => _unlockedScenarios.contains(id);
   bool isFeatureOwned(String id) => _ownedFeatures.contains(id);
@@ -82,6 +90,7 @@ class ProgressService extends ChangeNotifier {
         _ownedFeatures.addAll((map['ownedFeatures'] as List? ?? []).cast<String>());
         _dailyStreak = (map['dailyStreak'] as int?) ?? 0;
         _dailyLastDate = map['dailyLastDate'] as String?;
+        _languageCode = map['languageCode'] as String?;
 
         final diffMap = map['completedDifficulties'] as Map<String, dynamic>? ?? {};
         for (final e in diffMap.entries) {
@@ -118,6 +127,7 @@ class ProgressService extends ChangeNotifier {
         'completedDifficulties': diffMap,
         'dailyStreak': _dailyStreak,
         'dailyLastDate': _dailyLastDate,
+        'languageCode': _languageCode,
       };
 
       await prefs.setString(_storageKey, jsonEncode(data));

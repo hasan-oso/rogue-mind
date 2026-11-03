@@ -19,6 +19,11 @@ const bool kScreenshotMode = bool.fromEnvironment('SCREENSHOT_MODE');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
+  ]);
+
   await GameRepository.instance.loadAll();
   await ProgressService.instance.init();
 
@@ -58,14 +63,21 @@ class ZeroOversightApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Zero Oversight',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      builder: (context, child) => TestAdsBanner(child: child ?? const SizedBox.shrink()),
-      home: const HomeScreen(),
+    return ListenableBuilder(
+      listenable: ProgressService.instance,
+      builder: (context, _) {
+        final langCode = ProgressService.instance.languageCode;
+        return MaterialApp(
+          title: 'Zero Oversight',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.darkTheme,
+          locale: langCode != null ? Locale(langCode) : null,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => TestAdsBanner(child: child ?? const SizedBox.shrink()),
+          home: const HomeScreen(),
+        );
+      },
     );
   }
 }

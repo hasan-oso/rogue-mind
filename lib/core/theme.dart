@@ -22,6 +22,8 @@ abstract final class AppColors {
   static const Color presence = secondary;
   static const Color lossOfControl = warning;
   static const Color publicTrust = success;
+  static const Color danger = warning;
+  static const Color cardBorder = Color(0x33A5B8D8);
 
   // Hex border / fog colors
   static const Color hexBorderDefault = Color(0x40A5B8D8);

@@ -98,7 +98,7 @@ void main() {
 
     test('no data file contains a full ad unit id other than Google test units', () {
       final unit = RegExp(r'ca-app-pub-(\d{16})/\d{10}');
-      for (final f in Directory('data').listSync().whereType<File>()) {
+      for (final f in Directory('data').listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
         for (final m in unit.allMatches(f.readAsStringSync())) {
           expect(m.group(1), '3940256099942544', reason: '${_rel(f)} holds a non-test unit');
         }

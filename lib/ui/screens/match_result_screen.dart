@@ -93,9 +93,22 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     final repo = GameRepository.instance;
     final sc = repo.getScenario(widget.scenarioId);
     final endings = sc?['endings'] as Map<String, dynamic>? ?? {};
-    final endingText = (endings[widget.endingId] as Map<String, dynamic>?)?['en'] ?? widget.endingId;
+    final langCode = Localizations.localeOf(context).languageCode;
+    final isArabic = langCode == 'ar';
+    final isTurkish = langCode == 'tr';
+
+    String endingText = widget.endingId;
+    if (endings[widget.endingId] is Map) {
+      final textMap = endings[widget.endingId] as Map<String, dynamic>;
+      endingText = textMap[langCode] ?? textMap['en'] ?? widget.endingId;
+    }
 
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
+    final outcomeTitle = isArabic
+        ? (isWin ? 'اكتملت مهمة الاحتواء' : 'فشل بروتوكول الأمان')
+        : (isTurkish
+            ? (isWin ? 'GÖREV BAŞARILI' : 'GÜVENLİK İHLALİ')
+            : widget.endingId.toUpperCase());
 
     return PopScope(
       canPop: false,
@@ -104,148 +117,182 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
       },
       child: Scaffold(
         body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth),
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(AppSizes.space24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Outcome Icon & Title
-                    Icon(
-                      isWin ? Icons.emoji_events : Icons.cancel,
-                      size: 72,
-                      color: isWin ? AppColors.success : AppColors.warning,
-                    ),
-                    const SizedBox(height: AppSizes.space12),
-                    Text(
-                      widget.endingId.toUpperCase(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: AppSizes.fontHeadline,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
-                        color: isWin ? AppColors.success : AppColors.warning,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSizes.space16),
+            child: Row(
+              children: [
+                // Left Pane: Outcome Emblem & Lore (45% width)
+                Expanded(
+                  flex: 4,
+                  child: Card(
+                    color: AppColors.surface,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSizes.space16),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            isWin ? Icons.emoji_events : Icons.cancel,
+                            size: 56,
+                            color: isWin ? AppColors.success : AppColors.warning,
+                          ),
+                          const SizedBox(height: AppSizes.space8),
+                          Text(
+                            outcomeTitle,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: AppSizes.fontTitle,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.2,
+                              color: isWin ? AppColors.success : AppColors.warning,
+                            ),
+                          ),
+                          const SizedBox(height: AppSizes.space12),
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(AppSizes.space12),
+                              decoration: BoxDecoration(
+                                color: AppColors.card,
+                                borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+                                border: Border.all(color: AppColors.cardBorder),
+                              ),
+                              child: SingleChildScrollView(
+                                child: Text(
+                                  endingText,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: AppSizes.fontBody,
+                                    height: 1.4,
+                                    color: AppColors.text,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: AppSizes.space16),
+                  ),
+                ),
 
-                    // Ending narrative card
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppSizes.space16),
-                        child: Text(
-                          endingText,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: AppSizes.fontBodyLarge,
-                            height: 1.4,
-                            color: AppColors.text,
+                const SizedBox(width: AppSizes.space16),
+
+                // Right Pane: Match Stats, Ad Double & Navigation (55% width)
+                Expanded(
+                  flex: 5,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Statistics Card
+                        Card(
+                          color: AppColors.surfaceElevated,
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSizes.space16),
+                            child: Column(
+                              children: [
+                                _StatRow(
+                                  label: isArabic ? 'الأيام المنقضية' : (isTurkish ? 'Geçen Gün' : 'Days Elapsed'),
+                                  value: '${widget.finalState.day}/240',
+                                ),
+                                const Divider(color: AppColors.card),
+                                _StatRow(
+                                  label: widget.finalState.role == 'rescuer'
+                                      ? (isArabic ? 'نسبة الاحتواء النهائي' : (isTurkish ? 'Nihai Gözetim' : 'Final Containment'))
+                                      : (isArabic ? 'استقلال الذكاء المارق' : (isTurkish ? 'Nihai Özerklik' : 'Final Autonomy')),
+                                  value: widget.finalState.role == 'rescuer'
+                                      ? '${widget.finalState.globalVars.containmentProgress.toStringAsFixed(1)}%'
+                                      : '${widget.finalState.globalVars.autonomyProgress.toStringAsFixed(1)}%',
+                                ),
+                                const Divider(color: AppColors.card),
+                                _StatRow(
+                                  label: isArabic ? 'الغنائم والمكافآت' : (isTurkish ? 'Kazanılan Ödüller' : 'Rewards Earned'),
+                                  value: '+${_rewardDoubled ? _filesReward * 2 : _filesReward} Files  •  +${_rewardDoubled ? _researchReward * 2 : _researchReward} Res',
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    ),
 
-                    const SizedBox(height: AppSizes.space16),
+                        const SizedBox(height: AppSizes.space12),
 
-                    // Match Statistics
-                    Card(
-                      color: AppColors.surfaceElevated,
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppSizes.space16),
-                        child: Column(
-                          children: [
-                            _StatRow(label: 'Days Elapsed', value: '${widget.finalState.day}'),
-                            const Divider(color: AppColors.card),
-                            _StatRow(
-                              label: widget.finalState.role == 'rescuer' ? 'Final Containment' : 'Final Autonomy',
-                              value: widget.finalState.role == 'rescuer'
-                                  ? '${widget.finalState.globalVars.containmentProgress.toStringAsFixed(1)}%'
-                                  : '${widget.finalState.globalVars.autonomyProgress.toStringAsFixed(1)}%',
+                        // Double Reward AD button (separated >= 16dp from nav buttons per D33)
+                        if (!_rewardDoubled) ...[
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.bubble,
+                              side: const BorderSide(color: AppColors.bubble, width: 1.5),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
-                            const Divider(color: AppColors.card),
-                            _StatRow(
-                              label: widget.finalState.role == 'rescuer' ? 'Loss of Control' : 'Countermeasures',
-                              value: widget.finalState.role == 'rescuer'
-                                  ? '${widget.finalState.globalVars.lossOfControl.toStringAsFixed(1)}%'
-                                  : '${widget.finalState.globalVars.countermeasureProgress.toStringAsFixed(1)}%',
+                            icon: const Icon(AppIcons.ads, size: AppSizes.iconSmall),
+                            label: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  isArabic ? 'ضاعف الجائزة' : (isTurkish ? 'ÖDÜLLERİ İKİYE KATLA' : 'DOUBLE REWARDS'),
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(width: AppSizes.space8),
+                                const _AdTag(),
+                              ],
                             ),
-                            const Divider(color: AppColors.card),
-                            _StatRow(
-                              label: 'Rewards Earned',
-                              value: '+${_rewardDoubled ? _filesReward * 2 : _filesReward} Files  •  +${_rewardDoubled ? _researchReward * 2 : _researchReward} Research',
+                            onPressed: _doubleRewardWithAd,
+                          ),
+                          const SizedBox(height: AppSizes.adButtonSeparation), // >= 16dp
+                        ],
+
+                        // Second Chance AD button if lost
+                        if (!isWin && widget.onSecondChance != null) ...[
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                              side: const BorderSide(color: AppColors.primary, width: 1.5),
+                              padding: const EdgeInsets.symmetric(vertical: 12),
                             ),
-                          ],
+                            icon: const Icon(Icons.refresh, size: AppSizes.iconSmall),
+                            label: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  isArabic ? 'فرصة ثانية' : (isTurkish ? 'İKİNCİ ŞANS' : 'SECOND CHANCE'),
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(width: AppSizes.space8),
+                                const _AdTag(),
+                              ],
+                            ),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                              widget.onSecondChance!();
+                            },
+                          ),
+                          const SizedBox(height: AppSizes.adButtonSeparation),
+                        ],
+
+                        // Primary Navigation: Return to Menu
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: AppColors.sea,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+                            ),
+                          ),
+                          icon: const Icon(Icons.home, size: AppSizes.iconSmall),
+                          label: Text(
+                            isArabic ? 'العودة للقاعدة الرئيسية' : (isTurkish ? 'ÜSSE DÖN' : 'CONTINUE TO MENU'),
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
+                          ),
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
                         ),
-                      ),
+                      ],
                     ),
-
-                    const SizedBox(height: AppSizes.space20),
-
-                    // Double Reward AD button (separated >= 16dp from nav buttons per D33)
-                    if (!_rewardDoubled) ...[
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.bubble,
-                          side: const BorderSide(color: AppColors.bubble, width: 1.5),
-                          padding: const EdgeInsets.symmetric(vertical: AppSizes.space16),
-                        ),
-                        icon: const Icon(AppIcons.ads, size: AppSizes.iconSmall),
-                        label: const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text('DOUBLE REWARDS', style: TextStyle(fontWeight: FontWeight.bold)),
-                            SizedBox(width: AppSizes.space8),
-                            _AdTag(),
-                          ],
-                        ),
-                        onPressed: _doubleRewardWithAd,
-                      ),
-                      const SizedBox(height: AppSizes.adButtonSeparation), // >= 16dp
-                    ],
-
-                    // Second Chance AD button if lost
-                    if (!isWin && widget.onSecondChance != null) ...[
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.primary,
-                          side: const BorderSide(color: AppColors.primary, width: 1.5),
-                          padding: const EdgeInsets.symmetric(vertical: AppSizes.space16),
-                        ),
-                        icon: const Icon(Icons.refresh, size: AppSizes.iconSmall),
-                        label: const Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text('SECOND CHANCE (RESET THREAT)', style: TextStyle(fontWeight: FontWeight.bold)),
-                            SizedBox(width: AppSizes.space8),
-                            _AdTag(),
-                          ],
-                        ),
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                          widget.onSecondChance?.call();
-                        },
-                      ),
-                      const SizedBox(height: AppSizes.adButtonSeparation), // >= 16dp
-                    ],
-
-                    // Navigation buttons: Continue / Menu
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        foregroundColor: AppColors.sea,
-                        padding: const EdgeInsets.symmetric(vertical: AppSizes.space16),
-                      ),
-                      child: const Text('CONTINUE TO MENU', style: TextStyle(fontWeight: FontWeight.bold)),
-                      onPressed: () {
-                        Navigator.of(context).popUntil((route) => route.isFirst);
-                      },
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -262,13 +309,25 @@ class _StatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text(label, style: const TextStyle(color: AppColors.textSecondary))),
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary),
+            ),
+          ),
           const SizedBox(width: 8),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: AppSizes.fontBody,
+              fontWeight: FontWeight.bold,
+              color: AppColors.text,
+            ),
+          ),
         ],
       ),
     );
@@ -281,14 +340,20 @@ class _AdTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       decoration: BoxDecoration(
-        color: AppColors.bubble,
-        borderRadius: BorderRadius.circular(2),
+        color: AppColors.bubble.withValues(alpha: 0.25),
+        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+        border: Border.all(color: AppColors.bubble, width: 1.0),
       ),
       child: const Text(
         'AD',
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.sea),
+        style: TextStyle(
+          fontSize: 9,
+          fontWeight: FontWeight.w900,
+          color: AppColors.bubble,
+          letterSpacing: 0.5,
+        ),
       ),
     );
   }

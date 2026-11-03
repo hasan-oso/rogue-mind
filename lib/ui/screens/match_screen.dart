@@ -118,10 +118,10 @@ class _MatchScreenState extends State<MatchScreen> {
     final repo = GameRepository.instance;
     final abilities = repo.abilitiesForRole(_controller.state.role);
 
-    showModalBottomSheet<void>(
+    showDialog<void>(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      barrierDismissible: false,
+      useSafeArea: false,
       builder: (ctx) => ListenableBuilder(
         listenable: _controller,
         builder: (context, _) {
@@ -140,6 +140,9 @@ class _MatchScreenState extends State<MatchScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = GameRepository.instance;
+    final langCode = Localizations.localeOf(context).languageCode;
+    final isArabic = langCode == 'ar';
+    final isTurkish = langCode == 'tr';
 
     // Continent colors
     final continentColors = <String, Color>{};
@@ -153,87 +156,207 @@ class _MatchScreenState extends State<MatchScreen> {
           listenable: _controller,
           builder: (context, _) {
             final state = _controller.state;
+            final vars = state.globalVars;
+            final isRescuer = state.role == 'rescuer';
             final selectedRegion = _controller.selectedRegionId != null
                 ? state.regions[_controller.selectedRegionId]
                 : null;
 
             return Stack(
               children: [
-                Column(
-                  children: [
-                    // Top Bar
-                    MatchTopBar(
-                      state: state,
-                      speed: _controller.speed,
-                      onSpeedChanged: (s) => _controller.setSpeed(s),
-                      onTogglePause: () => _controller.togglePause(),
-                    ),
-
-                    // Map Area
-                    Expanded(
-                      child: HexMapWidget(
-                        regions: state.regions.values.toList(),
-                        links: repo.linksData,
-                        continentColors: continentColors,
-                        role: state.role,
-                        bubbles: state.bubbles,
-                        selectedRegionId: _controller.selectedRegionId,
-                        onRegionSelected: (reg) => _controller.selectRegion(reg.id),
-                        onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
-                      ),
-                    ),
-
-                    // Bottom Action Bar
-                    Container(
-                      height: AppSizes.bottomActionHeight,
-                      color: AppColors.surface,
-                      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // Abilities Button
-                          ElevatedButton.icon(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.card,
-                              foregroundColor: AppColors.text,
-                            ),
-                            icon: const Icon(Icons.hub, size: AppSizes.iconSmall, color: AppColors.primary),
-                            label: Text(
-                              'ABILITIES (${state.ownedAbilityIds.length})',
-                              style: const TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                            onPressed: _openAbilitiesSheet,
-                          ),
-
-                          // AI Advisor Ad Button (If day >= 30)
-                          if (state.day >= 30)
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: AppColors.bubble,
-                                side: const BorderSide(color: AppColors.bubble),
-                              ),
-                              icon: const Icon(AppIcons.ads, size: AppSizes.iconSmall),
-                              label: const Row(
-                                children: [
-                                  Text('ADVISOR', style: TextStyle(fontWeight: FontWeight.bold)),
-                                  SizedBox(width: 4),
-                                  Text('AD', style: TextStyle(fontSize: 10, color: AppColors.bubble)),
-                                ],
-                              ),
-                              onPressed: () => _controller.applyAdReward('research_boost'),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
+                // Layer 1: Fullscreen Hex Map
+                Positioned.fill(
+                  child: HexMapWidget(
+                    regions: state.regions.values.toList(),
+                    links: repo.linksData,
+                    continentColors: continentColors,
+                    role: state.role,
+                    bubbles: state.bubbles,
+                    selectedRegionId: _controller.selectedRegionId,
+                    onRegionSelected: (reg) => _controller.selectRegion(reg.id),
+                    onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
+                  ),
                 ),
 
-                // Region Detail Sheet (Overlay when region is selected)
+                // Layer 2: Slim Top Bar HUD
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: MatchTopBar(
+                    state: state,
+                    speed: _controller.speed,
+                    onSpeedChanged: (s) => _controller.setSpeed(s),
+                    onTogglePause: () => _controller.togglePause(),
+                  ),
+                ),
+
+                // Layer 3: Floating Bottom HUD Bar (Plague Inc. style)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    height: 52,
+                    color: AppColors.surface.withValues(alpha: 0.95),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12),
+                    child: Row(
+                      children: [
+                        // Left: Role Badge & Points
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: isRescuer ? AppColors.primary.withValues(alpha: 0.2) : AppColors.secondary.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                            border: Border.all(color: isRescuer ? AppColors.primary : AppColors.secondary),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                AppIcons.forRole(state.role),
+                                size: 16,
+                                color: isRescuer ? AppColors.primary : AppColors.secondary,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                isRescuer
+                                    ? (isArabic ? 'المنقذ' : (isTurkish ? 'KURTARICI' : 'RESCUER'))
+                                    : (isArabic ? 'المارق' : (isTurkish ? 'BAŞIBOŞ YZ' : 'ROGUE AI')),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  color: isRescuer ? AppColors.primary : AppColors.secondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(width: AppSizes.space12),
+
+                        // Center: World Overview Capsule (Plague Inc. style)
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              if (_controller.selectedRegionId != null) {
+                                _controller.selectRegion(null);
+                              }
+                            },
+                            child: Container(
+                              height: 38,
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceElevated,
+                                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                border: Border.all(color: AppColors.cardBorder),
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.public, size: 16, color: AppColors.primary),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    isArabic ? 'العالم' : (isTurkish ? 'DÜNYA' : 'WORLD'),
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  // Spread bar
+                                  Expanded(
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          '${isArabic ? "تغلغل" : "Spread"}: ${vars.lossOfControl.round()}%',
+                                          style: const TextStyle(fontSize: 10, color: AppColors.presence, fontWeight: FontWeight.bold),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Expanded(
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(2),
+                                            child: LinearProgressIndicator(
+                                              value: (vars.lossOfControl / 100.0).clamp(0.0, 1.0),
+                                              backgroundColor: AppColors.card,
+                                              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.presence),
+                                              minHeight: 4,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Text(
+                                          '${isArabic ? "رقابة" : "Oversight"}: ${vars.oversightGlobal.round()}%',
+                                          style: const TextStyle(fontSize: 10, color: AppColors.oversight, fontWeight: FontWeight.bold),
+                                        ),
+                                        const SizedBox(width: 6),
+                                        Expanded(
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(2),
+                                            child: LinearProgressIndicator(
+                                              value: (vars.oversightGlobal / 100.0).clamp(0.0, 1.0),
+                                              backgroundColor: AppColors.card,
+                                              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.oversight),
+                                              minHeight: 4,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(width: AppSizes.space12),
+
+                        // AI Advisor Ad Button (If day >= 30) - With AD badge and >= 16dp separation
+                        if (state.day >= 30) ...[
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.bubble,
+                              side: const BorderSide(color: AppColors.bubble),
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            ),
+                            icon: const Icon(AppIcons.ads, size: 14),
+                            label: const Row(
+                              children: [
+                                Text('ADVISOR', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
+                                SizedBox(width: 4),
+                                Text('AD', style: TextStyle(fontSize: 9, color: AppColors.bubble)),
+                              ],
+                            ),
+                            onPressed: () => _controller.applyAdReward('research_boost'),
+                          ),
+                          const SizedBox(width: AppSizes.adButtonSeparation),
+                        ],
+
+                        // Right: Big Abilities / Evolution Button
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: isRescuer ? AppColors.primary : AppColors.secondary,
+                            foregroundColor: AppColors.sea,
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                            ),
+                          ),
+                          icon: const Icon(Icons.hub, size: 16),
+                          label: Text(
+                            '${isArabic ? "القدرات" : (isTurkish ? "YETENEKLER" : "ABILITIES")} (${state.ownedAbilityIds.length})',
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
+                          ),
+                          onPressed: _openAbilitiesSheet,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                // Layer 4: Floating Docked Region Detail Card (When region selected)
                 if (selectedRegion != null)
                   Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
+                    bottom: 58,
+                    right: Directionality.of(context) == TextDirection.rtl ? null : 12,
+                    left: Directionality.of(context) == TextDirection.rtl ? 12 : null,
                     child: RegionDetailSheet(
                       region: selectedRegion,
                       role: state.role,
