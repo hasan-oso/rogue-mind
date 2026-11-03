@@ -15,6 +15,7 @@ abstract final class AppSizes {
 
   // Ad Separation (D33: >= 16dp from navigation buttons)
   static const double adButtonSeparation = 16.0;
+  static const double minTouch = 48.0;
 
   // Icon Sizes (GAME_DESIGN §14: 20dp, 24dp, 32dp only)
   static const double iconSmall = 20.0;

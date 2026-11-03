@@ -1143,6 +1143,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This game is free and shows optional ads. You can change your choices in Settings.'**
   String get consentIntro;
+
+  /// No description provided for @eventDecisionsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get eventDecisionsHeader;
+
+  /// No description provided for @eventEffectsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No immediate effect'**
+  String get eventEffectsNone;
+
+  /// effect.regional
+  ///
+  /// In en, this message translates to:
+  /// **'{label} (regions)'**
+  String effectRegional(Object label);
+
+  /// effect.days
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d'**
+  String effectDays(Object n);
+
+  /// No description provided for @settingsInfoEventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'News pop-ups'**
+  String get settingsInfoEventsTitle;
+
+  /// No description provided for @settingsInfoEventsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, news appears in the ticker only'**
+  String get settingsInfoEventsSub;
 }
 
 class _AppLocalizationsDelegate

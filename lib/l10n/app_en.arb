@@ -385,5 +385,27 @@
   "creditsSounds": "Sounds",
   "creditsIcons": "Icons",
   "consentTitle": "Privacy",
-  "consentIntro": "This game is free and shows optional ads. You can change your choices in Settings."
+  "consentIntro": "This game is free and shows optional ads. You can change your choices in Settings.",
+  "eventDecisionsHeader": "Decisions",
+  "eventEffectsNone": "No immediate effect",
+  "effectRegional": "{label} (regions)",
+  "@effectRegional": {
+    "description": "effect.regional",
+    "placeholders": {
+      "label": {
+        "type": "Object"
+      }
+    }
+  },
+  "effectDays": "{n}d",
+  "@effectDays": {
+    "description": "effect.days",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsInfoEventsTitle": "News pop-ups",
+  "settingsInfoEventsSub": "When off, news appears in the ticker only"
 }

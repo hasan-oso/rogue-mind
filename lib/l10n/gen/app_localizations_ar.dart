@@ -583,4 +583,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get consentIntro =>
       'هذه اللعبة مجانية وتعرض إعلانات اختيارية. يمكنك تغيير اختياراتك من الإعدادات.';
+
+  @override
+  String get eventDecisionsHeader => 'القرارات';
+
+  @override
+  String get eventEffectsNone => 'بلا أثر فوري';
+
+  @override
+  String effectRegional(Object label) {
+    return '$label (مناطق)';
+  }
+
+  @override
+  String effectDays(Object n) {
+    return '$n يوم';
+  }
+
+  @override
+  String get settingsInfoEventsTitle => 'نوافذ الأخبار';
+
+  @override
+  String get settingsInfoEventsSub => 'عند الإيقاف تظهر الأخبار في الشريط فقط';
 }

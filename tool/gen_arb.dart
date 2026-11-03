@@ -23,7 +23,20 @@ void main() {
   }
 
   final json = jsonDecode(uiStringsFile.readAsStringSync()) as Map<String, dynamic>;
-  final keys = json['keys'] as Map<String, dynamic>? ?? {};
+  final keys = Map<String, dynamic>.from(json['keys'] as Map<String, dynamic>? ?? {});
+
+  // data/ui_strings.json is frozen (data/ rules); later strings live in tool/ui_strings_extra.json.
+  final extraFile = File('tool/ui_strings_extra.json');
+  if (extraFile.existsSync()) {
+    final extra = jsonDecode(extraFile.readAsStringSync()) as Map<String, dynamic>;
+    for (final e in (extra['keys'] as Map<String, dynamic>? ?? {}).entries) {
+      if (keys.containsKey(e.key)) {
+        stderr.writeln('Duplicate key in ui_strings_extra.json: ${e.key}');
+        exit(1);
+      }
+      keys[e.key] = e.value;
+    }
+  }
 
   final l10nDir = Directory('lib/l10n');
   if (!l10nDir.existsSync()) {

@@ -585,4 +585,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consentIntro =>
       'This game is free and shows optional ads. You can change your choices in Settings.';
+
+  @override
+  String get eventDecisionsHeader => 'Decisions';
+
+  @override
+  String get eventEffectsNone => 'No immediate effect';
+
+  @override
+  String effectRegional(Object label) {
+    return '$label (regions)';
+  }
+
+  @override
+  String effectDays(Object n) {
+    return '${n}d';
+  }
+
+  @override
+  String get settingsInfoEventsTitle => 'News pop-ups';
+
+  @override
+  String get settingsInfoEventsSub =>
+      'When off, news appears in the ticker only';
 }

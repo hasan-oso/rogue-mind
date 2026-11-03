@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../l10n/gen/app_localizations.dart';
+import 'effect_summary.dart';
 
 class EventDialog extends StatelessWidget {
   const EventDialog({
@@ -9,12 +11,14 @@ class EventDialog extends StatelessWidget {
     required this.eventData,
     required this.points,
     required this.onChoose,
+    this.onAcknowledge,
     this.onAdHook,
   });
 
   final Map<String, dynamic> eventData;
   final double points;
   final ValueChanged<int> onChoose;
+  final VoidCallback? onAcknowledge;
   final VoidCallback? onAdHook;
 
   String _getLocalized(dynamic textObj, String langCode, String fallback) {
@@ -29,8 +33,7 @@ class EventDialog extends StatelessWidget {
     final kind = eventData['kind'] as String? ?? 'news';
     final textMap = eventData['text'];
     final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l10n = AppLocalizations.of(context);
 
     final eventText = _getLocalized(textMap, langCode, '');
     final choices = (eventData['choices'] as List? ?? []).cast<Map<String, dynamic>>();
@@ -39,11 +42,12 @@ class EventDialog extends StatelessWidget {
     final adHookOfferMap = eventData['adHookOffer'];
     final adHookOffer = _getLocalized(adHookOfferMap, langCode, '');
 
-    final kindTitle = isArabic
-        ? (kind == 'crisis' ? 'أزمة طارئة' : 'تقرير استخباراتي')
-        : (isTurkish
-            ? (kind == 'crisis' ? 'KRİZ DURUMU' : 'İSTİHBARAT RAPORU')
-            : kind.toUpperCase());
+    final kindTitle = switch (kind) {
+      'crisis' => l10n.eventKindCrisis,
+      'opportunity' => l10n.eventKindOpportunity,
+      'decision' => l10n.eventKindDecision,
+      _ => l10n.eventKindNews,
+    };
 
     return Dialog(
       backgroundColor: AppColors.surfaceElevated,
@@ -117,11 +121,29 @@ class EventDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        isArabic ? 'القرارات التكتيكية:' : (isTurkish ? 'Taktiksel Kararlar:' : 'Tactical Decisions:'),
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textSecondary),
-                      ),
-                      const SizedBox(height: AppSizes.space8),
+                      if (choices.isNotEmpty) ...[
+                        Text(
+                          l10n.eventDecisionsHeader,
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textSecondary),
+                        ),
+                        const SizedBox(height: AppSizes.space8),
+                      ],
+
+                      // News / info events (no choices): a single acknowledge button (A15)
+                      if (choices.isEmpty)
+                        ElevatedButton(
+                          key: const Key('event_ack_button'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: AppColors.sea,
+                            minimumSize: const Size.fromHeight(AppSizes.minTouch),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+                            ),
+                          ),
+                          onPressed: onAcknowledge,
+                          child: Text(l10n.commonOkBtn, style: const TextStyle(fontWeight: FontWeight.bold)),
+                        ),
 
                       // Choices list
                       ...choices.asMap().entries.map((entry) {
@@ -149,9 +171,20 @@ class EventDialog extends StatelessWidget {
                             child: Row(
                               children: [
                                 Expanded(
-                                  child: Text(
-                                    label,
-                                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        label,
+                                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        summarizeEffects(l10n, choice['effects'] as List? ?? const []),
+                                        key: Key('event_choice_effects_$idx'),
+                                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 if (cost > 0)

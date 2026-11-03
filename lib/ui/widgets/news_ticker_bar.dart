@@ -16,6 +16,13 @@ class NewsTickerBar extends StatelessWidget {
     final isArabic = langCode == 'ar';
     final isTurkish = langCode == 'tr';
 
+    // 0. Most recent scenario event (A15): headline stays for 6 simulated days
+    final latest = controller.latestNews;
+    if (latest != null && controller.state.day - latest.day <= 6) {
+      final headline = (latest.text[langCode] ?? latest.text['en']) as String?;
+      if (headline != null && headline.isNotEmpty) return headline;
+    }
+
     // 1. Check for closed ports in any region
     for (final r in controller.state.regions.values) {
       if (controller.isAirportClosed(r)) {

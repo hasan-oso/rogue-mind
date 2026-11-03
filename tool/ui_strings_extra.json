@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "note": "Strings added after G3 (D65-D68). data/ui_strings.json is frozen; gen_arb.dart merges this file into the ARBs.",
+  "keys": {
+    "event.decisions.header": { "ar": "القرارات", "tr": "Kararlar", "en": "Decisions" },
+    "event.effects.none": { "ar": "بلا أثر فوري", "tr": "Anlık etki yok", "en": "No immediate effect" },
+    "effect.regional": { "ar": "{label} (مناطق)", "tr": "{label} (bölgeler)", "en": "{label} (regions)" },
+    "effect.days": { "ar": "{n} يوم", "tr": "{n} gün", "en": "{n}d" },
+    "settings.info_events.title": { "ar": "نوافذ الأخبار", "tr": "Haber pencereleri", "en": "News pop-ups" },
+    "settings.info_events.sub": { "ar": "عند الإيقاف تظهر الأخبار في الشريط فقط", "tr": "Kapalıyken haberler yalnızca şeritte görünür", "en": "When off, news appears in the ticker only" }
+  }
+}

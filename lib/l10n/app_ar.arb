@@ -173,5 +173,11 @@
   "creditsSounds": "الأصوات",
   "creditsIcons": "الأيقونات",
   "consentTitle": "الخصوصية",
-  "consentIntro": "هذه اللعبة مجانية وتعرض إعلانات اختيارية. يمكنك تغيير اختياراتك من الإعدادات."
+  "consentIntro": "هذه اللعبة مجانية وتعرض إعلانات اختيارية. يمكنك تغيير اختياراتك من الإعدادات.",
+  "eventDecisionsHeader": "القرارات",
+  "eventEffectsNone": "بلا أثر فوري",
+  "effectRegional": "{label} (مناطق)",
+  "effectDays": "{n} يوم",
+  "settingsInfoEventsTitle": "نوافذ الأخبار",
+  "settingsInfoEventsSub": "عند الإيقاف تظهر الأخبار في الشريط فقط"
 }

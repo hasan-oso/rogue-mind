@@ -92,7 +92,9 @@ class EventSimulator {
     final starvedChance = (constants['randomEventChanceStarved'] as num).toDouble();
     final p = isStarved ? starvedChance : baseChance;
 
-    if (state.rng.nextDouble() < p) {
+    // A15: never two events on the same day; a scripted event already used today's slot.
+    final slotTaken = state.lastEventDay == state.day;
+    if (!slotTaken && state.rng.nextDouble() < p) {
       final eligible = <Map<String, dynamic>>[];
       for (final ev in eventsJson) {
         final evMap = ev as Map<String, dynamic>;
@@ -100,7 +102,9 @@ class EventSimulator {
         final trig = evMap['trigger'] as Map<String, dynamic>;
         if (trig['type'] != 'random') continue;
 
-        final once = trig['once'] as bool? ?? false;
+        // A15: decision events (with choices) are shown once per match, whatever `once` says.
+        final hasChoices = (evMap['choices'] as List<dynamic>?)?.isNotEmpty ?? false;
+        final once = (trig['once'] as bool? ?? false) || hasChoices;
         if (once && state.firedEventIds.contains(id)) continue;
 
         final cd = state.cooldowns['event_$id'] ?? 0;

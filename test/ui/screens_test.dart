@@ -10,6 +10,7 @@ import 'package:zerooversight/ui/widgets/top_bar.dart';
 import 'package:zerooversight/ui/widgets/event_dialog.dart';
 import 'package:zerooversight/ui/map/hex_map.dart';
 import 'package:zerooversight/services/game_repository.dart';
+import 'package:zerooversight/l10n/gen/app_localizations.dart';
 
 void main() {
   setUpAll(() async {
@@ -23,6 +24,9 @@ void main() {
   Widget wrapWithTheme(Widget child) {
     return MaterialApp(
       theme: AppTheme.darkTheme,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('en'),
       home: Scaffold(body: child),
     );
   }
@@ -80,6 +84,10 @@ void main() {
         {
           'label': {'en': 'Investigate'},
           'costPoints': 10,
+          'effects': [
+            {'target': 'global', 'var': 'points', 'op': 'add', 'value': 5},
+            {'target': 'global', 'var': 'public_trust', 'op': 'add', 'value': -3},
+          ],
         },
         {
           'label': {'en': 'Ignore'},
@@ -104,17 +112,45 @@ void main() {
       ),
     );
 
-    expect(find.text('CRISIS'), findsOneWidget);
+    expect(find.text('Crisis'), findsOneWidget);
     expect(find.text('Unidentified compute cluster detected!'), findsOneWidget);
     expect(find.text('Investigate'), findsOneWidget);
     expect(find.text('Ignore'), findsOneWidget);
     expect(find.text('Scan all clusters with Satellite Intel'), findsOneWidget);
+
+    // A15: numeric effect under each choice
+    expect(find.byKey(const Key('event_choice_effects_0')), findsOneWidget);
+    expect(find.text('+5 Points · −3 Public Trust'), findsOneWidget);
+    expect(find.text('No immediate effect'), findsOneWidget);
 
     await tester.tap(find.text('Investigate'));
     expect(chosenIdx, 0);
 
     await tester.tap(find.text('Scan all clusters with Satellite Intel'));
     expect(adHookCalled, true);
+  });
+
+  testWidgets('EventDialog without choices shows only an OK button (A15)', (tester) async {
+    var acked = 0;
+    await tester.pumpWidget(
+      wrapWithTheme(
+        EventDialog(
+          eventData: const {
+            'id': 'news_1',
+            'kind': 'news',
+            'text': {'en': 'Quiet day on the wire.'},
+          },
+          points: 0,
+          onChoose: (_) {},
+          onAcknowledge: () => acked++,
+        ),
+      ),
+    );
+
+    expect(find.text('Quiet day on the wire.'), findsOneWidget);
+    expect(find.byType(ElevatedButton), findsOneWidget);
+    await tester.tap(find.byKey(const Key('event_ack_button')));
+    expect(acked, 1);
   });
 
   testWidgets('HexMapWidget renders hexagons and handles taps', (tester) async {

@@ -3,6 +3,7 @@ import '../../config/ads_config.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../l10n/gen/app_localizations.dart';
 import 'economy_log_screen.dart';
 
 import '../../services/audio_service.dart';
@@ -82,6 +83,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             _sfxEnabled = val;
                             AudioService.instance.sfxEnabled = val;
                           });
+                        },
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        key: const Key('settings_info_events_switch'),
+                        secondary: const Icon(Icons.newspaper, color: AppColors.primary),
+                        title: Text(AppLocalizations.of(context).settingsInfoEventsTitle),
+                        subtitle: Text(AppLocalizations.of(context).settingsInfoEventsSub),
+                        value: ProgressService.instance.showInfoEvents,
+                        onChanged: (val) {
+                          ProgressService.instance.setShowInfoEvents(val);
+                          setState(() {});
                         },
                       ),
                     ],

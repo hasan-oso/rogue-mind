@@ -44,6 +44,7 @@ class _MatchScreenState extends State<MatchScreen> {
       difficulty: widget.difficulty,
       seed: widget.seed,
       ownedLabFeatures: ProgressService.instance.ownedFeatures,
+      showInfoEvents: ProgressService.instance.showInfoEvents,
     )..addListener(_onControllerUpdate);
 
     _controller.init();
@@ -59,27 +60,34 @@ class _MatchScreenState extends State<MatchScreen> {
   void _onControllerUpdate() {
     if (!mounted) return;
 
-    // Check for pending event
-    if (_controller.pendingEvent != null && !_dialogOpen) {
+    // A15: one event window at a time - a decision (with choices) or a news window (OK only)
+    final ev = _controller.pendingEvent ?? _controller.infoEvent;
+    if (ev != null && !_dialogOpen) {
       _dialogOpen = true;
+      final isDecision = ev == _controller.pendingEvent;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         showDialog<void>(
           context: context,
           barrierDismissible: false,
           builder: (ctx) => EventDialog(
-            eventData: _controller.pendingEvent!,
+            eventData: ev,
             points: _controller.state.globalVars.points,
             onChoose: (idx) {
               Navigator.of(ctx).pop();
               _dialogOpen = false;
-              _controller.chooseEventChoice(_controller.pendingEvent!['id'] as String, idx);
+              _controller.chooseEventChoice(ev['id'] as String, idx);
+            },
+            onAcknowledge: () {
+              Navigator.of(ctx).pop();
+              _dialogOpen = false;
+              _controller.dismissInfoEvent();
             },
             onAdHook: () {
               Navigator.of(ctx).pop();
               _dialogOpen = false;
-              final hook = _controller.pendingEvent!['adHook'] as String;
-              _controller.applyAdReward(hook);
+              _controller.applyAdReward(ev['adHook'] as String);
+              if (!isDecision) _controller.dismissInfoEvent();
             },
           ),
         ).then((_) => _dialogOpen = false);

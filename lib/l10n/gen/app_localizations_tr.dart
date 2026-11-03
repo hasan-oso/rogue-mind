@@ -583,4 +583,27 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get consentIntro =>
       'Bu oyun ücretsizdir ve isteğe bağlı reklamlar gösterir. Seçimlerini ayarlardan değiştirebilirsin.';
+
+  @override
+  String get eventDecisionsHeader => 'Kararlar';
+
+  @override
+  String get eventEffectsNone => 'Anlık etki yok';
+
+  @override
+  String effectRegional(Object label) {
+    return '$label (bölgeler)';
+  }
+
+  @override
+  String effectDays(Object n) {
+    return '$n gün';
+  }
+
+  @override
+  String get settingsInfoEventsTitle => 'Haber pencereleri';
+
+  @override
+  String get settingsInfoEventsSub =>
+      'Kapalıyken haberler yalnızca şeritte görünür';
 }

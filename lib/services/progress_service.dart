@@ -53,6 +53,7 @@ class ProgressService extends ChangeNotifier {
   int _dailyStreak = 0;
   String? _dailyLastDate;
   String? _languageCode;
+  bool _showInfoEvents = true;
 
   final List<EconomyLogEntry> _economyLog = [];
 
@@ -63,7 +64,15 @@ class ProgressService extends ChangeNotifier {
   int get dailyStreak => _dailyStreak;
   String? get dailyLastDate => _dailyLastDate;
   String? get languageCode => _languageCode;
+  /// A15: when false, no-choice events appear in the news ticker only (no pop-up).
+  bool get showInfoEvents => _showInfoEvents;
   List<EconomyLogEntry> get economyLog => List.unmodifiable(_economyLog);
+
+  Future<void> setShowInfoEvents(bool value) async {
+    _showInfoEvents = value;
+    await save();
+    notifyListeners();
+  }
 
   Future<void> setLanguageCode(String? code) async {
     _languageCode = code;
@@ -91,6 +100,7 @@ class ProgressService extends ChangeNotifier {
         _dailyStreak = (map['dailyStreak'] as int?) ?? 0;
         _dailyLastDate = map['dailyLastDate'] as String?;
         _languageCode = map['languageCode'] as String?;
+        _showInfoEvents = (map['showInfoEvents'] as bool?) ?? true;
 
         final diffMap = map['completedDifficulties'] as Map<String, dynamic>? ?? {};
         for (final e in diffMap.entries) {
@@ -128,6 +138,7 @@ class ProgressService extends ChangeNotifier {
         'dailyStreak': _dailyStreak,
         'dailyLastDate': _dailyLastDate,
         'languageCode': _languageCode,
+        'showInfoEvents': _showInfoEvents,
       };
 
       await prefs.setString(_storageKey, jsonEncode(data));

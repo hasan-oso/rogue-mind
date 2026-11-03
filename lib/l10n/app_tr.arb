@@ -173,5 +173,11 @@
   "creditsSounds": "Sesler",
   "creditsIcons": "Simgeler",
   "consentTitle": "Gizlilik",
-  "consentIntro": "Bu oyun ücretsizdir ve isteğe bağlı reklamlar gösterir. Seçimlerini ayarlardan değiştirebilirsin."
+  "consentIntro": "Bu oyun ücretsizdir ve isteğe bağlı reklamlar gösterir. Seçimlerini ayarlardan değiştirebilirsin.",
+  "eventDecisionsHeader": "Kararlar",
+  "eventEffectsNone": "Anlık etki yok",
+  "effectRegional": "{label} (bölgeler)",
+  "effectDays": "{n} gün",
+  "settingsInfoEventsTitle": "Haber pencereleri",
+  "settingsInfoEventsSub": "Kapalıyken haberler yalnızca şeritte görünür"
 }
