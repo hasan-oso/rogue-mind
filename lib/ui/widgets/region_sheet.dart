@@ -35,21 +35,36 @@ class RegionDetailSheet extends StatelessWidget {
     final isCooldownActive = actionCooldown > 0;
 
     final actionLabel = isRescuer
-        ? (isArabic ? 'نشر فرق الدعم' : (isTurkish ? 'Saha Operasyonu Düzenle' : 'DEPLOY FIELD OPS'))
-        : (isArabic ? 'زرع عقدة خفية' : (isTurkish ? 'Gizli Düğüm Yerleştir' : 'SEED CLUSTER'));
+        ? (isArabic ? 'نشر فرق الدعم والاحتواء' : (isTurkish ? 'Saha Operasyonu Düzenle' : 'DEPLOY FIELD OPS'))
+        : (isArabic ? 'زرع عقدة خفية متقدمة' : (isTurkish ? 'Gizli Düğüm Yerleştir' : 'SEED CLUSTER'));
+
+    // S / I / D Calculations (Plague Inc. SIR Model)
+    final totalPopMillions = region.pop * 100; // e.g. 5 -> 500M
+    final infectedRatio = (region.aiPresence / 100.0).clamp(0.0, 1.0);
+    final deadRatio = (infectedRatio * (region.oversight / 200.0)).clamp(0.0, 1.0);
+    final healthyRatio = (1.0 - infectedRatio).clamp(0.0, 1.0);
+
+    final infectedCount = (totalPopMillions * infectedRatio).round();
+    final deadCount = (totalPopMillions * deadRatio).round();
+    final healthyCount = (totalPopMillions * healthyRatio).round();
+
+    // Transport Ports Status
+    final airportClosed = region.oversight > 65;
+    final seaportClosed = region.oversight > 75;
+    final borderClosed = region.oversight > 85;
 
     return Container(
-      width: 360,
+      width: 380,
       margin: const EdgeInsets.all(AppSizes.space12),
       padding: const EdgeInsets.all(AppSizes.space12),
       decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.95),
+        color: AppColors.surface.withValues(alpha: 0.98),
         borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
         border: Border.all(color: AppColors.cardBorder, width: 1.5),
         boxShadow: const [
           BoxShadow(
             color: Colors.black54,
-            blurRadius: 16,
+            blurRadius: 18,
             offset: Offset(0, 4),
           ),
         ],
@@ -76,7 +91,7 @@ class RegionDetailSheet extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      '${region.continent.toUpperCase()} • Pop: ${region.pop}M • Compute: ${region.compute}',
+                      '${region.continent.toUpperCase()} • Pop: ${totalPopMillions}M • Compute: ${region.compute}',
                       style: const TextStyle(
                         fontSize: AppSizes.fontCaption,
                         color: AppColors.textSecondary,
@@ -97,40 +112,111 @@ class RegionDetailSheet extends StatelessWidget {
 
           const SizedBox(height: AppSizes.space8),
 
-          // Tags row
-          Wrap(
-            spacing: 4.0,
-            children: region.tags.take(3).map((tag) {
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.0),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+          // S / I / D Tripartite Progress Bar (Plague Inc. Standard)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceElevated,
+              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+              border: Border.all(color: AppColors.cardBorder),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${isArabic ? "سليم" : "Healthy"}: ${healthyCount}M',
+                        style: const TextStyle(fontSize: 9, color: Color(0xFF38BDF8), fontWeight: FontWeight.bold),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${isArabic ? "مصاب" : "Infected"}: ${infectedCount}M',
+                        style: const TextStyle(fontSize: 9, color: AppColors.presence, fontWeight: FontWeight.bold),
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${isArabic ? "معطل" : "Dead"}: ${deadCount}M',
+                        style: const TextStyle(fontSize: 9, color: AppColors.textMuted, fontWeight: FontWeight.bold),
+                        textAlign: TextAlign.end,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
-                child: Text(
-                  '#$tag',
-                  style: const TextStyle(fontSize: 9, color: AppColors.primary, fontWeight: FontWeight.bold),
+                const SizedBox(height: 4),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(3),
+                  child: SizedBox(
+                    height: 8,
+                    child: Row(
+                      children: [
+                        if (healthyRatio > 0)
+                          Expanded(
+                            flex: (healthyRatio * 100).round(),
+                            child: Container(color: const Color(0xFF38BDF8)),
+                          ),
+                        if (infectedRatio > 0)
+                          Expanded(
+                            flex: (infectedRatio * 100).round(),
+                            child: Container(color: AppColors.presence),
+                          ),
+                        if (deadRatio > 0)
+                          Expanded(
+                            flex: (deadRatio * 100).round(),
+                            child: Container(color: AppColors.textMuted),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-              );
-            }).toList(),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: AppSizes.space8),
+
+          // Transport Ports Status (Plague Inc. Section 6.1)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceElevated,
+              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildPortStatus(
+                  icon: Icons.flight,
+                  label: isArabic ? 'المطار' : 'Air',
+                  isClosed: airportClosed,
+                  isArabic: isArabic,
+                ),
+                Container(width: 1, height: 18, color: AppColors.cardBorder),
+                _buildPortStatus(
+                  icon: Icons.directions_boat,
+                  label: isArabic ? 'الميناء' : 'Sea',
+                  isClosed: seaportClosed,
+                  isArabic: isArabic,
+                ),
+                Container(width: 1, height: 18, color: AppColors.cardBorder),
+                _buildPortStatus(
+                  icon: Icons.alt_route,
+                  label: isArabic ? 'الحدود' : 'Land',
+                  isClosed: borderClosed,
+                  isArabic: isArabic,
+                ),
+              ],
+            ),
           ),
 
           const SizedBox(height: AppSizes.space10),
-
-          // Presence & Oversight Metrics
-          _MetricBar(
-            label: isArabic ? 'تغلغل الذكاء المارق' : (isTurkish ? 'YZ Varlığı' : 'AI Presence'),
-            value: region.aiPresence,
-            color: AppColors.presence,
-          ),
-          const SizedBox(height: 6),
-          _MetricBar(
-            label: isArabic ? 'الرقابة الإقليمية' : (isTurkish ? 'Bölgesel Gözetim' : 'Regional Oversight'),
-            value: region.oversight,
-            color: AppColors.oversight,
-          ),
-
-          const SizedBox(height: AppSizes.space12),
 
           // Directed Action Button (D27 rules)
           SizedBox(
@@ -149,7 +235,7 @@ class RegionDetailSheet extends StatelessWidget {
               label: Text(
                 isCooldownActive
                     ? '${isArabic ? "انتظار" : "COOLDOWN"} (${actionCooldown}s)'
-                    : '$actionLabel (-$actionCost)',
+                    : '$actionLabel (-$actionCost PTS)',
                 style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
               ),
               onPressed: (!isCooldownActive && canAffordAction && onUseAction != null)
@@ -161,45 +247,24 @@ class RegionDetailSheet extends StatelessWidget {
       ),
     );
   }
-}
 
-class _MetricBar extends StatelessWidget {
-  const _MetricBar({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
-
-  final String label;
-  final double value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildPortStatus({
+    required IconData icon,
+    required String label,
+    required bool isClosed,
+    required bool isArabic,
+  }) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              label,
-              style: const TextStyle(fontSize: 10, color: AppColors.textSecondary, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              '${value.round()}%',
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: color),
-            ),
-          ],
-        ),
-        const SizedBox(height: 2),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(2),
-          child: LinearProgressIndicator(
-            value: (value / 100.0).clamp(0.0, 1.0),
-            backgroundColor: AppColors.card,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-            minHeight: 5,
+        Icon(icon, size: 13, color: isClosed ? AppColors.warning : AppColors.success),
+        const SizedBox(width: 4),
+        Text(
+          '$label: ${isClosed ? (isArabic ? "مغلق" : "CLOSED") : (isArabic ? "مفتوح" : "OPEN")}',
+          style: TextStyle(
+            fontSize: 9,
+            fontWeight: FontWeight.bold,
+            color: isClosed ? AppColors.warning : AppColors.success,
           ),
         ),
       ],

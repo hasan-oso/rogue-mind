@@ -8,6 +8,9 @@ import '../../services/progress_service.dart';
 import '../widgets/top_bar.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
+import '../widgets/world_data_sheet.dart';
+import '../widgets/cure_research_sheet.dart';
+import '../widgets/news_ticker_bar.dart';
 import '../widgets/event_dialog.dart';
 import '../map/hex_map.dart';
 import 'match_result_screen.dart';
@@ -130,8 +133,39 @@ class _MatchScreenState extends State<MatchScreen> {
             abilities: abilities,
             ownedAbilities: _controller.state.ownedAbilityIds,
             points: _controller.state.globalVars.points,
+            infectivity: _controller.globalInfectivity,
+            severity: _controller.globalSeverity,
+            lethality: _controller.globalLethality,
             onBuyAbility: (id) => _controller.buyAbility(id),
           );
+        },
+      ),
+    );
+  }
+
+  void _openWorldDataSheet() {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      useSafeArea: false,
+      builder: (ctx) => ListenableBuilder(
+        listenable: _controller,
+        builder: (context, _) {
+          return WorldDataSheet(controller: _controller);
+        },
+      ),
+    );
+  }
+
+  void _openCureResearchSheet() {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      useSafeArea: false,
+      builder: (ctx) => ListenableBuilder(
+        listenable: _controller,
+        builder: (context, _) {
+          return CureResearchSheet(controller: _controller);
         },
       ),
     );
@@ -156,11 +190,15 @@ class _MatchScreenState extends State<MatchScreen> {
           listenable: _controller,
           builder: (context, _) {
             final state = _controller.state;
-            final vars = state.globalVars;
             final isRescuer = state.role == 'rescuer';
+            final themeAccent = isRescuer ? AppColors.primary : AppColors.secondary;
             final selectedRegion = _controller.selectedRegionId != null
                 ? state.regions[_controller.selectedRegionId]
                 : null;
+
+            final totalPop = _controller.totalWorldPopulation;
+            final infectedPct = totalPop > 0 ? (_controller.totalInfectedPopulation / totalPop).clamp(0.0, 1.0) : 0.0;
+            final curePct = _controller.cureProgress;
 
             return Stack(
               children: [
@@ -191,7 +229,15 @@ class _MatchScreenState extends State<MatchScreen> {
                   ),
                 ),
 
-                // Layer 3: Floating Bottom HUD Bar (Plague Inc. style)
+                // Layer 3: Dynamic News Ticker Ribbon (Plague Inc. style)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 52,
+                  child: NewsTickerBar(controller: _controller),
+                ),
+
+                // Layer 4: Floating 3-Button Bottom HUD Bar (Plague Inc. style)
                 Positioned(
                   left: 0,
                   right: 0,
@@ -199,53 +245,37 @@ class _MatchScreenState extends State<MatchScreen> {
                   child: Container(
                     height: 52,
                     color: AppColors.surface.withValues(alpha: 0.95),
-                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: 6),
                     child: Row(
                       children: [
-                        // Left: Role Badge & Points
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: isRescuer ? AppColors.primary.withValues(alpha: 0.2) : AppColors.secondary.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            border: Border.all(color: isRescuer ? AppColors.primary : AppColors.secondary),
+                        // Button 1: Evolutions & Abilities
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: themeAccent,
+                            foregroundColor: AppColors.sea,
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                            ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                AppIcons.forRole(state.role),
-                                size: 16,
-                                color: isRescuer ? AppColors.primary : AppColors.secondary,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                isRescuer
-                                    ? (isArabic ? 'المنقذ' : (isTurkish ? 'KURTARICI' : 'RESCUER'))
-                                    : (isArabic ? 'المارق' : (isTurkish ? 'BAŞIBOŞ YZ' : 'ROGUE AI')),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: isRescuer ? AppColors.primary : AppColors.secondary,
-                                ),
-                              ),
-                            ],
+                          icon: const Icon(Icons.hub, size: 16),
+                          label: Text(
+                            '${isArabic ? "التطوير والسمات" : (isTurkish ? "GELİŞİM" : "EVOLUTIONS")} (${state.ownedAbilityIds.length})',
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
                           ),
+                          onPressed: _openAbilitiesSheet,
                         ),
 
                         const SizedBox(width: AppSizes.space12),
 
-                        // Center: World Overview Capsule (Plague Inc. style)
+                        // Button 2: World Data & SIR Simulation
                         Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              if (_controller.selectedRegionId != null) {
-                                _controller.selectRegion(null);
-                              }
-                            },
+                          child: InkWell(
+                            onTap: _openWorldDataSheet,
+                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                             child: Container(
-                              height: 38,
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              height: 40,
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
                               decoration: BoxDecoration(
                                 color: AppColors.surfaceElevated,
                                 borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
@@ -255,51 +285,25 @@ class _MatchScreenState extends State<MatchScreen> {
                                 children: [
                                   const Icon(Icons.public, size: 16, color: AppColors.primary),
                                   const SizedBox(width: 8),
-                                  Text(
-                                    isArabic ? 'العالم' : (isTurkish ? 'DÜNYA' : 'WORLD'),
-                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  // Spread bar
                                   Expanded(
-                                    child: Row(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Text(
-                                          '${isArabic ? "تغلغل" : "Spread"}: ${vars.lossOfControl.round()}%',
-                                          style: const TextStyle(fontSize: 10, color: AppColors.presence, fontWeight: FontWeight.bold),
+                                          isArabic ? 'بيانات العالم (SIR)' : (isTurkish ? 'DÜNYA VERİSİ' : 'WORLD DATA'),
+                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        const SizedBox(width: 6),
-                                        Expanded(
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(2),
-                                            child: LinearProgressIndicator(
-                                              value: (vars.lossOfControl / 100.0).clamp(0.0, 1.0),
-                                              backgroundColor: AppColors.card,
-                                              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.presence),
-                                              minHeight: 4,
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 10),
                                         Text(
-                                          '${isArabic ? "رقابة" : "Oversight"}: ${vars.oversightGlobal.round()}%',
-                                          style: const TextStyle(fontSize: 10, color: AppColors.oversight, fontWeight: FontWeight.bold),
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Expanded(
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(2),
-                                            child: LinearProgressIndicator(
-                                              value: (vars.oversightGlobal / 100.0).clamp(0.0, 1.0),
-                                              backgroundColor: AppColors.card,
-                                              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.oversight),
-                                              minHeight: 4,
-                                            ),
-                                          ),
+                                          '${(isArabic ? "المصابون" : "Infected")}: ${(infectedPct * 100).toStringAsFixed(1)}%',
+                                          style: const TextStyle(fontSize: 9, color: AppColors.presence, fontWeight: FontWeight.w600),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ],
                                     ),
                                   ),
+                                  const Icon(Icons.show_chart, size: 14, color: AppColors.textSecondary),
                                 ],
                               ),
                             ),
@@ -308,8 +312,51 @@ class _MatchScreenState extends State<MatchScreen> {
 
                         const SizedBox(width: AppSizes.space12),
 
-                        // AI Advisor Ad Button (If day >= 30) - With AD badge and >= 16dp separation
+                        // Button 3: Cure & Containment Lab
+                        Expanded(
+                          child: InkWell(
+                            onTap: _openCureResearchSheet,
+                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                            child: Container(
+                              height: 40,
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceElevated,
+                                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                border: Border.all(color: AppColors.oversight.withValues(alpha: 0.6)),
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.science, size: 16, color: AppColors.oversight),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          isArabic ? 'أبحاث اللقاح' : (isTurkish ? 'AŞI LAB' : 'CURE LAB'),
+                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        Text(
+                                          '${(isArabic ? "الإنجاز" : "Progress")}: ${(curePct * 100).toStringAsFixed(1)}%',
+                                          style: const TextStyle(fontSize: 9, color: AppColors.oversight, fontWeight: FontWeight.w600),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const Icon(Icons.arrow_forward_ios, size: 12, color: AppColors.textSecondary),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        // Advisor Ad Button (If day >= 30) - With AD badge and >= 16dp separation
                         if (state.day >= 30) ...[
+                          const SizedBox(width: AppSizes.adButtonSeparation),
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.bubble,
@@ -326,35 +373,16 @@ class _MatchScreenState extends State<MatchScreen> {
                             ),
                             onPressed: () => _controller.applyAdReward('research_boost'),
                           ),
-                          const SizedBox(width: AppSizes.adButtonSeparation),
                         ],
-
-                        // Right: Big Abilities / Evolution Button
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: isRescuer ? AppColors.primary : AppColors.secondary,
-                            foregroundColor: AppColors.sea,
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            ),
-                          ),
-                          icon: const Icon(Icons.hub, size: 16),
-                          label: Text(
-                            '${isArabic ? "القدرات" : (isTurkish ? "YETENEKLER" : "ABILITIES")} (${state.ownedAbilityIds.length})',
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
-                          ),
-                          onPressed: _openAbilitiesSheet,
-                        ),
                       ],
                     ),
                   ),
                 ),
 
-                // Layer 4: Floating Docked Region Detail Card (When region selected)
+                // Layer 5: Floating Docked Region Detail Card (When region selected)
                 if (selectedRegion != null)
                   Positioned(
-                    bottom: 58,
+                    bottom: 84,
                     right: Directionality.of(context) == TextDirection.rtl ? null : 12,
                     left: Directionality.of(context) == TextDirection.rtl ? 12 : null,
                     child: RegionDetailSheet(

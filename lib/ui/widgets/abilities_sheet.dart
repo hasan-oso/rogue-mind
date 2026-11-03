@@ -11,6 +11,9 @@ class AbilitiesSheet extends StatefulWidget {
     required this.ownedAbilities,
     required this.points,
     required this.onBuyAbility,
+    this.infectivity = 0.0,
+    this.severity = 0.0,
+    this.lethality = 0.0,
   });
 
   final String role;
@@ -18,6 +21,9 @@ class AbilitiesSheet extends StatefulWidget {
   final Set<String> ownedAbilities;
   final double points;
   final ValueChanged<String> onBuyAbility;
+  final double infectivity;
+  final double severity;
+  final double lethality;
 
   @override
   State<AbilitiesSheet> createState() => _AbilitiesSheetState();
@@ -446,9 +452,98 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                 ],
               ),
             ),
+
+            // Bottom 3 Master Gauges (Plague Inc. style: Infectivity, Severity, Lethality)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16, vertical: 8),
+              decoration: const BoxDecoration(
+                color: AppColors.surface,
+                border: Border(top: BorderSide(color: AppColors.surfaceElevated)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _buildGauge(
+                      label: isArabic ? 'العدوى والانتشار' : (isTurkish ? 'BULAŞICILIK' : 'INFECTIVITY'),
+                      value: widget.infectivity,
+                      color: AppColors.secondary,
+                      icon: Icons.wifi_tethering,
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.space16),
+                  Expanded(
+                    child: _buildGauge(
+                      label: isArabic ? 'الشدة والظهور' : (isTurkish ? 'ŞİDDET' : 'SEVERITY'),
+                      value: widget.severity,
+                      color: AppColors.warning,
+                      icon: Icons.warning_amber_rounded,
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.space16),
+                  Expanded(
+                    child: _buildGauge(
+                      label: isArabic ? 'الفتك والتعطيل' : (isTurkish ? 'ÖLÜMCÜLLÜK' : 'LETHALITY'),
+                      value: widget.lethality,
+                      color: const Color(0xFFEF5350),
+                      icon: Icons.dangerous_outlined,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildGauge({
+    required String label,
+    required double value,
+    required Color color,
+    required IconData icon,
+  }) {
+    final pct = (value * 100).clamp(0, 100).toInt();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Icon(icon, size: 13, color: color),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Text(
+              '$pct%',
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(3),
+          child: LinearProgressIndicator(
+            value: value.clamp(0.0, 1.0),
+            minHeight: 5,
+            backgroundColor: AppColors.surfaceElevated,
+            valueColor: AlwaysStoppedAnimation<Color>(color),
+          ),
+        ),
+      ],
     );
   }
 }
