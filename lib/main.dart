@@ -68,7 +68,7 @@ class ZeroOversightApp extends StatelessWidget {
       builder: (context, _) {
         final langCode = ProgressService.instance.languageCode;
         return MaterialApp(
-          title: 'Zero Oversight',
+          onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appName,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.darkTheme,
           locale: langCode != null ? Locale(langCode) : null,
@@ -93,7 +93,7 @@ class TestAdsBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!visible) return child;
     return Banner(
-      message: 'TEST ADS',
+      message: AppLocalizations.of(context).adsTestBanner,
       location: BannerLocation.topEnd,
       color: const Color(0xFFFF6B6B),
       child: child,

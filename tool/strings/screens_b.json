@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "settings.language_header": {
+      "ar": "Language / اللغة / Dil",
+      "tr": "Language / اللغة / Dil",
+      "en": "Language / اللغة / Dil"
+    },
+    "settings.sound_sub": {
+      "ar": "أصوات الواجهة من Kenney",
+      "tr": "Kenney arayüz sesleri",
+      "en": "Kenney interface audio"
+    },
+    "settings.economy_audit": {
+      "ar": "سجل تدقيق الاقتصاد",
+      "tr": "Ekonomi Denetim Günlüğü",
+      "en": "Economy Audit Log"
+    },
+    "settings.economy_audit_sub": {
+      "ar": "تشخيص المكافآت والإنفاق ومضاعفات الإعلانات",
+      "tr": "Ödüller, harcamalar ve reklamla katlamalar için tanılama",
+      "en": "Diagnostics for rewards, spend, and ad doubles"
+    },
+    "settings.footer_test": {
+      "ar": "انعدام الرقابة v0.0.1 (الإصدار 4)\nوضع الإعلانات التجريبية مفعّل",
+      "tr": "Sıfır Gözetim v0.0.1 (Yapı 4)\nTest Reklamları Modu Etkin",
+      "en": "Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active"
+    },
+    "settings.privacy_body": {
+      "ar": "انعدام الرقابة لعبة صُمّمت لتُلعب دون اتصال بالإنترنت بالكامل.\n\nلا تُجري اللعبة أي طلبات شبكة مباشرة من شيفرتها. قد تجمع حزم AdMob وGoogle UMP الموقع التقريبي وتفاعلات التطبيق والتشخيصات ومعرّفات الجهاز، حصراً لأغراض الإعلانات والتشخيص ومنع الاحتيال، وفق سياسات أمان البيانات في Google Play.",
+      "tr": "Sıfır Gözetim tamamen çevrimdışı oynanmak üzere tasarlanmıştır.\n\nOyun, kendi kodundan doğrudan hiçbir ağ isteği yapmaz. AdMob ve Google UMP bileşenleri; yaklaşık konumu, uygulama etkileşimlerini, tanılama verilerini ve cihaz tanımlayıcılarını yalnızca reklam, tanılama ve dolandırıcılığı önleme amacıyla, Google Play Veri Güvenliği politikalarına uygun olarak toplayabilir.",
+      "en": "Zero Oversight is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies."
+    },
+    "settings.credits_body": {
+      "ar": "انعدام الرقابة\n\nالصوت:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nالخطوط:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nالأيقونات:\n• Material Design Icons (Apache 2.0)\n\nمحرك اللعبة:\n• محرك انعدام الرقابة بلغة Dart الخالصة (مولّد أرقام عشوائية حتمي)",
+      "tr": "Sıfır Gözetim\n\nSes:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nYazı Tipleri:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nSimgeler:\n• Material Design Icons (Apache 2.0)\n\nOyun Motoru:\n• Sıfır Gözetim Saf Dart Motoru (Deterministik PRNG)",
+      "en": "Zero Oversight\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nIcons:\n• Material Design Icons (Apache 2.0)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)"
+    },
+    "economy.title": {
+      "ar": "سجل الاقتصاد (وضع الاختبار)",
+      "tr": "Ekonomi Günlüğü (Test Modu)",
+      "en": "Economy Log (Test Mode)"
+    },
+    "economy.grant_tooltip": {
+      "ar": "منح عملات اختبار",
+      "tr": "Test Para Birimlerini Ver",
+      "en": "Grant Test Currencies"
+    },
+    "economy.empty": {
+      "ar": "لم تُسجَّل أي معاملات اقتصادية بعد.",
+      "tr": "Henüz kayıtlı bir ekonomi işlemi yok.",
+      "en": "No economy transactions recorded yet."
+    },
+    "economy.balance_line": {
+      "ar": "{time} • الرصيد: {balance} {currency}",
+      "tr": "{time} • Bakiye: {balance} {currency}",
+      "en": "{time} • Bal: {balance} {currency}"
+    },
+    "economy.amount_line": {
+      "ar": "{amount} {currency}",
+      "tr": "{amount} {currency}",
+      "en": "{amount} {currency}"
+    },
+    "result.title_win": {
+      "ar": "اكتملت مهمة الاحتواء",
+      "tr": "GÖREV BAŞARILI",
+      "en": "MISSION ACCOMPLISHED"
+    },
+    "result.title_lose": {
+      "ar": "فشل بروتوكول الأمان",
+      "tr": "GÜVENLİK İHLALİ",
+      "en": "SECURITY BREACH"
+    },
+    "result.days_elapsed": {
+      "ar": "الأيام المنقضية",
+      "tr": "Geçen Gün",
+      "en": "Days Elapsed"
+    },
+    "result.day_of": {
+      "ar": "{day}/{max}",
+      "tr": "{day}/{max}",
+      "en": "{day}/{max}"
+    },
+    "result.final_containment": {
+      "ar": "نسبة الاحتواء النهائي",
+      "tr": "Nihai Gözetim",
+      "en": "Final Containment"
+    },
+    "result.final_autonomy": {
+      "ar": "استقلال الذكاء المارق",
+      "tr": "Nihai Özerklik",
+      "en": "Final Autonomy"
+    },
+    "result.rewards_earned": {
+      "ar": "الغنائم والمكافآت",
+      "tr": "Kazanılan Ödüller",
+      "en": "Rewards Earned"
+    },
+    "result.rewards_value": {
+      "ar": "{files} ملفات  •  {research} أبحاث",
+      "tr": "{files} Dosya  •  {research} Araş.",
+      "en": "{files} Files  •  {research} Res"
+    },
+    "result.double_btn": {
+      "ar": "ضاعف الجائزة",
+      "tr": "ÖDÜLLERİ İKİYE KATLA",
+      "en": "DOUBLE REWARDS"
+    },
+    "result.second_chance_btn": {
+      "ar": "فرصة ثانية",
+      "tr": "İKİNCİ ŞANS",
+      "en": "SECOND CHANCE"
+    },
+    "result.continue_btn": {
+      "ar": "العودة للقاعدة الرئيسية",
+      "tr": "ÜSSE DÖN",
+      "en": "CONTINUE TO MENU"
+    },
+    "result.ad_tag": {
+      "ar": "إعلان",
+      "tr": "REKLAM",
+      "en": "AD"
+    },
+    "map.sector": {
+      "ar": "القطاع",
+      "tr": "SEKTÖR",
+      "en": "SECTOR"
+    },
+    "ads.test_banner": {
+      "ar": "إعلانات تجريبية",
+      "tr": "TEST REKLAMLARI",
+      "en": "TEST ADS"
+    }
+  }
+}

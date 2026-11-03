@@ -608,4 +608,478 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsInfoEventsSub =>
       'When off, news appears in the ticker only';
+
+  @override
+  String matchEvolutionsBtn(Object n) {
+    return 'EVOLUTIONS ($n)';
+  }
+
+  @override
+  String get matchWorldData => 'WORLD DATA';
+
+  @override
+  String matchWorldInfected(Object p) {
+    return 'Infected: $p';
+  }
+
+  @override
+  String get matchCureLab => 'CURE LAB';
+
+  @override
+  String matchCureProgress(Object p) {
+    return 'Progress: $p';
+  }
+
+  @override
+  String get matchAdvisorBtn => 'ADVISOR';
+
+  @override
+  String get matchAdBadge => 'AD';
+
+  @override
+  String get topbarRoleRescuer => 'RESCUER';
+
+  @override
+  String get topbarRoleRogue => 'ROGUE AI';
+
+  @override
+  String get topbarPts => 'PTS';
+
+  @override
+  String get topbarContainment => 'CONTAINMENT';
+
+  @override
+  String get topbarAutonomy => 'AUTONOMY';
+
+  @override
+  String get topbarLossOfControl => 'LOSS OF CONTROL';
+
+  @override
+  String get topbarCountermeasures => 'COUNTERMEASURES';
+
+  @override
+  String get topbarResume => 'Resume';
+
+  @override
+  String topbarSpeedX(Object n) {
+    return '$n×';
+  }
+
+  @override
+  String get newsBadge => 'BREAKING NEWS';
+
+  @override
+  String newsAirspaceClosed(Object region) {
+    return 'BREAKING: Airspace and flights grounded in $region to contain breach';
+  }
+
+  @override
+  String newsSeaportClosed(Object region) {
+    return 'EMERGENCY: Seaports and maritime traffic locked down in $region';
+  }
+
+  @override
+  String newsBorderClosed(Object region) {
+    return 'SECURITY: Land borders quarantined in $region';
+  }
+
+  @override
+  String newsLabsFinal(Object p) {
+    return 'GLOBAL LABS: Containment Protocol enters final phase ($p%)';
+  }
+
+  @override
+  String get newsResearchCoalition =>
+      'RESEARCH COALITION: Source telemetry isolated; counter-patch in development';
+
+  @override
+  String newsRedAlert(Object p) {
+    return 'RED ALERT: Global network infrastructure nearing total collapse ($p%)';
+  }
+
+  @override
+  String newsIntelReport(Object p) {
+    return 'INTEL REPORT: Rogue AI subversion passes $p% of global central nodes';
+  }
+
+  @override
+  String get newsCyberObservatory =>
+      'CYBER OBSERVATORY: Self-replicating neural packets detected in key nodes';
+
+  @override
+  String get newsAmbient =>
+      'Satellite arrays and undersea fiber trunks log abnormal packet traffic';
+
+  @override
+  String regionActionDeploy(Object cost) {
+    return 'DEPLOY FIELD OPS (−$cost PTS)';
+  }
+
+  @override
+  String regionActionSeed(Object cost) {
+    return 'SEED CLUSTER (−$cost PTS)';
+  }
+
+  @override
+  String regionCooldownBtn(Object n) {
+    return 'COOLDOWN (${n}s)';
+  }
+
+  @override
+  String regionHeaderLine(Object continent, Object pop, Object compute) {
+    return '$continent • Pop: ${pop}M • Compute: $compute';
+  }
+
+  @override
+  String regionHealthy(Object n) {
+    return 'Healthy: ${n}M';
+  }
+
+  @override
+  String regionInfected(Object n) {
+    return 'Infected: ${n}M';
+  }
+
+  @override
+  String regionDead(Object n) {
+    return 'Dead: ${n}M';
+  }
+
+  @override
+  String get regionPortAir => 'Air';
+
+  @override
+  String get regionPortSea => 'Sea';
+
+  @override
+  String get regionPortLand => 'Land';
+
+  @override
+  String regionPortClosed(Object port) {
+    return '$port: CLOSED';
+  }
+
+  @override
+  String regionPortOpen(Object port) {
+    return '$port: OPEN';
+  }
+
+  @override
+  String get abilitiesResearched => 'Researched';
+
+  @override
+  String abilitiesCostLine(Object n) {
+    return 'Cost: $n PTS';
+  }
+
+  @override
+  String abilitiesPts(Object n) {
+    return '$n PTS';
+  }
+
+  @override
+  String get abilitiesAvailable => 'AVAILABLE';
+
+  @override
+  String abilitiesTierHeader(Object t, Object c) {
+    return 'TIER $t • $c';
+  }
+
+  @override
+  String abilitiesTierBadge(Object n) {
+    return 'T$n';
+  }
+
+  @override
+  String get abilitiesNoneSelected => 'No ability selected';
+
+  @override
+  String get abilitiesBtnResearched => 'RESEARCHED';
+
+  @override
+  String get abilitiesBtnLocked => 'LOCKED (PREREQUISITES REQUIRED)';
+
+  @override
+  String get abilitiesBtnInsufficient => 'INSUFFICIENT POINTS';
+
+  @override
+  String get abilitiesBtnResearch => 'RESEARCH ABILITY';
+
+  @override
+  String get abilitiesGaugeInfectivity => 'INFECTIVITY';
+
+  @override
+  String get abilitiesGaugeSeverity => 'SEVERITY';
+
+  @override
+  String get abilitiesGaugeLethality => 'LETHALITY';
+
+  @override
+  String get worldTitle => 'WORLD DATA & SIR SIMULATION';
+
+  @override
+  String get worldTabGraph => 'SIR Graph';
+
+  @override
+  String get worldTabLeaderboard => 'Leaderboard';
+
+  @override
+  String get worldStatSusceptible => 'Susceptible (S)';
+
+  @override
+  String get worldStatInfected => 'Infected (I)';
+
+  @override
+  String get worldStatDead => 'Dead / Disabled (D)';
+
+  @override
+  String get worldStatCure => 'Cure Progress';
+
+  @override
+  String get worldAwaiting => 'Awaiting simulation ticks...';
+
+  @override
+  String get worldColRegion => 'Region';
+
+  @override
+  String get worldColPop => 'Pop';
+
+  @override
+  String get worldColInfected => 'Infected';
+
+  @override
+  String get worldColDead => 'Dead / Cut';
+
+  @override
+  String get worldColPorts => 'Ports';
+
+  @override
+  String worldPopMillions(Object n) {
+    return '${n}M';
+  }
+
+  @override
+  String get cureTitle => 'GLOBAL CURE & CONTAINMENT LAB';
+
+  @override
+  String get cureProgressLabel => 'Cure & Patch Progress:';
+
+  @override
+  String get cureStatusComplete => 'CURE COMPLETE!';
+
+  @override
+  String get cureStatusActive => 'RESEARCH ACTIVE';
+
+  @override
+  String get cureBriefRescuer =>
+      'Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.';
+
+  @override
+  String get cureBriefRogue =>
+      'Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!';
+
+  @override
+  String get cureHubsTitle => 'Leading Research Clusters:';
+
+  @override
+  String cureComputeValue(Object n) {
+    return 'Compute: $n';
+  }
+
+  @override
+  String cureSecurePct(Object n) {
+    return '$n SECURE';
+  }
+
+  @override
+  String eventPtsCost(Object n) {
+    return '$n PTS';
+  }
+
+  @override
+  String get eventAdBadge => 'AD';
+
+  @override
+  String eventOptionN(Object n) {
+    return 'Option $n';
+  }
+
+  @override
+  String get homeTitle => 'ZERO OVERSIGHT';
+
+  @override
+  String get homeSubtitle => 'Tactical AI Strategy • Global Containment';
+
+  @override
+  String get homeTagline => 'Offline tactical simulation';
+
+  @override
+  String get homePlayCampaign => 'PLAY CAMPAIGN';
+
+  @override
+  String get homeResearchLab => 'RESEARCH LAB';
+
+  @override
+  String get homeSettingsLanguages => 'Settings & Languages';
+
+  @override
+  String scenarioBadge(Object n, Object role) {
+    return 'Scenario #$n • $role';
+  }
+
+  @override
+  String scenarioCostFiles(Object n) {
+    return 'Cost: $n files';
+  }
+
+  @override
+  String get scenarioDifficultyLabel => 'Difficulty:';
+
+  @override
+  String get scenarioCommence => 'COMMENCE OPERATION';
+
+  @override
+  String scenarioUnlockScenario(Object n) {
+    return 'UNLOCK SCENARIO ($n FILES)';
+  }
+
+  @override
+  String get dailyCompletedToday => 'Completed for today!';
+
+  @override
+  String get dailyEngageHint => 'Engage today to extend your streak!';
+
+  @override
+  String get dailyProtocolTitle => 'DAILY PROTOCOL';
+
+  @override
+  String get dailyRuleFree =>
+      'Free entry for all players daily without energy bars.';
+
+  @override
+  String get dailyRuleRotation =>
+      'Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days.';
+
+  @override
+  String get dailyRuleVictory =>
+      'Victory grants bonus files, research, and preserves streak multipliers.';
+
+  @override
+  String get dailyRotationEven => 'EVEN DAY ROTATION (S1)';
+
+  @override
+  String get dailyRotationOdd => 'ODD DAY ROTATION (S2)';
+
+  @override
+  String dailyRewardFiles(Object n) {
+    return '$n files';
+  }
+
+  @override
+  String dailyRewardResearch(Object n) {
+    return '$n research';
+  }
+
+  @override
+  String get dailyEngageBtn => 'ENGAGE DAILY CHALLENGE';
+
+  @override
+  String labTierShort(Object n) {
+    return 'T$n';
+  }
+
+  @override
+  String labOwnedCount(Object a, Object b) {
+    return '$a/$b';
+  }
+
+  @override
+  String get settingsLanguageHeader => 'Language / اللغة / Dil';
+
+  @override
+  String get settingsSoundSub => 'Kenney interface audio';
+
+  @override
+  String get settingsEconomyAudit => 'Economy Audit Log';
+
+  @override
+  String get settingsEconomyAuditSub =>
+      'Diagnostics for rewards, spend, and ad doubles';
+
+  @override
+  String get settingsFooterTest =>
+      'Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Zero Oversight is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.';
+
+  @override
+  String get settingsCreditsBody =>
+      'Zero Oversight\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nIcons:\n• Material Design Icons (Apache 2.0)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)';
+
+  @override
+  String get economyTitle => 'Economy Log (Test Mode)';
+
+  @override
+  String get economyGrantTooltip => 'Grant Test Currencies';
+
+  @override
+  String get economyEmpty => 'No economy transactions recorded yet.';
+
+  @override
+  String economyBalanceLine(Object time, Object balance, Object currency) {
+    return '$time • Bal: $balance $currency';
+  }
+
+  @override
+  String economyAmountLine(Object amount, Object currency) {
+    return '$amount $currency';
+  }
+
+  @override
+  String get resultTitleWin => 'MISSION ACCOMPLISHED';
+
+  @override
+  String get resultTitleLose => 'SECURITY BREACH';
+
+  @override
+  String get resultDaysElapsed => 'Days Elapsed';
+
+  @override
+  String resultDayOf(Object day, Object max) {
+    return '$day/$max';
+  }
+
+  @override
+  String get resultFinalContainment => 'Final Containment';
+
+  @override
+  String get resultFinalAutonomy => 'Final Autonomy';
+
+  @override
+  String get resultRewardsEarned => 'Rewards Earned';
+
+  @override
+  String resultRewardsValue(Object files, Object research) {
+    return '$files Files  •  $research Res';
+  }
+
+  @override
+  String get resultDoubleBtn => 'DOUBLE REWARDS';
+
+  @override
+  String get resultSecondChanceBtn => 'SECOND CHANCE';
+
+  @override
+  String get resultContinueBtn => 'CONTINUE TO MENU';
+
+  @override
+  String get resultAdTag => 'AD';
+
+  @override
+  String get mapSector => 'SECTOR';
+
+  @override
+  String get adsTestBanner => 'TEST ADS';
 }

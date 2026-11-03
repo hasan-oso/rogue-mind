@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/progress_service.dart';
 
@@ -33,21 +35,19 @@ class _LabScreenState extends State<LabScreen> {
       ..sort((a, b) => (a['tier'] as int).compareTo(b['tier'] as int));
 
     final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          isArabic ? 'مختبر الأبحاث الدائمة' : (isTurkish ? 'Araştırma Laboratuvarı' : 'Research Laboratory'),
-        ),
+        title: Text(l.labTitle),
         leading: IconButton(
           icon: const Icon(AppIcons.back),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: AppSizes.space16),
+            padding: const EdgeInsetsDirectional.only(end: AppSizes.space16),
             child: Center(
               child: ListenableBuilder(
                 listenable: progress,
@@ -56,7 +56,7 @@ class _LabScreenState extends State<LabScreen> {
                     const Icon(AppIcons.currencyResearch, size: AppSizes.iconSmall, color: AppColors.secondary),
                     const SizedBox(width: 6),
                     Text(
-                      '${progress.research}',
+                      nf.n(progress.research),
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody, color: AppColors.secondary),
                     ),
                   ],
@@ -122,7 +122,7 @@ class _LabScreenState extends State<LabScreen> {
                                 ),
                               ),
                               Text(
-                                '$ownedInBranch/${branchFeatures.length}',
+                                l.labOwnedCount(nf.n(ownedInBranch), nf.n(branchFeatures.length)),
                                 style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.secondary),
                               ),
                             ],
@@ -188,7 +188,7 @@ class _LabScreenState extends State<LabScreen> {
                               child: isOwned
                                   ? const Icon(Icons.check, size: 16, color: AppColors.success)
                                   : Text(
-                                      'T$tier',
+                                      l.labTierShort(nf.n(tier)),
                                       style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.secondary),
                                     ),
                             ),
@@ -226,7 +226,7 @@ class _LabScreenState extends State<LabScreen> {
                                   borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                                 ),
                                 child: Text(
-                                  isArabic ? 'مملوك' : (isTurkish ? 'Sahipsin' : 'OWNED'),
+                                  l.commonOwned,
                                   style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.success),
                                 ),
                               )
@@ -246,9 +246,7 @@ class _LabScreenState extends State<LabScreen> {
                                       }
                                     : null,
                                 child: Text(
-                                  !hasPrereqs
-                                      ? (isArabic ? 'مقفل' : 'LOCKED')
-                                      : '$cost ${isArabic ? "أبحاث" : "RES"}',
+                                  !hasPrereqs ? l.commonLocked : l.labCost(nf.n(cost)),
                                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
                                 ),
                               ),

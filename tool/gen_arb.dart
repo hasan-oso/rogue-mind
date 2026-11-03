@@ -25,13 +25,21 @@ void main() {
   final json = jsonDecode(uiStringsFile.readAsStringSync()) as Map<String, dynamic>;
   final keys = Map<String, dynamic>.from(json['keys'] as Map<String, dynamic>? ?? {});
 
-  // data/ui_strings.json is frozen (data/ rules); later strings live in tool/ui_strings_extra.json.
-  final extraFile = File('tool/ui_strings_extra.json');
-  if (extraFile.existsSync()) {
+  // data/ui_strings.json is frozen (data/ rules); later strings live in tool/ui_strings_extra.json
+  // and in per-area shards tool/strings/*.json (same {"keys": {...}} shape).
+  final extraFiles = <File>[
+    File('tool/ui_strings_extra.json'),
+    ...(Directory('tool/strings').existsSync()
+        ? (Directory('tool/strings').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()
+          ..sort((a, b) => a.path.compareTo(b.path)))
+        : <File>[]),
+  ];
+  for (final extraFile in extraFiles) {
+    if (!extraFile.existsSync()) continue;
     final extra = jsonDecode(extraFile.readAsStringSync()) as Map<String, dynamic>;
     for (final e in (extra['keys'] as Map<String, dynamic>? ?? {}).entries) {
       if (keys.containsKey(e.key)) {
-        stderr.writeln('Duplicate key in ui_strings_extra.json: ${e.key}');
+        stderr.writeln('Duplicate key ${e.key} (in ${extraFile.path})');
         exit(1);
       }
       keys[e.key] = e.value;

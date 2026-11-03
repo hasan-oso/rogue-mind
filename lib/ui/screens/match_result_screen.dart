@@ -3,6 +3,8 @@ import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/progress_service.dart';
 
@@ -94,8 +96,8 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     final sc = repo.getScenario(widget.scenarioId);
     final endings = sc?['endings'] as Map<String, dynamic>? ?? {};
     final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l10n = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     String endingText = widget.endingId;
     if (endings[widget.endingId] is Map) {
@@ -104,11 +106,13 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     }
 
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
-    final outcomeTitle = isArabic
-        ? (isWin ? 'اكتملت مهمة الاحتواء' : 'فشل بروتوكول الأمان')
-        : (isTurkish
-            ? (isWin ? 'GÖREV BAŞARILI' : 'GÜVENLİK İHLALİ')
-            : widget.endingId.toUpperCase());
+    final outcomeTitle = isWin ? l10n.resultTitleWin : l10n.resultTitleLose;
+    final shownFiles = _rewardDoubled ? _filesReward * 2 : _filesReward;
+    final shownResearch = _rewardDoubled ? _researchReward * 2 : _researchReward;
+    final isRescuer = widget.finalState.role == 'rescuer';
+    final finalPct = isRescuer
+        ? widget.finalState.globalVars.containmentProgress
+        : widget.finalState.globalVars.autonomyProgress;
 
     return PopScope(
       canPop: false,
@@ -192,22 +196,18 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                             child: Column(
                               children: [
                                 _StatRow(
-                                  label: isArabic ? 'الأيام المنقضية' : (isTurkish ? 'Geçen Gün' : 'Days Elapsed'),
-                                  value: '${widget.finalState.day}/240',
+                                  label: l10n.resultDaysElapsed,
+                                  value: l10n.resultDayOf(nf.n(widget.finalState.day), nf.n(240)),
                                 ),
                                 const Divider(color: AppColors.card),
                                 _StatRow(
-                                  label: widget.finalState.role == 'rescuer'
-                                      ? (isArabic ? 'نسبة الاحتواء النهائي' : (isTurkish ? 'Nihai Gözetim' : 'Final Containment'))
-                                      : (isArabic ? 'استقلال الذكاء المارق' : (isTurkish ? 'Nihai Özerklik' : 'Final Autonomy')),
-                                  value: widget.finalState.role == 'rescuer'
-                                      ? '${widget.finalState.globalVars.containmentProgress.toStringAsFixed(1)}%'
-                                      : '${widget.finalState.globalVars.autonomyProgress.toStringAsFixed(1)}%',
+                                  label: isRescuer ? l10n.resultFinalContainment : l10n.resultFinalAutonomy,
+                                  value: '${nf.d1(finalPct)}%',
                                 ),
                                 const Divider(color: AppColors.card),
                                 _StatRow(
-                                  label: isArabic ? 'الغنائم والمكافآت' : (isTurkish ? 'Kazanılan Ödüller' : 'Rewards Earned'),
-                                  value: '+${_rewardDoubled ? _filesReward * 2 : _filesReward} Files  •  +${_rewardDoubled ? _researchReward * 2 : _researchReward} Res',
+                                  label: l10n.resultRewardsEarned,
+                                  value: l10n.resultRewardsValue(nf.signed(shownFiles), nf.signed(shownResearch)),
                                 ),
                               ],
                             ),
@@ -229,7 +229,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  isArabic ? 'ضاعف الجائزة' : (isTurkish ? 'ÖDÜLLERİ İKİYE KATLA' : 'DOUBLE REWARDS'),
+                                  l10n.resultDoubleBtn,
                                   style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(width: AppSizes.space8),
@@ -254,7 +254,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  isArabic ? 'فرصة ثانية' : (isTurkish ? 'İKİNCİ ŞANS' : 'SECOND CHANCE'),
+                                  l10n.resultSecondChanceBtn,
                                   style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(width: AppSizes.space8),
@@ -281,7 +281,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                           ),
                           icon: const Icon(Icons.home, size: AppSizes.iconSmall),
                           label: Text(
-                            isArabic ? 'العودة للقاعدة الرئيسية' : (isTurkish ? 'ÜSSE DÖN' : 'CONTINUE TO MENU'),
+                            l10n.resultContinueBtn,
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
                           ),
                           onPressed: () {
@@ -346,9 +346,9 @@ class _AdTag extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
         border: Border.all(color: AppColors.bubble, width: 1.0),
       ),
-      child: const Text(
-        'AD',
-        style: TextStyle(
+      child: Text(
+        AppLocalizations.of(context).resultAdTag,
+        style: const TextStyle(
           fontSize: 9,
           fontWeight: FontWeight.w900,
           color: AppColors.bubble,

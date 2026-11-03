@@ -21,9 +21,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings'),
+        title: Text(l10n.settingsTitle),
         leading: IconButton(
           icon: const Icon(AppIcons.back),
           onPressed: () => Navigator.of(context).pop(),
@@ -43,13 +44,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           children: [
-                            Icon(Icons.language, color: AppColors.primary),
-                            SizedBox(width: AppSizes.space12),
+                            const Icon(Icons.language, color: AppColors.primary),
+                            const SizedBox(width: AppSizes.space12),
                             Text(
-                              'Language / اللغة / Dil',
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
+                              l10n.settingsLanguageHeader,
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
                             ),
                           ],
                         ),
@@ -75,8 +76,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     children: [
                       SwitchListTile(
                         secondary: const Icon(Icons.volume_up, color: AppColors.primary),
-                        title: const Text('Sound Effects (SFX)'),
-                        subtitle: const Text('Kenney interface audio'),
+                        title: Text(l10n.settingsSound),
+                        subtitle: Text(l10n.settingsSoundSub),
                         value: _sfxEnabled,
                         onChanged: (val) {
                           setState(() {
@@ -89,8 +90,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       SwitchListTile(
                         key: const Key('settings_info_events_switch'),
                         secondary: const Icon(Icons.newspaper, color: AppColors.primary),
-                        title: Text(AppLocalizations.of(context).settingsInfoEventsTitle),
-                        subtitle: Text(AppLocalizations.of(context).settingsInfoEventsSub),
+                        title: Text(l10n.settingsInfoEventsTitle),
+                        subtitle: Text(l10n.settingsInfoEventsSub),
                         value: ProgressService.instance.showInfoEvents,
                         onChanged: (val) {
                           ProgressService.instance.setShowInfoEvents(val);
@@ -109,14 +110,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     children: [
                       ListTile(
                         leading: const Icon(Icons.privacy_tip, color: AppColors.primary),
-                        title: const Text('Privacy Policy'),
+                        title: Text(l10n.settingsPrivacypolicyBtn),
                         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                         onTap: () => _showPrivacyPolicy(context),
                       ),
                       const Divider(height: 1),
                       ListTile(
                         leading: const Icon(Icons.info, color: AppColors.primary),
-                        title: const Text('Credits & Licences'),
+                        title: Text(l10n.settingsCreditsBtn),
                         trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                         onTap: () => _showCredits(context),
                       ),
@@ -132,8 +133,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     color: AppColors.surfaceElevated,
                     child: ListTile(
                       leading: const Icon(Icons.receipt_long, color: AppColors.bubble),
-                      title: const Text('Economy Audit Log'),
-                      subtitle: const Text('Diagnostics for rewards, spend, and ad doubles'),
+                      title: Text(l10n.settingsEconomyAudit),
+                      subtitle: Text(l10n.settingsEconomyAuditSub),
                       trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                       onTap: () {
                         Navigator.of(context).push(
@@ -146,13 +147,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
 
                 // Version Footer
-                const Center(
+                Center(
                   child: Padding(
-                    padding: EdgeInsets.all(AppSizes.space16),
+                    padding: const EdgeInsets.all(AppSizes.space16),
                     child: Text(
-                      'Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active',
+                      l10n.settingsFooterTest,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: AppSizes.fontCaption,
                         color: AppColors.textMuted,
                       ),
@@ -184,54 +185,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _showPrivacyPolicy(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Privacy Policy'),
-        content: const SingleChildScrollView(
-          child: Text(
-            'Zero Oversight is designed to be played entirely offline.\n\n'
-            'The game makes no network requests directly from game code. '
-            'AdMob and Google UMP SDKs may collect approximate location, app interactions, '
-            'diagnostics, and device identifiers strictly for advertising, diagnostics, '
-            'and fraud prevention in accordance with Google Play Data Safety policies.',
-            style: TextStyle(fontSize: AppSizes.fontBody, height: 1.4),
-          ),
-        ),
-        actions: [
-          ElevatedButton(
-            child: const Text('OK'),
-            onPressed: () => Navigator.of(ctx).pop(),
-          ),
-        ],
-      ),
-    );
+    _showTextDialog(context, AppLocalizations.of(context).settingsPrivacypolicyBtn,
+        AppLocalizations.of(context).settingsPrivacyBody);
   }
 
   void _showCredits(BuildContext context) {
+    _showTextDialog(context, AppLocalizations.of(context).settingsCreditsBtn,
+        AppLocalizations.of(context).settingsCreditsBody);
+  }
+
+  void _showTextDialog(BuildContext context, String title, String body) {
+    final okLabel = AppLocalizations.of(context).commonOkBtn;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Credits & Licences'),
-        content: const SingleChildScrollView(
+        title: Text(title),
+        content: SingleChildScrollView(
           child: Text(
-            'Zero Oversight\n\n'
-            'Audio:\n'
-            '• Kenney Interface Sounds (CC0 1.0)\n'
-            '• Kenney UI Audio (CC0 1.0)\n\n'
-            'Fonts:\n'
-            '• Noto Sans Arabic (SIL Open Font License 1.1)\n'
-            '• Noto Sans (SIL Open Font License 1.1)\n\n'
-            'Icons:\n'
-            '• Material Design Icons (Apache 2.0)\n\n'
-            'Game Engine:\n'
-            '• Zero Oversight Pure Dart Engine (Deterministic PRNG)',
-            style: TextStyle(fontSize: AppSizes.fontBody, height: 1.4),
+            body,
+            style: const TextStyle(fontSize: AppSizes.fontBody, height: 1.4),
           ),
         ),
         actions: [
           ElevatedButton(
-            child: const Text('OK'),
+            child: Text(okLabel),
             onPressed: () => Navigator.of(ctx).pop(),
           ),
         ],
@@ -239,4 +216,3 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
-

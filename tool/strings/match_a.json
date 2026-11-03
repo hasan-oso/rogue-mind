@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "match.evolutions_btn": {
+      "ar": "التطوير والسمات ({n})",
+      "tr": "GELİŞİM ({n})",
+      "en": "EVOLUTIONS ({n})"
+    },
+    "match.world_data": {
+      "ar": "بيانات العالم (SIR)",
+      "tr": "DÜNYA VERİSİ",
+      "en": "WORLD DATA"
+    },
+    "match.world_infected": {
+      "ar": "المصابون: {p}",
+      "tr": "Enfekte: {p}",
+      "en": "Infected: {p}"
+    },
+    "match.cure_lab": {
+      "ar": "أبحاث اللقاح",
+      "tr": "AŞI LAB",
+      "en": "CURE LAB"
+    },
+    "match.cure_progress": {
+      "ar": "الإنجاز: {p}",
+      "tr": "İlerleme: {p}",
+      "en": "Progress: {p}"
+    },
+    "match.advisor_btn": {
+      "ar": "المستشار",
+      "tr": "DANIŞMAN",
+      "en": "ADVISOR"
+    },
+    "match.ad_badge": {
+      "ar": "إعلان",
+      "tr": "REKLAM",
+      "en": "AD"
+    },
+    "topbar.role_rescuer": {
+      "ar": "المنقذ",
+      "tr": "KURTARICI",
+      "en": "RESCUER"
+    },
+    "topbar.role_rogue": {
+      "ar": "المارق",
+      "tr": "BAŞIBOŞ YZ",
+      "en": "ROGUE AI"
+    },
+    "topbar.pts": {
+      "ar": "نقاط",
+      "tr": "PUAN",
+      "en": "PTS"
+    },
+    "topbar.containment": {
+      "ar": "الاحتواء",
+      "tr": "SINIRLAMA",
+      "en": "CONTAINMENT"
+    },
+    "topbar.autonomy": {
+      "ar": "الاستقلال",
+      "tr": "ÖZERKLİK",
+      "en": "AUTONOMY"
+    },
+    "topbar.loss_of_control": {
+      "ar": "فقدان السيطرة",
+      "tr": "KONTROL KAYBI",
+      "en": "LOSS OF CONTROL"
+    },
+    "topbar.countermeasures": {
+      "ar": "الإجراءات المضادة",
+      "tr": "KARŞI ÖNLEMLER",
+      "en": "COUNTERMEASURES"
+    },
+    "topbar.resume": {
+      "ar": "استئناف",
+      "tr": "Devam",
+      "en": "Resume"
+    },
+    "topbar.speed_x": {
+      "ar": "{n}×",
+      "tr": "{n}×",
+      "en": "{n}×"
+    },
+    "news.badge": {
+      "ar": "عاجل",
+      "tr": "SON DAKİKA",
+      "en": "BREAKING NEWS"
+    },
+    "news.airspace_closed": {
+      "ar": "عاجل: إغلاق المجال الجوي والمطارات في {region} لاحتواء التهديد",
+      "tr": "SON DAKİKA: Tehdidi kontrol altına almak için {region} hava sahası kapatıldı",
+      "en": "BREAKING: Airspace and flights grounded in {region} to contain breach"
+    },
+    "news.seaport_closed": {
+      "ar": "طوارئ: تعطيل الموانئ وسلاسل الإمداد البحري في {region}",
+      "tr": "ACİL: {region} limanları ve deniz lojistiği kapatıldı",
+      "en": "EMERGENCY: Seaports and maritime traffic locked down in {region}"
+    },
+    "news.border_closed": {
+      "ar": "أمن دولي: فرض حجر تقني على المعابر البرية في {region}",
+      "tr": "GÜVENLİK: {region} kara sınırları karantinaya alındı",
+      "en": "SECURITY: Land borders quarantined in {region}"
+    },
+    "news.labs_final": {
+      "ar": "المختبرات العالمية: لقاح الاحتواء السيبراني يدخل مرحلته الحاسمة (%{p})",
+      "tr": "Küresel Laboratuvarlar: Siber kontrol aşısı son aşamada (%{p})",
+      "en": "GLOBAL LABS: Containment Protocol enters final phase ({p}%)"
+    },
+    "news.research_coalition": {
+      "ar": "ائتلاف الأبحاث: نجاح عزل الشيفرة المصدرية للكيان وتطوير ترياق دفاعي",
+      "tr": "Araştırma Konsorsiyumu: Kaynak kod izole edildi, savunma protokolü dağıtılıyor",
+      "en": "RESEARCH COALITION: Source telemetry isolated; counter-patch in development"
+    },
+    "news.red_alert": {
+      "ar": "إنذار أحمر: البنية التحتية العالمية على شفا الانهيار الكامل (%{p})",
+      "tr": "KIRMIZI ALARM: Küresel altyapı çöküşün eşiğinde (%{p})",
+      "en": "RED ALERT: Global network infrastructure nearing total collapse ({p}%)"
+    },
+    "news.intel_report": {
+      "ar": "تقرير استخباراتي: الذكاء المارق يتجاوز {p}% من خوادم العالم المركزية",
+      "tr": "İstihbarat Raporu: Başıboş YZ dünya sunucularının %{p} eşiğini aştı",
+      "en": "INTEL REPORT: Rogue AI subversion passes {p}% of global central nodes"
+    },
+    "news.cyber_observatory": {
+      "ar": "المرصد السيبراني: رصد حزم عصبية ذاتية التكرار في العقد الحيوية",
+      "tr": "Siber Gözlemevi: Düğümlerde kendi kendine çoğalan sinirsel paketler tespit edildi",
+      "en": "CYBER OBSERVATORY: Self-replicating neural packets detected in key nodes"
+    },
+    "news.ambient": {
+      "ar": "الأقمار الصناعية وكابلات الأعماق تسجل حركة بيانات مشبوهة عبر القارات",
+      "tr": "Uydular ve denizaltı kabloları kıtalararası şüpheli veri akışı kaydediyor",
+      "en": "Satellite arrays and undersea fiber trunks log abnormal packet traffic"
+    },
+    "region.action_deploy": {
+      "ar": "نشر فرق الدعم والاحتواء (−{cost} نقطة)",
+      "tr": "Saha Operasyonu Düzenle (−{cost} PUAN)",
+      "en": "DEPLOY FIELD OPS (−{cost} PTS)"
+    },
+    "region.action_seed": {
+      "ar": "زرع عقدة خفية متقدمة (−{cost} نقطة)",
+      "tr": "Gizli Düğüm Yerleştir (−{cost} PUAN)",
+      "en": "SEED CLUSTER (−{cost} PTS)"
+    },
+    "region.cooldown_btn": {
+      "ar": "انتظار ({n} ث)",
+      "tr": "BEKLE ({n} sn)",
+      "en": "COOLDOWN ({n}s)"
+    },
+    "region.header_line": {
+      "ar": "{continent} • السكان: {pop} م • الحوسبة: {compute}",
+      "tr": "{continent} • Nüfus: {pop}M • Hesaplama: {compute}",
+      "en": "{continent} • Pop: {pop}M • Compute: {compute}"
+    },
+    "region.healthy": {
+      "ar": "سليم: {n} م",
+      "tr": "Sağlıklı: {n}M",
+      "en": "Healthy: {n}M"
+    },
+    "region.infected": {
+      "ar": "مصاب: {n} م",
+      "tr": "Enfekte: {n}M",
+      "en": "Infected: {n}M"
+    },
+    "region.dead": {
+      "ar": "معطل: {n} م",
+      "tr": "Etkisiz: {n}M",
+      "en": "Dead: {n}M"
+    },
+    "region.port_air": {
+      "ar": "المطار",
+      "tr": "Hava",
+      "en": "Air"
+    },
+    "region.port_sea": {
+      "ar": "الميناء",
+      "tr": "Deniz",
+      "en": "Sea"
+    },
+    "region.port_land": {
+      "ar": "الحدود",
+      "tr": "Kara",
+      "en": "Land"
+    },
+    "region.port_closed": {
+      "ar": "{port}: مغلق",
+      "tr": "{port}: KAPALI",
+      "en": "{port}: CLOSED"
+    },
+    "region.port_open": {
+      "ar": "{port}: مفتوح",
+      "tr": "{port}: AÇIK",
+      "en": "{port}: OPEN"
+    }
+  }
+}

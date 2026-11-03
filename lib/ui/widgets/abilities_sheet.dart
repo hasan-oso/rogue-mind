@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 
 class AbilitiesSheet extends StatefulWidget {
   const AbilitiesSheet({
@@ -48,31 +50,39 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
     }
   }
 
-  String _categoryLabel(String cat, String langCode) {
+  String _categoryLabel(String cat, AppLocalizations l10n) {
     switch (cat) {
       case 'research':
-        return langCode == 'ar' ? 'البحث' : (langCode == 'tr' ? 'Araştırma' : 'Research');
+        return l10n.catResearch;
       case 'governance':
-        return langCode == 'ar' ? 'الحوكمة' : (langCode == 'tr' ? 'Yönetişim' : 'Governance');
+        return l10n.catGovernance;
       case 'infrastructure':
-        return langCode == 'ar' ? 'البنية' : (langCode == 'tr' ? 'Altyapı' : 'Structure');
+        return l10n.catInfrastructure;
       case 'society':
-        return langCode == 'ar' ? 'المجتمع' : (langCode == 'tr' ? 'Toplum' : 'Society');
+        return l10n.catSociety;
       case 'response':
-        return langCode == 'ar' ? 'الاستجابة' : (langCode == 'tr' ? 'Müdahale' : 'Response');
+        return l10n.catResponse;
       case 'replication':
-        return langCode == 'ar' ? 'التكرار' : (langCode == 'tr' ? 'Çoğalma' : 'Replication');
+        return l10n.catReplication;
       case 'stealth':
-        return langCode == 'ar' ? 'التخفي' : (langCode == 'tr' ? 'Gizlilik' : 'Stealth');
+        return l10n.catStealth;
       case 'capability':
-        return langCode == 'ar' ? 'القدرة' : (langCode == 'tr' ? 'Güç' : 'Power');
+        return l10n.catCapability;
       case 'influence':
-        return langCode == 'ar' ? 'التأثير' : (langCode == 'tr' ? 'Etki' : 'Impact');
+        return l10n.catInfluence;
       case 'resilience':
-        return langCode == 'ar' ? 'الصمود' : (langCode == 'tr' ? 'Dayanıklılık' : 'Resilience');
+        return l10n.catResilience;
       default:
-        return cat.toUpperCase();
+        return cat;
     }
+  }
+
+  /// Upper-cases with Turkish dotted/dotless i handling.
+  String _upper(String text, String langCode) {
+    if (langCode == 'tr') {
+      return text.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase();
+    }
+    return text.toUpperCase();
   }
 
   String _getLocalized(dynamic textObj, String langCode, String fallback) {
@@ -86,8 +96,8 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
   Widget build(BuildContext context) {
     final categories = _categoriesForRole(widget.role);
     final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l10n = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     final categoryAbilities = widget.abilities
         .where((a) => a['category'] == _selectedCategory)
@@ -128,10 +138,10 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                         children: categories.map((cat) {
                           final isSelected = cat == _selectedCategory;
                           return Padding(
-                            padding: const EdgeInsets.only(right: AppSizes.space8),
+                            padding: const EdgeInsetsDirectional.only(end: AppSizes.space8),
                             child: ChoiceChip(
                               label: Text(
-                                _categoryLabel(cat, langCode).toUpperCase(),
+                                _upper(_categoryLabel(cat, l10n), langCode),
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
@@ -167,7 +177,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                         const Icon(Icons.flash_on, size: AppSizes.iconSmall, color: AppColors.bubble),
                         const SizedBox(width: 4),
                         Text(
-                          '${widget.points.round()}',
+                          nf.n(widget.points),
                           style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble),
                         ),
                       ],
@@ -255,7 +265,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                           : (!prereqsMet
                                               ? const Icon(Icons.lock, size: 18, color: AppColors.textSecondary)
                                               : Text(
-                                                  'T$tier',
+                                                  l10n.abilitiesTierBadge(nf.n(tier)),
                                                   style: TextStyle(
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 12,
@@ -282,8 +292,8 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                         const SizedBox(height: 2),
                                         Text(
                                           isOwned
-                                              ? (isArabic ? 'تم البحث والاستحواذ' : (isTurkish ? 'Geliştirildi' : 'Researched'))
-                                              : '${isArabic ? "التكلفة:" : (isTurkish ? "Maliyet:" : "Cost:")} $cost PTS',
+                                              ? l10n.abilitiesResearched
+                                              : l10n.abilitiesCostLine(nf.n(cost)),
                                           style: TextStyle(
                                             fontSize: AppSizes.fontCaption,
                                             color: isOwned ? AppColors.success : (canAfford ? AppColors.bubble : AppColors.warning),
@@ -305,7 +315,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                         border: Border.all(color: themeAccent),
                                       ),
                                       child: Text(
-                                        isArabic ? 'متاح' : (isTurkish ? 'Mevcut' : 'AVAILABLE'),
+                                        l10n.abilitiesAvailable,
                                         style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: themeAccent),
                                       ),
                                     ),
@@ -326,7 +336,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                     child: Padding(
                       padding: const EdgeInsets.all(AppSizes.space16),
                       child: activeAbility.isEmpty
-                          ? const Center(child: Text('No ability selected'))
+                          ? Center(child: Text(l10n.abilitiesNoneSelected))
                           : Builder(
                               builder: (context) {
                                 final id = activeAbility['id'] as String;
@@ -355,7 +365,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                               borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                                             ),
                                             child: Text(
-                                              'TIER $tier • ${_selectedCategory.toUpperCase()}',
+                                              _upper(l10n.abilitiesTierHeader(nf.n(tier), _categoryLabel(_selectedCategory, l10n)), langCode),
                                               style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: themeAccent),
                                               overflow: TextOverflow.ellipsis,
                                             ),
@@ -363,7 +373,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                         ),
                                         const SizedBox(width: AppSizes.space8),
                                         Text(
-                                          '$cost PTS',
+                                          l10n.abilitiesPts(nf.n(cost)),
                                           style: const TextStyle(
                                             fontWeight: FontWeight.bold,
                                             fontSize: AppSizes.fontTitle,
@@ -433,12 +443,12 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                                             : null,
                                         child: Text(
                                           isOwned
-                                              ? (isArabic ? 'تم الاستحواذ بنجاح' : (isTurkish ? 'Geliştirildi' : 'RESEARCHED'))
+                                              ? l10n.abilitiesBtnResearched
                                               : (!prereqsMet
-                                                  ? (isArabic ? 'مقفل (يتطلب المتطلبات السابقة)' : (isTurkish ? 'Kilitli (Ön Koşul Gerekli)' : 'LOCKED (PREREQUISITES REQUIRED)'))
+                                                  ? l10n.abilitiesBtnLocked
                                                   : (!canAfford
-                                                      ? (isArabic ? 'نقاط غير كافية' : (isTurkish ? 'Yetersiz Puan' : 'INSUFFICIENT POINTS'))
-                                                      : (isArabic ? 'تفعيل وبحث القدرة' : (isTurkish ? 'Yetenek Aç' : 'RESEARCH ABILITY')))),
+                                                      ? l10n.abilitiesBtnInsufficient
+                                                      : l10n.abilitiesBtnResearch)),
                                           style: const TextStyle(fontWeight: FontWeight.bold),
                                         ),
                                       ),
@@ -464,7 +474,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                 children: [
                   Expanded(
                     child: _buildGauge(
-                      label: isArabic ? 'العدوى والانتشار' : (isTurkish ? 'BULAŞICILIK' : 'INFECTIVITY'),
+                      label: l10n.abilitiesGaugeInfectivity,
                       value: widget.infectivity,
                       color: AppColors.secondary,
                       icon: Icons.wifi_tethering,
@@ -473,7 +483,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                   const SizedBox(width: AppSizes.space16),
                   Expanded(
                     child: _buildGauge(
-                      label: isArabic ? 'الشدة والظهور' : (isTurkish ? 'ŞİDDET' : 'SEVERITY'),
+                      label: l10n.abilitiesGaugeSeverity,
                       value: widget.severity,
                       color: AppColors.warning,
                       icon: Icons.warning_amber_rounded,
@@ -482,7 +492,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                   const SizedBox(width: AppSizes.space16),
                   Expanded(
                     child: _buildGauge(
-                      label: isArabic ? 'الفتك والتعطيل' : (isTurkish ? 'ÖLÜMCÜLLÜK' : 'LETHALITY'),
+                      label: l10n.abilitiesGaugeLethality,
                       value: widget.lethality,
                       color: const Color(0xFFEF5350),
                       icon: Icons.dangerous_outlined,
@@ -524,7 +534,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
               ),
             ),
             Text(
-              '$pct%',
+              NumFmt.of(context).pct(pct),
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,

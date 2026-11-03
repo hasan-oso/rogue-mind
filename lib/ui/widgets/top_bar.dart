@@ -3,6 +3,8 @@ import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 
 class MatchTopBar extends StatelessWidget {
   const MatchTopBar({
@@ -22,13 +24,10 @@ class MatchTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final vars = state.globalVars;
     final isRescuer = state.role == 'rescuer';
-    final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
-    final roleLabel = isRescuer
-        ? (isArabic ? 'المنقذ' : (isTurkish ? 'KURTARICI' : 'RESCUER'))
-        : (isArabic ? 'المارق' : (isTurkish ? 'BAŞIBOŞ YZ' : 'ROGUE AI'));
+    final roleLabel = isRescuer ? l.topbarRoleRescuer : l.topbarRoleRogue;
 
     final cureVal = isRescuer ? vars.containmentProgress : vars.autonomyProgress;
     final threatVal = isRescuer ? vars.lossOfControl : vars.countermeasureProgress;
@@ -86,13 +85,13 @@ class MatchTopBar extends StatelessWidget {
                   const Icon(Icons.flash_on, size: 14, color: AppColors.bubble),
                   const SizedBox(width: 2),
                   Text(
-                    '${vars.points.round()}',
+                    nf.n(vars.points),
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.bubble),
                   ),
                   const SizedBox(width: 2),
-                  const Text(
-                    'PTS',
-                    style: TextStyle(fontSize: 9, color: AppColors.bubble, fontWeight: FontWeight.bold),
+                  Text(
+                    l.topbarPts,
+                    style: const TextStyle(fontSize: 9, color: AppColors.bubble, fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
@@ -118,11 +117,11 @@ class MatchTopBar extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isRescuer ? 'CONTAINMENT' : 'AUTONOMY',
+                        isRescuer ? l.topbarContainment : l.topbarAutonomy,
                         style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.oversight),
                       ),
                       Text(
-                        '${cureVal.toStringAsFixed(1)}%',
+                        '${nf.d1(cureVal)}%',
                         style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.text),
                       ),
                     ],
@@ -164,11 +163,11 @@ class MatchTopBar extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isRescuer ? 'LOSS OF CONTROL' : 'COUNTERMEASURES',
+                        isRescuer ? l.topbarLossOfControl : l.topbarCountermeasures,
                         style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.presence),
                       ),
                       Text(
-                        '${threatVal.toStringAsFixed(1)}%',
+                        '${nf.d1(threatVal)}%',
                         style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.presence),
                       ),
                     ],
@@ -200,7 +199,7 @@ class MatchTopBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
               ),
               child: Text(
-                'Day ${state.day} / 240',
+                l.matchDayof(nf.n(state.day), nf.n(240)),
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
               ),
             ),
@@ -211,11 +210,12 @@ class MatchTopBar extends StatelessWidget {
               iconSize: 16,
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+              tooltip: speed == 0 ? l.topbarResume : l.matchPauseBtn,
               icon: Icon(speed == 0 ? AppIcons.play : AppIcons.pause, color: AppColors.primary),
               onPressed: onTogglePause,
             ),
-            _SpeedButton(label: '1x', targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
-            _SpeedButton(label: '2x', targetSpeed: 2, currentSpeed: speed, onSelected: onSpeedChanged),
+            _SpeedButton(label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
+            _SpeedButton(label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, onSelected: onSpeedChanged),
           ],
         ),
       ),

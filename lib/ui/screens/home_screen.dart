@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/progress_service.dart';
 import 'scenario_select_screen.dart';
 import 'daily_challenge_screen.dart';
 import 'lab_screen.dart';
 import 'settings_screen.dart';
+
+const kVersionLabel = 'v0.5.0';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,18 +18,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = ProgressService.instance;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    final isTurkish = Localizations.localeOf(context).languageCode == 'tr';
-
-    final title = isArabic
-        ? 'انعدام الرقابة'
-        : (isTurkish ? 'SIFIR GÖZETİM' : 'ZERO OVERSIGHT');
-
-    final subtitle = isArabic
-        ? 'استراتيجية مواجهة الذكاء الاصطناعي • محاكاة عالمية'
-        : (isTurkish
-            ? 'Taktiksel Yapay Zekâ Stratejisi • Küresel Simülasyon'
-            : 'Tactical AI Strategy • Global Containment');
+    final l = AppLocalizations.of(context);
+    final title = l.homeTitle;
+    final subtitle = l.homeSubtitle;
 
     return Scaffold(
       body: SafeArea(
@@ -51,13 +46,13 @@ class HomeScreen extends StatelessWidget {
                             _CurrencyPill(
                               icon: AppIcons.currencyFiles,
                               amount: progress.files,
-                              label: 'Files',
+                              label: l.commonFiles,
                               color: AppColors.primary,
                             ),
                             _CurrencyPill(
                               icon: AppIcons.currencyResearch,
                               amount: progress.research,
-                              label: 'Research',
+                              label: l.commonResearch,
                               color: AppColors.secondary,
                             ),
                             _QuickLangSwitcher(progress: progress),
@@ -121,14 +116,14 @@ class HomeScreen extends StatelessWidget {
                         const Spacer(),
 
                         // Bottom Footer Status
-                        const Row(
+                        Row(
                           children: [
-                            Icon(Icons.wifi_off, size: 14, color: AppColors.textSecondary),
-                            SizedBox(width: 4),
+                            const Icon(Icons.wifi_off, size: 14, color: AppColors.textSecondary),
+                            const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                'OFFLINE TACTICAL SIMULATION • V0.5.0',
-                                style: TextStyle(
+                                '${l.homeTagline} • $kVersionLabel',
+                                style: const TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 1.0,
@@ -170,9 +165,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                                 icon: const Icon(AppIcons.play, size: AppSizes.iconMedium),
                                 label: Text(
-                                  isArabic
-                                      ? 'بدء العمليات'
-                                      : (isTurkish ? 'HAREKÂTI BAŞLAT' : 'PLAY CAMPAIGN'),
+                                  l.homePlayCampaign,
                                   style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold),
                                 ),
                                 onPressed: () {
@@ -200,9 +193,7 @@ class HomeScreen extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      isArabic
-                                          ? 'التحدي اليومي'
-                                          : (isTurkish ? 'GÜNLÜK MEYDAN OKUMA' : 'DAILY CHALLENGE'),
+                                      l.homeDailyBtn,
                                       style: const TextStyle(fontWeight: FontWeight.bold),
                                     ),
                                     if (progress.dailyStreak > 0) ...[
@@ -214,7 +205,7 @@ class HomeScreen extends StatelessWidget {
                                           borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                                         ),
                                         child: Text(
-                                          '${progress.dailyStreak} STREAK',
+                                          l.homeStreak(NumFmt.of(context).n(progress.dailyStreak)),
                                           style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
                                         ),
                                       ),
@@ -245,9 +236,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                                 icon: const Icon(AppIcons.upgrade, size: AppSizes.iconSmall),
                                 label: Text(
-                                  isArabic
-                                      ? 'مختبر الأبحاث'
-                                      : (isTurkish ? 'ARAŞTIRMA LABORATUVARI' : 'RESEARCH LAB'),
+                                  l.homeResearchLab,
                                   style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 onPressed: () {
@@ -271,9 +260,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                                 icon: const Icon(AppIcons.settings, size: AppSizes.iconSmall),
                                 label: Text(
-                                  isArabic
-                                      ? 'الإعدادات واللغات'
-                                      : (isTurkish ? 'Ayarlar ve Diller' : 'Settings & Languages'),
+                                  l.homeSettingsLanguages,
                                   style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 onPressed: () {
@@ -374,7 +361,7 @@ class _CurrencyPill extends StatelessWidget {
           Icon(icon, size: AppSizes.iconSmall, color: color),
           const SizedBox(width: AppSizes.space4),
           Text(
-            '$amount',
+            NumFmt.of(context).n(amount),
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: AppSizes.fontBody,

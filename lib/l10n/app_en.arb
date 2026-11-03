@@ -407,5 +407,475 @@
     }
   },
   "settingsInfoEventsTitle": "News pop-ups",
-  "settingsInfoEventsSub": "When off, news appears in the ticker only"
+  "settingsInfoEventsSub": "When off, news appears in the ticker only",
+  "matchEvolutionsBtn": "EVOLUTIONS ({n})",
+  "@matchEvolutionsBtn": {
+    "description": "match.evolutions_btn",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchWorldData": "WORLD DATA",
+  "matchWorldInfected": "Infected: {p}",
+  "@matchWorldInfected": {
+    "description": "match.world_infected",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchCureLab": "CURE LAB",
+  "matchCureProgress": "Progress: {p}",
+  "@matchCureProgress": {
+    "description": "match.cure_progress",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchAdvisorBtn": "ADVISOR",
+  "matchAdBadge": "AD",
+  "topbarRoleRescuer": "RESCUER",
+  "topbarRoleRogue": "ROGUE AI",
+  "topbarPts": "PTS",
+  "topbarContainment": "CONTAINMENT",
+  "topbarAutonomy": "AUTONOMY",
+  "topbarLossOfControl": "LOSS OF CONTROL",
+  "topbarCountermeasures": "COUNTERMEASURES",
+  "topbarResume": "Resume",
+  "topbarSpeedX": "{n}×",
+  "@topbarSpeedX": {
+    "description": "topbar.speed_x",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsBadge": "BREAKING NEWS",
+  "newsAirspaceClosed": "BREAKING: Airspace and flights grounded in {region} to contain breach",
+  "@newsAirspaceClosed": {
+    "description": "news.airspace_closed",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsSeaportClosed": "EMERGENCY: Seaports and maritime traffic locked down in {region}",
+  "@newsSeaportClosed": {
+    "description": "news.seaport_closed",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsBorderClosed": "SECURITY: Land borders quarantined in {region}",
+  "@newsBorderClosed": {
+    "description": "news.border_closed",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsLabsFinal": "GLOBAL LABS: Containment Protocol enters final phase ({p}%)",
+  "@newsLabsFinal": {
+    "description": "news.labs_final",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsResearchCoalition": "RESEARCH COALITION: Source telemetry isolated; counter-patch in development",
+  "newsRedAlert": "RED ALERT: Global network infrastructure nearing total collapse ({p}%)",
+  "@newsRedAlert": {
+    "description": "news.red_alert",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsIntelReport": "INTEL REPORT: Rogue AI subversion passes {p}% of global central nodes",
+  "@newsIntelReport": {
+    "description": "news.intel_report",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsCyberObservatory": "CYBER OBSERVATORY: Self-replicating neural packets detected in key nodes",
+  "newsAmbient": "Satellite arrays and undersea fiber trunks log abnormal packet traffic",
+  "regionActionDeploy": "DEPLOY FIELD OPS (−{cost} PTS)",
+  "@regionActionDeploy": {
+    "description": "region.action_deploy",
+    "placeholders": {
+      "cost": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionActionSeed": "SEED CLUSTER (−{cost} PTS)",
+  "@regionActionSeed": {
+    "description": "region.action_seed",
+    "placeholders": {
+      "cost": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionCooldownBtn": "COOLDOWN ({n}s)",
+  "@regionCooldownBtn": {
+    "description": "region.cooldown_btn",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionHeaderLine": "{continent} • Pop: {pop}M • Compute: {compute}",
+  "@regionHeaderLine": {
+    "description": "region.header_line",
+    "placeholders": {
+      "continent": {
+        "type": "Object"
+      },
+      "pop": {
+        "type": "Object"
+      },
+      "compute": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionHealthy": "Healthy: {n}M",
+  "@regionHealthy": {
+    "description": "region.healthy",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionInfected": "Infected: {n}M",
+  "@regionInfected": {
+    "description": "region.infected",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionDead": "Dead: {n}M",
+  "@regionDead": {
+    "description": "region.dead",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionPortAir": "Air",
+  "regionPortSea": "Sea",
+  "regionPortLand": "Land",
+  "regionPortClosed": "{port}: CLOSED",
+  "@regionPortClosed": {
+    "description": "region.port_closed",
+    "placeholders": {
+      "port": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionPortOpen": "{port}: OPEN",
+  "@regionPortOpen": {
+    "description": "region.port_open",
+    "placeholders": {
+      "port": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesResearched": "Researched",
+  "abilitiesCostLine": "Cost: {n} PTS",
+  "@abilitiesCostLine": {
+    "description": "abilities.cost_line",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesPts": "{n} PTS",
+  "@abilitiesPts": {
+    "description": "abilities.pts",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesAvailable": "AVAILABLE",
+  "abilitiesTierHeader": "TIER {t} • {c}",
+  "@abilitiesTierHeader": {
+    "description": "abilities.tier_header",
+    "placeholders": {
+      "t": {
+        "type": "Object"
+      },
+      "c": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesTierBadge": "T{n}",
+  "@abilitiesTierBadge": {
+    "description": "abilities.tier_badge",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesNoneSelected": "No ability selected",
+  "abilitiesBtnResearched": "RESEARCHED",
+  "abilitiesBtnLocked": "LOCKED (PREREQUISITES REQUIRED)",
+  "abilitiesBtnInsufficient": "INSUFFICIENT POINTS",
+  "abilitiesBtnResearch": "RESEARCH ABILITY",
+  "abilitiesGaugeInfectivity": "INFECTIVITY",
+  "abilitiesGaugeSeverity": "SEVERITY",
+  "abilitiesGaugeLethality": "LETHALITY",
+  "worldTitle": "WORLD DATA & SIR SIMULATION",
+  "worldTabGraph": "SIR Graph",
+  "worldTabLeaderboard": "Leaderboard",
+  "worldStatSusceptible": "Susceptible (S)",
+  "worldStatInfected": "Infected (I)",
+  "worldStatDead": "Dead / Disabled (D)",
+  "worldStatCure": "Cure Progress",
+  "worldAwaiting": "Awaiting simulation ticks...",
+  "worldColRegion": "Region",
+  "worldColPop": "Pop",
+  "worldColInfected": "Infected",
+  "worldColDead": "Dead / Cut",
+  "worldColPorts": "Ports",
+  "worldPopMillions": "{n}M",
+  "@worldPopMillions": {
+    "description": "world.pop_millions",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "cureTitle": "GLOBAL CURE & CONTAINMENT LAB",
+  "cureProgressLabel": "Cure & Patch Progress:",
+  "cureStatusComplete": "CURE COMPLETE!",
+  "cureStatusActive": "RESEARCH ACTIVE",
+  "cureBriefRescuer": "Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.",
+  "cureBriefRogue": "Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!",
+  "cureHubsTitle": "Leading Research Clusters:",
+  "cureComputeValue": "Compute: {n}",
+  "@cureComputeValue": {
+    "description": "cure.compute_value",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "cureSecurePct": "{n} SECURE",
+  "@cureSecurePct": {
+    "description": "cure.secure_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "eventPtsCost": "{n} PTS",
+  "@eventPtsCost": {
+    "description": "event.pts_cost",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "eventAdBadge": "AD",
+  "eventOptionN": "Option {n}",
+  "@eventOptionN": {
+    "description": "event.option_n",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "homeTitle": "ZERO OVERSIGHT",
+  "homeSubtitle": "Tactical AI Strategy • Global Containment",
+  "homeTagline": "Offline tactical simulation",
+  "homePlayCampaign": "PLAY CAMPAIGN",
+  "homeResearchLab": "RESEARCH LAB",
+  "homeSettingsLanguages": "Settings & Languages",
+  "scenarioBadge": "Scenario #{n} • {role}",
+  "@scenarioBadge": {
+    "description": "scenario.badge",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "role": {
+        "type": "Object"
+      }
+    }
+  },
+  "scenarioCostFiles": "Cost: {n} files",
+  "@scenarioCostFiles": {
+    "description": "scenario.cost_files",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "scenarioDifficultyLabel": "Difficulty:",
+  "scenarioCommence": "COMMENCE OPERATION",
+  "scenarioUnlockScenario": "UNLOCK SCENARIO ({n} FILES)",
+  "@scenarioUnlockScenario": {
+    "description": "scenario.unlock_scenario",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyCompletedToday": "Completed for today!",
+  "dailyEngageHint": "Engage today to extend your streak!",
+  "dailyProtocolTitle": "DAILY PROTOCOL",
+  "dailyRuleFree": "Free entry for all players daily without energy bars.",
+  "dailyRuleRotation": "Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days.",
+  "dailyRuleVictory": "Victory grants bonus files, research, and preserves streak multipliers.",
+  "dailyRotationEven": "EVEN DAY ROTATION (S1)",
+  "dailyRotationOdd": "ODD DAY ROTATION (S2)",
+  "dailyRewardFiles": "{n} files",
+  "@dailyRewardFiles": {
+    "description": "daily.reward_files",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyRewardResearch": "{n} research",
+  "@dailyRewardResearch": {
+    "description": "daily.reward_research",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "dailyEngageBtn": "ENGAGE DAILY CHALLENGE",
+  "labTierShort": "T{n}",
+  "@labTierShort": {
+    "description": "lab.tier_short",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "labOwnedCount": "{a}/{b}",
+  "@labOwnedCount": {
+    "description": "lab.owned_count",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      },
+      "b": {
+        "type": "Object"
+      }
+    }
+  },
+  "settingsLanguageHeader": "Language / اللغة / Dil",
+  "settingsSoundSub": "Kenney interface audio",
+  "settingsEconomyAudit": "Economy Audit Log",
+  "settingsEconomyAuditSub": "Diagnostics for rewards, spend, and ad doubles",
+  "settingsFooterTest": "Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active",
+  "settingsPrivacyBody": "Zero Oversight is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.",
+  "settingsCreditsBody": "Zero Oversight\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nIcons:\n• Material Design Icons (Apache 2.0)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)",
+  "economyTitle": "Economy Log (Test Mode)",
+  "economyGrantTooltip": "Grant Test Currencies",
+  "economyEmpty": "No economy transactions recorded yet.",
+  "economyBalanceLine": "{time} • Bal: {balance} {currency}",
+  "@economyBalanceLine": {
+    "description": "economy.balance_line",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      },
+      "balance": {
+        "type": "Object"
+      },
+      "currency": {
+        "type": "Object"
+      }
+    }
+  },
+  "economyAmountLine": "{amount} {currency}",
+  "@economyAmountLine": {
+    "description": "economy.amount_line",
+    "placeholders": {
+      "amount": {
+        "type": "Object"
+      },
+      "currency": {
+        "type": "Object"
+      }
+    }
+  },
+  "resultTitleWin": "MISSION ACCOMPLISHED",
+  "resultTitleLose": "SECURITY BREACH",
+  "resultDaysElapsed": "Days Elapsed",
+  "resultDayOf": "{day}/{max}",
+  "@resultDayOf": {
+    "description": "result.day_of",
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "max": {
+        "type": "Object"
+      }
+    }
+  },
+  "resultFinalContainment": "Final Containment",
+  "resultFinalAutonomy": "Final Autonomy",
+  "resultRewardsEarned": "Rewards Earned",
+  "resultRewardsValue": "{files} Files  •  {research} Res",
+  "@resultRewardsValue": {
+    "description": "result.rewards_value",
+    "placeholders": {
+      "files": {
+        "type": "Object"
+      },
+      "research": {
+        "type": "Object"
+      }
+    }
+  },
+  "resultDoubleBtn": "DOUBLE REWARDS",
+  "resultSecondChanceBtn": "SECOND CHANCE",
+  "resultContinueBtn": "CONTINUE TO MENU",
+  "resultAdTag": "AD",
+  "mapSector": "SECTOR",
+  "adsTestBanner": "TEST ADS"
 }

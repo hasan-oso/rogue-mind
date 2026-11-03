@@ -266,7 +266,7 @@ class AdFlow {
   void markLoading(bool loading) {
     if (_loading == loading) return;
     _loading = loading;
-    if (!busy) _logLine(loading ? 'load started' : 'load ended');
+    if (!busy) _logLine(loading ? 'load started' : 'load ended'); // l10n-ok: debug log, never shown to the player
     _changed();
   }
 

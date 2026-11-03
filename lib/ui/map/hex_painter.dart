@@ -15,6 +15,9 @@ class HexMapPainter extends CustomPainter {
     required this.selectedRegionId,
     required this.role,
     required this.bubbles,
+    this.sectorLabel,
+    this.regionLabel,
+    this.textDirection = TextDirection.ltr,
     this.animationValue = 0.0,
   });
 
@@ -27,6 +30,15 @@ class HexMapPainter extends CustomPainter {
   final String role; // 'rescuer' or 'rogue_ai'
   final List<Bubble> bubbles;
   final double animationValue;
+
+  /// Localized label for a continent sector, e.g. "SECTOR // AUREN" (supplied by the widget).
+  final String Function(String continentId)? sectorLabel;
+
+  /// Localized region name painted on its hex node.
+  final String Function(RegionState region)? regionLabel;
+
+  /// Ambient text direction for all painted text.
+  final TextDirection textDirection;
 
   // Fixed deterministic offsets for infection dots inside a hexagon
   static const List<Offset> _infectionDotOffsets = [
@@ -54,7 +66,7 @@ class HexMapPainter extends CustomPainter {
       );
     }
 
-    final textPainter = TextPainter(textDirection: TextDirection.ltr);
+    final textPainter = TextPainter(textDirection: textDirection);
 
     // 0. Draw Tactical World Grid & Continent Boundaries
     _drawTacticalBackdrop(canvas, size, regionCenters, textPainter);
@@ -141,7 +153,7 @@ class HexMapPainter extends CustomPainter {
 
       // Tactical Sector Label
       final sectorSpan = TextSpan(
-        text: 'SECTOR // ${contId.toUpperCase()}',
+        text: sectorLabel?.call(contId) ?? contId.toUpperCase(),
         style: TextStyle(
           color: contColor.withValues(alpha: 0.50),
           fontSize: 9,
@@ -277,7 +289,7 @@ class HexMapPainter extends CustomPainter {
 
         // Region Name (Crisp tactical typography)
         final nameSpan = TextSpan(
-          text: r.name.toUpperCase(),
+          text: regionLabel?.call(r) ?? r.name.toUpperCase(),
           style: const TextStyle(
             color: AppColors.text,
             fontSize: AppSizes.fontBodySmall,

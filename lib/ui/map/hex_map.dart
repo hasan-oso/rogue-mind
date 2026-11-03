@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../services/game_repository.dart';
 import 'hex_math.dart';
 import 'hex_painter.dart';
 
@@ -91,8 +93,26 @@ class _HexMapWidgetState extends State<HexMapWidget> with SingleTickerProviderSt
     }
   }
 
+  static String _localizedName(Object? raw, String lang, String fallback) {
+    if (raw is Map) {
+      final v = raw[lang] ?? raw['en'];
+      if (v is String && v.isNotEmpty) return v;
+    }
+    return raw is String && raw.isNotEmpty ? raw : fallback;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final sectorPrefix = AppLocalizations.of(context).mapSector;
+    final textDirection = Directionality.of(context);
+    final repo = GameRepository.instance;
+    final continentNames = <String, String>{
+      for (final c in repo.continentsData) c['id'] as String: _localizedName(c['name'], lang, c['id'] as String),
+    };
+    final regionNames = <String, String>{
+      for (final r in repo.regionsData) r['id'] as String: _localizedName(r['name'], lang, r['id'] as String),
+    };
     return InteractiveViewer(
       transformationController: _transformController,
       boundaryMargin: const EdgeInsets.all(200.0),
@@ -118,6 +138,9 @@ class _HexMapWidgetState extends State<HexMapWidget> with SingleTickerProviderSt
                   role: widget.role,
                   bubbles: widget.bubbles,
                   animationValue: _pulseController.value,
+                  textDirection: textDirection,
+                  sectorLabel: (id) => '$sectorPrefix // ${(continentNames[id] ?? id).toUpperCase()}',
+                  regionLabel: (r) => (regionNames[r.id] ?? r.name).toUpperCase(),
                 ),
               );
             },

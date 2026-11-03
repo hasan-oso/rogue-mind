@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/progress_service.dart';
 
 class EconomyLogScreen extends StatelessWidget {
@@ -10,10 +12,12 @@ class EconomyLogScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final progress = ProgressService.instance;
+    final l10n = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Economy Log (Test Mode)'),
+        title: Text(l10n.economyTitle),
         leading: IconButton(
           icon: const Icon(AppIcons.back),
           onPressed: () => Navigator.of(context).pop(),
@@ -21,7 +25,7 @@ class EconomyLogScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.add_circle, color: AppColors.primary),
-            tooltip: 'Grant Test Currencies',
+            tooltip: l10n.economyGrantTooltip,
             onPressed: () {
               progress.grantCurrencies(files: 10, research: 25, reason: 'Debug test grant');
             },
@@ -37,8 +41,8 @@ class EconomyLogScreen extends StatelessWidget {
               builder: (context, _) {
                 final logs = progress.economyLog;
                 if (logs.isEmpty) {
-                  return const Center(
-                    child: Text('No economy transactions recorded yet.', style: TextStyle(color: AppColors.textSecondary)),
+                  return Center(
+                    child: Text(l10n.economyEmpty, style: const TextStyle(color: AppColors.textSecondary)),
                   );
                 }
 
@@ -49,7 +53,9 @@ class EconomyLogScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = logs[index];
                     final isGrant = item.type == 'grant';
-                    final timeStr = '${item.timestamp.hour.toString().padLeft(2, '0')}:${item.timestamp.minute.toString().padLeft(2, '0')}:${item.timestamp.second.toString().padLeft(2, '0')}';
+                    String two(int v) => v < 10 ? '${nf.n(0)}${nf.n(v)}' : nf.n(v);
+                    final timeStr = '${two(item.timestamp.hour)}:${two(item.timestamp.minute)}:${two(item.timestamp.second)}';
+                    final currencyLabel = item.currency == 'files' ? l10n.commonFiles : l10n.commonResearch;
 
                     return Card(
                       color: AppColors.surfaceElevated,
@@ -68,11 +74,11 @@ class EconomyLogScreen extends StatelessWidget {
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody),
                         ),
                         subtitle: Text(
-                          '$timeStr • Bal: ${item.newBalance} ${item.currency}',
+                          l10n.economyBalanceLine(timeStr, nf.n(item.newBalance), currencyLabel),
                           style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary),
                         ),
                         trailing: Text(
-                          '${isGrant ? "+" : "-"}${item.amount} ${item.currency}',
+                          l10n.economyAmountLine(nf.signed(isGrant ? item.amount : -item.amount), currencyLabel),
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: AppSizes.fontBody,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/progress_service.dart';
 import 'match_screen.dart';
@@ -30,8 +32,8 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
     final progress = ProgressService.instance;
     final scenarios = repo.scenarios;
     final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     if (_selectedScenarioIndex >= scenarios.length) {
       _selectedScenarioIndex = 0;
@@ -51,24 +53,20 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          isArabic
-              ? 'اختر السيناريو'
-              : (isTurkish ? 'Senaryo Seç' : 'Campaign Operations'),
-        ),
+        title: Text(l.scenarioTitle),
         leading: IconButton(
           icon: const Icon(AppIcons.back),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: AppSizes.space16),
+            padding: const EdgeInsetsDirectional.only(end: AppSizes.space16),
             child: Row(
               children: [
                 const Icon(AppIcons.currencyFiles, size: AppSizes.iconSmall, color: AppColors.primary),
                 const SizedBox(width: 4),
                 Text(
-                  '${progress.files}',
+                  nf.n(progress.files),
                   style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
                 ),
               ],
@@ -120,7 +118,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                             radius: 14,
                             backgroundColor: isSelected ? roleColor : AppColors.surface,
                             child: Text(
-                              '$order',
+                              nf.n(order),
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 12,
@@ -149,7 +147,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                                     Icon(AppIcons.forRole(role), size: 12, color: roleColor),
                                     const SizedBox(width: 4),
                                     Text(
-                                      role == 'rescuer' ? 'RESCUER' : 'ROGUE AI',
+                                      role == 'rescuer' ? l.roleRescuer : l.roleRogueAi,
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
@@ -203,7 +201,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'SCENARIO #$activeOrder • ${activeRole.toUpperCase()}',
+                                l.scenarioBadge(nf.n(activeOrder), activeRole == 'rescuer' ? l.roleRescuer : l.roleRogueAi),
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
@@ -222,7 +220,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                               borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                             ),
                             child: Text(
-                              'COST: $activeUnlockCost FILES',
+                              l.scenarioCostFiles(nf.n(activeUnlockCost)),
                               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warning),
                             ),
                           ),
@@ -279,15 +277,15 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                     Row(
                       children: [
                         Text(
-                          isArabic ? 'الصعوبة:' : (isTurkish ? 'Zorluk:' : 'Difficulty:'),
+                          l.scenarioDifficultyLabel,
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody),
                         ),
                         const SizedBox(width: AppSizes.space12),
-                        _buildDifficultyChip('normal', isArabic ? 'عادي' : (isTurkish ? 'Normal' : 'Normal'), activeDiff, activeId),
+                        _buildDifficultyChip('normal', l.scenarioDifficultyNormal, activeDiff, activeId),
                         const SizedBox(width: AppSizes.space8),
-                        _buildDifficultyChip('hard', isArabic ? 'صعب' : (isTurkish ? 'Zor' : 'Hard'), activeDiff, activeId),
+                        _buildDifficultyChip('hard', l.scenarioDifficultyHard, activeDiff, activeId),
                         const SizedBox(width: AppSizes.space8),
-                        _buildDifficultyChip('expert', isArabic ? 'خبير' : (isTurkish ? 'Uzman' : 'Expert'), activeDiff, activeId),
+                        _buildDifficultyChip('expert', l.scenarioDifficultyExpert, activeDiff, activeId),
                       ],
                     ),
 
@@ -308,7 +306,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                               ),
                               icon: const Icon(AppIcons.play, size: AppSizes.iconMedium),
                               label: Text(
-                                isArabic ? 'بدء العملية' : (isTurkish ? 'GÖREVİ BAŞLAT' : 'COMMENCE OPERATION'),
+                                l.scenarioCommence,
                                 style: const TextStyle(fontSize: AppSizes.fontBodyLarge, fontWeight: FontWeight.bold),
                               ),
                               onPressed: () {
@@ -332,7 +330,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
                               ),
                               icon: const Icon(AppIcons.lock, size: AppSizes.iconSmall),
                               label: Text(
-                                isArabic ? 'فتح السيناريو ($activeUnlockCost ملفات)' : (isTurkish ? 'Kilidi Aç ($activeUnlockCost Dosya)' : 'UNLOCK SCENARIO ($activeUnlockCost FILES)'),
+                                l.scenarioUnlockScenario(nf.n(activeUnlockCost)),
                                 style: const TextStyle(fontSize: AppSizes.fontBodyLarge, fontWeight: FontWeight.bold),
                               ),
                               onPressed: progress.files >= activeUnlockCost

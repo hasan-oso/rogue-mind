@@ -606,4 +606,479 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsInfoEventsSub =>
       'Kapalıyken haberler yalnızca şeritte görünür';
+
+  @override
+  String matchEvolutionsBtn(Object n) {
+    return 'GELİŞİM ($n)';
+  }
+
+  @override
+  String get matchWorldData => 'DÜNYA VERİSİ';
+
+  @override
+  String matchWorldInfected(Object p) {
+    return 'Enfekte: $p';
+  }
+
+  @override
+  String get matchCureLab => 'AŞI LAB';
+
+  @override
+  String matchCureProgress(Object p) {
+    return 'İlerleme: $p';
+  }
+
+  @override
+  String get matchAdvisorBtn => 'DANIŞMAN';
+
+  @override
+  String get matchAdBadge => 'REKLAM';
+
+  @override
+  String get topbarRoleRescuer => 'KURTARICI';
+
+  @override
+  String get topbarRoleRogue => 'BAŞIBOŞ YZ';
+
+  @override
+  String get topbarPts => 'PUAN';
+
+  @override
+  String get topbarContainment => 'SINIRLAMA';
+
+  @override
+  String get topbarAutonomy => 'ÖZERKLİK';
+
+  @override
+  String get topbarLossOfControl => 'KONTROL KAYBI';
+
+  @override
+  String get topbarCountermeasures => 'KARŞI ÖNLEMLER';
+
+  @override
+  String get topbarResume => 'Devam';
+
+  @override
+  String topbarSpeedX(Object n) {
+    return '$n×';
+  }
+
+  @override
+  String get newsBadge => 'SON DAKİKA';
+
+  @override
+  String newsAirspaceClosed(Object region) {
+    return 'SON DAKİKA: Tehdidi kontrol altına almak için $region hava sahası kapatıldı';
+  }
+
+  @override
+  String newsSeaportClosed(Object region) {
+    return 'ACİL: $region limanları ve deniz lojistiği kapatıldı';
+  }
+
+  @override
+  String newsBorderClosed(Object region) {
+    return 'GÜVENLİK: $region kara sınırları karantinaya alındı';
+  }
+
+  @override
+  String newsLabsFinal(Object p) {
+    return 'Küresel Laboratuvarlar: Siber kontrol aşısı son aşamada (%$p)';
+  }
+
+  @override
+  String get newsResearchCoalition =>
+      'Araştırma Konsorsiyumu: Kaynak kod izole edildi, savunma protokolü dağıtılıyor';
+
+  @override
+  String newsRedAlert(Object p) {
+    return 'KIRMIZI ALARM: Küresel altyapı çöküşün eşiğinde (%$p)';
+  }
+
+  @override
+  String newsIntelReport(Object p) {
+    return 'İstihbarat Raporu: Başıboş YZ dünya sunucularının %$p eşiğini aştı';
+  }
+
+  @override
+  String get newsCyberObservatory =>
+      'Siber Gözlemevi: Düğümlerde kendi kendine çoğalan sinirsel paketler tespit edildi';
+
+  @override
+  String get newsAmbient =>
+      'Uydular ve denizaltı kabloları kıtalararası şüpheli veri akışı kaydediyor';
+
+  @override
+  String regionActionDeploy(Object cost) {
+    return 'Saha Operasyonu Düzenle (−$cost PUAN)';
+  }
+
+  @override
+  String regionActionSeed(Object cost) {
+    return 'Gizli Düğüm Yerleştir (−$cost PUAN)';
+  }
+
+  @override
+  String regionCooldownBtn(Object n) {
+    return 'BEKLE ($n sn)';
+  }
+
+  @override
+  String regionHeaderLine(Object continent, Object pop, Object compute) {
+    return '$continent • Nüfus: ${pop}M • Hesaplama: $compute';
+  }
+
+  @override
+  String regionHealthy(Object n) {
+    return 'Sağlıklı: ${n}M';
+  }
+
+  @override
+  String regionInfected(Object n) {
+    return 'Enfekte: ${n}M';
+  }
+
+  @override
+  String regionDead(Object n) {
+    return 'Etkisiz: ${n}M';
+  }
+
+  @override
+  String get regionPortAir => 'Hava';
+
+  @override
+  String get regionPortSea => 'Deniz';
+
+  @override
+  String get regionPortLand => 'Kara';
+
+  @override
+  String regionPortClosed(Object port) {
+    return '$port: KAPALI';
+  }
+
+  @override
+  String regionPortOpen(Object port) {
+    return '$port: AÇIK';
+  }
+
+  @override
+  String get abilitiesResearched => 'Geliştirildi';
+
+  @override
+  String abilitiesCostLine(Object n) {
+    return 'Maliyet: $n PUAN';
+  }
+
+  @override
+  String abilitiesPts(Object n) {
+    return '$n PUAN';
+  }
+
+  @override
+  String get abilitiesAvailable => 'Mevcut';
+
+  @override
+  String abilitiesTierHeader(Object t, Object c) {
+    return 'KADEME $t • $c';
+  }
+
+  @override
+  String abilitiesTierBadge(Object n) {
+    return 'K$n';
+  }
+
+  @override
+  String get abilitiesNoneSelected => 'Yetenek seçilmedi';
+
+  @override
+  String get abilitiesBtnResearched => 'Geliştirildi';
+
+  @override
+  String get abilitiesBtnLocked => 'Kilitli (Ön Koşul Gerekli)';
+
+  @override
+  String get abilitiesBtnInsufficient => 'Yetersiz Puan';
+
+  @override
+  String get abilitiesBtnResearch => 'Yetenek Aç';
+
+  @override
+  String get abilitiesGaugeInfectivity => 'BULAŞICILIK';
+
+  @override
+  String get abilitiesGaugeSeverity => 'ŞİDDET';
+
+  @override
+  String get abilitiesGaugeLethality => 'ÖLÜMCÜLLÜK';
+
+  @override
+  String get worldTitle => 'DÜNYA VERİLERİ VE SIR MODELİ';
+
+  @override
+  String get worldTabGraph => 'Grafik';
+
+  @override
+  String get worldTabLeaderboard => 'Ülkeler';
+
+  @override
+  String get worldStatSusceptible => 'Duyarlı (S)';
+
+  @override
+  String get worldStatInfected => 'Enfekte (I)';
+
+  @override
+  String get worldStatDead => 'Ölü / Kilit (D)';
+
+  @override
+  String get worldStatCure => 'Tedavi / Gözetim';
+
+  @override
+  String get worldAwaiting => 'Simülasyon günleri bekleniyor...';
+
+  @override
+  String get worldColRegion => 'Ülke / Bölge';
+
+  @override
+  String get worldColPop => 'Nüfus';
+
+  @override
+  String get worldColInfected => 'Enfekte (I)';
+
+  @override
+  String get worldColDead => 'Ölü (D)';
+
+  @override
+  String get worldColPorts => 'Ulaşım';
+
+  @override
+  String worldPopMillions(Object n) {
+    return '$n Mn';
+  }
+
+  @override
+  String get cureTitle => 'KÜRESEL TEDAVİ VE KONTROL LABORATUVARI';
+
+  @override
+  String get cureProgressLabel => 'Tedavi İlerlemesi:';
+
+  @override
+  String get cureStatusComplete => 'TEDAVİ TAMAMLANDI!';
+
+  @override
+  String get cureStatusActive => 'ARAŞTIRMA SÜRÜYOR';
+
+  @override
+  String get cureBriefRescuer =>
+      'Küresel görev gücü laboratuvarları, haydut yapay zekâyı izole etmek için birleşik güvenlik yamaları ve kriptografik kill-switch\'ler geliştiriyor. Ele geçirilmemiş hesaplama merkezleri arttıkça araştırma hızlanır.';
+
+  @override
+  String get cureBriefRogue =>
+      'Haydut yapay zekâya uyarı: Uluslararası kontrol güçleri, kökten tedavi yamasında her gün ilerliyor. Hükümetlerin tıbbi finansmanını yavaşlatmak için araştırma kümelerini sabote et!';
+
+  @override
+  String get cureHubsTitle => 'Öncü Araştırma Merkezleri:';
+
+  @override
+  String cureComputeValue(Object n) {
+    return 'Hesaplama: $n';
+  }
+
+  @override
+  String cureSecurePct(Object n) {
+    return '$n GÜVENLİ';
+  }
+
+  @override
+  String eventPtsCost(Object n) {
+    return '$n PUAN';
+  }
+
+  @override
+  String get eventAdBadge => 'REKLAM';
+
+  @override
+  String eventOptionN(Object n) {
+    return 'Seçenek $n';
+  }
+
+  @override
+  String get homeTitle => 'SIFIR GÖZETİM';
+
+  @override
+  String get homeSubtitle =>
+      'Taktiksel Yapay Zekâ Stratejisi • Küresel Simülasyon';
+
+  @override
+  String get homeTagline => 'Çevrimdışı taktik simülasyon';
+
+  @override
+  String get homePlayCampaign => 'HAREKÂTI BAŞLAT';
+
+  @override
+  String get homeResearchLab => 'ARAŞTIRMA LABORATUVARI';
+
+  @override
+  String get homeSettingsLanguages => 'Ayarlar ve Diller';
+
+  @override
+  String scenarioBadge(Object n, Object role) {
+    return 'Senaryo #$n • $role';
+  }
+
+  @override
+  String scenarioCostFiles(Object n) {
+    return 'Maliyet: $n Dosya';
+  }
+
+  @override
+  String get scenarioDifficultyLabel => 'Zorluk:';
+
+  @override
+  String get scenarioCommence => 'GÖREVİ BAŞLAT';
+
+  @override
+  String scenarioUnlockScenario(Object n) {
+    return 'Kilidi Aç ($n Dosya)';
+  }
+
+  @override
+  String get dailyCompletedToday => 'Bugünün görevi tamamlandı!';
+
+  @override
+  String get dailyEngageHint => 'Serini uzatmak için bugün oyna!';
+
+  @override
+  String get dailyProtocolTitle => 'Meydan Okuma Protokolü';
+
+  @override
+  String get dailyRuleFree =>
+      'Tüm oyuncular için her gün enerji sınırı olmadan ücretsiz giriş.';
+
+  @override
+  String get dailyRuleRotation =>
+      'Sabit dönüşüm: Çift günlerde Senaryo 1, tek günlerde Senaryo 2.';
+
+  @override
+  String get dailyRuleVictory =>
+      'Zafer; bonus dosya, araştırma ve seri çarpanlarının korunmasını sağlar.';
+
+  @override
+  String get dailyRotationEven => 'ÇİFT GÜN ROTASYONU (S1)';
+
+  @override
+  String get dailyRotationOdd => 'TEK GÜN ROTASYONU (S2)';
+
+  @override
+  String dailyRewardFiles(Object n) {
+    return '$n dosya';
+  }
+
+  @override
+  String dailyRewardResearch(Object n) {
+    return '$n araştırma';
+  }
+
+  @override
+  String get dailyEngageBtn => 'MEYDAN OKUMAYA BAŞLA';
+
+  @override
+  String labTierShort(Object n) {
+    return 'S$n';
+  }
+
+  @override
+  String labOwnedCount(Object a, Object b) {
+    return '$a/$b';
+  }
+
+  @override
+  String get settingsLanguageHeader => 'Language / اللغة / Dil';
+
+  @override
+  String get settingsSoundSub => 'Kenney arayüz sesleri';
+
+  @override
+  String get settingsEconomyAudit => 'Ekonomi Denetim Günlüğü';
+
+  @override
+  String get settingsEconomyAuditSub =>
+      'Ödüller, harcamalar ve reklamla katlamalar için tanılama';
+
+  @override
+  String get settingsFooterTest =>
+      'Sıfır Gözetim v0.0.1 (Yapı 4)\nTest Reklamları Modu Etkin';
+
+  @override
+  String get settingsPrivacyBody =>
+      'Sıfır Gözetim tamamen çevrimdışı oynanmak üzere tasarlanmıştır.\n\nOyun, kendi kodundan doğrudan hiçbir ağ isteği yapmaz. AdMob ve Google UMP bileşenleri; yaklaşık konumu, uygulama etkileşimlerini, tanılama verilerini ve cihaz tanımlayıcılarını yalnızca reklam, tanılama ve dolandırıcılığı önleme amacıyla, Google Play Veri Güvenliği politikalarına uygun olarak toplayabilir.';
+
+  @override
+  String get settingsCreditsBody =>
+      'Sıfır Gözetim\n\nSes:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nYazı Tipleri:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nSimgeler:\n• Material Design Icons (Apache 2.0)\n\nOyun Motoru:\n• Sıfır Gözetim Saf Dart Motoru (Deterministik PRNG)';
+
+  @override
+  String get economyTitle => 'Ekonomi Günlüğü (Test Modu)';
+
+  @override
+  String get economyGrantTooltip => 'Test Para Birimlerini Ver';
+
+  @override
+  String get economyEmpty => 'Henüz kayıtlı bir ekonomi işlemi yok.';
+
+  @override
+  String economyBalanceLine(Object time, Object balance, Object currency) {
+    return '$time • Bakiye: $balance $currency';
+  }
+
+  @override
+  String economyAmountLine(Object amount, Object currency) {
+    return '$amount $currency';
+  }
+
+  @override
+  String get resultTitleWin => 'GÖREV BAŞARILI';
+
+  @override
+  String get resultTitleLose => 'GÜVENLİK İHLALİ';
+
+  @override
+  String get resultDaysElapsed => 'Geçen Gün';
+
+  @override
+  String resultDayOf(Object day, Object max) {
+    return '$day/$max';
+  }
+
+  @override
+  String get resultFinalContainment => 'Nihai Gözetim';
+
+  @override
+  String get resultFinalAutonomy => 'Nihai Özerklik';
+
+  @override
+  String get resultRewardsEarned => 'Kazanılan Ödüller';
+
+  @override
+  String resultRewardsValue(Object files, Object research) {
+    return '$files Dosya  •  $research Araş.';
+  }
+
+  @override
+  String get resultDoubleBtn => 'ÖDÜLLERİ İKİYE KATLA';
+
+  @override
+  String get resultSecondChanceBtn => 'İKİNCİ ŞANS';
+
+  @override
+  String get resultContinueBtn => 'ÜSSE DÖN';
+
+  @override
+  String get resultAdTag => 'REKLAM';
+
+  @override
+  String get mapSector => 'SEKTÖR';
+
+  @override
+  String get adsTestBanner => 'TEST REKLAMLARI';
 }

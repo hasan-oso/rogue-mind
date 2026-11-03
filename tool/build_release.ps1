@@ -87,6 +87,11 @@ if (-not $SkipBuild) {
         & dart run tool/validate_data.dart data
         if ($LASTEXITCODE -ne 0) { Write-Error "Data validator failed"; exit 1 }
     }
+    # A16/D68: missing ARB key in any language or hard-coded UI text fails the build.
+    if (Test-Path (Join-Path $repoRoot "tool/lint_l10n.dart")) {
+        & dart run tool/lint_l10n.dart
+        if ($LASTEXITCODE -ne 0) { Write-Error "l10n lint failed"; exit 1 }
+    }
 
     $dartDefines = @()
     if ($Mode -eq "live") {

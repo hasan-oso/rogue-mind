@@ -260,7 +260,7 @@ class AdMobAdService extends AdService {
   void setDisasterActive(bool active) {
     if (_disposed || _disaster == active) return;
     _disaster = active;
-    _log('disaster ${active ? 'started: forced ads and lowMoney paused' : 'over'}');
+    _log('disaster ${active ? 'started: forced ads and lowMoney paused' : 'over'}'); // l10n-ok: debug log, never shown to the player
     _notify();
   }
 

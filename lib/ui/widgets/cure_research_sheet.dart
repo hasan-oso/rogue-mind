@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
 
 class CureResearchSheet extends StatelessWidget {
@@ -14,9 +16,8 @@ class CureResearchSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l10n = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     final curePct = controller.cureProgress;
     final isRescuer = controller.state.role == 'rescuer';
@@ -41,9 +42,7 @@ class CureResearchSheet extends StatelessWidget {
                   const Icon(Icons.science, color: AppColors.oversight, size: 20),
                   const SizedBox(width: AppSizes.space8),
                   Text(
-                    isArabic
-                        ? 'مختبر أبحاث اللقاح والاحتواء العالمي'
-                        : (isTurkish ? 'KÜRESEL TEDAVİ VE KONTROL LABORATUVARI' : 'GLOBAL CURE & CONTAINMENT LAB'),
+                    l10n.cureTitle,
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.text),
                   ),
                   const Spacer(),
@@ -75,14 +74,14 @@ class CureResearchSheet extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              isArabic ? 'تقدم تطوير اللقاح / الرقابة:' : (isTurkish ? 'Tedavi İlerlemesi:' : 'Cure & Patch Progress:'),
+                              l10n.cureProgressLabel,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppColors.textSecondary),
                             ),
                             const SizedBox(height: AppSizes.space8),
                             Row(
                               children: [
                                 Text(
-                                  '${curePct.toStringAsFixed(1)}%',
+                                  '${nf.d1(curePct)}%',
                                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 28, color: AppColors.oversight),
                                 ),
                                 const Spacer(),
@@ -94,9 +93,7 @@ class CureResearchSheet extends StatelessWidget {
                                     border: Border.all(color: curePct > 70 ? AppColors.warning : AppColors.primary),
                                   ),
                                   child: Text(
-                                    curePct >= 100
-                                        ? (isArabic ? 'اكتمل اللقاح!' : 'CURE COMPLETE!')
-                                        : (isArabic ? 'الأبحاث جارية' : 'RESEARCH ACTIVE'),
+                                    curePct >= 100 ? l10n.cureStatusComplete : l10n.cureStatusActive,
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 10,
@@ -128,13 +125,7 @@ class CureResearchSheet extends StatelessWidget {
                                 ),
                                 child: SingleChildScrollView(
                                   child: Text(
-                                    isRescuer
-                                        ? (isArabic
-                                            ? 'تعمل مراكز الأبحاث العالمية على تطوير جدار حماية موحد وتوليد مفاتيح التشفير لعزل الذكاء الاصطناعي المارق. تزداد سرعة الأبحاث بزيادة استقرار مراكز الحوسبة غير المصابة.'
-                                            : 'Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.')
-                                        : (isArabic
-                                            ? 'تحذير للذكاء المارق: فرق الاحتواء الدولية تحرز تقدماً يومياً في تطوير اللقاح الجذري. يجب عليك تعطيل مراكز الأبحاث ونشر الفوضى لتأخير التمويل الطبي!'
-                                            : 'Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!'),
+                                    isRescuer ? l10n.cureBriefRescuer : l10n.cureBriefRogue,
                                     style: const TextStyle(fontSize: 11, color: AppColors.text, height: 1.5),
                                   ),
                                 ),
@@ -161,7 +152,7 @@ class CureResearchSheet extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              isArabic ? 'مراكز الأبحاث الرائدة عالمياً:' : (isTurkish ? 'Öncü Araştırma Merkezleri:' : 'Leading Research Clusters:'),
+                              l10n.cureHubsTitle,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: AppColors.textSecondary),
                             ),
                             const SizedBox(height: AppSizes.space8),
@@ -189,7 +180,7 @@ class CureResearchSheet extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          'Compute: ${r.compute}',
+                                          l10n.cureComputeValue(nf.n(r.compute)),
                                           style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
                                         ),
                                         const SizedBox(width: 8),
@@ -200,7 +191,7 @@ class CureResearchSheet extends StatelessWidget {
                                             borderRadius: BorderRadius.circular(2),
                                           ),
                                           child: Text(
-                                            '${r.oversight.round()}% SECURE',
+                                            l10n.cureSecurePct(nf.pct(r.oversight)),
                                             style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.oversight),
                                           ),
                                         ),

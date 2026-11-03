@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../../services/progress_service.dart';
@@ -182,9 +184,8 @@ class _MatchScreenState extends State<MatchScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = GameRepository.instance;
-    final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     // Continent colors
     final continentColors = <String, Color>{};
@@ -225,10 +226,10 @@ class _MatchScreenState extends State<MatchScreen> {
                 ),
 
                 // Layer 2: Slim Top Bar HUD
-                Positioned(
+                PositionedDirectional(
                   top: 0,
-                  left: 0,
-                  right: 0,
+                  start: 0,
+                  end: 0,
                   child: MatchTopBar(
                     state: state,
                     speed: _controller.speed,
@@ -238,17 +239,17 @@ class _MatchScreenState extends State<MatchScreen> {
                 ),
 
                 // Layer 3: Dynamic News Ticker Ribbon (Plague Inc. style)
-                Positioned(
-                  left: 0,
-                  right: 0,
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: 52,
                   child: NewsTickerBar(controller: _controller),
                 ),
 
                 // Layer 4: Floating 3-Button Bottom HUD Bar (Plague Inc. style)
-                Positioned(
-                  left: 0,
-                  right: 0,
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
                   bottom: 0,
                   child: Container(
                     height: 52,
@@ -268,7 +269,7 @@ class _MatchScreenState extends State<MatchScreen> {
                           ),
                           icon: const Icon(Icons.hub, size: 16),
                           label: Text(
-                            '${isArabic ? "التطوير والسمات" : (isTurkish ? "GELİŞİM" : "EVOLUTIONS")} (${state.ownedAbilityIds.length})',
+                            l.matchEvolutionsBtn(nf.n(state.ownedAbilityIds.length)),
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
                           ),
                           onPressed: _openAbilitiesSheet,
@@ -299,12 +300,12 @@ class _MatchScreenState extends State<MatchScreen> {
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Text(
-                                          isArabic ? 'بيانات العالم (SIR)' : (isTurkish ? 'DÜNYA VERİSİ' : 'WORLD DATA'),
+                                          l.matchWorldData,
                                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
                                           overflow: TextOverflow.ellipsis,
                                         ),
                                         Text(
-                                          '${(isArabic ? "المصابون" : "Infected")}: ${(infectedPct * 100).toStringAsFixed(1)}%',
+                                          l.matchWorldInfected('${nf.d1(infectedPct * 100)}%'),
                                           style: const TextStyle(fontSize: 9, color: AppColors.presence, fontWeight: FontWeight.w600),
                                           overflow: TextOverflow.ellipsis,
                                         ),
@@ -343,12 +344,12 @@ class _MatchScreenState extends State<MatchScreen> {
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Text(
-                                          isArabic ? 'أبحاث اللقاح' : (isTurkish ? 'AŞI LAB' : 'CURE LAB'),
+                                          l.matchCureLab,
                                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
                                           overflow: TextOverflow.ellipsis,
                                         ),
                                         Text(
-                                          '${(isArabic ? "الإنجاز" : "Progress")}: ${(curePct * 100).toStringAsFixed(1)}%',
+                                          l.matchCureProgress('${nf.d1(curePct * 100)}%'),
                                           style: const TextStyle(fontSize: 9, color: AppColors.oversight, fontWeight: FontWeight.w600),
                                           overflow: TextOverflow.ellipsis,
                                         ),
@@ -372,11 +373,11 @@ class _MatchScreenState extends State<MatchScreen> {
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             ),
                             icon: const Icon(AppIcons.ads, size: 14),
-                            label: const Row(
+                            label: Row(
                               children: [
-                                Text('ADVISOR', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
-                                SizedBox(width: 4),
-                                Text('AD', style: TextStyle(fontSize: 9, color: AppColors.bubble)),
+                                Text(l.matchAdvisorBtn, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
+                                const SizedBox(width: 4),
+                                Text(l.matchAdBadge, style: const TextStyle(fontSize: 9, color: AppColors.bubble)),
                               ],
                             ),
                             onPressed: () => _controller.applyAdReward('research_boost'),
@@ -389,10 +390,9 @@ class _MatchScreenState extends State<MatchScreen> {
 
                 // Layer 5: Floating Docked Region Detail Card (When region selected)
                 if (selectedRegion != null)
-                  Positioned(
+                  PositionedDirectional(
                     bottom: 84,
-                    right: Directionality.of(context) == TextDirection.rtl ? null : 12,
-                    left: Directionality.of(context) == TextDirection.rtl ? 12 : null,
+                    end: 12,
                     child: RegionDetailSheet(
                       region: selectedRegion,
                       role: state.role,

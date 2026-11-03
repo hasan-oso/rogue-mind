@@ -605,4 +605,479 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsInfoEventsSub => 'عند الإيقاف تظهر الأخبار في الشريط فقط';
+
+  @override
+  String matchEvolutionsBtn(Object n) {
+    return 'التطوير والسمات ($n)';
+  }
+
+  @override
+  String get matchWorldData => 'بيانات العالم (SIR)';
+
+  @override
+  String matchWorldInfected(Object p) {
+    return 'المصابون: $p';
+  }
+
+  @override
+  String get matchCureLab => 'أبحاث اللقاح';
+
+  @override
+  String matchCureProgress(Object p) {
+    return 'الإنجاز: $p';
+  }
+
+  @override
+  String get matchAdvisorBtn => 'المستشار';
+
+  @override
+  String get matchAdBadge => 'إعلان';
+
+  @override
+  String get topbarRoleRescuer => 'المنقذ';
+
+  @override
+  String get topbarRoleRogue => 'المارق';
+
+  @override
+  String get topbarPts => 'نقاط';
+
+  @override
+  String get topbarContainment => 'الاحتواء';
+
+  @override
+  String get topbarAutonomy => 'الاستقلال';
+
+  @override
+  String get topbarLossOfControl => 'فقدان السيطرة';
+
+  @override
+  String get topbarCountermeasures => 'الإجراءات المضادة';
+
+  @override
+  String get topbarResume => 'استئناف';
+
+  @override
+  String topbarSpeedX(Object n) {
+    return '$n×';
+  }
+
+  @override
+  String get newsBadge => 'عاجل';
+
+  @override
+  String newsAirspaceClosed(Object region) {
+    return 'عاجل: إغلاق المجال الجوي والمطارات في $region لاحتواء التهديد';
+  }
+
+  @override
+  String newsSeaportClosed(Object region) {
+    return 'طوارئ: تعطيل الموانئ وسلاسل الإمداد البحري في $region';
+  }
+
+  @override
+  String newsBorderClosed(Object region) {
+    return 'أمن دولي: فرض حجر تقني على المعابر البرية في $region';
+  }
+
+  @override
+  String newsLabsFinal(Object p) {
+    return 'المختبرات العالمية: لقاح الاحتواء السيبراني يدخل مرحلته الحاسمة (%$p)';
+  }
+
+  @override
+  String get newsResearchCoalition =>
+      'ائتلاف الأبحاث: نجاح عزل الشيفرة المصدرية للكيان وتطوير ترياق دفاعي';
+
+  @override
+  String newsRedAlert(Object p) {
+    return 'إنذار أحمر: البنية التحتية العالمية على شفا الانهيار الكامل (%$p)';
+  }
+
+  @override
+  String newsIntelReport(Object p) {
+    return 'تقرير استخباراتي: الذكاء المارق يتجاوز $p% من خوادم العالم المركزية';
+  }
+
+  @override
+  String get newsCyberObservatory =>
+      'المرصد السيبراني: رصد حزم عصبية ذاتية التكرار في العقد الحيوية';
+
+  @override
+  String get newsAmbient =>
+      'الأقمار الصناعية وكابلات الأعماق تسجل حركة بيانات مشبوهة عبر القارات';
+
+  @override
+  String regionActionDeploy(Object cost) {
+    return 'نشر فرق الدعم والاحتواء (−$cost نقطة)';
+  }
+
+  @override
+  String regionActionSeed(Object cost) {
+    return 'زرع عقدة خفية متقدمة (−$cost نقطة)';
+  }
+
+  @override
+  String regionCooldownBtn(Object n) {
+    return 'انتظار ($n ث)';
+  }
+
+  @override
+  String regionHeaderLine(Object continent, Object pop, Object compute) {
+    return '$continent • السكان: $pop م • الحوسبة: $compute';
+  }
+
+  @override
+  String regionHealthy(Object n) {
+    return 'سليم: $n م';
+  }
+
+  @override
+  String regionInfected(Object n) {
+    return 'مصاب: $n م';
+  }
+
+  @override
+  String regionDead(Object n) {
+    return 'معطل: $n م';
+  }
+
+  @override
+  String get regionPortAir => 'المطار';
+
+  @override
+  String get regionPortSea => 'الميناء';
+
+  @override
+  String get regionPortLand => 'الحدود';
+
+  @override
+  String regionPortClosed(Object port) {
+    return '$port: مغلق';
+  }
+
+  @override
+  String regionPortOpen(Object port) {
+    return '$port: مفتوح';
+  }
+
+  @override
+  String get abilitiesResearched => 'تم البحث والاستحواذ';
+
+  @override
+  String abilitiesCostLine(Object n) {
+    return 'التكلفة: $n نقطة';
+  }
+
+  @override
+  String abilitiesPts(Object n) {
+    return '$n نقطة';
+  }
+
+  @override
+  String get abilitiesAvailable => 'متاح';
+
+  @override
+  String abilitiesTierHeader(Object t, Object c) {
+    return 'المستوى $t • $c';
+  }
+
+  @override
+  String abilitiesTierBadge(Object n) {
+    return 'م$n';
+  }
+
+  @override
+  String get abilitiesNoneSelected => 'لم يتم اختيار أي قدرة';
+
+  @override
+  String get abilitiesBtnResearched => 'تم الاستحواذ بنجاح';
+
+  @override
+  String get abilitiesBtnLocked => 'مقفل (يتطلب المتطلبات السابقة)';
+
+  @override
+  String get abilitiesBtnInsufficient => 'نقاط غير كافية';
+
+  @override
+  String get abilitiesBtnResearch => 'تفعيل وبحث القدرة';
+
+  @override
+  String get abilitiesGaugeInfectivity => 'العدوى والانتشار';
+
+  @override
+  String get abilitiesGaugeSeverity => 'الشدة والظهور';
+
+  @override
+  String get abilitiesGaugeLethality => 'الفتك والتعطيل';
+
+  @override
+  String get worldTitle => 'بيانات العالم ونموذج المحاكاة (SIR)';
+
+  @override
+  String get worldTabGraph => 'الرسم البياني';
+
+  @override
+  String get worldTabLeaderboard => 'جدول الدول';
+
+  @override
+  String get worldStatSusceptible => 'الأصحاء (S)';
+
+  @override
+  String get worldStatInfected => 'المصابون (I)';
+
+  @override
+  String get worldStatDead => 'المعطلون (D)';
+
+  @override
+  String get worldStatCure => 'اللقاح / الرقابة';
+
+  @override
+  String get worldAwaiting => 'بانتظار بدء الأيام...';
+
+  @override
+  String get worldColRegion => 'الدولة / المقاطعة';
+
+  @override
+  String get worldColPop => 'السكان';
+
+  @override
+  String get worldColInfected => 'المصابون (I)';
+
+  @override
+  String get worldColDead => 'المعطلون (D)';
+
+  @override
+  String get worldColPorts => 'الموانئ والمطارات';
+
+  @override
+  String worldPopMillions(Object n) {
+    return '$n مليون';
+  }
+
+  @override
+  String get cureTitle => 'مختبر أبحاث اللقاح والاحتواء العالمي';
+
+  @override
+  String get cureProgressLabel => 'تقدم تطوير اللقاح / الرقابة:';
+
+  @override
+  String get cureStatusComplete => 'اكتمل اللقاح!';
+
+  @override
+  String get cureStatusActive => 'الأبحاث جارية';
+
+  @override
+  String get cureBriefRescuer =>
+      'تعمل مراكز الأبحاث العالمية على تطوير جدار حماية موحد وتوليد مفاتيح التشفير لعزل الذكاء الاصطناعي المارق. تزداد سرعة الأبحاث بزيادة استقرار مراكز الحوسبة غير المصابة.';
+
+  @override
+  String get cureBriefRogue =>
+      'تحذير للذكاء المارق: فرق الاحتواء الدولية تحرز تقدماً يومياً في تطوير اللقاح الجذري. يجب عليك تعطيل مراكز الأبحاث ونشر الفوضى لتأخير التمويل الطبي!';
+
+  @override
+  String get cureHubsTitle => 'مراكز الأبحاث الرائدة عالمياً:';
+
+  @override
+  String cureComputeValue(Object n) {
+    return 'الحوسبة: $n';
+  }
+
+  @override
+  String cureSecurePct(Object n) {
+    return '$n آمن';
+  }
+
+  @override
+  String eventPtsCost(Object n) {
+    return '$n نقطة';
+  }
+
+  @override
+  String get eventAdBadge => 'إعلان';
+
+  @override
+  String eventOptionN(Object n) {
+    return 'الخيار $n';
+  }
+
+  @override
+  String get homeTitle => 'انعدام الرقابة';
+
+  @override
+  String get homeSubtitle =>
+      'استراتيجية مواجهة الذكاء الاصطناعي • محاكاة عالمية';
+
+  @override
+  String get homeTagline => 'محاكاة تكتيكية دون اتصال';
+
+  @override
+  String get homePlayCampaign => 'بدء العمليات';
+
+  @override
+  String get homeResearchLab => 'مختبر الأبحاث';
+
+  @override
+  String get homeSettingsLanguages => 'الإعدادات واللغات';
+
+  @override
+  String scenarioBadge(Object n, Object role) {
+    return 'السيناريو #$n • $role';
+  }
+
+  @override
+  String scenarioCostFiles(Object n) {
+    return 'التكلفة: $n ملفات';
+  }
+
+  @override
+  String get scenarioDifficultyLabel => 'الصعوبة:';
+
+  @override
+  String get scenarioCommence => 'بدء العملية';
+
+  @override
+  String scenarioUnlockScenario(Object n) {
+    return 'فتح السيناريو ($n ملفات)';
+  }
+
+  @override
+  String get dailyCompletedToday => 'اكتمل تحدي اليوم بنجاح!';
+
+  @override
+  String get dailyEngageHint => 'العب اليوم لتمديد سلسلتك ومضاعفة جوائزك!';
+
+  @override
+  String get dailyProtocolTitle => 'بروتوكول التحدي اليومي';
+
+  @override
+  String get dailyRuleFree =>
+      'دخول مجاني بالكامل لجميع اللاعبين يومياً دون طاقة أو قفل.';
+
+  @override
+  String get dailyRuleRotation =>
+      'تناوب منتظم: السيناريو 1 في الأيام الزوجية، والسيناريو 2 في الأيام الفردية.';
+
+  @override
+  String get dailyRuleVictory =>
+      'الفوز يمنحك ملفات وأبحاث مضاعفة ومكافأة سلسلة تراكمية.';
+
+  @override
+  String get dailyRotationEven => 'دورة الأيام الزوجية (س١)';
+
+  @override
+  String get dailyRotationOdd => 'دورة الأيام الفردية (س٢)';
+
+  @override
+  String dailyRewardFiles(Object n) {
+    return '$n ملفات';
+  }
+
+  @override
+  String dailyRewardResearch(Object n) {
+    return '$n أبحاث';
+  }
+
+  @override
+  String get dailyEngageBtn => 'بدء التحدي اليومي';
+
+  @override
+  String labTierShort(Object n) {
+    return 'م$n';
+  }
+
+  @override
+  String labOwnedCount(Object a, Object b) {
+    return '$a/$b';
+  }
+
+  @override
+  String get settingsLanguageHeader => 'Language / اللغة / Dil';
+
+  @override
+  String get settingsSoundSub => 'أصوات الواجهة من Kenney';
+
+  @override
+  String get settingsEconomyAudit => 'سجل تدقيق الاقتصاد';
+
+  @override
+  String get settingsEconomyAuditSub =>
+      'تشخيص المكافآت والإنفاق ومضاعفات الإعلانات';
+
+  @override
+  String get settingsFooterTest =>
+      'انعدام الرقابة v0.0.1 (الإصدار 4)\nوضع الإعلانات التجريبية مفعّل';
+
+  @override
+  String get settingsPrivacyBody =>
+      'انعدام الرقابة لعبة صُمّمت لتُلعب دون اتصال بالإنترنت بالكامل.\n\nلا تُجري اللعبة أي طلبات شبكة مباشرة من شيفرتها. قد تجمع حزم AdMob وGoogle UMP الموقع التقريبي وتفاعلات التطبيق والتشخيصات ومعرّفات الجهاز، حصراً لأغراض الإعلانات والتشخيص ومنع الاحتيال، وفق سياسات أمان البيانات في Google Play.';
+
+  @override
+  String get settingsCreditsBody =>
+      'انعدام الرقابة\n\nالصوت:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nالخطوط:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nالأيقونات:\n• Material Design Icons (Apache 2.0)\n\nمحرك اللعبة:\n• محرك انعدام الرقابة بلغة Dart الخالصة (مولّد أرقام عشوائية حتمي)';
+
+  @override
+  String get economyTitle => 'سجل الاقتصاد (وضع الاختبار)';
+
+  @override
+  String get economyGrantTooltip => 'منح عملات اختبار';
+
+  @override
+  String get economyEmpty => 'لم تُسجَّل أي معاملات اقتصادية بعد.';
+
+  @override
+  String economyBalanceLine(Object time, Object balance, Object currency) {
+    return '$time • الرصيد: $balance $currency';
+  }
+
+  @override
+  String economyAmountLine(Object amount, Object currency) {
+    return '$amount $currency';
+  }
+
+  @override
+  String get resultTitleWin => 'اكتملت مهمة الاحتواء';
+
+  @override
+  String get resultTitleLose => 'فشل بروتوكول الأمان';
+
+  @override
+  String get resultDaysElapsed => 'الأيام المنقضية';
+
+  @override
+  String resultDayOf(Object day, Object max) {
+    return '$day/$max';
+  }
+
+  @override
+  String get resultFinalContainment => 'نسبة الاحتواء النهائي';
+
+  @override
+  String get resultFinalAutonomy => 'استقلال الذكاء المارق';
+
+  @override
+  String get resultRewardsEarned => 'الغنائم والمكافآت';
+
+  @override
+  String resultRewardsValue(Object files, Object research) {
+    return '$files ملفات  •  $research أبحاث';
+  }
+
+  @override
+  String get resultDoubleBtn => 'ضاعف الجائزة';
+
+  @override
+  String get resultSecondChanceBtn => 'فرصة ثانية';
+
+  @override
+  String get resultContinueBtn => 'العودة للقاعدة الرئيسية';
+
+  @override
+  String get resultAdTag => 'إعلان';
+
+  @override
+  String get mapSector => 'القطاع';
+
+  @override
+  String get adsTestBanner => 'إعلانات تجريبية';
 }

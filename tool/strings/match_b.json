@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "abilities.researched": {"ar": "تم البحث والاستحواذ", "tr": "Geliştirildi", "en": "Researched"},
+    "abilities.cost_line": {"ar": "التكلفة: {n} نقطة", "tr": "Maliyet: {n} PUAN", "en": "Cost: {n} PTS"},
+    "abilities.pts": {"ar": "{n} نقطة", "tr": "{n} PUAN", "en": "{n} PTS"},
+    "abilities.available": {"ar": "متاح", "tr": "Mevcut", "en": "AVAILABLE"},
+    "abilities.tier_header": {"ar": "المستوى {t} • {c}", "tr": "KADEME {t} • {c}", "en": "TIER {t} • {c}"},
+    "abilities.tier_badge": {"ar": "م{n}", "tr": "K{n}", "en": "T{n}"},
+    "abilities.none_selected": {"ar": "لم يتم اختيار أي قدرة", "tr": "Yetenek seçilmedi", "en": "No ability selected"},
+    "abilities.btn_researched": {"ar": "تم الاستحواذ بنجاح", "tr": "Geliştirildi", "en": "RESEARCHED"},
+    "abilities.btn_locked": {"ar": "مقفل (يتطلب المتطلبات السابقة)", "tr": "Kilitli (Ön Koşul Gerekli)", "en": "LOCKED (PREREQUISITES REQUIRED)"},
+    "abilities.btn_insufficient": {"ar": "نقاط غير كافية", "tr": "Yetersiz Puan", "en": "INSUFFICIENT POINTS"},
+    "abilities.btn_research": {"ar": "تفعيل وبحث القدرة", "tr": "Yetenek Aç", "en": "RESEARCH ABILITY"},
+    "abilities.gauge_infectivity": {"ar": "العدوى والانتشار", "tr": "BULAŞICILIK", "en": "INFECTIVITY"},
+    "abilities.gauge_severity": {"ar": "الشدة والظهور", "tr": "ŞİDDET", "en": "SEVERITY"},
+    "abilities.gauge_lethality": {"ar": "الفتك والتعطيل", "tr": "ÖLÜMCÜLLÜK", "en": "LETHALITY"},
+
+    "world.title": {"ar": "بيانات العالم ونموذج المحاكاة (SIR)", "tr": "DÜNYA VERİLERİ VE SIR MODELİ", "en": "WORLD DATA & SIR SIMULATION"},
+    "world.tab_graph": {"ar": "الرسم البياني", "tr": "Grafik", "en": "SIR Graph"},
+    "world.tab_leaderboard": {"ar": "جدول الدول", "tr": "Ülkeler", "en": "Leaderboard"},
+    "world.stat_susceptible": {"ar": "الأصحاء (S)", "tr": "Duyarlı (S)", "en": "Susceptible (S)"},
+    "world.stat_infected": {"ar": "المصابون (I)", "tr": "Enfekte (I)", "en": "Infected (I)"},
+    "world.stat_dead": {"ar": "المعطلون (D)", "tr": "Ölü / Kilit (D)", "en": "Dead / Disabled (D)"},
+    "world.stat_cure": {"ar": "اللقاح / الرقابة", "tr": "Tedavi / Gözetim", "en": "Cure Progress"},
+    "world.awaiting": {"ar": "بانتظار بدء الأيام...", "tr": "Simülasyon günleri bekleniyor...", "en": "Awaiting simulation ticks..."},
+    "world.col_region": {"ar": "الدولة / المقاطعة", "tr": "Ülke / Bölge", "en": "Region"},
+    "world.col_pop": {"ar": "السكان", "tr": "Nüfus", "en": "Pop"},
+    "world.col_infected": {"ar": "المصابون (I)", "tr": "Enfekte (I)", "en": "Infected"},
+    "world.col_dead": {"ar": "المعطلون (D)", "tr": "Ölü (D)", "en": "Dead / Cut"},
+    "world.col_ports": {"ar": "الموانئ والمطارات", "tr": "Ulaşım", "en": "Ports"},
+    "world.pop_millions": {"ar": "{n} مليون", "tr": "{n} Mn", "en": "{n}M"},
+
+    "cure.title": {"ar": "مختبر أبحاث اللقاح والاحتواء العالمي", "tr": "KÜRESEL TEDAVİ VE KONTROL LABORATUVARI", "en": "GLOBAL CURE & CONTAINMENT LAB"},
+    "cure.progress_label": {"ar": "تقدم تطوير اللقاح / الرقابة:", "tr": "Tedavi İlerlemesi:", "en": "Cure & Patch Progress:"},
+    "cure.status_complete": {"ar": "اكتمل اللقاح!", "tr": "TEDAVİ TAMAMLANDI!", "en": "CURE COMPLETE!"},
+    "cure.status_active": {"ar": "الأبحاث جارية", "tr": "ARAŞTIRMA SÜRÜYOR", "en": "RESEARCH ACTIVE"},
+    "cure.brief_rescuer": {
+      "ar": "تعمل مراكز الأبحاث العالمية على تطوير جدار حماية موحد وتوليد مفاتيح التشفير لعزل الذكاء الاصطناعي المارق. تزداد سرعة الأبحاث بزيادة استقرار مراكز الحوسبة غير المصابة.",
+      "tr": "Küresel görev gücü laboratuvarları, haydut yapay zekâyı izole etmek için birleşik güvenlik yamaları ve kriptografik kill-switch'ler geliştiriyor. Ele geçirilmemiş hesaplama merkezleri arttıkça araştırma hızlanır.",
+      "en": "Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs."
+    },
+    "cure.brief_rogue": {
+      "ar": "تحذير للذكاء المارق: فرق الاحتواء الدولية تحرز تقدماً يومياً في تطوير اللقاح الجذري. يجب عليك تعطيل مراكز الأبحاث ونشر الفوضى لتأخير التمويل الطبي!",
+      "tr": "Haydut yapay zekâya uyarı: Uluslararası kontrol güçleri, kökten tedavi yamasında her gün ilerliyor. Hükümetlerin tıbbi finansmanını yavaşlatmak için araştırma kümelerini sabote et!",
+      "en": "Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!"
+    },
+    "cure.hubs_title": {"ar": "مراكز الأبحاث الرائدة عالمياً:", "tr": "Öncü Araştırma Merkezleri:", "en": "Leading Research Clusters:"},
+    "cure.compute_value": {"ar": "الحوسبة: {n}", "tr": "Hesaplama: {n}", "en": "Compute: {n}"},
+    "cure.secure_pct": {"ar": "{n} آمن", "tr": "{n} GÜVENLİ", "en": "{n} SECURE"},
+
+    "event.pts_cost": {"ar": "{n} نقطة", "tr": "{n} PUAN", "en": "{n} PTS"},
+    "event.ad_badge": {"ar": "إعلان", "tr": "REKLAM", "en": "AD"},
+    "event.option_n": {"ar": "الخيار {n}", "tr": "Seçenek {n}", "en": "Option {n}"}
+  }
+}

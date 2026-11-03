@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:engine/engine.dart';
 import 'package:zerooversight/ui/widgets/abilities_sheet.dart';
 import 'package:zerooversight/ui/widgets/region_sheet.dart';
@@ -25,6 +26,8 @@ void main() {
     final keyAbilities = GlobalKey();
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('ar'),
         home: Scaffold(
           body: RepaintBoundary(
@@ -69,6 +72,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('ar'),
         home: Scaffold(
           body: RepaintBoundary(
@@ -115,6 +120,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('ar'),
         home: Scaffold(
           backgroundColor: const Color(0xFF0F172A),

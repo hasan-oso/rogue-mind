@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "home.title": {
+      "ar": "انعدام الرقابة",
+      "tr": "SIFIR GÖZETİM",
+      "en": "ZERO OVERSIGHT"
+    },
+    "home.subtitle": {
+      "ar": "استراتيجية مواجهة الذكاء الاصطناعي • محاكاة عالمية",
+      "tr": "Taktiksel Yapay Zekâ Stratejisi • Küresel Simülasyon",
+      "en": "Tactical AI Strategy • Global Containment"
+    },
+    "home.tagline": {
+      "ar": "محاكاة تكتيكية دون اتصال",
+      "tr": "Çevrimdışı taktik simülasyon",
+      "en": "Offline tactical simulation"
+    },
+    "home.play_campaign": {
+      "ar": "بدء العمليات",
+      "tr": "HAREKÂTI BAŞLAT",
+      "en": "PLAY CAMPAIGN"
+    },
+    "home.research_lab": {
+      "ar": "مختبر الأبحاث",
+      "tr": "ARAŞTIRMA LABORATUVARI",
+      "en": "RESEARCH LAB"
+    },
+    "home.settings_languages": {
+      "ar": "الإعدادات واللغات",
+      "tr": "Ayarlar ve Diller",
+      "en": "Settings & Languages"
+    },
+    "scenario.badge": {
+      "ar": "السيناريو #{n} • {role}",
+      "tr": "Senaryo #{n} • {role}",
+      "en": "Scenario #{n} • {role}"
+    },
+    "scenario.cost_files": {
+      "ar": "التكلفة: {n} ملفات",
+      "tr": "Maliyet: {n} Dosya",
+      "en": "Cost: {n} files"
+    },
+    "scenario.difficulty_label": {
+      "ar": "الصعوبة:",
+      "tr": "Zorluk:",
+      "en": "Difficulty:"
+    },
+    "scenario.commence": {
+      "ar": "بدء العملية",
+      "tr": "GÖREVİ BAŞLAT",
+      "en": "COMMENCE OPERATION"
+    },
+    "scenario.unlock_scenario": {
+      "ar": "فتح السيناريو ({n} ملفات)",
+      "tr": "Kilidi Aç ({n} Dosya)",
+      "en": "UNLOCK SCENARIO ({n} FILES)"
+    },
+    "daily.completed_today": {
+      "ar": "اكتمل تحدي اليوم بنجاح!",
+      "tr": "Bugünün görevi tamamlandı!",
+      "en": "Completed for today!"
+    },
+    "daily.engage_hint": {
+      "ar": "العب اليوم لتمديد سلسلتك ومضاعفة جوائزك!",
+      "tr": "Serini uzatmak için bugün oyna!",
+      "en": "Engage today to extend your streak!"
+    },
+    "daily.protocol_title": {
+      "ar": "بروتوكول التحدي اليومي",
+      "tr": "Meydan Okuma Protokolü",
+      "en": "DAILY PROTOCOL"
+    },
+    "daily.rule_free": {
+      "ar": "دخول مجاني بالكامل لجميع اللاعبين يومياً دون طاقة أو قفل.",
+      "tr": "Tüm oyuncular için her gün enerji sınırı olmadan ücretsiz giriş.",
+      "en": "Free entry for all players daily without energy bars."
+    },
+    "daily.rule_rotation": {
+      "ar": "تناوب منتظم: السيناريو 1 في الأيام الزوجية، والسيناريو 2 في الأيام الفردية.",
+      "tr": "Sabit dönüşüm: Çift günlerde Senaryo 1, tek günlerde Senaryo 2.",
+      "en": "Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days."
+    },
+    "daily.rule_victory": {
+      "ar": "الفوز يمنحك ملفات وأبحاث مضاعفة ومكافأة سلسلة تراكمية.",
+      "tr": "Zafer; bonus dosya, araştırma ve seri çarpanlarının korunmasını sağlar.",
+      "en": "Victory grants bonus files, research, and preserves streak multipliers."
+    },
+    "daily.rotation_even": {
+      "ar": "دورة الأيام الزوجية (س١)",
+      "tr": "ÇİFT GÜN ROTASYONU (S1)",
+      "en": "EVEN DAY ROTATION (S1)"
+    },
+    "daily.rotation_odd": {
+      "ar": "دورة الأيام الفردية (س٢)",
+      "tr": "TEK GÜN ROTASYONU (S2)",
+      "en": "ODD DAY ROTATION (S2)"
+    },
+    "daily.reward_files": {
+      "ar": "{n} ملفات",
+      "tr": "{n} dosya",
+      "en": "{n} files"
+    },
+    "daily.reward_research": {
+      "ar": "{n} أبحاث",
+      "tr": "{n} araştırma",
+      "en": "{n} research"
+    },
+    "daily.engage_btn": {
+      "ar": "بدء التحدي اليومي",
+      "tr": "MEYDAN OKUMAYA BAŞLA",
+      "en": "ENGAGE DAILY CHALLENGE"
+    },
+    "lab.tier_short": {
+      "ar": "م{n}",
+      "tr": "S{n}",
+      "en": "T{n}"
+    },
+    "lab.owned_count": {
+      "ar": "{a}/{b}",
+      "tr": "{a}/{b}",
+      "en": "{a}/{b}"
+    }
+  }
+}

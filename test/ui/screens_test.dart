@@ -33,10 +33,11 @@ void main() {
 
   testWidgets('HomeScreen renders title, buttons and logo', (tester) async {
     await tester.pumpWidget(wrapWithTheme(const HomeScreen()));
-    expect(find.text('ZERO OVERSIGHT'), findsOneWidget);
-    expect(find.text('PLAY CAMPAIGN'), findsOneWidget);
-    expect(find.text('DAILY CHALLENGE'), findsOneWidget);
-    expect(find.text('RESEARCH LAB'), findsOneWidget);
+    final l = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
+    expect(find.text(l.homeTitle), findsOneWidget);
+    expect(find.text(l.homePlayCampaign), findsOneWidget);
+    expect(find.text(l.homeDailyBtn), findsOneWidget);
+    expect(find.text(l.homeResearchLab), findsOneWidget);
   });
 
   testWidgets('MatchTopBar renders day, points and containment bars', (tester) async {
@@ -67,11 +68,12 @@ void main() {
       ),
     );
 
-    expect(find.text('Day 12 / 240'), findsOneWidget);
+    final l = AppLocalizations.of(tester.element(find.byType(MatchTopBar)));
+    expect(find.text(l.matchDayof(12, 240)), findsOneWidget);
     expect(find.text('88'), findsOneWidget);
-    expect(find.text('CONTAINMENT'), findsOneWidget);
+    expect(find.text(l.topbarContainment), findsOneWidget);
     expect(find.text('45.0%'), findsOneWidget);
-    expect(find.text('LOSS OF CONTROL'), findsOneWidget);
+    expect(find.text(l.topbarLossOfControl), findsOneWidget);
     expect(find.text('20.0%'), findsOneWidget);
   });
 
@@ -202,8 +204,9 @@ void main() {
       ),
     );
 
-    expect(find.text('WIN'), findsOneWidget);
-    expect(find.text('DOUBLE REWARDS'), findsOneWidget);
-    expect(find.text('CONTINUE TO MENU'), findsOneWidget);
+    final l = AppLocalizations.of(tester.element(find.byType(MatchResultScreen)));
+    expect(find.text(l.resultTitleWin), findsOneWidget);
+    expect(find.text(l.resultDoubleBtn), findsOneWidget);
+    expect(find.text(l.resultContinueBtn), findsOneWidget);
   });
 }

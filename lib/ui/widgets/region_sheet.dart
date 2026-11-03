@@ -3,6 +3,9 @@ import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../services/game_repository.dart';
 
 class RegionDetailSheet extends StatelessWidget {
   const RegionDetailSheet({
@@ -26,17 +29,15 @@ class RegionDetailSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRescuer = role == 'rescuer';
     final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
-    final directedAbilityId = isRescuer ? 'purge_node' : 'seed_cluster';
+    final directedAbilityId = isRescuer ? 'purge_node' : 'seed_cluster'; // l10n-ok: ability ids, not text
     final actionCost = isRescuer ? 250 : 150;
     final canAffordAction = points >= actionCost;
     final isCooldownActive = actionCooldown > 0;
 
-    final actionLabel = isRescuer
-        ? (isArabic ? 'نشر فرق الدعم والاحتواء' : (isTurkish ? 'Saha Operasyonu Düzenle' : 'DEPLOY FIELD OPS'))
-        : (isArabic ? 'زرع عقدة خفية متقدمة' : (isTurkish ? 'Gizli Düğüm Yerleştir' : 'SEED CLUSTER'));
+    final actionLabel = isRescuer ? l.regionActionDeploy(nf.n(actionCost)) : l.regionActionSeed(nf.n(actionCost));
 
     // S / I / D Calculations (Plague Inc. SIR Model)
     final totalPopMillions = region.pop * 100; // e.g. 5 -> 500M
@@ -91,7 +92,7 @@ class RegionDetailSheet extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      '${region.continent.toUpperCase()} • Pop: ${totalPopMillions}M • Compute: ${region.compute}',
+                      l.regionHeaderLine(_continentName(region.continent, langCode).toUpperCase(), nf.n(totalPopMillions), nf.n(region.compute)),
                       style: const TextStyle(
                         fontSize: AppSizes.fontCaption,
                         color: AppColors.textSecondary,
@@ -104,6 +105,7 @@ class RegionDetailSheet extends StatelessWidget {
                 iconSize: 18,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                tooltip: l.commonCloseBtn,
                 icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
                 onPressed: onClose,
               ),
@@ -127,14 +129,14 @@ class RegionDetailSheet extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        '${isArabic ? "سليم" : "Healthy"}: ${healthyCount}M',
+                        l.regionHealthy(nf.n(healthyCount)),
                         style: const TextStyle(fontSize: 9, color: Color(0xFF38BDF8), fontWeight: FontWeight.bold),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     Expanded(
                       child: Text(
-                        '${isArabic ? "مصاب" : "Infected"}: ${infectedCount}M',
+                        l.regionInfected(nf.n(infectedCount)),
                         style: const TextStyle(fontSize: 9, color: AppColors.presence, fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
@@ -142,7 +144,7 @@ class RegionDetailSheet extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        '${isArabic ? "معطل" : "Dead"}: ${deadCount}M',
+                        l.regionDead(nf.n(deadCount)),
                         style: const TextStyle(fontSize: 9, color: AppColors.textMuted, fontWeight: FontWeight.bold),
                         textAlign: TextAlign.end,
                         overflow: TextOverflow.ellipsis,
@@ -190,27 +192,26 @@ class RegionDetailSheet extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildPortStatus(
                   icon: Icons.flight,
-                  label: isArabic ? 'المطار' : 'Air',
+                  label: l.regionPortAir,
                   isClosed: airportClosed,
-                  isArabic: isArabic,
+                  l: l,
                 ),
                 Container(width: 1, height: 18, color: AppColors.cardBorder),
                 _buildPortStatus(
                   icon: Icons.directions_boat,
-                  label: isArabic ? 'الميناء' : 'Sea',
+                  label: l.regionPortSea,
                   isClosed: seaportClosed,
-                  isArabic: isArabic,
+                  l: l,
                 ),
                 Container(width: 1, height: 18, color: AppColors.cardBorder),
                 _buildPortStatus(
                   icon: Icons.alt_route,
-                  label: isArabic ? 'الحدود' : 'Land',
+                  label: l.regionPortLand,
                   isClosed: borderClosed,
-                  isArabic: isArabic,
+                  l: l,
                 ),
               ],
             ),
@@ -233,9 +234,7 @@ class RegionDetailSheet extends StatelessWidget {
               ),
               icon: Icon(isRescuer ? Icons.shield : Icons.hub, size: 16),
               label: Text(
-                isCooldownActive
-                    ? '${isArabic ? "انتظار" : "COOLDOWN"} (${actionCooldown}s)'
-                    : '$actionLabel (-$actionCost PTS)',
+                isCooldownActive ? l.regionCooldownBtn(nf.n(actionCooldown)) : actionLabel,
                 style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
               ),
               onPressed: (!isCooldownActive && canAffordAction && onUseAction != null)
@@ -248,26 +247,43 @@ class RegionDetailSheet extends StatelessWidget {
     );
   }
 
+  /// Continent display name from regions.json (multilingual data map); falls back to the id.
+  static String _continentName(String id, String langCode) {
+    for (final c in GameRepository.instance.continentsData) {
+      if (c['id'] == id) {
+        final name = c['name'];
+        if (name is Map) return (name[langCode] ?? name['en'] ?? id).toString();
+      }
+    }
+    return id;
+  }
+
   Widget _buildPortStatus({
     required IconData icon,
     required String label,
     required bool isClosed,
-    required bool isArabic,
+    required AppLocalizations l,
   }) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 13, color: isClosed ? AppColors.warning : AppColors.success),
-        const SizedBox(width: 4),
-        Text(
-          '$label: ${isClosed ? (isArabic ? "مغلق" : "CLOSED") : (isArabic ? "مفتوح" : "OPEN")}',
-          style: TextStyle(
-            fontSize: 9,
-            fontWeight: FontWeight.bold,
-            color: isClosed ? AppColors.warning : AppColors.success,
+    return Expanded(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 13, color: isClosed ? AppColors.warning : AppColors.success),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              isClosed ? l.regionPortClosed(label) : l.regionPortOpen(label),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.bold,
+                color: isClosed ? AppColors.warning : AppColors.success,
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

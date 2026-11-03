@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'effect_summary.dart';
 
@@ -34,6 +35,7 @@ class EventDialog extends StatelessWidget {
     final textMap = eventData['text'];
     final langCode = Localizations.localeOf(context).languageCode;
     final l10n = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
 
     final eventText = _getLocalized(textMap, langCode, '');
     final choices = (eventData['choices'] as List? ?? []).cast<Map<String, dynamic>>();
@@ -149,7 +151,7 @@ class EventDialog extends StatelessWidget {
                       ...choices.asMap().entries.map((entry) {
                         final idx = entry.key;
                         final choice = entry.value;
-                        final label = _getLocalized(choice['label'], langCode, 'Option ${idx + 1}');
+                        final label = _getLocalized(choice['label'], langCode, l10n.eventOptionN(nf.n(idx + 1)));
                         final cost = (choice['costPoints'] as int?) ?? 0;
                         final canAfford = points >= cost;
 
@@ -189,14 +191,14 @@ class EventDialog extends StatelessWidget {
                                 ),
                                 if (cost > 0)
                                   Container(
-                                    margin: const EdgeInsets.only(left: 6),
+                                    margin: const EdgeInsetsDirectional.only(start: 6),
                                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                     decoration: BoxDecoration(
                                       color: canAfford ? AppColors.bubble.withValues(alpha: 0.2) : AppColors.warning.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                                     ),
                                     child: Text(
-                                      '$cost PTS',
+                                      l10n.eventPtsCost(nf.n(cost)),
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
@@ -238,7 +240,7 @@ class EventDialog extends StatelessWidget {
                                   color: AppColors.bubble.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(2),
                                 ),
-                                child: const Text('AD', style: TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.bubble)),
+                                child: Text(l10n.eventAdBadge, style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.bubble)),
                               ),
                             ],
                           ),

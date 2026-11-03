@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
+import '../../core/num_format.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
 
 class WorldDataSheet extends StatefulWidget {
@@ -24,9 +26,9 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final langCode = Localizations.localeOf(context).languageCode;
-    final isArabic = langCode == 'ar';
-    final isTurkish = langCode == 'tr';
+    final l10n = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
+    final textDirection = Directionality.of(context);
 
     return Material(
       color: AppColors.sea,
@@ -42,7 +44,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                   const Icon(Icons.public, color: AppColors.primary, size: 20),
                   const SizedBox(width: AppSizes.space8),
                   Text(
-                    isArabic ? 'بيانات العالم ونموذج المحاكاة (SIR)' : (isTurkish ? 'DÜNYA VERİLERİ VE SIR MODELİ' : 'WORLD DATA & SIR SIMULATION'),
+                    l10n.worldTitle,
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.text),
                   ),
                   const Spacer(),
@@ -52,12 +54,12 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                       ButtonSegment<int>(
                         value: 0,
                         icon: const Icon(Icons.show_chart, size: 16),
-                        label: Text(isArabic ? 'الرسم البياني' : (isTurkish ? 'Grafik' : 'SIR Graph')),
+                        label: Text(l10n.worldTabGraph),
                       ),
                       ButtonSegment<int>(
                         value: 1,
                         icon: const Icon(Icons.table_chart, size: 16),
-                        label: Text(isArabic ? 'جدول الدول' : (isTurkish ? 'Ülkeler' : 'Leaderboard')),
+                        label: Text(l10n.worldTabLeaderboard),
                       ),
                     ],
                     selected: {_tabIndex},
@@ -78,7 +80,9 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
 
             // Content
             Expanded(
-              child: _tabIndex == 0 ? _buildGraphView(isArabic, isTurkish) : _buildTableView(isArabic, isTurkish),
+              child: _tabIndex == 0
+                  ? _buildGraphView(l10n, nf, textDirection)
+                  : _buildTableView(l10n, nf),
             ),
           ],
         ),
@@ -86,7 +90,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
     );
   }
 
-  Widget _buildGraphView(bool isArabic, bool isTurkish) {
+  Widget _buildGraphView(AppLocalizations l10n, NumFmt nf, TextDirection textDirection) {
     final ctrl = widget.controller;
     final history = ctrl.sirHistory;
 
@@ -106,23 +110,23 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildStatPill(
-                  label: isArabic ? 'الأصحاء (S)' : (isTurkish ? 'Duyarlı (S)' : 'Susceptible (S)'),
-                  value: '${((ctrl.totalHealthyPopulation / math.max(1, ctrl.totalWorldPopulation)) * 100).toStringAsFixed(1)}%',
+                  label: l10n.worldStatSusceptible,
+                  value: '${nf.d1((ctrl.totalHealthyPopulation / math.max(1, ctrl.totalWorldPopulation)) * 100)}%',
                   color: const Color(0xFF38BDF8),
                 ),
                 _buildStatPill(
-                  label: isArabic ? 'المصابون (I)' : (isTurkish ? 'Enfekte (I)' : 'Infected (I)'),
-                  value: '${((ctrl.totalInfectedPopulation / math.max(1, ctrl.totalWorldPopulation)) * 100).toStringAsFixed(1)}%',
+                  label: l10n.worldStatInfected,
+                  value: '${nf.d1((ctrl.totalInfectedPopulation / math.max(1, ctrl.totalWorldPopulation)) * 100)}%',
                   color: AppColors.presence,
                 ),
                 _buildStatPill(
-                  label: isArabic ? 'المعطلون (D)' : (isTurkish ? 'Ölü / Kilit (D)' : 'Dead / Disabled (D)'),
-                  value: '${((ctrl.totalDeadPopulation / math.max(1, ctrl.totalWorldPopulation)) * 100).toStringAsFixed(1)}%',
+                  label: l10n.worldStatDead,
+                  value: '${nf.d1((ctrl.totalDeadPopulation / math.max(1, ctrl.totalWorldPopulation)) * 100)}%',
                   color: AppColors.textMuted,
                 ),
                 _buildStatPill(
-                  label: isArabic ? 'اللقاح / الرقابة' : (isTurkish ? 'Tedavi / Gözetim' : 'Cure Progress'),
-                  value: '${ctrl.cureProgress.toStringAsFixed(1)}%',
+                  label: l10n.worldStatCure,
+                  value: '${nf.d1(ctrl.cureProgress)}%',
                   color: AppColors.oversight,
                 ),
               ],
@@ -140,10 +144,10 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                 border: Border.all(color: AppColors.cardBorder),
               ),
               child: history.isEmpty
-                  ? Center(child: Text(isArabic ? 'بانتظار بدء الأيام...' : 'Awaiting simulation ticks...'))
+                  ? Center(child: Text(l10n.worldAwaiting))
                   : CustomPaint(
                       size: Size.infinite,
-                      painter: SirGraphPainter(history: history),
+                      painter: SirGraphPainter(history: history, textDirection: textDirection),
                     ),
             ),
           ),
@@ -162,7 +166,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
     );
   }
 
-  Widget _buildTableView(bool isArabic, bool isTurkish) {
+  Widget _buildTableView(AppLocalizations l10n, NumFmt nf) {
     final ctrl = widget.controller;
     final regions = ctrl.state.regions.values.toList();
 
@@ -223,7 +227,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                         child: Row(
                           children: [
                             Text(
-                              isArabic ? 'الدولة / المقاطعة' : (isTurkish ? 'Ülke / Bölge' : 'Region'),
+                              l10n.worldColRegion,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textSecondary),
                             ),
                             if (_sortField == 'name')
@@ -248,7 +252,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                         child: Row(
                           children: [
                             Text(
-                              isArabic ? 'السكان' : (isTurkish ? 'Nüfus' : 'Pop'),
+                              l10n.worldColPop,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textSecondary),
                             ),
                             if (_sortField == 'pop')
@@ -273,7 +277,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                         child: Row(
                           children: [
                             Text(
-                              isArabic ? 'المصابون (I)' : (isTurkish ? 'Enfekte (I)' : 'Infected'),
+                              l10n.worldColInfected,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.presence),
                             ),
                             if (_sortField == 'infected')
@@ -298,7 +302,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                         child: Row(
                           children: [
                             Text(
-                              isArabic ? 'المعطلون (D)' : (isTurkish ? 'Ölü (D)' : 'Dead / Cut'),
+                              l10n.worldColDead,
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textMuted),
                             ),
                             if (_sortField == 'dead')
@@ -310,7 +314,7 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        isArabic ? 'الموانئ والمطارات' : (isTurkish ? 'Ulaşım' : 'Ports'),
+                        l10n.worldColPorts,
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textSecondary),
                       ),
                     ),
@@ -337,21 +341,21 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      '${r.pop * 100}M',
+                      l10n.worldPopMillions(nf.n(r.pop * 100)),
                       style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
                     ),
                   ),
                   Expanded(
                     flex: 2,
                     child: Text(
-                      '${r.aiPresence.round()}%',
+                      nf.pct(r.aiPresence),
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.presence),
                     ),
                   ),
                   Expanded(
                     flex: 2,
                     child: Text(
-                      '${(r.aiPresence * (ctrl.state.globalVars.lossOfControl / 100.0)).round()}%',
+                      nf.pct(r.aiPresence * (ctrl.state.globalVars.lossOfControl / 100.0)),
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.textMuted),
                     ),
                   ),
@@ -384,9 +388,12 @@ class _WorldDataSheetState extends State<WorldDataSheet> {
 }
 
 class SirGraphPainter extends CustomPainter {
-  SirGraphPainter({required this.history});
+  SirGraphPainter({required this.history, this.textDirection = TextDirection.ltr});
 
   final List<SirDataPoint> history;
+
+  /// Time starts at the start side of the reading direction (right in RTL).
+  final TextDirection textDirection;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -411,7 +418,8 @@ class SirGraphPainter extends CustomPainter {
 
     for (var idx = 0; idx < history.length; idx++) {
       final p = history[idx];
-      final x = (p.day / maxDay) * size.width;
+      final xLtr = (p.day / maxDay) * size.width;
+      final x = textDirection == TextDirection.rtl ? size.width - xLtr : xLtr;
       final yS = size.height - (p.susceptible / 100.0) * size.height;
       final yI = size.height - (p.infected / 100.0) * size.height;
       final yD = size.height - (p.dead / 100.0) * size.height;

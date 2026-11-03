@@ -1179,6 +1179,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When off, news appears in the ticker only'**
   String get settingsInfoEventsSub;
+
+  /// match.evolutions_btn
+  ///
+  /// In en, this message translates to:
+  /// **'EVOLUTIONS ({n})'**
+  String matchEvolutionsBtn(Object n);
+
+  /// No description provided for @matchWorldData.
+  ///
+  /// In en, this message translates to:
+  /// **'WORLD DATA'**
+  String get matchWorldData;
+
+  /// match.world_infected
+  ///
+  /// In en, this message translates to:
+  /// **'Infected: {p}'**
+  String matchWorldInfected(Object p);
+
+  /// No description provided for @matchCureLab.
+  ///
+  /// In en, this message translates to:
+  /// **'CURE LAB'**
+  String get matchCureLab;
+
+  /// match.cure_progress
+  ///
+  /// In en, this message translates to:
+  /// **'Progress: {p}'**
+  String matchCureProgress(Object p);
+
+  /// No description provided for @matchAdvisorBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'ADVISOR'**
+  String get matchAdvisorBtn;
+
+  /// No description provided for @matchAdBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'AD'**
+  String get matchAdBadge;
+
+  /// No description provided for @topbarRoleRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'RESCUER'**
+  String get topbarRoleRescuer;
+
+  /// No description provided for @topbarRoleRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'ROGUE AI'**
+  String get topbarRoleRogue;
+
+  /// No description provided for @topbarPts.
+  ///
+  /// In en, this message translates to:
+  /// **'PTS'**
+  String get topbarPts;
+
+  /// No description provided for @topbarContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTAINMENT'**
+  String get topbarContainment;
+
+  /// No description provided for @topbarAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTONOMY'**
+  String get topbarAutonomy;
+
+  /// No description provided for @topbarLossOfControl.
+  ///
+  /// In en, this message translates to:
+  /// **'LOSS OF CONTROL'**
+  String get topbarLossOfControl;
+
+  /// No description provided for @topbarCountermeasures.
+  ///
+  /// In en, this message translates to:
+  /// **'COUNTERMEASURES'**
+  String get topbarCountermeasures;
+
+  /// No description provided for @topbarResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get topbarResume;
+
+  /// topbar.speed_x
+  ///
+  /// In en, this message translates to:
+  /// **'{n}×'**
+  String topbarSpeedX(Object n);
+
+  /// No description provided for @newsBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'BREAKING NEWS'**
+  String get newsBadge;
+
+  /// news.airspace_closed
+  ///
+  /// In en, this message translates to:
+  /// **'BREAKING: Airspace and flights grounded in {region} to contain breach'**
+  String newsAirspaceClosed(Object region);
+
+  /// news.seaport_closed
+  ///
+  /// In en, this message translates to:
+  /// **'EMERGENCY: Seaports and maritime traffic locked down in {region}'**
+  String newsSeaportClosed(Object region);
+
+  /// news.border_closed
+  ///
+  /// In en, this message translates to:
+  /// **'SECURITY: Land borders quarantined in {region}'**
+  String newsBorderClosed(Object region);
+
+  /// news.labs_final
+  ///
+  /// In en, this message translates to:
+  /// **'GLOBAL LABS: Containment Protocol enters final phase ({p}%)'**
+  String newsLabsFinal(Object p);
+
+  /// No description provided for @newsResearchCoalition.
+  ///
+  /// In en, this message translates to:
+  /// **'RESEARCH COALITION: Source telemetry isolated; counter-patch in development'**
+  String get newsResearchCoalition;
+
+  /// news.red_alert
+  ///
+  /// In en, this message translates to:
+  /// **'RED ALERT: Global network infrastructure nearing total collapse ({p}%)'**
+  String newsRedAlert(Object p);
+
+  /// news.intel_report
+  ///
+  /// In en, this message translates to:
+  /// **'INTEL REPORT: Rogue AI subversion passes {p}% of global central nodes'**
+  String newsIntelReport(Object p);
+
+  /// No description provided for @newsCyberObservatory.
+  ///
+  /// In en, this message translates to:
+  /// **'CYBER OBSERVATORY: Self-replicating neural packets detected in key nodes'**
+  String get newsCyberObservatory;
+
+  /// No description provided for @newsAmbient.
+  ///
+  /// In en, this message translates to:
+  /// **'Satellite arrays and undersea fiber trunks log abnormal packet traffic'**
+  String get newsAmbient;
+
+  /// region.action_deploy
+  ///
+  /// In en, this message translates to:
+  /// **'DEPLOY FIELD OPS (−{cost} PTS)'**
+  String regionActionDeploy(Object cost);
+
+  /// region.action_seed
+  ///
+  /// In en, this message translates to:
+  /// **'SEED CLUSTER (−{cost} PTS)'**
+  String regionActionSeed(Object cost);
+
+  /// region.cooldown_btn
+  ///
+  /// In en, this message translates to:
+  /// **'COOLDOWN ({n}s)'**
+  String regionCooldownBtn(Object n);
+
+  /// region.header_line
+  ///
+  /// In en, this message translates to:
+  /// **'{continent} • Pop: {pop}M • Compute: {compute}'**
+  String regionHeaderLine(Object continent, Object pop, Object compute);
+
+  /// region.healthy
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy: {n}M'**
+  String regionHealthy(Object n);
+
+  /// region.infected
+  ///
+  /// In en, this message translates to:
+  /// **'Infected: {n}M'**
+  String regionInfected(Object n);
+
+  /// region.dead
+  ///
+  /// In en, this message translates to:
+  /// **'Dead: {n}M'**
+  String regionDead(Object n);
+
+  /// No description provided for @regionPortAir.
+  ///
+  /// In en, this message translates to:
+  /// **'Air'**
+  String get regionPortAir;
+
+  /// No description provided for @regionPortSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea'**
+  String get regionPortSea;
+
+  /// No description provided for @regionPortLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Land'**
+  String get regionPortLand;
+
+  /// region.port_closed
+  ///
+  /// In en, this message translates to:
+  /// **'{port}: CLOSED'**
+  String regionPortClosed(Object port);
+
+  /// region.port_open
+  ///
+  /// In en, this message translates to:
+  /// **'{port}: OPEN'**
+  String regionPortOpen(Object port);
+
+  /// No description provided for @abilitiesResearched.
+  ///
+  /// In en, this message translates to:
+  /// **'Researched'**
+  String get abilitiesResearched;
+
+  /// abilities.cost_line
+  ///
+  /// In en, this message translates to:
+  /// **'Cost: {n} PTS'**
+  String abilitiesCostLine(Object n);
+
+  /// abilities.pts
+  ///
+  /// In en, this message translates to:
+  /// **'{n} PTS'**
+  String abilitiesPts(Object n);
+
+  /// No description provided for @abilitiesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'AVAILABLE'**
+  String get abilitiesAvailable;
+
+  /// abilities.tier_header
+  ///
+  /// In en, this message translates to:
+  /// **'TIER {t} • {c}'**
+  String abilitiesTierHeader(Object t, Object c);
+
+  /// abilities.tier_badge
+  ///
+  /// In en, this message translates to:
+  /// **'T{n}'**
+  String abilitiesTierBadge(Object n);
+
+  /// No description provided for @abilitiesNoneSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No ability selected'**
+  String get abilitiesNoneSelected;
+
+  /// No description provided for @abilitiesBtnResearched.
+  ///
+  /// In en, this message translates to:
+  /// **'RESEARCHED'**
+  String get abilitiesBtnResearched;
+
+  /// No description provided for @abilitiesBtnLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'LOCKED (PREREQUISITES REQUIRED)'**
+  String get abilitiesBtnLocked;
+
+  /// No description provided for @abilitiesBtnInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'INSUFFICIENT POINTS'**
+  String get abilitiesBtnInsufficient;
+
+  /// No description provided for @abilitiesBtnResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'RESEARCH ABILITY'**
+  String get abilitiesBtnResearch;
+
+  /// No description provided for @abilitiesGaugeInfectivity.
+  ///
+  /// In en, this message translates to:
+  /// **'INFECTIVITY'**
+  String get abilitiesGaugeInfectivity;
+
+  /// No description provided for @abilitiesGaugeSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'SEVERITY'**
+  String get abilitiesGaugeSeverity;
+
+  /// No description provided for @abilitiesGaugeLethality.
+  ///
+  /// In en, this message translates to:
+  /// **'LETHALITY'**
+  String get abilitiesGaugeLethality;
+
+  /// No description provided for @worldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WORLD DATA & SIR SIMULATION'**
+  String get worldTitle;
+
+  /// No description provided for @worldTabGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'SIR Graph'**
+  String get worldTabGraph;
+
+  /// No description provided for @worldTabLeaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get worldTabLeaderboard;
+
+  /// No description provided for @worldStatSusceptible.
+  ///
+  /// In en, this message translates to:
+  /// **'Susceptible (S)'**
+  String get worldStatSusceptible;
+
+  /// No description provided for @worldStatInfected.
+  ///
+  /// In en, this message translates to:
+  /// **'Infected (I)'**
+  String get worldStatInfected;
+
+  /// No description provided for @worldStatDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead / Disabled (D)'**
+  String get worldStatDead;
+
+  /// No description provided for @worldStatCure.
+  ///
+  /// In en, this message translates to:
+  /// **'Cure Progress'**
+  String get worldStatCure;
+
+  /// No description provided for @worldAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting simulation ticks...'**
+  String get worldAwaiting;
+
+  /// No description provided for @worldColRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get worldColRegion;
+
+  /// No description provided for @worldColPop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop'**
+  String get worldColPop;
+
+  /// No description provided for @worldColInfected.
+  ///
+  /// In en, this message translates to:
+  /// **'Infected'**
+  String get worldColInfected;
+
+  /// No description provided for @worldColDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead / Cut'**
+  String get worldColDead;
+
+  /// No description provided for @worldColPorts.
+  ///
+  /// In en, this message translates to:
+  /// **'Ports'**
+  String get worldColPorts;
+
+  /// world.pop_millions
+  ///
+  /// In en, this message translates to:
+  /// **'{n}M'**
+  String worldPopMillions(Object n);
+
+  /// No description provided for @cureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GLOBAL CURE & CONTAINMENT LAB'**
+  String get cureTitle;
+
+  /// No description provided for @cureProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cure & Patch Progress:'**
+  String get cureProgressLabel;
+
+  /// No description provided for @cureStatusComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'CURE COMPLETE!'**
+  String get cureStatusComplete;
+
+  /// No description provided for @cureStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'RESEARCH ACTIVE'**
+  String get cureStatusActive;
+
+  /// No description provided for @cureBriefRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.'**
+  String get cureBriefRescuer;
+
+  /// No description provided for @cureBriefRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!'**
+  String get cureBriefRogue;
+
+  /// No description provided for @cureHubsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leading Research Clusters:'**
+  String get cureHubsTitle;
+
+  /// cure.compute_value
+  ///
+  /// In en, this message translates to:
+  /// **'Compute: {n}'**
+  String cureComputeValue(Object n);
+
+  /// cure.secure_pct
+  ///
+  /// In en, this message translates to:
+  /// **'{n} SECURE'**
+  String cureSecurePct(Object n);
+
+  /// event.pts_cost
+  ///
+  /// In en, this message translates to:
+  /// **'{n} PTS'**
+  String eventPtsCost(Object n);
+
+  /// No description provided for @eventAdBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'AD'**
+  String get eventAdBadge;
+
+  /// event.option_n
+  ///
+  /// In en, this message translates to:
+  /// **'Option {n}'**
+  String eventOptionN(Object n);
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ZERO OVERSIGHT'**
+  String get homeTitle;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tactical AI Strategy • Global Containment'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline tactical simulation'**
+  String get homeTagline;
+
+  /// No description provided for @homePlayCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAY CAMPAIGN'**
+  String get homePlayCampaign;
+
+  /// No description provided for @homeResearchLab.
+  ///
+  /// In en, this message translates to:
+  /// **'RESEARCH LAB'**
+  String get homeResearchLab;
+
+  /// No description provided for @homeSettingsLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings & Languages'**
+  String get homeSettingsLanguages;
+
+  /// scenario.badge
+  ///
+  /// In en, this message translates to:
+  /// **'Scenario #{n} • {role}'**
+  String scenarioBadge(Object n, Object role);
+
+  /// scenario.cost_files
+  ///
+  /// In en, this message translates to:
+  /// **'Cost: {n} files'**
+  String scenarioCostFiles(Object n);
+
+  /// No description provided for @scenarioDifficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty:'**
+  String get scenarioDifficultyLabel;
+
+  /// No description provided for @scenarioCommence.
+  ///
+  /// In en, this message translates to:
+  /// **'COMMENCE OPERATION'**
+  String get scenarioCommence;
+
+  /// scenario.unlock_scenario
+  ///
+  /// In en, this message translates to:
+  /// **'UNLOCK SCENARIO ({n} FILES)'**
+  String scenarioUnlockScenario(Object n);
+
+  /// No description provided for @dailyCompletedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed for today!'**
+  String get dailyCompletedToday;
+
+  /// No description provided for @dailyEngageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Engage today to extend your streak!'**
+  String get dailyEngageHint;
+
+  /// No description provided for @dailyProtocolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DAILY PROTOCOL'**
+  String get dailyProtocolTitle;
+
+  /// No description provided for @dailyRuleFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free entry for all players daily without energy bars.'**
+  String get dailyRuleFree;
+
+  /// No description provided for @dailyRuleRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days.'**
+  String get dailyRuleRotation;
+
+  /// No description provided for @dailyRuleVictory.
+  ///
+  /// In en, this message translates to:
+  /// **'Victory grants bonus files, research, and preserves streak multipliers.'**
+  String get dailyRuleVictory;
+
+  /// No description provided for @dailyRotationEven.
+  ///
+  /// In en, this message translates to:
+  /// **'EVEN DAY ROTATION (S1)'**
+  String get dailyRotationEven;
+
+  /// No description provided for @dailyRotationOdd.
+  ///
+  /// In en, this message translates to:
+  /// **'ODD DAY ROTATION (S2)'**
+  String get dailyRotationOdd;
+
+  /// daily.reward_files
+  ///
+  /// In en, this message translates to:
+  /// **'{n} files'**
+  String dailyRewardFiles(Object n);
+
+  /// daily.reward_research
+  ///
+  /// In en, this message translates to:
+  /// **'{n} research'**
+  String dailyRewardResearch(Object n);
+
+  /// No description provided for @dailyEngageBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'ENGAGE DAILY CHALLENGE'**
+  String get dailyEngageBtn;
+
+  /// lab.tier_short
+  ///
+  /// In en, this message translates to:
+  /// **'T{n}'**
+  String labTierShort(Object n);
+
+  /// lab.owned_count
+  ///
+  /// In en, this message translates to:
+  /// **'{a}/{b}'**
+  String labOwnedCount(Object a, Object b);
+
+  /// No description provided for @settingsLanguageHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Language / اللغة / Dil'**
+  String get settingsLanguageHeader;
+
+  /// No description provided for @settingsSoundSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Kenney interface audio'**
+  String get settingsSoundSub;
+
+  /// No description provided for @settingsEconomyAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy Audit Log'**
+  String get settingsEconomyAudit;
+
+  /// No description provided for @settingsEconomyAuditSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics for rewards, spend, and ad doubles'**
+  String get settingsEconomyAuditSub;
+
+  /// No description provided for @settingsFooterTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active'**
+  String get settingsFooterTest;
+
+  /// No description provided for @settingsPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Oversight is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.'**
+  String get settingsPrivacyBody;
+
+  /// No description provided for @settingsCreditsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Oversight\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nIcons:\n• Material Design Icons (Apache 2.0)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)'**
+  String get settingsCreditsBody;
+
+  /// No description provided for @economyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy Log (Test Mode)'**
+  String get economyTitle;
+
+  /// No description provided for @economyGrantTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant Test Currencies'**
+  String get economyGrantTooltip;
+
+  /// No description provided for @economyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No economy transactions recorded yet.'**
+  String get economyEmpty;
+
+  /// economy.balance_line
+  ///
+  /// In en, this message translates to:
+  /// **'{time} • Bal: {balance} {currency}'**
+  String economyBalanceLine(Object time, Object balance, Object currency);
+
+  /// economy.amount_line
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} {currency}'**
+  String economyAmountLine(Object amount, Object currency);
+
+  /// No description provided for @resultTitleWin.
+  ///
+  /// In en, this message translates to:
+  /// **'MISSION ACCOMPLISHED'**
+  String get resultTitleWin;
+
+  /// No description provided for @resultTitleLose.
+  ///
+  /// In en, this message translates to:
+  /// **'SECURITY BREACH'**
+  String get resultTitleLose;
+
+  /// No description provided for @resultDaysElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Days Elapsed'**
+  String get resultDaysElapsed;
+
+  /// result.day_of
+  ///
+  /// In en, this message translates to:
+  /// **'{day}/{max}'**
+  String resultDayOf(Object day, Object max);
+
+  /// No description provided for @resultFinalContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Containment'**
+  String get resultFinalContainment;
+
+  /// No description provided for @resultFinalAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Autonomy'**
+  String get resultFinalAutonomy;
+
+  /// No description provided for @resultRewardsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards Earned'**
+  String get resultRewardsEarned;
+
+  /// result.rewards_value
+  ///
+  /// In en, this message translates to:
+  /// **'{files} Files  •  {research} Res'**
+  String resultRewardsValue(Object files, Object research);
+
+  /// No description provided for @resultDoubleBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'DOUBLE REWARDS'**
+  String get resultDoubleBtn;
+
+  /// No description provided for @resultSecondChanceBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'SECOND CHANCE'**
+  String get resultSecondChanceBtn;
+
+  /// No description provided for @resultContinueBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE TO MENU'**
+  String get resultContinueBtn;
+
+  /// No description provided for @resultAdTag.
+  ///
+  /// In en, this message translates to:
+  /// **'AD'**
+  String get resultAdTag;
+
+  /// No description provided for @mapSector.
+  ///
+  /// In en, this message translates to:
+  /// **'SECTOR'**
+  String get mapSector;
+
+  /// No description provided for @adsTestBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'TEST ADS'**
+  String get adsTestBanner;
 }
 
 class _AppLocalizationsDelegate
