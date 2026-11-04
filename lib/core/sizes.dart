@@ -37,12 +37,7 @@ abstract final class AppSizes {
   static const double fontHeadline = 22.0;
   static const double fontDisplay = 28.0;
 
-  // Hex Map Dimensions
-  static const double hexRadius = 42.0;
-  static const double hexWidth = 72.746; // sqrt(3) * hexRadius
-  static const double hexHeight = 84.0; // 2 * hexRadius
-  static const double hexStrokeWidth = 2.0;
-  static const double hexSelectedStrokeWidth = 3.5;
+  // Map
   static const double linkStrokeWidth = 1.5;
 
   // Map Controls & Floating Elements

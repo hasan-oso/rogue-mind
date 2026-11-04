@@ -4,14 +4,14 @@ exec(open('tool/geo/report.py', encoding='utf-8').read())
 import geo_graph0 as g0, geo_graph3 as g3
 P3AR = dict(brazil='البرازيل', venz='فنزويلا وغويانا', colec='كولومبيا والإكوادور', peru='بيرو', bolpar='بوليفيا وباراغواي', sc='الأرجنتين وتشيلي وأوروغواي',
  ger='ألمانيا وأوروبا الوسطى', uk='المملكة المتحدة وأيرلندا', weur='فرنسا وإيبيريا', seur='إيطاليا واليونان', eeur='شرق أوروبا', nordic='الدول الشمالية',
- mashriq='بلاد الشام والعراق', turkey='تركيا', iran='إيران', gulf='الخليج واليمن', saudi='السعودية', egypt='مصر',
+ mashriq='بلاد الشام والعراق', turkey='تركيا', iran='إيران', gulf='شبه الجزيرة العربية', saudi='السعودية', egypt='مصر',
  china='الصين', korea='شبه الجزيرة الكورية', russia='روسيا', casia='آسيا الوسطى', sasia='جنوب آسيا', mainsea='جنوب شرق آسيا القارية',
  cafr='وسط أفريقيا', ggui='نيجيريا وخليج غينيا', sahel='غرب أفريقيا والساحل', nafr='شمال أفريقيا', eafr='شرق أفريقيا', safr='الجنوب الأفريقي',
  usa='أمريكا', canada='كندا', mexico='المكسيك', centam='أمريكا الوسطى', carib='الكاريبي', japan='اليابان', mongolia='منغوليا',
  malsg='ماليزيا وسنغافورة', indo='إندونيسيا', phil='الفلبين', aunz='أستراليا ونيوزيلندا', pacific='بابوا وجزر المحيط الهادئ')
 P3EN = dict(brazil='Brazil', venz='Venezuela & Guyana', colec='Colombia & Ecuador', peru='Peru', bolpar='Bolivia & Paraguay', sc='Argentina, Chile & Uruguay',
  ger='Germany & Central Europe', uk='UK & Ireland', weur='France & Iberia', seur='Italy & Greece', eeur='Eastern Europe', nordic='Nordic Countries',
- mashriq='Levant & Iraq', turkey='Turkey', iran='Iran', gulf='Gulf States & Yemen', saudi='Saudi Arabia', egypt='Egypt',
+ mashriq='Levant & Iraq', turkey='Turkey', iran='Iran', gulf='Arabian Peninsula', saudi='Saudi Arabia', egypt='Egypt',
  china='China', korea='Korean Peninsula', russia='Russia', casia='Central Asia', sasia='South Asia', mainsea='Mainland Southeast Asia',
  cafr='Central Africa', ggui='Nigeria & Gulf of Guinea', sahel='West Africa & Sahel', nafr='North Africa', eafr='East Africa', safr='Southern Africa',
  usa='United States', canada='Canada', mexico='Mexico', centam='Central America', carib='Caribbean', japan='Japan', mongolia='Mongolia',

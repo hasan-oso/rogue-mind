@@ -38,6 +38,9 @@ class GameRepository {
   Map<String, dynamic>? getScenario(String id) =>
       scenarios.cast<Map<String, dynamic>?>().firstWhere((s) => s?['id'] == id, orElse: () => null);
 
+  /// Decoded data/regions.json as a whole (polygons, centroids, links, seaRoutes) for the world map.
+  Map<String, dynamic> get regionsRaw => _regionsJson ?? const {};
+
   List<Map<String, dynamic>> get regionsData =>
       (_regionsJson?['regions'] as List? ?? []).cast<Map<String, dynamic>>();
 

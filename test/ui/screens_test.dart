@@ -8,7 +8,8 @@ import 'package:zerooversight/ui/screens/home_screen.dart';
 import 'package:zerooversight/ui/screens/match_result_screen.dart';
 import 'package:zerooversight/ui/widgets/top_bar.dart';
 import 'package:zerooversight/ui/widgets/event_dialog.dart';
-import 'package:zerooversight/ui/map/hex_map.dart';
+import 'package:zerooversight/ui/map/world_geometry.dart';
+import 'package:zerooversight/ui/map/world_map.dart';
 import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 
@@ -155,29 +156,66 @@ void main() {
     expect(acked, 1);
   });
 
-  testWidgets('HexMapWidget renders hexagons and handles taps', (tester) async {
-    final regionsJson = jsonDecode(File('data/regions.json').readAsStringSync()) as Map<String, dynamic>;
-    final regionsList = (regionsJson['regions'] as List)
+  testWidgets('WorldMapWidget draws the real-world map and selects a tapped region', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    final world = jsonDecode(File('data/regions.json').readAsStringSync()) as Map<String, dynamic>;
+    final regionsList = (world['regions'] as List)
         .map((r) => RegionState.fromJson(r as Map<String, dynamic>))
         .toList();
-    final linksList = (regionsJson['links'] as List).cast<Map<String, dynamic>>();
 
     RegionState? selected;
     await tester.pumpWidget(
       wrapWithTheme(
-        HexMapWidget(
-          regions: regionsList,
-          links: linksList,
-          continentColors: const {'auren': Color(0xFF2C3E50)},
-          role: 'rescuer',
-          bubbles: const [],
-          onRegionSelected: (reg) => selected = reg,
+        SizedBox(
+          width: 1280,
+          height: 720,
+          child: WorldMapWidget(
+            regions: regionsList,
+            worldData: world,
+            role: 'rescuer',
+            bubbles: const [],
+            onRegionSelected: (reg) => selected = reg,
+          ),
         ),
       ),
     );
-
-    expect(find.byType(HexMapWidget), findsOneWidget);
+    await tester.pump();
+    expect(find.byType(WorldMapWidget), findsOneWidget);
     expect(selected, isNull);
+
+    // Tap the label anchor of the first region: the map is fitted to the viewport (scale < 1, centred).
+    final geo = WorldGeometry.fromJson(world);
+    final target = regionsList.first;
+    final anchor = geo.regions[target.id]!.centroid;
+    final origin = tester.getTopLeft(find.byType(WorldMapWidget));
+    final fit = (1280 / WorldGeometry.size.width) < (720 / WorldGeometry.size.height)
+        ? 1280 / WorldGeometry.size.width
+        : 720 / WorldGeometry.size.height;
+    final dy = (720 - WorldGeometry.size.height * fit) / 2;
+    final dx = (1280 - WorldGeometry.size.width * fit) / 2;
+    await tester.tapAt(origin + Offset(dx + anchor.dx * fit, dy + anchor.dy * fit));
+    await tester.pump();
+    expect(selected?.id, target.id);
+  });
+
+  test('world geometry: 42 polygons, every label anchor selects its own region, sea routes are flagged', () {
+    final world = jsonDecode(File('data/regions.json').readAsStringSync()) as Map<String, dynamic>;
+    final geo = WorldGeometry.fromJson(world);
+    expect(geo.regions.length, 42);
+    for (final r in geo.regions.values) {
+      expect(geo.hitTest(r.centroid), r.id, reason: 'anchor of ${r.id} must hit its own region');
+    }
+    // links (21) + sea routes between non-touching neighbours, de-duplicated
+    expect(geo.routes.length, greaterThanOrEqualTo(21));
+    expect(geo.routes.where((x) => x.sea).length, greaterThanOrEqualTo(3));
+    // a route that wraps the date line is split into two segments
+    expect(geo.routes.every((x) => x.segments.length <= 2), isTrue);
   });
 
   testWidgets('MatchResultScreen displays victory and double reward AD', (tester) async {

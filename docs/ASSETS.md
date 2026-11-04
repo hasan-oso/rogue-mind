@@ -27,7 +27,7 @@
 - التحويل: كل الأصوات إلى OGG Vorbis 44.1kHz mono (sfx) / stereo (موسيقى) بسكربت ffmpeg محلي؛ الهدف ≤ 2MB إجمالاً. أسماء الملفات: ui_tap, ui_buy, ui_event, ui_bubble, ui_win, ui_lose, music_ambient.
 
 ## 4. الخريطة
-- لا أصل خارجي: الخريطة سداسية تُرسم إجرائياً من data/regions.json (D01). لا بيانات جغرافية حقيقية، فلا خطر أسماء أو حدود.
+- الخريطة (A14/D66، تحلّ محل السداسية): مضلعات 42 منطقة مشتقة من **Natural Earth** (admin-0 countries، مقياس 1:110m، **ملك عام**). المصدر: https://www.naturalearthdata.com (نُزِّل الملف `ne_110m_admin_0_countries.geojson`، ≈ 820 KB، من المستودع الرسمي nvkelso/natural-earth-vector). لا يُضمَّن الملف الأصلي في git (`tool/geo/ne/` مُتجاهَل)؛ المُشتق المبسّط فقط في data/regions.json (polygon وcentroid) وفي tool/geo/world_regions.json (≈ 50 KB). التوليد: `python -I tool/geo/build_world.py` ثم `python -I tool/geo/apply_regions.py`. تُدمج الدول بالاتحاد الهندسي (لا خط داخلي في المنطقة المدمجة)، وتُبسَّط بـ coverage_simplify (0.45°) فتبقى الحدود المشتركة متطابقة. تايوان لا تُرسم ولا تُسمّى. لا أعلام ولا رموز؛ الاسم فقط.
 - اللون: خلفية بحر #0F1B2D، قارات بألوان regions.json، حضور الذكاء بنفسجي #8E6CF6 متدرج، الرقابة أزرق #4CC3FF، الضباب نقش #FFFFFF بشفافية 12%، الفقاعة #FFD166، التنبيه #FF6B6B.
 - الهوية البصرية: أساسي #4CC3FF، ثانوي #8E6CF6، تحذير #FF6B6B، نجاح #5CDB95، نص #EAF2FF، سطح #16243A. الأيقونات 24dp/32dp.
 

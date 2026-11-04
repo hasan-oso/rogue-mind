@@ -115,6 +115,43 @@ void main() {
       expect(result.errors.any((e) => e.contains('Duplicate coordinate')), isTrue);
     });
 
+    test('fails when a region has no polygon (A14)', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      regions[0].remove('polygon');
+      final result = DataValidator(validBaseData).validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('has no polygon')), isTrue);
+    });
+
+    test('fails when a polygon ring is not closed or out of range (A14)', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      final ring = (regions[0]['polygon'] as List).first as List;
+      ring.removeLast();
+      var result = DataValidator(validBaseData).validateAll();
+      expect(result.errors.any((e) => e.contains('not closed')), isTrue);
+
+      ring.add(ring.first);
+      ring[1] = [999.0, 0.0];
+      result = DataValidator(validBaseData).validateAll();
+      expect(result.errors.any((e) => e.contains('out of range')), isTrue);
+    });
+
+    test('fails when a region needs a centroid or a seaRoutes entry is unknown (A14)', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      regions[0]['centroid'] = [1.0];
+      (validBaseData['regions']['seaRoutes'] as List).add({'a': 'veldra', 'b': 'nowhere'});
+      final result = DataValidator(validBaseData).validateAll();
+      expect(result.errors.any((e) => e.contains('needs centroid')), isTrue);
+      expect(result.errors.any((e) => e.contains('seaRoutes entry')), isTrue);
+    });
+
+    test('fails when a region name exceeds 28 characters (D71)', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      regions[0]['name']['en'] = 'x' * 29;
+      final result = DataValidator(validBaseData).validateAll();
+      expect(result.isValid, isFalse);
+    });
+
     test('fails when region tag count < 3', () {
       final regions = validBaseData['regions']['regions'] as List;
       // remove 'island_network' from all but 1 region

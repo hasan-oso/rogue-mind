@@ -330,7 +330,9 @@ class DataValidator {
       adjacency[id] = <String>{};
 
       final name = r['name'];
-      _checkText3(name, maxLen: 16, field: 'region.$id.name', errors: errors);
+      // D71: real-geography names (e.g. "Argentina, Chile & Uruguay") need up to 28 characters.
+      _checkText3(name, maxLen: 28, field: 'region.$id.name', errors: errors);
+      _validateRegionGeometry(r as Map<String, dynamic>, errors);
 
       final tags = (r['tags'] as List? ?? []).cast<String>();
       if (tags.isEmpty || tags.length > 2) {
@@ -375,6 +377,15 @@ class DataValidator {
           adjacency[id]!.add(neighborId);
           adjacency[neighborId]!.add(id);
         }
+      }
+    }
+
+    // Sea / air routes drawn on the map (A14 / D70): pairs of known regions
+    for (final sr in (regData['seaRoutes'] as List? ?? [])) {
+      final a = sr['a'] as String?;
+      final b = sr['b'] as String?;
+      if (!regionIds.contains(a) || !regionIds.contains(b) || a == b) {
+        errors.add('seaRoutes entry between unknown regions: $a <-> $b');
       }
     }
 
@@ -423,6 +434,39 @@ class DataValidator {
       if (count < 3) {
         errors.add('Tag "$t" appears in only $count regions (minimum 3 required)');
       }
+    }
+  }
+
+  /// A14: every region carries a simplified world polygon (lon/lat rings) and a label anchor.
+  void _validateRegionGeometry(Map<String, dynamic> r, List<String> errors) {
+    final id = r['id'];
+    final polygon = r['polygon'];
+    if (polygon is! List || polygon.isEmpty) {
+      errors.add('Region $id has no polygon');
+    } else {
+      for (final ring in polygon) {
+        if (ring is! List || ring.length < 4) {
+          errors.add('Region $id polygon ring needs at least 4 points');
+          continue;
+        }
+        final first = ring.first as List;
+        final last = ring.last as List;
+        if (first[0] != last[0] || first[1] != last[1]) {
+          errors.add('Region $id polygon ring is not closed');
+        }
+        for (final pt in ring) {
+          final lon = (pt as List)[0] as num;
+          final lat = pt[1] as num;
+          if (lon < -180 || lon > 180 || lat < -90 || lat > 90) {
+            errors.add('Region $id polygon point out of range: $lon,$lat');
+            break;
+          }
+        }
+      }
+    }
+    final c = r['centroid'];
+    if (c is! List || c.length != 2 || (c[0] as num).abs() > 180 || (c[1] as num).abs() > 90) {
+      errors.add('Region $id needs centroid [lon, lat]');
     }
   }
 

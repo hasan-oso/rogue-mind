@@ -14,7 +14,7 @@ import '../widgets/world_data_sheet.dart';
 import '../widgets/cure_research_sheet.dart';
 import '../widgets/news_ticker_bar.dart';
 import '../widgets/event_dialog.dart';
-import '../map/hex_map.dart';
+import '../map/world_map.dart';
 import 'match_result_screen.dart';
 
 class MatchScreen extends StatefulWidget {
@@ -119,14 +119,6 @@ class _MatchScreenState extends State<MatchScreen> {
     }
   }
 
-  Color _parseColor(String? hexString) {
-    if (hexString == null || hexString.isEmpty) return AppColors.surface;
-    final buffer = StringBuffer();
-    if (hexString.length == 6 || hexString.length == 7) buffer.write('ff');
-    buffer.write(hexString.replaceFirst('#', ''));
-    return Color(int.parse(buffer.toString(), radix: 16));
-  }
-
   void _openAbilitiesSheet() {
     final repo = GameRepository.instance;
     final abilities = repo.abilitiesForRole(_controller.state.role);
@@ -187,12 +179,6 @@ class _MatchScreenState extends State<MatchScreen> {
     final l = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
 
-    // Continent colors
-    final continentColors = <String, Color>{};
-    for (final c in repo.continentsData) {
-      continentColors[c['id'] as String] = _parseColor(c['color'] as String?);
-    }
-
     return Scaffold(
       body: SafeArea(
         child: ListenableBuilder(
@@ -211,12 +197,11 @@ class _MatchScreenState extends State<MatchScreen> {
 
             return Stack(
               children: [
-                // Layer 1: Fullscreen Hex Map
+                // Layer 1: Fullscreen world map
                 Positioned.fill(
-                  child: HexMapWidget(
+                  child: WorldMapWidget(
                     regions: state.regions.values.toList(),
-                    links: repo.linksData,
-                    continentColors: continentColors,
+                    worldData: repo.regionsRaw,
                     role: state.role,
                     bubbles: state.bubbles,
                     selectedRegionId: _controller.selectedRegionId,
