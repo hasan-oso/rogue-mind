@@ -68,6 +68,9 @@ class WorldMapWidget extends StatefulWidget {
   /// Phone probe switch: which layers are drawn, as letters t(errain) m(arkers) d(ynamic). Always all in the game.
   static String probeLayers = 'tmd';
 
+  /// Phone probe switch: false leaves out fibre, cables and satellites. Always true in the game.
+  static bool networkEnabled = true;
+
   /// Resolution of the cached terrain bitmap relative to the map's logical size.
   static const double backdropScale = 1.5;
 
@@ -306,6 +309,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
           detail: detail,
           statuses: widget.statuses,
           worldImage: _worldImage,
+          drawBase: false,
         );
         final coarseTerrain = detail == MapDetail.coarse
             ? terrain
@@ -316,6 +320,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
                 detail: MapDetail.coarse,
                 statuses: widget.statuses,
                 worldImage: _worldImage,
+                drawBase: false,
               );
         _ensureBackdrop(coarseTerrain);
         final useBackdrop = _interacting && _backdrop != null && _backdropSignature == coarseTerrain.signature;
@@ -340,6 +345,20 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
               height: mapSize.height,
               child: Stack(
                 children: [
+                  // the Earth picture and its shade: one layer that never repaints (a textured quad while the camera moves)
+                  if (_worldImage != null && WorldMapWidget.probeLayers.contains('t'))
+                    RepaintBoundary(
+                      child: Stack(children: [
+                        RawImage(
+                          image: _worldImage,
+                          width: mapSize.width,
+                          height: mapSize.height,
+                          fit: BoxFit.fill,
+                          filterQuality: FilterQuality.medium,
+                        ),
+                        const Positioned.fill(child: ColoredBox(color: Color(0x59070E1A))),
+                      ]),
+                    ),
                   // terrain: cached bitmap while the camera moves, crisp vectors otherwise
                   if (useBackdrop && WorldMapWidget.probeLayers.contains('t'))
                     RawImage(
@@ -368,6 +387,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
                         labels: _labels,
                         zoomedIn: _zoomedIn,
                         withGauges: !_interacting,
+                        selectedRegionId: widget.selectedRegionId,
                       ),
                     ),
                   ),
@@ -383,7 +403,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
                         role: widget.role,
                         animation: _pulse,
                         rings: widget.rings,
-                        network: widget.networkData == null ? null : WorldNetwork.fromJson(widget.networkData!, geo),
+                        network: widget.networkData == null || !WorldMapWidget.networkEnabled ? null : WorldNetwork.fromJson(widget.networkData!, geo),
                       ),
                     ),
                   ),

@@ -1074,6 +1074,7 @@
         },
         {
             "id": "ithmar",
+            "hideLabelFar": true,
             "name": {
                 "ar": "جنوب شرق آسيا القارية",
                 "tr": "Kıta Güneydoğu Asyası",

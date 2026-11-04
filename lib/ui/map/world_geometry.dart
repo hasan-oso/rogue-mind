@@ -17,6 +17,7 @@ class WorldRegion {
     required this.centroid,
     required this.names,
     this.shortNames = const {},
+    this.hideLabelFar = false,
   });
 
   final String id;
@@ -35,6 +36,9 @@ class WorldRegion {
 
   /// Optional short names ({ar, tr, en}) shown while the map is zoomed out, where neighbouring labels would collide.
   final Map<String, String> shortNames;
+
+  /// The label is left out while the map is zoomed out (G11c: it only collides with its neighbours there).
+  final bool hideLabelFar;
 
   String nameFor(String lang) => names[lang] ?? names['en'] ?? id;
 
@@ -225,6 +229,7 @@ class WorldGeometry {
         centroid: project((c[0] as num).toDouble(), (c[1] as num).toDouble()),
         names: names,
         shortNames: shortNames,
+        hideLabelFar: r['hideLabelFar'] == true,
       );
     }
 

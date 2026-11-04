@@ -110,19 +110,28 @@ class WorldNetwork {
       final la = (c['landA'] as List).cast<num>(), lb = (c['landB'] as List).cast<num>();
       final a = WorldGeometry.project(la[0].toDouble(), la[1].toDouble());
       final b = WorldGeometry.project(lb[0].toDouble(), lb[1].toDouble());
-      final List<Path> segs;
-      if ((a.dx - b.dx).abs() > w / 2) {
-        // across the date line: leave the map at the nearer edge of A, come in at the opposite edge towards B
-        final aIsWest = a.dx < b.dx;
-        final dA = aIsWest ? a.dx : w - a.dx; // distance of A to the edge it leaves through
-        final dB = aIsWest ? w - b.dx : b.dx;
-        final yEdge = a.dy + (b.dy - a.dy) * dA / (dA + dB);
-        segs = [
-          WorldCable._arc(a, Offset(aIsWest ? 0 : w, yEdge), 0.06),
-          WorldCable._arc(Offset(aIsWest ? w : 0, yEdge), b, 0.06),
-        ];
-      } else {
-        segs = [WorldCable._arc(a, b, 0.14)];
+      // G11c: a cable never crosses land; `via` are sea waypoints (tool/geo/build_network.py) between the landing points
+      final via = [
+        for (final v in (c['via'] as List? ?? const []).cast<List>())
+          WorldGeometry.project((v[0] as num).toDouble(), (v[1] as num).toDouble()),
+      ];
+      final stops = [a, ...via, b];
+      final bow = via.isEmpty ? 0.14 : 0.02;
+      final segs = <Path>[];
+      for (var i = 0; i < stops.length - 1; i++) {
+        final p = stops[i], q = stops[i + 1];
+        if ((p.dx - q.dx).abs() > w / 2) {
+          // across the date line: leave the map at the nearer edge, come in at the opposite edge
+          final pIsWest = p.dx < q.dx;
+          final dP = pIsWest ? p.dx : w - p.dx;
+          final dQ = pIsWest ? w - q.dx : q.dx;
+          final yEdge = p.dy + (q.dy - p.dy) * dP / (dP + dQ);
+          segs
+            ..add(WorldCable._arc(p, Offset(pIsWest ? 0 : w, yEdge), 0.02))
+            ..add(WorldCable._arc(Offset(pIsWest ? w : 0, yEdge), q, 0.02));
+        } else {
+          segs.add(WorldCable._arc(p, q, bow));
+        }
       }
       final all = Path();
       for (final s in segs) {

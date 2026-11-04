@@ -15,6 +15,8 @@ import 'l10n/gen/app_localizations.dart';
 import 'services/game_repository.dart';
 import 'services/progress_service.dart';
 import 'ui/map/map_perf_probe.dart';
+import 'services/audio_service.dart';
+import 'ui/map/world_image.dart';
 import 'ui/map/world_map.dart';
 import 'ui/map/world_painter.dart';
 import 'ui/screens/home_screen.dart';
@@ -73,6 +75,9 @@ Future<void> main() async {
     WorldMapWidget.backdropEnabled = perf.backdrop;
     WorldMapWidget.probeLayers = perf.layers;
     WorldLabelCache.shadows = perf.shadow;
+    WorldImage.enabled = perf.image;
+    WorldMapWidget.networkEnabled = perf.net;
+    AudioService.instance.musicVolume = 0; // the probe is silent (not saved)
     runApp(
       MaterialApp(
         debugShowCheckedModeBanner: false,

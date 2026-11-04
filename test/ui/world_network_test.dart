@@ -31,21 +31,23 @@ void main() {
   });
 
   test('cables across the date line are drawn in two pieces that meet the map edges', () {
-    final across = net.cables.where((c) => c.segments.length == 2).toList();
-    expect(across.map((c) => c.id).toSet(), containsAll(['c04', 'c05']), reason: 'the two Pacific cables');
-    for (final c in net.cables.where((c) => c.segments.length == 1)) {
-      // a one-piece cable never spans more than half the map
-      expect((c.landA.dx - c.landB.dx).abs(), lessThanOrEqualTo(WorldGeometry.size.width / 2), reason: c.id);
+    final w = WorldGeometry.size.width;
+    final across = <String>{};
+    for (final c in net.cables) {
+      // every piece is a continuous arc: where one piece ends at a map edge the next one starts at the opposite edge
+      for (var i = 0; i < c.segments.length - 1; i++) {
+        final m1 = c.segments[i].computeMetrics().first;
+        final m2 = c.segments[i + 1].computeMetrics().first;
+        final end1 = m1.getTangentForOffset(m1.length)!.position;
+        final start2 = m2.getTangentForOffset(0)!.position;
+        if ((end1 - start2).distance > 0.5) {
+          across.add(c.id);
+          expect((end1.dx == 0 && start2.dx == w) || (end1.dx == w && start2.dx == 0), isTrue, reason: '${c.id} piece $i');
+          expect((end1.dy - start2.dy).abs(), lessThan(0.01), reason: 'the two pieces meet at the same height');
+        }
+      }
     }
-    for (final c in across) {
-      final first = c.segments.first.computeMetrics().first;
-      final second = c.segments.last.computeMetrics().first;
-      final end1 = first.getTangentForOffset(first.length)!.position;
-      final start2 = second.getTangentForOffset(0)!.position;
-      expect((end1.dx == 0 && start2.dx == WorldGeometry.size.width) || (end1.dx == WorldGeometry.size.width && start2.dx == 0), isTrue,
-          reason: c.id);
-      expect((end1.dy - start2.dy).abs(), lessThan(0.01), reason: 'the two pieces meet at the same height');
-    }
+    expect(across, containsAll(['c04', 'c05']), reason: 'the two Pacific cables');
   });
 
   test('satellites move along the sine track and wrap around the map', () {
@@ -60,6 +62,25 @@ void main() {
         final p = s.positionAt(i, t);
         expect(p.dx, inInclusiveRange(0, WorldGeometry.size.width));
         expect(p.dy, inInclusiveRange(WorldGeometry.project(0, s.amplitudeDeg).dy - 1, WorldGeometry.project(0, -s.amplitudeDeg).dy + 1));
+      }
+    }
+  });
+
+  test('cables with sea waypoints pass through them (G11c: no cable crosses land)', () {
+    final withVia = (netJson['cables'] as List).cast<Map<String, dynamic>>().where((c) => c['via'] != null).toList();
+    expect(withVia.length, greaterThan(10));
+    for (final c in withVia) {
+      final cable = net.cables.firstWhere((x) => x.id == c['id']);
+      for (final v in (c['via'] as List).cast<List>()) {
+        final p = WorldGeometry.project((v[0] as num).toDouble(), (v[1] as num).toDouble());
+        var best = double.infinity;
+        for (final seg in cable.segments) {
+          final m = seg.computeMetrics().first;
+          for (var d = 0.0; d <= m.length; d += 1.0) {
+            best = best < (m.getTangentForOffset(d)!.position - p).distance ? best : (m.getTangentForOffset(d)!.position - p).distance;
+          }
+        }
+        expect(best, lessThan(2.0), reason: '${cable.id} must pass its waypoint');
       }
     }
   });

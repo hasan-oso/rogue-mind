@@ -16,7 +16,7 @@ import 'world_map.dart';
 /// Started only with --dart-define=PERF_PROBE=true (tool/perf_phone.ps1), never reachable from the game.
 /// Variant of one probe run, chosen at launch by the route `/perf?sim=1&full=0&backdrop=1` (adb `am start --es route`).
 class PerfOptions {
-  const PerfOptions({this.sim = true, this.full = false, this.backdrop = true, this.layers = 'tmd', this.shadow = true});
+  const PerfOptions({this.sim = true, this.full = false, this.backdrop = true, this.layers = 'tmd', this.shadow = true, this.image = true, this.net = true});
 
   /// The daily simulation keeps running (x4) during the gestures.
   final bool sim;
@@ -33,6 +33,12 @@ class PerfOptions {
   /// Region labels with their blurred shadows.
   final bool shadow;
 
+  /// The Earth picture under the regions (G11b).
+  final bool image;
+
+  /// Fibre, cables and satellites (G11b).
+  final bool net;
+
   factory PerfOptions.fromRoute(String route) {
     final q = Uri.tryParse(route)?.queryParameters ?? const {};
     return PerfOptions(
@@ -41,10 +47,12 @@ class PerfOptions {
       backdrop: q['backdrop'] != '0',
       layers: q['layers'] ?? 'tmd',
       shadow: q['shadow'] != '0',
+      image: q['image'] != '0',
+      net: q['net'] != '0',
     );
   }
 
-  String get label => 'sim=${sim ? 1 : 0} full=${full ? 1 : 0} backdrop=${backdrop ? 1 : 0} layers=$layers shadow=${shadow ? 1 : 0}';
+  String get label => 'sim=${sim ? 1 : 0} full=${full ? 1 : 0} backdrop=${backdrop ? 1 : 0} layers=$layers shadow=${shadow ? 1 : 0} image=${image ? 1 : 0} net=${net ? 1 : 0}';
 }
 
 class MapPerfProbe extends StatefulWidget {
@@ -237,6 +245,7 @@ class _MapPerfProbeState extends State<MapPerfProbe> with SingleTickerProviderSt
           body: WorldMapWidget(
             regions: _controller.state.regions.values.toList(),
             worldData: GameRepository.instance.regionsRaw,
+            networkData: GameRepository.instance.networkRaw,
             role: _controller.state.role,
             bubbles: _controller.state.bubbles,
           ),

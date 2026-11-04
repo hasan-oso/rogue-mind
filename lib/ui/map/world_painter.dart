@@ -268,16 +268,20 @@ void paintWorldTerrain(
   required MapDetail detail,
   Map<String, int> statuses = const {},
   ui.Image? worldImage,
+  bool drawBase = true,
 }) {
   final withImage = worldImage != null;
   if (withImage) {
-    canvas.drawImageRect(
-      worldImage,
-      Rect.fromLTWH(0, 0, worldImage.width.toDouble(), worldImage.height.toDouble()),
-      Offset.zero & size,
-      _Brushes.worldImagePaint,
-    );
-    canvas.drawRect(Offset.zero & size, _Brushes.imageShade);
+    // drawBase false: the picture and its shade live in their own never-repainted layer under this one (G11b perf)
+    if (drawBase) {
+      canvas.drawImageRect(
+        worldImage,
+        Rect.fromLTWH(0, 0, worldImage.width.toDouble(), worldImage.height.toDouble()),
+        Offset.zero & size,
+        _Brushes.worldImagePaint,
+      );
+      canvas.drawRect(Offset.zero & size, _Brushes.imageShade);
+    }
   } else {
     canvas.drawRect(Offset.zero & size, _Brushes.ocean);
     for (var lon = -180; lon <= 180; lon += 30) {
@@ -332,6 +336,13 @@ void paintWorldTerrain(
   if (sel != null) canvas.drawPath(sel.pathFor(detail), _Brushes.selected);
 }
 
+/// G11c: the small bars of a country show only when it is revealed and either selected or carries the AI.
+bool regionShowsBars(String id, RegionState? r, String? selectedRegionId) =>
+    r != null && r.isRevealed && (id == selectedRegionId || r.aiPresence > 0);
+
+/// G11c: a label that only collides with its neighbours is left out while the map is zoomed out.
+bool regionLabelHidden(WorldRegion wr, bool zoomedIn) => !zoomedIn && wr.hideLabelFar;
+
 /// Outbreak dots, labels and gauges of every region (they change with the simulation, not with the camera).
 void paintWorldMarkers(
   Canvas canvas, {
@@ -343,12 +354,15 @@ void paintWorldMarkers(
   required bool zoomedIn,
   bool withGauges = true,
   bool bakeOnDemand = true,
+  String? selectedRegionId,
 }) {
   final byId = {for (final r in regions) r.id: r};
   for (final wr in geometry.regions.values) {
     final r = byId[wr.id];
     final revealed = r?.isRevealed ?? false;
     final c = wr.centroid;
+    // G11c: the small bars show only for the selected country and for countries where the AI is present
+    final showBars = withGauges && regionShowsBars(wr.id, r, selectedRegionId);
 
     if (withGauges && revealed && r!.aiPresence > 0) {
       final n = ((r.aiPresence / 100.0) * _dots.length).clamp(1, _dots.length).round();
@@ -370,7 +384,10 @@ void paintWorldMarkers(
       create: bakeOnDemand,
     );
     final tp = labels.label(key, text, textDirection, color: AppColors.text, size: 12.0);
-    if (baked != null) {
+    final hideLabel = regionLabelHidden(wr, zoomedIn);
+    if (hideLabel) {
+      // nothing to draw for the name
+    } else if (baked != null) {
       final dst = Rect.fromCenter(center: c, width: baked.size.width, height: baked.size.height);
       _Brushes.labelBitmap.color = Color.fromARGB(revealed ? 255 : 140, 255, 255, 255);
       canvas.drawImageRect(
@@ -383,7 +400,7 @@ void paintWorldMarkers(
       tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
     }
 
-    if (withGauges && revealed) {
+    if (showBars) {
       const gw = 46.0;
       const gh = 3.5;
       const radius = Radius.circular(1.5);
@@ -416,7 +433,8 @@ class WorldTerrainPainter extends CustomPainter {
     required this.detail,
     this.statuses = const {},
     this.worldImage,
-  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), detail, Object.hashAll(statuses.values), worldImage != null);
+    this.drawBase = true,
+  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), detail, Object.hashAll(statuses.values), worldImage != null, drawBase);
 
   final WorldGeometry geometry;
   final List<RegionState> regions;
@@ -428,6 +446,9 @@ class WorldTerrainPainter extends CustomPainter {
 
   /// The Earth picture under the regions (null: flat colours).
   final ui.Image? worldImage;
+
+  /// False when the picture is drawn by a layer of its own below (the map widget).
+  final bool drawBase;
   final int signature;
 
   @override
@@ -440,6 +461,7 @@ class WorldTerrainPainter extends CustomPainter {
         detail: detail,
         statuses: statuses,
         worldImage: worldImage,
+        drawBase: drawBase,
       );
 
   @override
@@ -456,7 +478,8 @@ class WorldMarkerPainter extends CustomPainter {
     required this.labels,
     required this.zoomedIn,
     this.withGauges = true,
-  }) : signature = Object.hash(_stateSignature(regions, null), lang, textDirection, zoomedIn, withGauges, labels.version);
+    this.selectedRegionId,
+  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), lang, textDirection, zoomedIn, withGauges, labels.version);
 
   final WorldGeometry geometry;
   final List<RegionState> regions;
@@ -465,6 +488,9 @@ class WorldMarkerPainter extends CustomPainter {
   final WorldLabelCache labels;
   final bool zoomedIn;
   final bool withGauges;
+
+  /// The selected region keeps its small bars even without AI presence.
+  final String? selectedRegionId;
   final int signature;
 
   @override
@@ -478,6 +504,7 @@ class WorldMarkerPainter extends CustomPainter {
         zoomedIn: zoomedIn,
         withGauges: withGauges,
         bakeOnDemand: false,
+        selectedRegionId: selectedRegionId,
       );
 
   @override
@@ -530,6 +557,7 @@ class WorldStaticPainter extends CustomPainter {
       textDirection: textDirection,
       labels: labels,
       zoomedIn: zoomedIn,
+      selectedRegionId: selectedRegionId,
     );
   }
 

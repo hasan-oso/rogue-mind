@@ -508,6 +508,14 @@ class DataValidator {
         }
       }
       if (c['speed'] is! num || (c['speed'] as num) <= 0) errors.add('network.json cable $id needs a positive speed');
+      // G11c: optional sea waypoints that keep the cable off the land
+      for (final v in (c['via'] as List? ?? const [])) {
+        if (v is! List || v.length != 2 || v[0] is! num || v[1] is! num) {
+          errors.add('network.json cable $id.via must be a list of [lon, lat]');
+        } else if ((v[0] as num).abs() > 180 || (v[1] as num) > 84 || (v[1] as num) < -57) {
+          errors.add('network.json cable $id.via lies outside the map: $v');
+        }
+      }
     }
 
     final sat = net['satellite'] as Map<String, dynamic>? ?? const {};
