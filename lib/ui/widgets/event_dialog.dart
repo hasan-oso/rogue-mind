@@ -6,13 +6,13 @@ import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'effect_summary.dart';
 
+/// Decision window (G10f): only events with choices open it; news never does.
 class EventDialog extends StatelessWidget {
   const EventDialog({
     super.key,
     required this.eventData,
     required this.points,
     required this.onChoose,
-    this.onAcknowledge,
     this.onAdHook,
     this.adHookEnabled = true,
   });
@@ -20,7 +20,6 @@ class EventDialog extends StatelessWidget {
   final Map<String, dynamic> eventData;
   final double points;
   final ValueChanged<int> onChoose;
-  final VoidCallback? onAcknowledge;
   final VoidCallback? onAdHook;
 
   /// False while a pacing rule blocks the ad: the button stays visible but disabled.
@@ -134,22 +133,6 @@ class EventDialog extends StatelessWidget {
                         ),
                         const SizedBox(height: AppSizes.space8),
                       ],
-
-                      // News / info events (no choices): a single acknowledge button (A15)
-                      if (choices.isEmpty)
-                        ElevatedButton(
-                          key: const Key('event_ack_button'),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: AppColors.sea,
-                            minimumSize: const Size.fromHeight(AppSizes.minTouch),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                            ),
-                          ),
-                          onPressed: onAcknowledge,
-                          child: Text(l10n.commonOkBtn, style: const TextStyle(fontWeight: FontWeight.bold)),
-                        ),
 
                       // Choices list
                       ...choices.asMap().entries.map((entry) {

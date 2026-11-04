@@ -53,7 +53,6 @@ class ProgressService extends ChangeNotifier {
   int _dailyStreak = 0;
   String? _dailyLastDate;
   String? _languageCode;
-  bool _showInfoEvents = true;
   String _rewardedDay = '';
   int _rewardedCount = 0;
 
@@ -66,8 +65,6 @@ class ProgressService extends ChangeNotifier {
   int get dailyStreak => _dailyStreak;
   String? get dailyLastDate => _dailyLastDate;
   String? get languageCode => _languageCode;
-  /// A15: when false, no-choice events appear in the news ticker only (no pop-up).
-  bool get showInfoEvents => _showInfoEvents;
   List<EconomyLogEntry> get economyLog => List.unmodifiable(_economyLog);
 
   static String _today() {
@@ -85,12 +82,6 @@ class ProgressService extends ChangeNotifier {
     }
     _rewardedCount++;
     save();
-  }
-
-  Future<void> setShowInfoEvents(bool value) async {
-    _showInfoEvents = value;
-    await save();
-    notifyListeners();
   }
 
   Future<void> setLanguageCode(String? code) async {
@@ -119,7 +110,6 @@ class ProgressService extends ChangeNotifier {
         _dailyStreak = (map['dailyStreak'] as int?) ?? 0;
         _dailyLastDate = map['dailyLastDate'] as String?;
         _languageCode = map['languageCode'] as String?;
-        _showInfoEvents = (map['showInfoEvents'] as bool?) ?? true;
         _rewardedDay = (map['rewardedDay'] as String?) ?? '';
         _rewardedCount = (map['rewardedCount'] as int?) ?? 0;
 
@@ -159,7 +149,6 @@ class ProgressService extends ChangeNotifier {
         'dailyStreak': _dailyStreak,
         'dailyLastDate': _dailyLastDate,
         'languageCode': _languageCode,
-        'showInfoEvents': _showInfoEvents,
         'rewardedDay': _rewardedDay,
         'rewardedCount': _rewardedCount,
       };

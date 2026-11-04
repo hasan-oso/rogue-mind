@@ -406,8 +406,6 @@
       }
     }
   },
-  "settingsInfoEventsTitle": "News pop-ups",
-  "settingsInfoEventsSub": "When off, news appears in the ticker only",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

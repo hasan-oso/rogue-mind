@@ -601,13 +601,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get settingsInfoEventsTitle => 'Haber pencereleri';
-
-  @override
-  String get settingsInfoEventsSub =>
-      'Kapalıyken haberler yalnızca şeritte görünür';
-
-  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

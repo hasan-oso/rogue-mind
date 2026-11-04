@@ -12,6 +12,7 @@ import 'package:zerooversight/ui/screens/match_result_screen.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
 import 'package:zerooversight/ui/widgets/adversary_sheet.dart';
 import 'package:zerooversight/ui/widgets/event_dialog.dart';
+import 'package:zerooversight/ui/widgets/news_log_sheet.dart';
 
 /// g9e: every in-match ad button goes through the shared ad service (AdFlow); no reward without a completed watch.
 /// One group per button: advisor, delay the adversary, event hook, double reward, second chance.
@@ -131,7 +132,7 @@ void main() {
     });
   });
 
-  group('event ad hook (research_boost on a news window)', () {
+  group('headline ad offer (news log, G10f: no window)', () {
     final event = <String, dynamic>{
       'id': 'test_event',
       'kind': 'news',
@@ -140,37 +141,66 @@ void main() {
       'adHookOffer': {'en': 'Boost research'},
     };
 
-    testWidgets('a dismissed ad leaves the window open and grants nothing', (tester) async {
+    Future<void> openLog(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('btn_newslog')));
+      await frames(tester);
+      expect(find.byType(NewsLogSheet), findsOneWidget);
+    }
+
+    testWidgets('a headline opens no window and the ad offer waits in the news log', (tester) async {
+      final c = controllerAt();
+      await pumpMatch(tester, c);
+
+      c.debugRecordNews(event);
+      await frames(tester);
+
+      expect(find.byType(EventDialog), findsNothing);
+      expect(find.byType(AlertDialog), findsNothing);
+      await openLog(tester);
+      expect(find.byKey(const Key('newslog_ad_offer')), findsOneWidget);
+      expect(find.text('Boost research'), findsOneWidget);
+      await leave(tester);
+    });
+
+    testWidgets('a dismissed ad grants nothing and keeps the offer', (tester) async {
       AdsHub.service = FakeAdService(grantsReward: false);
       final c = controllerAt();
       await pumpMatch(tester, c);
       final before = c.state.globalVars.points;
+      c.debugRecordNews(event);
+      await openLog(tester);
 
-      c.debugOpenInfoEvent(event);
-      await frames(tester);
-      expect(find.byType(EventDialog), findsOneWidget);
-
-      await tester.tap(find.text('Boost research'));
+      await tester.tap(find.byKey(const Key('newslog_ad_offer')));
       await frames(tester);
 
       expect(c.state.globalVars.points, before);
-      expect(find.byType(EventDialog), findsOneWidget);
+      expect(find.byKey(const Key('newslog_ad_offer')), findsOneWidget);
       await leave(tester);
     });
 
-    testWidgets('a completed ad grants +10 points and closes the window', (tester) async {
+    testWidgets('a completed ad grants +10 points and consumes the offer', (tester) async {
       AdsHub.service = FakeAdService(grantsReward: true);
       final c = controllerAt();
       await pumpMatch(tester, c);
       final before = c.state.globalVars.points;
+      c.debugRecordNews(event);
+      await openLog(tester);
 
-      c.debugOpenInfoEvent(event);
-      await frames(tester);
-      await tester.tap(find.text('Boost research'));
+      await tester.tap(find.byKey(const Key('newslog_ad_offer')));
       await frames(tester);
 
       expect(c.state.globalVars.points, before + 10);
-      expect(find.byType(EventDialog), findsNothing);
+      expect(find.byKey(const Key('newslog_ad_offer')), findsNothing);
+      await leave(tester);
+    });
+
+    testWidgets('the offer expires with the headline', (tester) async {
+      final c = controllerAt();
+      await pumpMatch(tester, c);
+      c.debugRecordNews(event);
+      expect(c.openNewsAdOffer, isNotNull);
+      c.state.day += MatchController.newsHeadlineDays + 1;
+      expect(c.openNewsAdOffer, isNull);
       await leave(tester);
     });
   });
@@ -230,7 +260,6 @@ void main() {
     c.state.globalVars.lossOfControl = loc;
     for (var i = 0; i < 6 && !c.isFinished; i++) {
       if (c.pendingEvent != null) c.chooseEventChoice(c.pendingEvent!['id'] as String, 0);
-      if (c.infoEvent != null) c.dismissInfoEvent();
       c.stepDay();
     }
     expect(c.isFinished, isTrue);

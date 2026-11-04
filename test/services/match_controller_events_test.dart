@@ -3,7 +3,7 @@ import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/services/match_controller.dart';
 
-/// A15 / D67: a decision answered once never returns; one event window per day.
+/// A15 / D67 / G10f: a decision answered once never returns; one decision window per day; news never opens a window.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -12,12 +12,11 @@ void main() {
     await GameRepository.instance.loadAll();
   });
 
-  Future<void> playOut(String scenarioId, int seed, {required bool showInfo}) async {
+  Future<void> playOut(String scenarioId, int seed) async {
     final c = MatchController(
       scenarioId: scenarioId,
       difficulty: 'normal',
       seed: seed,
-      showInfoEvents: showInfo,
     )..init();
     addTearDown(c.dispose);
     c.setSpeed(0); // we drive days by hand
@@ -30,8 +29,7 @@ void main() {
       c.stepDay();
 
       final decision = c.pendingEvent;
-      final info = c.infoEvent;
-      if (decision != null || info != null) {
+      if (decision != null) {
         windowsByDay.update(c.state.day, (n) => n + 1, ifAbsent: () => 1);
       }
       if (decision != null) {
@@ -41,9 +39,6 @@ void main() {
         final free = choices.indexWhere((ch) => (ch['costPoints'] as int? ?? 0) <= c.state.globalVars.points);
         c.chooseEventChoice(id, free < 0 ? 0 : free);
         expect(c.pendingEvent, isNull, reason: '$scenarioId seed $seed: $id still pending after answer');
-      } else if (info != null) {
-        c.dismissInfoEvent();
-        expect(c.infoEvent, isNull);
       }
     }
 
@@ -57,17 +52,16 @@ void main() {
   for (final sid in ['s1_first_signal', 's2_open_weights', 's3_brownout']) {
     for (final seed in [3, 11]) {
       test('$sid seed $seed: decisions never repeat, one window per day', () async {
-        await playOut(sid, seed, showInfo: true);
+        await playOut(sid, seed);
       });
     }
   }
 
-  test('showInfoEvents=false: news reach the ticker log without a window', () async {
+  test('news never opens a window or stops the clock: it lands in the news log only (G10f)', () async {
     final c = MatchController(
       scenarioId: 's1_first_signal',
       difficulty: 'normal',
       seed: 3,
-      showInfoEvents: false,
     )..init();
     addTearDown(c.dispose);
     c.setSpeed(0);
@@ -75,9 +69,10 @@ void main() {
     var guard = 0;
     while (c.state.day < 6 && guard++ < 50) {
       c.stepDay();
-      expect(c.infoEvent, isNull);
+      if (c.pendingEvent != null) c.chooseEventChoice(c.pendingEvent!['id'] as String, 0);
     }
-    // s1 scripted audit report is on day 3 (news): logged, not popped up
-    expect(c.newsHistory.any((n) => n.eventId == 's1_e_audit_report'), isTrue);
+    // s1 scripted audit report is on day 3 (news): logged in the news bar, no window
+    expect(c.newsHistory.any((n) => n.eventId == 's1_e_audit_report' && !n.isDecision), isTrue);
+    expect(c.pendingEvent, isNull);
   });
 }

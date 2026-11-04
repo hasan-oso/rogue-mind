@@ -86,18 +86,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           });
                         },
                       ),
-                      const Divider(height: 1),
-                      SwitchListTile(
-                        key: const Key('settings_info_events_switch'),
-                        secondary: const Icon(Icons.newspaper, color: AppColors.primary),
-                        title: Text(l10n.settingsInfoEventsTitle),
-                        subtitle: Text(l10n.settingsInfoEventsSub),
-                        value: ProgressService.instance.showInfoEvents,
-                        onChanged: (val) {
-                          ProgressService.instance.setShowInfoEvents(val);
-                          setState(() {});
-                        },
-                      ),
                     ],
                   ),
                 ),

@@ -1168,18 +1168,6 @@ abstract class AppLocalizations {
   /// **'{n}d'**
   String effectDays(Object n);
 
-  /// No description provided for @settingsInfoEventsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'News pop-ups'**
-  String get settingsInfoEventsTitle;
-
-  /// No description provided for @settingsInfoEventsSub.
-  ///
-  /// In en, this message translates to:
-  /// **'When off, news appears in the ticker only'**
-  String get settingsInfoEventsSub;
-
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/icons.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/num_format.dart';
@@ -16,9 +17,9 @@ class NewsTickerBar extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
 
-    // 0. Most recent scenario event (A15): headline stays for 6 simulated days
+    // 0. Most recent scenario event (A15): headline stays for newsHeadlineDays simulated days
     final latest = controller.latestNews;
-    if (latest != null && controller.state.day - latest.day <= 6) {
+    if (latest != null && controller.state.day - latest.day <= MatchController.newsHeadlineDays) {
       final headline = (latest.text[langCode] ?? latest.text['en']) as String?;
       if (headline != null && headline.isNotEmpty) return headline;
     }
@@ -124,6 +125,12 @@ class NewsTickerBar extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            // G10f: the ad offer of the latest headline is in the news log; this icon says so
+            if (controller.openNewsAdOffer != null)
+              const Padding(
+                padding: EdgeInsetsDirectional.only(start: AppSizes.space4),
+                child: Icon(AppIcons.ads, size: 12, color: AppColors.bubble),
+              ),
           ],
         ),
       ),

@@ -603,13 +603,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsInfoEventsTitle => 'News pop-ups';
-
-  @override
-  String get settingsInfoEventsSub =>
-      'When off, news appears in the ticker only';
-
-  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

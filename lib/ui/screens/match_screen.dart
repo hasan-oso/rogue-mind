@@ -56,7 +56,6 @@ class _MatchScreenState extends State<MatchScreen> {
           difficulty: widget.difficulty,
           seed: widget.seed,
           ownedLabFeatures: ProgressService.instance.ownedFeatures,
-          showInfoEvents: ProgressService.instance.showInfoEvents,
         );
     _controller.addListener(_onControllerUpdate);
     if (_ownsController) _controller.init();
@@ -72,11 +71,10 @@ class _MatchScreenState extends State<MatchScreen> {
   void _onControllerUpdate() {
     if (!mounted) return;
 
-    // A15: one event window at a time - a decision (with choices) or a news window (OK only)
-    final ev = _controller.pendingEvent ?? _controller.infoEvent;
+    // G10f: windows only for decisions (events with choices) and for the end of the match; news is in the news bar.
+    final ev = _controller.pendingEvent;
     if (ev != null && !_dialogOpen) {
       _dialogOpen = true;
-      final isDecision = ev == _controller.pendingEvent;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         showDialog<void>(
@@ -90,20 +88,8 @@ class _MatchScreenState extends State<MatchScreen> {
               _dialogOpen = false;
               _controller.chooseEventChoice(ev['id'] as String, idx);
             },
-            onAcknowledge: () {
-              Navigator.of(ctx).pop();
-              _dialogOpen = false;
-              _controller.dismissInfoEvent();
-            },
             adHookEnabled: ev['adHook'] != null && _controller.adBlock(ev['adHook'] as String) == null,
-            onAdHook: () async {
-              final hook = ev['adHook'] as String;
-              final outcome = await _controller.watchAdFor(hook);
-              if (outcome != AdWatchOutcome.granted || !ctx.mounted) return;
-              Navigator.of(ctx).pop();
-              _dialogOpen = false;
-              if (!isDecision) _controller.dismissInfoEvent();
-            },
+            onAdHook: () => _controller.watchAdFor(ev['adHook'] as String),
           ),
         ).then((_) => _dialogOpen = false);
       });
@@ -314,7 +300,7 @@ class _MatchScreenState extends State<MatchScreen> {
                   start: 0,
                   end: 0,
                   bottom: 56,
-                  child: NewsTickerBar(controller: _controller, onTap: _openNewsLog),
+                  child: NewsTickerBar(key: const Key('btn_newslog'), controller: _controller, onTap: _openNewsLog),
                 ),
 
                 // Layer 4: bottom bar with three large buttons: abilities / world / adversary

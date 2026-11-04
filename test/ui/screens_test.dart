@@ -136,29 +136,6 @@ void main() {
     expect(adHookCalled, true);
   });
 
-  testWidgets('EventDialog without choices shows only an OK button (A15)', (tester) async {
-    var acked = 0;
-    await tester.pumpWidget(
-      wrapWithTheme(
-        EventDialog(
-          eventData: const {
-            'id': 'news_1',
-            'kind': 'news',
-            'text': {'en': 'Quiet day on the wire.'},
-          },
-          points: 0,
-          onChoose: (_) {},
-          onAcknowledge: () => acked++,
-        ),
-      ),
-    );
-
-    expect(find.text('Quiet day on the wire.'), findsOneWidget);
-    expect(find.byType(ElevatedButton), findsOneWidget);
-    await tester.tap(find.byKey(const Key('event_ack_button')));
-    expect(acked, 1);
-  });
-
   testWidgets('WorldMapWidget draws the real-world map and selects a tapped region', (tester) async {
     tester.view.physicalSize = const Size(1280, 720);
     tester.view.devicePixelRatio = 1.0;

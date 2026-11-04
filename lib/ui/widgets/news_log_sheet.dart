@@ -82,6 +82,35 @@ class NewsLogSheet extends StatelessWidget {
               ),
             ),
             const Divider(height: 1, color: AppColors.cardBorder),
+            // G10f: the ad offer of a headline lives here (a button), never in a window.
+            ListenableBuilder(
+              listenable: controller,
+              builder: (context, _) {
+                final offer = controller.openNewsAdOffer;
+                final label = offer?.adHookOffer?[langCode] ?? offer?.adHookOffer?['en'];
+                if (offer == null || label is! String || label.isEmpty) return const SizedBox.shrink();
+                final enabled = controller.adBlock(offer.adHook!) == null;
+                return Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSizes.space16,
+                    AppSizes.space8,
+                    AppSizes.space16,
+                    AppSizes.space4,
+                  ),
+                  child: OutlinedButton.icon(
+                    key: const Key('newslog_ad_offer'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.bubble,
+                      side: const BorderSide(color: AppColors.bubble),
+                      minimumSize: const Size.fromHeight(AppSizes.minTouch),
+                    ),
+                    icon: const Icon(AppIcons.ads, size: 16),
+                    label: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    onPressed: enabled ? () => controller.watchNewsAd(offer) : null,
+                  ),
+                );
+              },
+            ),
             Expanded(
               child: ListenableBuilder(
                 listenable: controller,

@@ -178,8 +178,6 @@
   "eventEffectsNone": "بلا أثر فوري",
   "effectRegional": "{label} (مناطق)",
   "effectDays": "{n} يوم",
-  "settingsInfoEventsTitle": "نوافذ الأخبار",
-  "settingsInfoEventsSub": "عند الإيقاف تظهر الأخبار في الشريط فقط",
   "abilitiesTabCount": "{a}/{b}",
   "abilitiesStateLocked": "مقفلة",
   "abilitiesStateAvailable": "متاحة",

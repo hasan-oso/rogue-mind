@@ -178,8 +178,6 @@
   "eventEffectsNone": "Anlık etki yok",
   "effectRegional": "{label} (bölgeler)",
   "effectDays": "{n} gün",
-  "settingsInfoEventsTitle": "Haber pencereleri",
-  "settingsInfoEventsSub": "Kapalıyken haberler yalnızca şeritte görünür",
   "abilitiesTabCount": "{a}/{b}",
   "abilitiesStateLocked": "Kilitli",
   "abilitiesStateAvailable": "Uygun",

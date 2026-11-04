@@ -601,12 +601,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get settingsInfoEventsTitle => 'نوافذ الأخبار';
-
-  @override
-  String get settingsInfoEventsSub => 'عند الإيقاف تظهر الأخبار في الشريط فقط';
-
-  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

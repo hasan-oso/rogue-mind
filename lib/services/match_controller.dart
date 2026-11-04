@@ -48,6 +48,8 @@ class NewsItem {
     required this.kind,
     required this.text,
     required this.isDecision,
+    this.adHook,
+    this.adHookOffer,
   });
 
   final int day;
@@ -55,6 +57,10 @@ class NewsItem {
   final String kind;
   final Map<String, dynamic> text; // {ar, tr, en}
   final bool isDecision;
+
+  /// Rewarded-ad hook this headline offers (data: event.adHook) and the localized offer label.
+  final String? adHook;
+  final Map<String, dynamic>? adHookOffer;
 }
 
 class MatchController extends ChangeNotifier {
@@ -63,7 +69,6 @@ class MatchController extends ChangeNotifier {
     required this.difficulty,
     this.seed,
     this.ownedLabFeatures = const {},
-    this.showInfoEvents = true,
   });
 
   final String scenarioId;
@@ -71,8 +76,8 @@ class MatchController extends ChangeNotifier {
   final int? seed;
   final Set<String> ownedLabFeatures;
 
-  /// A15: when false, no-choice events go to the news ticker only (no pop-up).
-  bool showInfoEvents;
+  /// G10f: a headline (event without choices) stays on the ticker, and its ad offer in the news log, for this many days.
+  static const int newsHeadlineDays = 6;
 
   late final Engine _engine;
   late MatchAdGate _gate;
@@ -81,7 +86,7 @@ class MatchController extends ChangeNotifier {
   int _speed = 1; // 0=pause, 1=1x, 2=2x, 4=4x
   String? _selectedRegionId;
   Map<String, dynamic>? _pendingEvent; // decision with choices, waiting for the player
-  Map<String, dynamic>? _infoEvent; // news-type event waiting for "OK"
+  final Set<String> _claimedNewsHooks = {};
 
   final List<ProgressPoint> _progressHistory = [];
   List<ProgressPoint> get progressHistory => List.unmodifiable(_progressHistory);
@@ -92,12 +97,11 @@ class MatchController extends ChangeNotifier {
 
   MatchState get state => _engine.state;
   int get speed => _speed;
-  bool get isPaused => _speed == 0 || _pendingEvent != null || _infoEvent != null;
+  bool get isPaused => _speed == 0 || _pendingEvent != null;
   bool get isFinished => _engine.state.isFinished;
   String? get endingId => _engine.state.endingId;
   String? get selectedRegionId => _selectedRegionId;
   Map<String, dynamic>? get pendingEvent => _pendingEvent;
-  Map<String, dynamic>? get infoEvent => _infoEvent;
 
   /// An ad is being shown or loaded: the day clock is stopped and every ad button is disabled.
   bool get adBusy => _adBusy;
@@ -213,7 +217,8 @@ class MatchController extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get _eventOpen => _pendingEvent != null || _infoEvent != null;
+  /// Only a decision (event with choices) stops the clock; news never does (G10f).
+  bool get _eventOpen => _pendingEvent != null;
 
   void togglePause() {
     setSpeed(_speed == 0 ? 1 : 0);
@@ -238,15 +243,6 @@ class MatchController extends ChangeNotifier {
     // The engine owns the pending decision: once answered it is consumed and cannot come back (A15).
     _pendingEvent = _engine.state.pendingEvent;
     if (_pendingEvent == null && _speed > 0 && !isFinished) {
-      _startTicker();
-    }
-    notifyListeners();
-  }
-
-  /// "OK" on a news-type event window.
-  void dismissInfoEvent() {
-    _infoEvent = null;
-    if (_speed > 0 && !isFinished && _pendingEvent == null) {
       _startTicker();
     }
     notifyListeners();
@@ -303,10 +299,33 @@ class MatchController extends ChangeNotifier {
     return AdWatchOutcome.granted;
   }
 
-  /// Test hook: shows [event] as a news-type window (no choices) as if the engine had fired it.
+  /// The headline whose ad offer is still open: the newest news item that carries an ad hook, within
+  /// [newsHeadlineDays] days and not yet claimed. Shown as a button in the news log, never as a window.
+  NewsItem? get openNewsAdOffer {
+    for (final it in _newsHistory.reversed) {
+      if (it.adHook == null) continue;
+      if (state.day - it.day > newsHeadlineDays) return null;
+      return _claimedNewsHooks.contains(it.eventId) ? null : it;
+    }
+    return null;
+  }
+
+  /// Watches the ad of a headline's offer; the offer is consumed only when the reward was granted.
+  Future<AdWatchOutcome> watchNewsAd(NewsItem item) async {
+    final hook = item.adHook;
+    if (hook == null) return AdWatchOutcome.blocked;
+    final outcome = await watchAdFor(hook);
+    if (outcome == AdWatchOutcome.granted) {
+      _claimedNewsHooks.add(item.eventId);
+      notifyListeners();
+    }
+    return outcome;
+  }
+
+  /// Test hook: logs [event] as a headline as if the engine had fired it today.
   @visibleForTesting
-  void debugOpenInfoEvent(Map<String, dynamic> event) {
-    _infoEvent = event;
+  void debugRecordNews(Map<String, dynamic> event) {
+    _recordNews(event, isDecision: false);
     notifyListeners();
   }
 
@@ -367,25 +386,28 @@ class MatchController extends ChangeNotifier {
     if (ev == null) return;
 
     final isDecision = (ev['choices'] as List? ?? const []).isNotEmpty;
+    _recordNews(ev, isDecision: isDecision);
+
+    // G10f: only a decision opens a window and stops the clock; every other event is a headline in the news bar.
+    if (isDecision && pending != null) {
+      _pendingEvent = pending;
+      AudioService.instance.playEvent();
+      _ticker?.cancel();
+    }
+  }
+
+  void _recordNews(Map<String, dynamic> ev, {required bool isDecision}) {
     _newsHistory.add(
       NewsItem(
         day: state.day,
-        eventId: pick,
+        eventId: ev['id'] as String,
         kind: ev['kind'] as String? ?? 'news',
         text: (ev['text'] as Map?)?.cast<String, dynamic>() ?? const {},
         isDecision: isDecision,
+        adHook: ev['adHook'] as String?,
+        adHookOffer: (ev['adHookOffer'] as Map?)?.cast<String, dynamic>(),
       ),
     );
-
-    if (isDecision && pending != null) {
-      _pendingEvent = pending;
-    } else if (showInfoEvents) {
-      _infoEvent = ev;
-    } else {
-      return;
-    }
-    AudioService.instance.playEvent();
-    _ticker?.cancel();
   }
 
   @override

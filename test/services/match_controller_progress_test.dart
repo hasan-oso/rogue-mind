@@ -46,7 +46,6 @@ void main() {
     while (c.state.day < before + 5 && guard++ < 50) {
       c.stepDay();
       if (c.pendingEvent != null) c.chooseEventChoice(c.pendingEvent!['id'] as String, 0);
-      if (c.infoEvent != null) c.dismissInfoEvent();
     }
     expect(c.progressHistory.length, greaterThan(before));
     expect(c.progressHistory.last.day, c.state.day);
