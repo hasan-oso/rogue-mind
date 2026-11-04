@@ -47,3 +47,23 @@ COMPAT = {k: set(v.split()) for k, v in C.items()}
 for _k, _src in dict(weur0='weur', scand='nordic', greenland='nordic', colven='colec', andean='peru', argur='sc', chile='sc', wafr='sahel',
                     eastmed='mashriq', thmy='mainsea', vnkl='mainsea', nz='aunz', aus='aunz', ger0='ger').items():
     COMPAT[_k] = set(COMPAT[_src])
+
+# Most natural tags per region ("strong fit"); COMPAT above is the wider "plausible" set.
+_S = {
+'usa':'compute_hub research_cluster financial_center dense_megacity','canada':'research_cluster remote_area energy_rich',
+'mexico':'dense_megacity emerging_market industrial_belt','centam':'emerging_market low_connectivity','carib':'island_network financial_center',
+'brazil':'dense_megacity emerging_market','venz':'energy_rich','colec':'emerging_market','peru':'remote_area low_connectivity',
+'bolpar':'remote_area low_connectivity','sc':'financial_center research_cluster','ger':'industrial_belt research_cluster',
+'uk':'financial_center compute_hub island_network','weur':'financial_center dense_megacity','seur':'emerging_market dense_megacity',
+'eeur':'industrial_belt emerging_market','nordic':'research_cluster remote_area energy_rich','mashriq':'emerging_market low_connectivity',
+'turkey':'emerging_market industrial_belt dense_megacity','iran':'energy_rich industrial_belt','gulf':'compute_hub financial_center energy_rich',
+'saudi':'energy_rich','egypt':'dense_megacity emerging_market','china':'dense_megacity industrial_belt compute_hub','korea':'compute_hub research_cluster',
+'russia':'energy_rich remote_area','casia':'energy_rich remote_area low_connectivity','sasia':'dense_megacity emerging_market research_cluster',
+'mainsea':'emerging_market industrial_belt','cafr':'remote_area low_connectivity energy_rich','ggui':'emerging_market energy_rich dense_megacity',
+'sahel':'remote_area low_connectivity','nafr':'remote_area energy_rich','eafr':'emerging_market low_connectivity',
+'safr':'financial_center industrial_belt energy_rich','japan':'compute_hub research_cluster island_network dense_megacity',
+'mongolia':'remote_area low_connectivity','malsg':'financial_center compute_hub island_network','indo':'island_network emerging_market dense_megacity',
+'phil':'island_network emerging_market','aunz':'remote_area energy_rich island_network','pacific':'island_network low_connectivity',
+}
+STRONG = {k: set(v.split()) for k, v in _S.items()}
+assert all(STRONG[k] <= COMPAT[k] for k in STRONG), [k for k in STRONG if not STRONG[k] <= COMPAT[k]]
