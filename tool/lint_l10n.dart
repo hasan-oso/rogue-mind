@@ -26,6 +26,9 @@ final _ternaryLit = RegExp(r'\?\s*(?:const\s+)?' + _lit + r'\s*:\s*(?:const\s+)?
 // language switching by hand instead of ARB
 final _langBranch = RegExp(r'\bis(?:Arabic|Turkish|English)\b\s*\?|languageCode\s*==\s*[\x27"](?:ar|tr|en)[\x27"]\s*\?');
 
+// Owner decision: Latin digits 0-9 only, in every language (no Arabic-Indic ٠-٩, no Persian ۰-۹).
+final _easternDigits = RegExp('[٠-٩۰-۹٪-٬]');
+
 bool _hasLetters(String literal) {
   final inner = literal
       .substring(1, literal.length - 1)
@@ -77,6 +80,15 @@ List<String> lintArbs({String dir = 'lib/l10n'}) {
       }
     }
   }
+  for (final l in _langs) {
+    for (final e in arbs[l]!.entries) {
+      if (e.key.startsWith('@')) continue;
+      final v = e.value;
+      if (v is String && _easternDigits.hasMatch(v)) {
+        errors.add('ARB: key "${e.key}" in app_$l.arb contains an Arabic-Indic digit; use 0-9');
+      }
+    }
+  }
   return errors;
 }
 
@@ -101,6 +113,10 @@ List<String> lintSources({String dir = 'lib'}) {
       final line = lines[i];
       final trimmed = line.trimLeft();
       if (trimmed.startsWith('//') || trimmed.startsWith('///') || trimmed.startsWith('import ')) continue;
+      if (_easternDigits.hasMatch(line)) {
+        errors.add('$rel:${i + 1}: Arabic-Indic digit in UI source; use 0-9');
+        continue;
+      }
       if (line.contains('l10n-ok')) continue;
       // join with the next lines so `Text(\n 'x')` is caught
       final window = [line, if (i + 1 < lines.length) lines[i + 1]].join(' ');

@@ -40,7 +40,7 @@ class DailyChallengeScreen extends StatelessWidget {
     final todayDateStr = '${now.year}-${now.month}-${now.day}';
     final isCompletedToday = progress.dailyLastDate == todayDateStr;
     // Display form only (todayDateStr stays the persisted comparison key); no digit grouping.
-    final plainInt = NumberFormat('0', langCode);
+    final plainInt = NumberFormat('0', 'en');
     final todayDisplay = '${plainInt.format(now.year)}-${plainInt.format(now.month)}-${plainInt.format(now.day)}';
 
     return Scaffold(

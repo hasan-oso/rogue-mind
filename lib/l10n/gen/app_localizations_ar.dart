@@ -963,10 +963,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'الفوز يمنحك ملفات وأبحاث مضاعفة ومكافأة سلسلة تراكمية.';
 
   @override
-  String get dailyRotationEven => 'دورة الأيام الزوجية (س١)';
+  String get dailyRotationEven => 'دورة الأيام الزوجية (س1)';
 
   @override
-  String get dailyRotationOdd => 'دورة الأيام الفردية (س٢)';
+  String get dailyRotationOdd => 'دورة الأيام الفردية (س2)';
 
   @override
   String dailyRewardFiles(Object n) {

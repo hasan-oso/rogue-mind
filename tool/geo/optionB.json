@@ -1,0 +1,132 @@
+{
+ "assign": {
+  "alvessa": "russia",
+  "amavi": "usa",
+  "ardasca": "pacific",
+  "baskoy": "sasia",
+  "brenmoor": "turkey",
+  "corvane": "iran",
+  "dorsan": "nafr",
+  "dunvar": "aunz",
+  "elune": "sc",
+  "falreach": "seur",
+  "grestad": "weur",
+  "haldis": "uk",
+  "hesmark": "gulf",
+  "isbrae": "centam",
+  "ithmar": "mainsea",
+  "kessol": "venz",
+  "kresmir": "eafr",
+  "lirren": "canada",
+  "lumenne": "phil",
+  "marrabel": "brazil",
+  "mitlan": "china",
+  "nerrick": "eeur",
+  "nurmak": "mexico",
+  "orlocay": "mongolia",
+  "oskary": "mashriq",
+  "oyonde": "bolpar",
+  "perrow": "malsg",
+  "pollarn": "ggui",
+  "qasserin": "peru",
+  "rhoden": "korea",
+  "sarnol": "indo",
+  "solwyn": "nordic",
+  "soriq": "safr",
+  "talow": "saudi",
+  "tessane": "carib",
+  "tivara": "colec",
+  "tunrick": "casia",
+  "umbrad": "ger",
+  "veldra": "egypt",
+  "wendrel": "cafr",
+  "yelvane": "sahel",
+  "zorane": "japan"
+ },
+ "links": [
+  [
+   "ithmar",
+   "mitlan"
+  ],
+  [
+   "amavi",
+   "lirren"
+  ],
+  [
+   "amavi",
+   "tessane"
+  ],
+  [
+   "amavi",
+   "nurmak"
+  ],
+  [
+   "isbrae",
+   "tessane"
+  ],
+  [
+   "isbrae",
+   "nurmak"
+  ],
+  [
+   "brenmoor",
+   "falreach"
+  ],
+  [
+   "hesmark",
+   "kresmir"
+  ],
+  [
+   "kessol",
+   "tessane"
+  ],
+  [
+   "alvessa",
+   "nerrick"
+  ],
+  [
+   "alvessa",
+   "orlocay"
+  ],
+  [
+   "alvessa",
+   "zorane"
+  ],
+  [
+   "kresmir",
+   "veldra"
+  ],
+  [
+   "oyonde",
+   "qasserin"
+  ],
+  [
+   "dorsan",
+   "grestad"
+  ],
+  [
+   "baskoy",
+   "corvane"
+  ],
+  [
+   "lirren",
+   "solwyn"
+  ],
+  [
+   "alvessa",
+   "amavi"
+  ],
+  [
+   "nurmak",
+   "tessane"
+  ],
+  [
+   "mitlan",
+   "orlocay"
+  ],
+  [
+   "isbrae",
+   "tivara"
+  ]
+ ]
+}

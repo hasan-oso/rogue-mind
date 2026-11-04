@@ -16,7 +16,7 @@ void main() {
         home: Scaffold(body: child),
       );
 
-  testWidgets('Arabic locale: RTL direction and Arabic-Indic digits', (tester) async {
+  testWidgets('Arabic locale: RTL direction and Latin digits (owner decision)', (tester) async {
     late TextDirection dir;
     late String digits;
     await tester.pumpWidget(app('ar', Builder(builder: (context) {
@@ -25,8 +25,8 @@ void main() {
       return const SizedBox();
     })));
     expect(dir, TextDirection.rtl);
-    expect(digits, contains('٣')); // ٣ (Arabic-Indic three)
-    expect(RegExp(r'[0-9]').hasMatch(digits), isFalse);
+    expect(digits, '1,234');
+    expect(RegExp('[٠-٩۰-۹]').hasMatch(digits), isFalse);
   });
 
   testWidgets('Turkish and English stay LTR with Latin digits', (tester) async {

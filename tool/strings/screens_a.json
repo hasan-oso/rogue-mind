@@ -87,12 +87,12 @@
       "en": "Victory grants bonus files, research, and preserves streak multipliers."
     },
     "daily.rotation_even": {
-      "ar": "دورة الأيام الزوجية (س١)",
+      "ar": "دورة الأيام الزوجية (س1)",
       "tr": "ÇİFT GÜN ROTASYONU (S1)",
       "en": "EVEN DAY ROTATION (S1)"
     },
     "daily.rotation_odd": {
-      "ar": "دورة الأيام الفردية (س٢)",
+      "ar": "دورة الأيام الفردية (س2)",
       "tr": "TEK GÜN ROTASYONU (S2)",
       "en": "ODD DAY ROTATION (S2)"
     },
