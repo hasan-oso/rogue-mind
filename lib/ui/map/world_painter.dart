@@ -1,17 +1,95 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import 'world_geometry.dart';
 
+/// One label rendered to a bitmap, with its logical size (shadow padding included).
+class BakedLabel {
+  const BakedLabel(this.image, this.size, this.pixelWidth, this.pixelHeight);
+  final ui.Image image;
+  final Size size;
+  final int pixelWidth;
+  final int pixelHeight;
+}
+
 /// Laid-out label cache shared by the painters of one map (TextPainter layout is the expensive part).
 class WorldLabelCache {
   WorldLabelCache({this.fontFamily});
 
+  /// Phone probe switch (tool/perf_phone.ps1): false draws the labels without their blurred shadows. Always true in the game.
+  static bool shadows = true;
+
   /// Optional font family for labels (the PNG/golden renders load a system Arabic font under a test family).
   final String? fontFamily;
   final Map<String, TextPainter> _items = {};
+  final Map<String, BakedLabel?> _baked = {};
+
+  /// Pixel ratios of the baked label bitmaps: zoomed out (short names) and zoomed in (full names, drawn larger).
+  static const double bakeRatioFar = 3.0;
+  static const double bakeRatioNear = 6.0;
+
+  /// A region label as a ready bitmap (G10e). Text with blurred shadows is far too expensive to rasterize on every
+  /// frame of a pinch (measured 36 ms/frame on the phone, Impeller/OpenGLES); a bitmap costs one textured quad.
+  /// Null when bitmaps cannot be created (the caller then draws the text).
+  BakedLabel? baked(String key, String text, TextDirection dir, {required double size, required double ratio}) {
+    final k = '$key|${dir.index}|$size|$ratio';
+    return _baked.putIfAbsent(k, () {
+      try {
+        final tp = label(key, text, dir, color: AppColors.text, size: size);
+        const pad = 6.0; // room for the shadow
+        final w = tp.width + pad * 2;
+        final h = tp.height + pad * 2;
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder)..scale(ratio);
+        tp.paint(canvas, const Offset(pad, pad));
+        final picture = recorder.endRecording();
+        final image = picture.toImageSync((w * ratio).ceil(), (h * ratio).ceil());
+        picture.dispose();
+        return BakedLabel(image, Size(w, h), (w * ratio).ceil(), (h * ratio).ceil());
+      } catch (_) {
+        return null;
+      }
+    });
+  }
+
+  /// Bakes the labels of both zoom modes ahead of time, [perFrame] at a time, so that crossing the zoom threshold in the
+  /// middle of a pinch does not create 42 bitmaps in one frame. [done] runs when everything is baked.
+  void prebake(WorldGeometry geometry, String lang, TextDirection dir, {int perFrame = 6, VoidCallback? done}) {
+    final jobs = <(String, String, double)>[
+      for (final wr in geometry.regions.values) ...[
+        ('${wr.id}|$lang|short', wr.shortNameFor(lang), bakeRatioFar), // l10n-ok: cache key
+        ('${wr.id}|$lang|full', wr.nameFor(lang), bakeRatioNear), // l10n-ok: cache key
+      ],
+    ];
+    var next = 0;
+    void step() {
+      final end = math.min(next + perFrame, jobs.length);
+      for (; next < end; next++) {
+        final j = jobs[next];
+        baked(j.$1, j.$2, dir, size: 12.0, ratio: j.$3);
+      }
+      if (next < jobs.length) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => step());
+        WidgetsBinding.instance.scheduleFrame();
+      } else {
+        done?.call();
+      }
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => step());
+  }
+
+  /// Forgets the bitmaps of the other zoom mode (their memory is released by the garbage collector; a frame that is
+  /// still being rasterized may hold them).
+  /// While a prebake is running both modes are kept; afterwards only the active one.
+  bool keepBoth = false;
+  void keepOnly(double ratio) {
+    if (keepBoth) return;
+    _baked.removeWhere((k, v) => !k.endsWith('|$ratio'));
+  }
 
   TextPainter label(String key, String text, TextDirection dir, {required Color color, required double size}) {
     final k = '$key|${dir.index}|${color.toARGB32()}|$size';
@@ -25,7 +103,7 @@ class WorldLabelCache {
             fontSize: size,
             fontWeight: FontWeight.w700,
             height: 1.1,
-            shadows: const [Shadow(color: Colors.black, blurRadius: 3), Shadow(color: Colors.black, blurRadius: 1)],
+            shadows: shadows ? const [Shadow(color: Colors.black, blurRadius: 3), Shadow(color: Colors.black, blurRadius: 1)] : null,
           ),
         ),
         textAlign: TextAlign.center,
@@ -61,6 +139,7 @@ class _Brushes {
     ..strokeJoin = StrokeJoin.round
     ..color = AppColors.hexBorderSelected;
   static final fill = Paint();
+  static final labelBitmap = Paint()..filterQuality = FilterQuality.medium;
   static final presenceHalo = Paint()..color = AppColors.presence.withValues(alpha: 0.5);
   static final presenceDot = Paint()..color = AppColors.presence;
   static final gaugeBg = Paint()..color = AppColors.card;
@@ -164,14 +243,28 @@ void paintWorldMarkers(
       }
     }
 
-    final tp = labels.label(
-      '${wr.id}|$lang|${zoomedIn ? 'full' : 'short'}', // l10n-ok: label cache key, never shown
-      zoomedIn ? wr.nameFor(lang) : wr.shortNameFor(lang),
+    final key = '${wr.id}|$lang|${zoomedIn ? 'full' : 'short'}'; // l10n-ok: label cache key, never shown
+    final text = zoomedIn ? wr.nameFor(lang) : wr.shortNameFor(lang);
+    final baked = labels.baked(
+      key,
+      text,
       textDirection,
-      color: revealed ? AppColors.text : AppColors.text.withValues(alpha: 0.55),
       size: 12.0,
+      ratio: zoomedIn ? WorldLabelCache.bakeRatioNear : WorldLabelCache.bakeRatioFar,
     );
-    tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+    final tp = labels.label(key, text, textDirection, color: AppColors.text, size: 12.0);
+    if (baked != null) {
+      final dst = Rect.fromCenter(center: c, width: baked.size.width, height: baked.size.height);
+      _Brushes.labelBitmap.color = Color.fromARGB(revealed ? 255 : 140, 255, 255, 255);
+      canvas.drawImageRect(
+        baked.image,
+        Rect.fromLTWH(0, 0, baked.pixelWidth.toDouble(), baked.pixelHeight.toDouble()),
+        dst,
+        _Brushes.labelBitmap,
+      );
+    } else {
+      tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+    }
 
     if (withGauges && revealed) {
       const gw = 46.0;

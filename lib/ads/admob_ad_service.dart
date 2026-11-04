@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ads_config.dart';
+import '../core/immersive.dart';
 import 'ad_director.dart';
 import 'ad_flow.dart';
 import 'ad_policy.dart';
@@ -299,7 +300,11 @@ class AdMobAdService extends AdService {
         show: (run) {
           ad.fullScreenContentCallback = FullScreenContentCallback<RewardedAd>(
             onAdShowedFullScreenContent: (_) => run.shown(),
-            onAdDismissedFullScreenContent: (_) => run.dismissed(),
+            onAdDismissedFullScreenContent: (_) {
+              run.dismissed();
+              // a full-screen ad takes the system bars back: hide them again (G10 immersive)
+              Immersive.reapplyLater(const Duration(milliseconds: 300));
+            },
             onAdFailedToShowFullScreenContent: (_, error) => run.failedToShow('$error'),
           );
           return ad.show(onUserEarnedReward: (_, _) => run.earned());
@@ -363,7 +368,11 @@ class AdMobAdService extends AdService {
           show: (run) {
             ad.fullScreenContentCallback = FullScreenContentCallback<InterstitialAd>(
               onAdShowedFullScreenContent: (_) => run.shown(),
-              onAdDismissedFullScreenContent: (_) => run.dismissed(),
+              onAdDismissedFullScreenContent: (_) {
+              run.dismissed();
+              // a full-screen ad takes the system bars back: hide them again (G10 immersive)
+              Immersive.reapplyLater(const Duration(milliseconds: 300));
+            },
               onAdFailedToShowFullScreenContent: (_, error) => run.failedToShow('$error'),
             );
             return ad.show();
@@ -385,7 +394,11 @@ class AdMobAdService extends AdService {
         show: (run) {
           ad.fullScreenContentCallback = FullScreenContentCallback<RewardedInterstitialAd>(
             onAdShowedFullScreenContent: (_) => run.shown(),
-            onAdDismissedFullScreenContent: (_) => run.dismissed(),
+            onAdDismissedFullScreenContent: (_) {
+              run.dismissed();
+              // a full-screen ad takes the system bars back: hide them again (G10 immersive)
+              Immersive.reapplyLater(const Duration(milliseconds: 300));
+            },
             onAdFailedToShowFullScreenContent: (_, error) => run.failedToShow('$error'),
           );
           return ad.show(onUserEarnedReward: (_, _) => run.earned());

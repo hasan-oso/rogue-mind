@@ -39,6 +39,13 @@ class WorldMapWidget extends StatefulWidget {
   /// Font family for region labels; null uses the ambient default (set only by PNG/golden renders).
   final String? labelFontFamily;
 
+  /// Developer switch of the phone probe (tool/perf_phone.ps1): false keeps drawing the vector terrain while the map
+  /// moves, to measure what the cached bitmap buys. Always true in the game.
+  static bool backdropEnabled = true;
+
+  /// Phone probe switch: which layers are drawn, as letters t(errain) m(arkers) d(ynamic). Always all in the game.
+  static String probeLayers = 'tmd';
+
   /// Resolution of the cached terrain bitmap relative to the map's logical size.
   static const double backdropScale = 1.5;
 
@@ -55,6 +62,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
   bool _zoomedIn = false;
   bool _interacting = false;
   bool _fitting = false;
+  String? _prebakedFor;
 
   ui.Image? _backdrop;
   int _backdropSignature = 0;
@@ -72,6 +80,16 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     if (_fitting) return;
     final zoomed = _transform.value.getMaxScaleOnAxis() > _fit0 * 1.7;
     if (zoomed != _zoomedIn) setState(() => _zoomedIn = zoomed);
+  }
+
+  /// Both label sets (short and full names) are baked right after the first frames, a few per frame, and kept: 42x2
+  /// small bitmaps (about 10 MB) instead of a hitch when the zoom threshold is crossed during a gesture.
+  void _prebakeLabels(WorldGeometry geo, String lang, TextDirection dir) {
+    final key = '$lang|${dir.index}';
+    if (_prebakedFor == key) return;
+    _prebakedFor = key;
+    _labels.keepBoth = true;
+    _labels.prebake(geo, lang, dir);
   }
 
   void _onInteractionStart(ScaleStartDetails _) {
@@ -120,7 +138,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
 
   /// Renders the coarse terrain once per simulation state into a bitmap (async, off the gesture path).
   void _ensureBackdrop(WorldTerrainPainter terrain) {
-    if (_backdropBusy || (_backdrop != null && _backdropSignature == terrain.signature)) return;
+    if (!WorldMapWidget.backdropEnabled || _backdropBusy || (_backdrop != null && _backdropSignature == terrain.signature)) return;
     _backdropBusy = true;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       const k = WorldMapWidget.backdropScale;
@@ -183,6 +201,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
       builder: (context, constraints) {
         final viewport = Size(constraints.maxWidth, constraints.maxHeight);
         _fit(viewport);
+        _prebakeLabels(geo, lang, dir);
         final fit = _fitScale(viewport);
 
         final detail = (_zoomedIn && !_interacting) ? MapDetail.fine : MapDetail.coarse;
@@ -224,7 +243,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
               child: Stack(
                 children: [
                   // terrain: cached bitmap while the camera moves, crisp vectors otherwise
-                  if (useBackdrop)
+                  if (useBackdrop && WorldMapWidget.probeLayers.contains('t'))
                     RawImage(
                       image: _backdrop,
                       width: mapSize.width,
@@ -232,12 +251,14 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
                       fit: BoxFit.fill,
                       filterQuality: FilterQuality.low,
                     ),
-                  Offstage(
-                    offstage: useBackdrop,
-                    child: RepaintBoundary(
-                      child: CustomPaint(size: mapSize, painter: terrain),
+                  if (WorldMapWidget.probeLayers.contains('t'))
+                    Offstage(
+                      offstage: useBackdrop,
+                      child: RepaintBoundary(
+                        child: CustomPaint(size: mapSize, painter: terrain),
+                      ),
                     ),
-                  ),
+                  if (WorldMapWidget.probeLayers.contains('m'))
                   RepaintBoundary(
                     child: CustomPaint(
                       size: mapSize,
@@ -252,6 +273,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
                       ),
                     ),
                   ),
+                  if (WorldMapWidget.probeLayers.contains('d'))
                   RepaintBoundary(
                     child: CustomPaint(
                       size: mapSize,

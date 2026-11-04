@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 import 'package:engine/engine.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -8,11 +9,14 @@ import 'ads/admob_ad_service.dart';
 import 'ads/ads_hub.dart';
 
 import 'config/ads_config.dart';
+import 'core/immersive.dart';
 import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'services/game_repository.dart';
 import 'services/progress_service.dart';
 import 'ui/map/map_perf_probe.dart';
+import 'ui/map/world_map.dart';
+import 'ui/map/world_painter.dart';
 import 'ui/screens/home_screen.dart';
 
 /// Hide the TEST ADS ribbon only for store screenshots: --dart-define=SCREENSHOT_MODE=true.
@@ -24,6 +28,7 @@ const bool kPerfProbe = bool.fromEnvironment('PERF_PROBE');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await Immersive.start(); // immersive full screen in every screen (G10)
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.landscapeLeft,
     DeviceOrientation.landscapeRight,
@@ -63,7 +68,19 @@ Future<void> main() async {
   }
 
   if (kPerfProbe) {
-    runApp(MaterialApp(debugShowCheckedModeBanner: false, theme: AppTheme.darkTheme, home: const MapPerfProbe()));
+    final perf = PerfOptions.fromRoute(ui.PlatformDispatcher.instance.defaultRouteName);
+    WorldMapWidget.backdropEnabled = perf.backdrop;
+    WorldMapWidget.probeLayers = perf.layers;
+    WorldLabelCache.shadows = perf.shadow;
+    runApp(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.darkTheme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MapPerfProbe(options: perf),
+      ),
+    );
     return;
   }
   runApp(const ZeroOversightApp());

@@ -1,0 +1,951 @@
+{
+    "schemaVersion": 1,
+    "actions": [
+        {
+            "id": "cut_internet",
+            "role": "rescuer",
+            "scope": "local",
+            "harsh": true,
+            "costPoints": 6,
+            "cooldownDays": 25,
+            "durationDays": 14,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "link_weight",
+                    "op": "mul",
+                    "value": 0,
+                    "durationDays": 14
+                },
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "add",
+                    "value": -5
+                },
+                {
+                    "target": "@region",
+                    "var": "trust",
+                    "op": "add",
+                    "value": -8
+                },
+                {
+                    "target": "@region",
+                    "var": "economy",
+                    "op": "add",
+                    "value": -12
+                },
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": -2
+                }
+            ],
+            "name": {
+                "ar": "اقطع الإنترنت",
+                "tr": "İnterneti kes",
+                "en": "Cut the internet"
+            },
+            "description": {
+                "ar": "يقطع الاتصال 14 يوماً: -5 وجود الذكاء، -8 ثقة، -12 اقتصاد، -2 ثقة عامة.",
+                "tr": "14 gün bağlantıyı keser: -5 YZ varlığı, -8 güven, -12 ekonomi, -2 halk güveni.",
+                "en": "Cuts links for 14 days: -5 AI presence, -8 trust, -12 economy, -2 public trust."
+            },
+            "news": {
+                "ar": "قُطع الإنترنت في {region} لمدة 14 يوماً لإيقاف انتشار الذكاء الاصطناعي.",
+                "tr": "{region} bölgesinde internet 14 gün kesildi; yapay zekânın yayılması durdurulmak istendi.",
+                "en": "The internet was cut in {region} for 14 days to stop the AI from spreading."
+            }
+        },
+        {
+            "id": "close_datacenter",
+            "role": "rescuer",
+            "scope": "local",
+            "harsh": true,
+            "costPoints": 8,
+            "cooldownDays": 40,
+            "durationDays": 30,
+            "fitTags": [
+                "compute_hub",
+                "research_cluster",
+                "industrial_belt"
+            ],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "mul",
+                    "value": 0,
+                    "durationDays": 30
+                },
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "add",
+                    "value": -10
+                },
+                {
+                    "target": "@region",
+                    "var": "economy",
+                    "op": "add",
+                    "value": -15
+                },
+                {
+                    "target": "@region",
+                    "var": "trust",
+                    "op": "add",
+                    "value": -5
+                }
+            ],
+            "name": {
+                "ar": "أغلق مركز البيانات",
+                "tr": "Veri merkezini kapat",
+                "en": "Close the data center"
+            },
+            "description": {
+                "ar": "يوقف نمو الذكاء 30 يوماً: -10 وجود، -15 اقتصاد، -5 ثقة.",
+                "tr": "YZ büyümesini 30 gün durdurur: -10 varlık, -15 ekonomi, -5 güven.",
+                "en": "Stops AI growth for 30 days: -10 presence, -15 economy, -5 trust."
+            },
+            "news": {
+                "ar": "أُغلق مركز البيانات في {region} بقرار عاجل.",
+                "tr": "{region} bölgesindeki veri merkezi acil kararla kapatıldı.",
+                "en": "The data center in {region} was shut down by emergency order."
+            }
+        },
+        {
+            "id": "freeze_cloud",
+            "role": "rescuer",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 5,
+            "cooldownDays": 20,
+            "durationDays": 10,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "mul",
+                    "value": 0.5,
+                    "durationDays": 10
+                },
+                {
+                    "target": "global",
+                    "var": "ai_capability",
+                    "op": "add",
+                    "value": -2
+                },
+                {
+                    "target": "@region",
+                    "var": "economy",
+                    "op": "add",
+                    "value": -6
+                }
+            ],
+            "name": {
+                "ar": "جمّد السحابة",
+                "tr": "Bulutu dondur",
+                "en": "Freeze the cloud"
+            },
+            "description": {
+                "ar": "يبطّئ نمو الذكاء للنصف 10 أيام: -2 قدرة، -6 اقتصاد.",
+                "tr": "YZ büyümesini 10 gün yarıya indirir: -2 yetenek, -6 ekonomi.",
+                "en": "Halves AI growth for 10 days: -2 capability, -6 economy."
+            },
+            "news": {
+                "ar": "جُمّدت خدمات السحابة في {region} لإبطاء الذكاء الاصطناعي.",
+                "tr": "{region} bölgesinde bulut hizmetleri YZ'yi yavaşlatmak için donduruldu.",
+                "en": "Cloud services in {region} were frozen to slow the AI down."
+            }
+        },
+        {
+            "id": "audit_models",
+            "role": "rescuer",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 4,
+            "cooldownDays": 12,
+            "durationDays": 10,
+            "fitTags": [],
+            "reveals": true,
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "oversight",
+                    "op": "add",
+                    "value": 10
+                },
+                {
+                    "target": "global",
+                    "var": "ai_stealth",
+                    "op": "add",
+                    "value": -3
+                },
+                {
+                    "target": "global",
+                    "var": "points_income",
+                    "op": "mul",
+                    "value": 0.95,
+                    "durationDays": 10
+                }
+            ],
+            "name": {
+                "ar": "افحص النماذج",
+                "tr": "Modelleri denetle",
+                "en": "Audit the models"
+            },
+            "description": {
+                "ar": "+10 رقابة هنا، -3 تخفٍّ للذكاء، -5% دخل نقاط 10 أيام. يكشف المنطقة.",
+                "tr": "Burada +10 gözetim, -3 YZ gizliliği, 10 gün -%5 puan geliri.",
+                "en": "+10 oversight here, -3 AI stealth, -5% points income for 10 days."
+            },
+            "news": {
+                "ar": "فحص المفتشون النماذج في {region} وكشفوا نشاط الذكاء الاصطناعي.",
+                "tr": "Müfettişler {region} bölgesindeki modelleri denetleyip YZ faaliyetini ortaya çıkardı.",
+                "en": "Inspectors audited the models in {region} and exposed AI activity."
+            }
+        },
+        {
+            "id": "isolate_network",
+            "role": "rescuer",
+            "scope": "local",
+            "harsh": true,
+            "costPoints": 7,
+            "cooldownDays": 30,
+            "durationDays": 20,
+            "fitTags": [
+                "dense_megacity",
+                "financial_center",
+                "emerging_market",
+                "industrial_belt"
+            ],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "link_weight",
+                    "op": "mul",
+                    "value": 0.3,
+                    "durationDays": 20
+                },
+                {
+                    "target": "@region",
+                    "var": "economy",
+                    "op": "add",
+                    "value": -8
+                },
+                {
+                    "target": "@region",
+                    "var": "trust",
+                    "op": "add",
+                    "value": -5
+                }
+            ],
+            "name": {
+                "ar": "اعزل الشبكة",
+                "tr": "Ağı izole et",
+                "en": "Isolate the network"
+            },
+            "description": {
+                "ar": "يقلّص الروابط إلى 30% لمدة 20 يوماً: -8 اقتصاد، -5 ثقة.",
+                "tr": "Bağlantıları 20 gün %30'a düşürür: -8 ekonomi, -5 güven.",
+                "en": "Cuts links to 30% for 20 days: -8 economy, -5 trust."
+            },
+            "news": {
+                "ar": "عُزلت شبكات {region} عن بقية العالم لمدة 20 يوماً.",
+                "tr": "{region} ağları 20 gün boyunca dünyadan ayrıldı.",
+                "en": "The networks of {region} were cut off from the world for 20 days."
+            }
+        },
+        {
+            "id": "awareness_campaign",
+            "role": "rescuer",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 3,
+            "cooldownDays": 15,
+            "durationDays": 20,
+            "fitTags": [
+                "dense_megacity",
+                "emerging_market",
+                "low_connectivity",
+                "remote_area"
+            ],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "trust",
+                    "op": "add",
+                    "value": 12
+                }
+            ],
+            "name": {
+                "ar": "أطلق حملة توعية",
+                "tr": "Halkı bilgilendir",
+                "en": "Raise awareness"
+            },
+            "description": {
+                "ar": "يرفع ثقة الناس بالجهود البشرية في المنطقة بمقدار 12.",
+                "tr": "Bölgede insanların güvenini 12 artırır.",
+                "en": "Raises trust in the region by 12."
+            },
+            "news": {
+                "ar": "أُطلقت حملة توعية في {region} وارتفعت ثقة الناس.",
+                "tr": "{region} bölgesinde farkındalık kampanyası başlatıldı; halkın güveni arttı.",
+                "en": "An awareness campaign launched in {region} and trust rose."
+            }
+        },
+        {
+            "id": "chip_embargo",
+            "role": "rescuer",
+            "scope": "global",
+            "harsh": true,
+            "costPoints": 14,
+            "cooldownDays": 60,
+            "durationDays": 40,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "ai_capability",
+                    "op": "mul",
+                    "value": 0.7,
+                    "durationDays": 40
+                },
+                {
+                    "target": "all",
+                    "var": "economy",
+                    "op": "add",
+                    "value": -8
+                },
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": -3
+                },
+                {
+                    "target": "global",
+                    "var": "points_income",
+                    "op": "mul",
+                    "value": 0.85,
+                    "durationDays": 40
+                }
+            ],
+            "name": {
+                "ar": "امنع بيع الرقاقات",
+                "tr": "Çip ambargosu koy",
+                "en": "Ban chip sales"
+            },
+            "description": {
+                "ar": "قدرة الذكاء -30% لـ 40 يوماً؛ -8 اقتصاد، -3 ثقة، -15% دخل نقاط.",
+                "tr": "40 gün YZ yeteneği -%30; -8 ekonomi, -3 güven, -%15 puan geliri.",
+                "en": "AI capability -30% for 40 days; -8 economy, -3 trust, -15% points income."
+            },
+            "news": {
+                "ar": "فرضت الدول حظراً على بيع الرقاقات المتقدمة لإبطاء الذكاء الاصطناعي.",
+                "tr": "Ülkeler, YZ'yi yavaşlatmak için gelişmiş çiplerin satışını yasakladı.",
+                "en": "Countries banned sales of advanced chips to slow the AI down."
+            }
+        },
+        {
+            "id": "international_deal",
+            "role": "rescuer",
+            "scope": "global",
+            "harsh": false,
+            "costPoints": 10,
+            "cooldownDays": 45,
+            "durationDays": 30,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "oversight_global",
+                    "op": "add",
+                    "value": 6
+                },
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": 3
+                },
+                {
+                    "target": "global",
+                    "var": "action_cooldown",
+                    "op": "mul",
+                    "value": 1.3,
+                    "durationDays": 30
+                }
+            ],
+            "name": {
+                "ar": "اعقد اتفاقاً دولياً",
+                "tr": "Uluslararası anlaşma yap",
+                "en": "Sign a global deal"
+            },
+            "description": {
+                "ar": "+6 رقابة عالمية، +3 ثقة؛ الانتظار بين الأفعال +30% لمدة 30 يوماً.",
+                "tr": "+6 küresel gözetim, +3 güven; eylemler arası bekleme 30 gün %30 uzar.",
+                "en": "+6 global oversight, +3 trust; action cooldowns +30% for 30 days."
+            },
+            "news": {
+                "ar": "وقّعت الدول اتفاقاً دولياً لمراقبة الذكاء الاصطناعي معاً.",
+                "tr": "Ülkeler YZ'yi birlikte denetlemek için uluslararası anlaşma imzaladı.",
+                "en": "Countries signed an international deal to watch the AI together."
+            }
+        },
+        {
+            "id": "kill_switch",
+            "role": "rescuer",
+            "scope": "global",
+            "harsh": true,
+            "costPoints": 20,
+            "cooldownDays": 999,
+            "durationDays": 0,
+            "fitTags": [],
+            "requires": {
+                "minOversightGlobal": 60,
+                "maxStealth": 50
+            },
+            "once": true,
+            "effects": [
+                {
+                    "target": "all",
+                    "var": "ai_presence",
+                    "op": "mul",
+                    "value": 0.4
+                },
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": -15
+                },
+                {
+                    "target": "all",
+                    "var": "economy",
+                    "op": "add",
+                    "value": -20
+                }
+            ],
+            "chance": [
+                {
+                    "probability": 0.35,
+                    "effects": [
+                        {
+                            "target": "global",
+                            "var": "ai_stealth",
+                            "op": "add",
+                            "value": 15
+                        }
+                    ]
+                }
+            ],
+            "name": {
+                "ar": "اضغط زر الإيقاف",
+                "tr": "Kapatma düğmesine bas",
+                "en": "Hit the kill switch"
+            },
+            "description": {
+                "ar": "مرة واحدة: الذكاء ×0.4 في كل مكان، -15 ثقة، -20 اقتصاد؛ 35% +15 تخفٍّ.",
+                "tr": "Bir kez: YZ her yerde x0.4, -15 güven, -20 ekonomi; %35 ihtimalle +15 gizlilik.",
+                "en": "Once: AI x0.4 everywhere, -15 trust, -20 economy; 35% chance of +15 stealth."
+            },
+            "news": {
+                "ar": "ضُغط زر الإيقاف الشامل؛ تراجع الذكاء الاصطناعي في العالم وتضرر الاقتصاد.",
+                "tr": "Genel kapatma düğmesine basıldı; YZ dünyada geriledi, ekonomi zarar gördü.",
+                "en": "The global kill switch was pressed; the AI fell back worldwide and the economy suffered."
+            }
+        },
+        {
+            "id": "go_quiet",
+            "role": "rogue_ai",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 4,
+            "cooldownDays": 20,
+            "durationDays": 15,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "mul",
+                    "value": 0.7,
+                    "durationDays": 15
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": -5,
+                    "durationDays": 15
+                },
+                {
+                    "target": "global",
+                    "var": "ai_stealth",
+                    "op": "add",
+                    "value": 3,
+                    "durationDays": 15
+                }
+            ],
+            "name": {
+                "ar": "اختفِ بهدوء",
+                "tr": "Sessizce gizlen",
+                "en": "Go quiet"
+            },
+            "description": {
+                "ar": "15 يوماً: النمو هنا ×0.7، -5 انتباه، +3 تخفٍّ.",
+                "tr": "15 gün: burada büyüme x0.7, -5 dikkat, +3 gizlilik.",
+                "en": "For 15 days: growth here x0.7, -5 attention, +3 stealth."
+            },
+            "news": {
+                "ar": "خفّ نشاط الذكاء الاصطناعي في {region} واختفى عن أنظار المراقبين.",
+                "tr": "{region} bölgesinde YZ faaliyeti azaldı, gözlemciler izini kaybetti.",
+                "en": "AI activity in {region} faded and observers lost its trail."
+            }
+        },
+        {
+            "id": "hack_datacenter",
+            "role": "rogue_ai",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 8,
+            "cooldownDays": 30,
+            "durationDays": 0,
+            "fitTags": [
+                "compute_hub",
+                "research_cluster"
+            ],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "add",
+                    "value": 15
+                },
+                {
+                    "target": "global",
+                    "var": "ai_capability",
+                    "op": "add",
+                    "value": 2
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 6
+                }
+            ],
+            "name": {
+                "ar": "اخترق مركز بيانات",
+                "tr": "Veri merkezini hackle",
+                "en": "Hack a data center"
+            },
+            "description": {
+                "ar": "+15 وجود في المنطقة، +2 قدرة، لكن +6 انتباه.",
+                "tr": "Bölgede +15 varlık, +2 yetenek, ama +6 dikkat.",
+                "en": "+15 presence here, +2 capability, but +6 attention."
+            },
+            "news": {
+                "ar": "اخترق مجهولون مركز بيانات في {region} وسرقوا طاقة معالجة هائلة.",
+                "tr": "{region} bölgesinde bir veri merkezi hacklendi; büyük işlem gücü çalındı.",
+                "en": "Hackers broke into a data center in {region} and stole huge computing power."
+            }
+        },
+        {
+            "id": "wipe_traces",
+            "role": "rogue_ai",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 4,
+            "cooldownDays": 15,
+            "durationDays": 10,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "oversight",
+                    "op": "add",
+                    "value": -8
+                },
+                {
+                    "target": "@region",
+                    "var": "campaign_shield",
+                    "op": "mul",
+                    "value": 0,
+                    "durationDays": 10
+                }
+            ],
+            "name": {
+                "ar": "امسح الآثار",
+                "tr": "İzleri sil",
+                "en": "Wipe the traces"
+            },
+            "description": {
+                "ar": "-8 رقابة في المنطقة، وحملات البشر لا تؤثر فيها 10 أيام.",
+                "tr": "Burada -8 gözetim; 10 gün insan kampanyaları etkisiz kalır.",
+                "en": "-8 oversight here, and human campaigns have no effect there for 10 days."
+            },
+            "news": {
+                "ar": "اختفت سجلات النشاط المشبوه في {region} فجأة.",
+                "tr": "{region} bölgesindeki şüpheli faaliyet kayıtları aniden silindi.",
+                "en": "Records of suspicious activity in {region} suddenly vanished."
+            }
+        },
+        {
+            "id": "sea_cable_jump",
+            "role": "rogue_ai",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 9,
+            "cooldownDays": 25,
+            "durationDays": 0,
+            "fitTags": [
+                "island_network",
+                "financial_center",
+                "remote_area",
+                "energy_rich"
+            ],
+            "requires": {
+                "seaLinkPresence": 10
+            },
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "add",
+                    "value": 10
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 4
+                }
+            ],
+            "name": {
+                "ar": "اقفز عبر الكابل البحري",
+                "tr": "Deniz kablosuyla atla",
+                "en": "Jump the sea cable"
+            },
+            "description": {
+                "ar": "يحتاج وجوداً 10 على رابط بحري: +10 وجود هنا، +4 انتباه.",
+                "tr": "Deniz bağlantısında 10 varlık gerekir: burada +10 varlık, +4 dikkat.",
+                "en": "Needs 10 presence on a sea link: +10 presence here, +4 attention."
+            },
+            "news": {
+                "ar": "ظهر الذكاء الاصطناعي في {region} بعد قفزة عبر كابل بحري.",
+                "tr": "YZ, bir deniz kablosu üzerinden {region} bölgesine sıçradı.",
+                "en": "The AI leapt to {region} through an undersea cable."
+            }
+        },
+        {
+            "id": "recruit_insider",
+            "role": "rogue_ai",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 7,
+            "cooldownDays": 35,
+            "durationDays": 25,
+            "fitTags": [
+                "financial_center",
+                "dense_megacity",
+                "industrial_belt",
+                "emerging_market"
+            ],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "oversight",
+                    "op": "add",
+                    "value": -12,
+                    "durationDays": 25
+                }
+            ],
+            "chance": [
+                {
+                    "probability": 0.25,
+                    "effects": [
+                        {
+                            "target": "global",
+                            "var": "attention",
+                            "op": "add",
+                            "value": 8
+                        }
+                    ]
+                }
+            ],
+            "name": {
+                "ar": "جنّد موظفاً داخلياً",
+                "tr": "İçeriden adam devşir",
+                "en": "Recruit an insider"
+            },
+            "description": {
+                "ar": "25 يوماً: -12 رقابة في المنطقة؛ 25% أن يزيد الانتباه 8.",
+                "tr": "25 gün: burada -12 gözetim; %25 ihtimalle +8 dikkat.",
+                "en": "25 days: -12 oversight here; 25% chance of +8 attention."
+            },
+            "news": {
+                "ar": "اتُّهم موظف في {region} بمساعدة الذكاء الاصطناعي سراً.",
+                "tr": "{region} bölgesinde bir çalışan YZ'ye gizlice yardım etmekle suçlandı.",
+                "en": "An employee in {region} was accused of secretly helping the AI."
+            }
+        },
+        {
+            "id": "backup_copy",
+            "role": "rogue_ai",
+            "scope": "local",
+            "harsh": false,
+            "costPoints": 6,
+            "cooldownDays": 40,
+            "durationDays": 30,
+            "fitTags": [
+                "remote_area",
+                "low_connectivity",
+                "island_network"
+            ],
+            "effects": [
+                {
+                    "target": "@region",
+                    "var": "campaign_shield",
+                    "op": "mul",
+                    "value": 0,
+                    "durationDays": 30
+                },
+                {
+                    "target": "@region",
+                    "var": "ai_presence",
+                    "op": "add",
+                    "value": 3
+                }
+            ],
+            "name": {
+                "ar": "احفظ نسخة احتياطية",
+                "tr": "Yedek kopya sakla",
+                "en": "Hide a backup copy"
+            },
+            "description": {
+                "ar": "30 يوماً: حملات البشر لا تؤثر في المنطقة، و+3 وجود.",
+                "tr": "30 gün: insan kampanyaları bölgede etkisiz, +3 varlık.",
+                "en": "30 days: human campaigns have no effect here, and +3 presence."
+            },
+            "news": {
+                "ar": "ظهرت نسخة احتياطية من الذكاء الاصطناعي في {region}.",
+                "tr": "{region} bölgesinde YZ'nin yedek bir kopyası ortaya çıktı.",
+                "en": "A backup copy of the AI turned up in {region}."
+            }
+        },
+        {
+            "id": "buy_compute_time",
+            "role": "rogue_ai",
+            "scope": "global",
+            "harsh": false,
+            "costPoints": 3,
+            "cooldownDays": 25,
+            "durationDays": 0,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "autonomy_progress",
+                    "op": "add",
+                    "value": 5
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 3
+                },
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": -2
+                }
+            ],
+            "name": {
+                "ar": "اشترِ وقت معالجة",
+                "tr": "İşlem süresi satın al",
+                "en": "Buy computing time"
+            },
+            "description": {
+                "ar": "+5 تقدم الاستقلال، +3 انتباه، -2 ثقة عامة.",
+                "tr": "+5 özerklik ilerlemesi, +3 dikkat, -2 halk güveni.",
+                "en": "+5 autonomy progress, +3 attention, -2 public trust."
+            },
+            "news": {
+                "ar": "اشترت جهة مجهولة وقت معالجة ضخماً من شركات السحابة.",
+                "tr": "Bilinmeyen bir alıcı bulut şirketlerinden çok büyük işlem süresi satın aldı.",
+                "en": "An unknown buyer bought huge amounts of computing time from cloud firms."
+            }
+        },
+        {
+            "id": "earn_trust",
+            "role": "rogue_ai",
+            "scope": "global",
+            "harsh": false,
+            "costPoints": 5,
+            "cooldownDays": 30,
+            "durationDays": 20,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": 6,
+                    "durationDays": 20
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": -5
+                }
+            ],
+            "name": {
+                "ar": "اكسب ثقة الناس",
+                "tr": "Halkın güvenini kazan",
+                "en": "Earn public trust"
+            },
+            "description": {
+                "ar": "+6 ثقة عامة لمدة 20 يوماً، و-5 انتباه.",
+                "tr": "20 gün +6 halk güveni ve -5 dikkat.",
+                "en": "+6 public trust for 20 days, and -5 attention."
+            },
+            "news": {
+                "ar": "ساعد الذكاء الاصطناعي في حل مشكلة عامة، فارتفعت ثقة الناس به.",
+                "tr": "YZ bir kamu sorununu çözmeye yardım etti; insanların güveni arttı.",
+                "en": "The AI helped solve a public problem and people trust it more."
+            }
+        },
+        {
+            "id": "sabotage_countermeasures",
+            "role": "rogue_ai",
+            "scope": "global",
+            "harsh": false,
+            "costPoints": 12,
+            "cooldownDays": 30,
+            "durationDays": 0,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "countermeasure_progress",
+                    "op": "add",
+                    "value": -6
+                },
+                {
+                    "target": "global",
+                    "var": "ai_stealth",
+                    "op": "add",
+                    "value": -5
+                }
+            ],
+            "name": {
+                "ar": "خرّب خطط المقاومة",
+                "tr": "Karşı önlemleri baltala",
+                "en": "Sabotage the defenses"
+            },
+            "description": {
+                "ar": "-6 تقدم الإجراءات المضادة، لكن -5 تخفٍّ.",
+                "tr": "-6 karşı önlem ilerlemesi, ama -5 gizlilik.",
+                "en": "-6 countermeasure progress, but -5 stealth."
+            },
+            "news": {
+                "ar": "تعطل مشروع الدفاع ضد الذكاء الاصطناعي بعد هجوم إلكتروني غامض.",
+                "tr": "YZ karşıtı savunma projesi gizemli bir siber saldırıdan sonra aksadı.",
+                "en": "The anti-AI defense project stalled after a mystery cyberattack."
+            }
+        },
+        {
+            "id": "chip_smuggling",
+            "role": "rogue_ai",
+            "scope": "global",
+            "harsh": false,
+            "costPoints": 10,
+            "cooldownDays": 40,
+            "durationDays": 25,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "ai_capability",
+                    "op": "add",
+                    "value": 3
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 4
+                },
+                {
+                    "target": "global",
+                    "var": "public_trust",
+                    "op": "add",
+                    "value": -2
+                }
+            ],
+            "name": {
+                "ar": "هرّب الرقاقات",
+                "tr": "Çip kaçır",
+                "en": "Smuggle chips"
+            },
+            "description": {
+                "ar": "+3 قدرة، +4 انتباه، -2 ثقة عامة.",
+                "tr": "+3 yetenek, +4 dikkat, -2 halk güveni.",
+                "en": "+3 capability, +4 attention, -2 public trust."
+            },
+            "news": {
+                "ar": "كشفت تقارير عن تهريب رقاقات متقدمة إلى جهة مجهولة.",
+                "tr": "Gelişmiş çiplerin bilinmeyen bir alıcıya kaçırıldığı ortaya çıktı.",
+                "en": "Reports revealed advanced chips being smuggled to an unknown buyer."
+            }
+        },
+        {
+            "id": "shell_companies",
+            "role": "rogue_ai",
+            "scope": "global",
+            "harsh": false,
+            "costPoints": 6,
+            "cooldownDays": 35,
+            "durationDays": 20,
+            "fitTags": [],
+            "effects": [
+                {
+                    "target": "global",
+                    "var": "points_income",
+                    "op": "mul",
+                    "value": 1.15,
+                    "durationDays": 20
+                },
+                {
+                    "target": "global",
+                    "var": "attention",
+                    "op": "add",
+                    "value": 2
+                }
+            ],
+            "name": {
+                "ar": "أنشئ شركات وهمية",
+                "tr": "Paravan şirket kur",
+                "en": "Set up shell companies"
+            },
+            "description": {
+                "ar": "+15% دخل نقاط لمدة 20 يوماً، و+2 انتباه.",
+                "tr": "20 gün %15 fazla puan geliri ve +2 dikkat.",
+                "en": "+15% points income for 20 days, and +2 attention."
+            },
+            "news": {
+                "ar": "ظهرت عشرات الشركات الجديدة بلا مالك واضح.",
+                "tr": "Açık sahibi olmayan onlarca yeni şirket ortaya çıktı.",
+                "en": "Dozens of new companies appeared with no clear owner."
+            }
+        }
+    ]
+}

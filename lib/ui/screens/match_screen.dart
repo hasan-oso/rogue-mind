@@ -256,9 +256,12 @@ class _MatchScreenState extends State<MatchScreen> {
     final l = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
 
+    // G10 immersive: the map is full-bleed (under the camera cut-out); only the bars with buttons keep to the safe area.
+    final inset = MediaQuery.paddingOf(context);
+    const barHeight = 56.0;
+
     return Scaffold(
-      body: SafeArea(
-        child: ListenableBuilder(
+      body: ListenableBuilder(
           listenable: _controller,
           builder: (context, _) {
             final state = _controller.state;
@@ -285,13 +288,17 @@ class _MatchScreenState extends State<MatchScreen> {
                   top: 0,
                   start: 0,
                   end: 0,
-                  child: MatchTopBar(
-                    state: state,
-                    speed: _controller.speed,
-                    ownProgress: _controller.ownProgress,
-                    opponentProgress: _controller.opponentProgress,
-                    onSpeedChanged: (s) => _controller.setSpeed(s),
-                    onTogglePause: () => _controller.togglePause(),
+                  child: SafeArea(
+                    bottom: false,
+                    child: MatchTopBar(
+                      key: const Key('match_top_bar'),
+                      state: state,
+                      speed: _controller.speed,
+                      ownProgress: _controller.ownProgress,
+                      opponentProgress: _controller.opponentProgress,
+                      onSpeedChanged: (s) => _controller.setSpeed(s),
+                      onTogglePause: () => _controller.togglePause(),
+                    ),
                   ),
                 ),
 
@@ -299,8 +306,12 @@ class _MatchScreenState extends State<MatchScreen> {
                 PositionedDirectional(
                   start: 0,
                   end: 0,
-                  bottom: 56,
-                  child: NewsTickerBar(key: const Key('btn_newslog'), controller: _controller, onTap: _openNewsLog),
+                  bottom: barHeight + inset.bottom,
+                  child: SafeArea(
+                    top: false,
+                    bottom: false,
+                    child: NewsTickerBar(key: const Key('btn_newslog'), controller: _controller, onTap: _openNewsLog),
+                  ),
                 ),
 
                 // Layer 4: bottom bar with three large buttons: abilities / world / adversary
@@ -309,9 +320,14 @@ class _MatchScreenState extends State<MatchScreen> {
                   end: 0,
                   bottom: 0,
                   child: Container(
-                    height: 56,
+                    height: barHeight + inset.bottom,
                     color: AppColors.surface.withValues(alpha: 0.95),
-                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: 4),
+                    padding: EdgeInsets.only(
+                      left: AppSizes.space12 + inset.left,
+                      right: AppSizes.space12 + inset.right,
+                      top: 4,
+                      bottom: 4 + inset.bottom,
+                    ),
                     child: Row(
                       children: [
                         _bottomButton(
@@ -371,7 +387,6 @@ class _MatchScreenState extends State<MatchScreen> {
             );
           },
         ),
-      ),
     );
   }
 }
