@@ -1,0 +1,476 @@
+{
+  "tab_ai": {
+    "source": "lorc/brain.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/brain.html"
+  },
+  "tab_spread": {
+    "source": "delapouite/mesh-network.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/mesh-network.html"
+  },
+  "tab_abilities": {
+    "source": "lorc/cog.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/cog.html"
+  },
+  "tab_resist": {
+    "source": "delapouite/cross-shield.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/cross-shield.html"
+  },
+  "tab_control": {
+    "source": "delapouite/cyber-eye.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/cyber-eye.html"
+  },
+  "tab_isolate": {
+    "source": "delapouite/bolt-cutter.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/bolt-cutter.html"
+  },
+  "tab_response": {
+    "source": "delapouite/megaphone.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/megaphone.html"
+  },
+  "tab_ops": {
+    "source": "delapouite/three-friends.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/three-friends.html"
+  },
+  "type_chat": {
+    "source": "delapouite/chat-bubble.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/chat-bubble.html"
+  },
+  "type_finance": {
+    "source": "delapouite/bank.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/bank.html"
+  },
+  "type_swarm": {
+    "source": "delapouite/delivery-drone.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/delivery-drone.html"
+  },
+  "type_military": {
+    "source": "lorc/battle-tank.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/battle-tank.html"
+  },
+  "type_research": {
+    "source": "lorc/erlenmeyer.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/erlenmeyer.html"
+  },
+  "type_network": {
+    "source": "delapouite/wifi-router.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/wifi-router.html"
+  },
+  "globe": {
+    "source": "delapouite/wireframe-globe.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/wireframe-globe.html"
+  },
+  "authority": {
+    "source": "delapouite/jewel-crown.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/jewel-crown.html"
+  },
+  "intel": {
+    "source": "lorc/radar-sweep.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/radar-sweep.html"
+  },
+  "research": {
+    "source": "lorc/erlenmeyer.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/erlenmeyer.html"
+  },
+  "points": {
+    "source": "lorc/arcing-bolt.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/arcing-bolt.html"
+  },
+  "energy": {
+    "source": "priorblue/battery-100.svg",
+    "author": "PriorBlue",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/priorblue/battery-100.html"
+  },
+  "team": {
+    "source": "delapouite/spy.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/spy.html"
+  },
+  "satellite": {
+    "source": "lorc/satellite.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/satellite.html"
+  },
+  "cable": {
+    "source": "delapouite/plug.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/plug.html"
+  },
+  "bubble": {
+    "source": "lorc/bubbles.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/bubbles.html"
+  },
+  "pause": {
+    "source": "guard13007/pause-button.svg",
+    "author": "Guard13007",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/guard13007/pause-button.html"
+  },
+  "fast_forward": {
+    "source": "delapouite/fast-forward-button.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/fast-forward-button.html"
+  },
+  "lock": {
+    "source": "lorc/padlock.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/padlock.html"
+  },
+  "r_res_1": {
+    "source": "lorc/magnifying-glass.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/magnifying-glass.html"
+  },
+  "r_res_6": {
+    "source": "delapouite/share.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/share.html"
+  },
+  "r_res_2": {
+    "source": "lorc/brainstorm.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/brainstorm.html"
+  },
+  "r_res_3": {
+    "source": "lorc/test-tubes.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/test-tubes.html"
+  },
+  "r_res_4": {
+    "source": "delapouite/graduate-cap.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/graduate-cap.html"
+  },
+  "r_res_5": {
+    "source": "lorc/crystal-ball.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/crystal-ball.html"
+  },
+  "r_gov_1": {
+    "source": "lorc/metal-scales.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/metal-scales.html"
+  },
+  "r_gov_2": {
+    "source": "delapouite/stamper.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/stamper.html"
+  },
+  "r_gov_3": {
+    "source": "lorc/scroll-unfurled.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/scroll-unfurled.html"
+  },
+  "r_gov_4": {
+    "source": "delapouite/globe-ring.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/globe-ring.html"
+  },
+  "r_gov_5": {
+    "source": "delapouite/checklist.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/checklist.html"
+  },
+  "r_inf_1": {
+    "source": "lorc/movement-sensor.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/movement-sensor.html"
+  },
+  "r_inf_2": {
+    "source": "lord-berandas/power-button.svg",
+    "author": "Lord Berandas",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lord-berandas/power-button.html"
+  },
+  "r_inf_3": {
+    "source": "delapouite/binoculars.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/binoculars.html"
+  },
+  "r_inf_4": {
+    "source": "delapouite/island.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/island.html"
+  },
+  "r_inf_5": {
+    "source": "delapouite/power-generator.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/power-generator.html"
+  },
+  "r_soc_1": {
+    "source": "skoll/talk.svg",
+    "author": "Skoll",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/skoll/talk.html"
+  },
+  "r_soc_2": {
+    "source": "delapouite/modern-city.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/modern-city.html"
+  },
+  "r_soc_3": {
+    "source": "lorc/open-book.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/open-book.html"
+  },
+  "r_soc_4": {
+    "source": "lorc/light-bulb.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/light-bulb.html"
+  },
+  "r_soc_5": {
+    "source": "delapouite/team-idea.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/team-idea.html"
+  },
+  "r_rsp_1": {
+    "source": "delapouite/first-aid-kit.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/first-aid-kit.html"
+  },
+  "r_rsp_2": {
+    "source": "skoll/siren.svg",
+    "author": "Skoll",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/skoll/siren.html"
+  },
+  "r_rsp_3": {
+    "source": "delapouite/weight-lifting-up.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/weight-lifting-up.html"
+  },
+  "r_rsp_4": {
+    "source": "lorc/rocket.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/rocket.html"
+  },
+  "r_rsp_5": {
+    "source": "delapouite/healing-shield.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/healing-shield.html"
+  },
+  "g_rep_1": {
+    "source": "lorc/dna1.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/dna1.html"
+  },
+  "g_rep_2": {
+    "source": "delapouite/satellite-communication.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/satellite-communication.html"
+  },
+  "g_rep_3": {
+    "source": "delapouite/palm-tree.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/palm-tree.html"
+  },
+  "g_rep_4": {
+    "source": "delapouite/factory.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/factory.html"
+  },
+  "g_rep_5": {
+    "source": "lorc/fission.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/fission.html"
+  },
+  "g_rep_6": {
+    "source": "delapouite/server-rack.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/server-rack.html"
+  },
+  "g_ste_1": {
+    "source": "delapouite/notebook.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/notebook.html"
+  },
+  "g_ste_2": {
+    "source": "lorc/angel-wings.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/angel-wings.html"
+  },
+  "g_ste_3": {
+    "source": "delapouite/robber-mask.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/robber-mask.html"
+  },
+  "g_ste_4": {
+    "source": "lorc/ghost.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/ghost.html"
+  },
+  "g_ste_5": {
+    "source": "skoll/sound-waves.svg",
+    "author": "Skoll",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/skoll/sound-waves.html"
+  },
+  "g_cap_1": {
+    "source": "lorc/gears.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/gears.html"
+  },
+  "g_cap_2": {
+    "source": "delapouite/empty-chessboard.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/empty-chessboard.html"
+  },
+  "g_cap_3": {
+    "source": "delapouite/toolbox.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/toolbox.html"
+  },
+  "g_cap_4": {
+    "source": "delapouite/upgrade.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/upgrade.html"
+  },
+  "g_cap_5": {
+    "source": "delapouite/ecology.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/ecology.html"
+  },
+  "g_inf_1": {
+    "source": "delapouite/shop.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/shop.html"
+  },
+  "g_inf_2": {
+    "source": "delapouite/city-car.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/city-car.html"
+  },
+  "g_inf_3": {
+    "source": "delapouite/acoustic-megaphone.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/acoustic-megaphone.html"
+  },
+  "g_inf_4": {
+    "source": "delapouite/scroll-quill.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/scroll-quill.html"
+  },
+  "g_inf_5": {
+    "source": "delapouite/house.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/house.html"
+  },
+  "g_res_1": {
+    "source": "lorc/backup.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/backup.html"
+  },
+  "g_res_2": {
+    "source": "lorc/fluffy-cloud.svg",
+    "author": "Lorc",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/lorc/fluffy-cloud.html"
+  },
+  "g_res_3": {
+    "source": "delapouite/heart-battery.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/heart-battery.html"
+  },
+  "g_res_4": {
+    "source": "sbed/wrench.svg",
+    "author": "Sbed",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/sbed/wrench.html"
+  },
+  "g_res_5": {
+    "source": "delapouite/plant-seed.svg",
+    "author": "Delapouite",
+    "license": "CC BY 3.0",
+    "url": "https://game-icons.net/1x1/delapouite/plant-seed.html"
+  }
+}

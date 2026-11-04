@@ -5,6 +5,8 @@ import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import 'world_geometry.dart';
+import 'world_network.dart';
+import '../../core/svg_icon.dart';
 
 /// A ring on the map for a recent event (an adversary move, a first breach, the player's own action). [age] is in
 /// simulated days (0 = today); the ring fades as it grows older.
@@ -154,6 +156,12 @@ class _Brushes {
     ..strokeWidth = 1.1
     ..strokeJoin = StrokeJoin.round
     ..color = const Color(0x66A5B8D8);
+  // over the Earth picture the borders are faint (G11b): the colour of the land does the talking
+  static final faintBorder = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.9
+    ..strokeJoin = StrokeJoin.round
+    ..color = const Color(0x3DDCE8FF);
   static final selected = Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = 3.0
@@ -199,6 +207,43 @@ class _Brushes {
     ..color = Colors.white
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2.0;
+  static final worldImagePaint = Paint()..filterQuality = FilterQuality.medium;
+  static final imageShade = Paint()..color = const Color(0x59070E1A);
+  static final hiddenShade = Paint();
+  static final tint = Paint();
+  static final fibreLine = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.0
+    ..color = AppColors.primary.withValues(alpha: 0.22);
+  static final cableGlow = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 4.0
+    ..strokeCap = StrokeCap.round
+    ..color = AppColors.secondary.withValues(alpha: 0.12);
+  static final cableLine = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.6
+    ..strokeCap = StrokeCap.round
+    ..color = AppColors.secondary.withValues(alpha: 0.75);
+  static final cableHot = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.8
+    ..strokeCap = StrokeCap.round
+    ..color = AppColors.presence.withValues(alpha: 0.95);
+  static final landing = Paint()..color = const Color(0xFFEAF2FF);
+  static final satTrail = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.4
+    ..strokeCap = StrokeCap.round;
+  static final satBeam = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.0;
+  static final satBody = Paint()..color = const Color(0xFFEAF2FF);
+  static final pin = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.6
+    ..color = AppColors.bubble;
+  static final pinDot = Paint()..color = AppColors.bubble;
   static final reticle = Paint()
     ..color = AppColors.hexBorderSelected
     ..style = PaintingStyle.stroke
@@ -211,7 +256,9 @@ const _dots = [
   Offset(0.5, -0.6), Offset(-1.0, 0.1), Offset(0.3, 0.9), Offset(0.0, -0.8),
 ];
 
-/// Ocean, graticule, region fills (state colours), borders and the selection outline.
+/// Ocean, graticule, region fills (state colours), borders and the selection outline. With [worldImage] (G11b) the
+/// Earth picture is the ground: hidden regions are darkened, revealed ones take a gradual tint (AI presence towards
+/// violet-red, oversight towards blue) and the borders are faint.
 void paintWorldTerrain(
   Canvas canvas,
   Size size, {
@@ -220,35 +267,65 @@ void paintWorldTerrain(
   required String? selectedRegionId,
   required MapDetail detail,
   Map<String, int> statuses = const {},
+  ui.Image? worldImage,
 }) {
-  canvas.drawRect(Offset.zero & size, _Brushes.ocean);
-  for (var lon = -180; lon <= 180; lon += 30) {
-    final x = WorldGeometry.project(lon.toDouble(), 0).dx;
-    canvas.drawLine(Offset(x, 0), Offset(x, size.height), _Brushes.grid);
-  }
-  for (var lat = -30; lat <= 60; lat += 30) {
-    final y = WorldGeometry.project(0, lat.toDouble()).dy;
-    canvas.drawLine(Offset(0, y), Offset(size.width, y), _Brushes.grid);
+  final withImage = worldImage != null;
+  if (withImage) {
+    canvas.drawImageRect(
+      worldImage,
+      Rect.fromLTWH(0, 0, worldImage.width.toDouble(), worldImage.height.toDouble()),
+      Offset.zero & size,
+      _Brushes.worldImagePaint,
+    );
+    canvas.drawRect(Offset.zero & size, _Brushes.imageShade);
+  } else {
+    canvas.drawRect(Offset.zero & size, _Brushes.ocean);
+    for (var lon = -180; lon <= 180; lon += 30) {
+      final x = WorldGeometry.project(lon.toDouble(), 0).dx;
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), _Brushes.grid);
+    }
+    for (var lat = -30; lat <= 60; lat += 30) {
+      final y = WorldGeometry.project(0, lat.toDouble()).dy;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), _Brushes.grid);
+    }
   }
 
   final byId = {for (final r in regions) r.id: r};
   var i = 0;
   for (final wr in geometry.regions.values) {
     final r = byId[wr.id];
-    final base = _land[i++ % _land.length];
-    Color fill;
-    if (r == null || !r.isRevealed) {
-      fill = Color.lerp(base, AppColors.sea, 0.45)!;
-    } else {
-      final presence = (r.aiPresence / 100.0).clamp(0.0, 1.0);
-      final oversight = (r.oversight / 100.0).clamp(0.0, 1.0);
-      fill = Color.lerp(Color.lerp(base, AppColors.presence, presence * 0.75)!, AppColors.oversight, oversight * 0.4)!;
-    }
     final path = wr.pathFor(detail);
-    canvas.drawPath(path, _Brushes.fill..color = fill);
+    if (withImage) {
+      if (r == null || !r.isRevealed) {
+        canvas.drawPath(path, _Brushes.hiddenShade..color = const Color(0xA3070E1A));
+      } else {
+        final presence = (r.aiPresence / 100.0).clamp(0.0, 1.0);
+        final oversight = (r.oversight / 100.0).clamp(0.0, 1.0);
+        if (oversight > 0) {
+          canvas.drawPath(path, _Brushes.tint..color = AppColors.oversight.withValues(alpha: 0.05 + oversight * 0.22));
+        }
+        if (presence > 0) {
+          canvas.drawPath(path, _Brushes.tint..color = AppColors.presence.withValues(alpha: 0.08 + presence * 0.52));
+        }
+      }
+    } else {
+      final base = _land[i++ % _land.length];
+      Color fill;
+      if (r == null || !r.isRevealed) {
+        fill = Color.lerp(base, AppColors.sea, 0.45)!;
+      } else {
+        final presence = (r.aiPresence / 100.0).clamp(0.0, 1.0);
+        final oversight = (r.oversight / 100.0).clamp(0.0, 1.0);
+        fill = Color.lerp(Color.lerp(base, AppColors.presence, presence * 0.75)!, AppColors.oversight, oversight * 0.4)!;
+      }
+      canvas.drawPath(path, _Brushes.fill..color = fill);
+    }
     // D75: the region's status is drawn on its outline: calm = normal, alert = amber, closed = red
     final status = statuses[wr.id] ?? 0;
-    canvas.drawPath(path, status == 2 ? _Brushes.closedBorder : (status == 1 ? _Brushes.alertBorder : _Brushes.border));
+    canvas.drawPath(
+      path,
+      status == 2 ? _Brushes.closedBorder : (status == 1 ? _Brushes.alertBorder : (withImage ? _Brushes.faintBorder : _Brushes.border)),
+    );
   }
 
   final sel = selectedRegionId == null ? null : geometry.regions[selectedRegionId];
@@ -338,7 +415,8 @@ class WorldTerrainPainter extends CustomPainter {
     required this.selectedRegionId,
     required this.detail,
     this.statuses = const {},
-  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), detail, Object.hashAll(statuses.values));
+    this.worldImage,
+  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), detail, Object.hashAll(statuses.values), worldImage != null);
 
   final WorldGeometry geometry;
   final List<RegionState> regions;
@@ -347,6 +425,9 @@ class WorldTerrainPainter extends CustomPainter {
 
   /// Region status index (0 calm, 1 alert, 2 closed) drawn on the outlines.
   final Map<String, int> statuses;
+
+  /// The Earth picture under the regions (null: flat colours).
+  final ui.Image? worldImage;
   final int signature;
 
   @override
@@ -358,6 +439,7 @@ class WorldTerrainPainter extends CustomPainter {
         selectedRegionId: selectedRegionId,
         detail: detail,
         statuses: statuses,
+        worldImage: worldImage,
       );
 
   @override
@@ -466,6 +548,7 @@ class WorldDynamicPainter extends CustomPainter {
     required this.role,
     required Animation<double> animation,
     this.rings = const [],
+    this.network,
   })  : _animation = animation,
         super(repaint: animation);
 
@@ -476,6 +559,10 @@ class WorldDynamicPainter extends CustomPainter {
   final String role;
   final List<MapRing> rings;
   final Animation<double> _animation;
+
+  /// Spread channels (G11b): fibre, sea cables and satellites. Null draws the older route lines of data/regions.json.
+  final WorldNetwork? network;
+  static final Stopwatch _clock = Stopwatch()..start();
 
   static final Map<int, TextPainter> _bubbleText = {};
 
@@ -495,22 +582,27 @@ class WorldDynamicPainter extends CustomPainter {
     final t = _animation.value;
     final byId = {for (final r in regions) r.id: r};
 
-    for (final route in geometry.routes) {
-      final a = byId[route.a];
-      final corrupted = (a?.aiPresence ?? 0) > 15;
-      final packet = corrupted ? AppColors.presence : AppColors.primary;
-      if (route.sea) {
-        // the pre-built dashed path of the current phase: the dashes crawl without any path work per frame
-        final k = (((t * 2.0) % 1.0) * WorldRoute.dashPhaseCount).floor() % WorldRoute.dashPhaseCount;
-        canvas.drawPath(route.dashPhases[k], _Brushes.seaRoute);
-      } else {
-        canvas.drawPath(route.path, _Brushes.landRoute);
+    final net = network;
+    if (net != null) {
+      _paintNetwork(canvas, net, byId, t);
+    } else {
+      for (final route in geometry.routes) {
+        final a = byId[route.a];
+        final corrupted = (a?.aiPresence ?? 0) > 15;
+        final packet = corrupted ? AppColors.presence : AppColors.primary;
+        if (route.sea) {
+          // the pre-built dashed path of the current phase: the dashes crawl without any path work per frame
+          final k = (((t * 2.0) % 1.0) * WorldRoute.dashPhaseCount).floor() % WorldRoute.dashPhaseCount;
+          canvas.drawPath(route.dashPhases[k], _Brushes.seaRoute);
+        } else {
+          canvas.drawPath(route.path, _Brushes.landRoute);
+        }
+        final seed = (route.a.hashCode ^ route.b.hashCode).abs();
+        final prog = (t + (seed % 100) / 100.0) % 1.0;
+        final pos = route.pointAt(prog);
+        canvas.drawCircle(pos, route.sea ? 5.5 : 4.0, _Brushes.packetHalo..color = packet.withValues(alpha: 0.35));
+        canvas.drawCircle(pos, route.sea ? 3.0 : 2.0, _Brushes.packetCore..color = route.sea ? AppColors.secondary : packet);
       }
-      final seed = (route.a.hashCode ^ route.b.hashCode).abs();
-      final prog = (t + (seed % 100) / 100.0) % 1.0;
-      final pos = route.pointAt(prog);
-      canvas.drawCircle(pos, route.sea ? 5.5 : 4.0, _Brushes.packetHalo..color = packet.withValues(alpha: 0.35));
-      canvas.drawCircle(pos, route.sea ? 3.0 : 2.0, _Brushes.packetCore..color = route.sea ? AppColors.secondary : packet);
     }
 
     final sel = selectedRegionId == null ? null : geometry.regions[selectedRegionId];
@@ -539,7 +631,10 @@ class WorldDynamicPainter extends CustomPainter {
     for (final b in bubbles) {
       final wr = geometry.regions[b.regionId];
       if (wr == null) continue;
+      // G11b: the bubble is pinned on the centre of its (breached) region by a short stem
       final center = wr.centroid + const Offset(0, -22);
+      canvas.drawLine(wr.centroid, center, _Brushes.pin);
+      canvas.drawCircle(wr.centroid, 3.0, _Brushes.pinDot);
       final r = AppSizes.bubbleDiameter / 2.0 + pulse;
       canvas.drawCircle(center, r + 6, _Brushes.bubbleHalo);
       canvas.drawCircle(center, r + 2, _Brushes.bubbleRing);
@@ -547,6 +642,80 @@ class WorldDynamicPainter extends CustomPainter {
       canvas.drawCircle(center, r, _Brushes.bubbleStroke);
       final tp = _bubbleLabel(b.value);
       tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+    }
+  }
+
+  /// Fibre lines, sea cables with landing points, data pulses and the orbiting satellites. A channel whose end region
+  /// carries the AI (presence over 15) pulses in the AI colour.
+  void _paintNetwork(Canvas canvas, WorldNetwork net, Map<String, RegionState> byId, double t) {
+    canvas.drawPath(net.fibreLines, _Brushes.fibreLine);
+    canvas.drawPath(net.cableLines, _Brushes.cableGlow);
+    canvas.drawPath(net.cableLines, _Brushes.cableLine);
+
+    bool hot(String a, String b) => (byId[a]?.aiPresence ?? 0) > 15 || (byId[b]?.aiPresence ?? 0) > 15;
+
+    for (final c in net.cables) {
+      if (hot(c.a, c.b)) canvas.drawPath(c.path, _Brushes.cableHot);
+    }
+    for (final p in net.landings) {
+      canvas.drawCircle(p, 2.4, _Brushes.landing);
+    }
+
+    for (final f in net.fibre) {
+      final seed = (f.a.hashCode ^ f.b.hashCode).abs();
+      final isHot = hot(f.a, f.b);
+      final pos = f.pointAt((t + (seed % 100) / 100.0) % 1.0);
+      final color = isHot ? AppColors.presence : AppColors.primary;
+      canvas.drawCircle(pos, 3.6, _Brushes.packetHalo..color = color.withValues(alpha: 0.3));
+      canvas.drawCircle(pos, 1.8, _Brushes.packetCore..color = color);
+    }
+    for (final c in net.cables) {
+      final seed = c.id.hashCode.abs();
+      final isHot = hot(c.a, c.b);
+      final color = isHot ? AppColors.presence : AppColors.secondary;
+      for (var k = 0; k < 2; k++) {
+        final pos = c.pointAt((t * 1.3 + (seed % 100) / 100.0 + k * 0.5) % 1.0);
+        canvas.drawCircle(pos, 5.0, _Brushes.packetHalo..color = color.withValues(alpha: 0.3));
+        canvas.drawCircle(pos, 2.6, _Brushes.packetCore..color = isHot ? color : const Color(0xFFEAF2FF));
+      }
+    }
+
+    final seconds = _clock.elapsedMilliseconds / 1000.0;
+    final sat = net.satellites;
+    final glyph = SvgIcons.cached('satellite');
+    for (var i = 0; i < sat.count; i++) {
+      final p = sat.positionAt(i, seconds);
+      // fading trail behind the satellite
+      var prev = p;
+      for (var k = 1; k <= 10; k++) {
+        final q = sat.positionAt(i, seconds, lead: -k * 0.004);
+        if ((q.dx - prev.dx).abs() > 200) break; // wrapped around the date line
+        canvas.drawLine(prev, q, _Brushes.satTrail..color = AppColors.primary.withValues(alpha: 0.5 * (1 - k / 11)));
+        prev = q;
+      }
+      // beam down to the nearest region
+      WorldRegion? nearest;
+      var best = double.infinity;
+      for (final wr in geometry.regions.values) {
+        final d = (wr.centroid - p).distanceSquared;
+        if (d < best) {
+          best = d;
+          nearest = wr;
+        }
+      }
+      if (nearest != null) {
+        final pulse = 0.25 + 0.2 * math.sin(seconds * 3 + i);
+        canvas.drawLine(p, nearest.centroid, _Brushes.satBeam..color = AppColors.primary.withValues(alpha: pulse));
+      }
+      if (glyph != null) {
+        canvas.save();
+        canvas.translate(p.dx - 9, p.dy - 9);
+        canvas.scale(18.0);
+        canvas.drawPath(glyph, _Brushes.satBody);
+        canvas.restore();
+      } else {
+        canvas.drawCircle(p, 4.0, _Brushes.satBody);
+      }
     }
   }
 

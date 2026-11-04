@@ -727,6 +727,55 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newslogKindStart => 'البداية';
 
   @override
+  String get loadingTitle => 'جارٍ التحميل';
+
+  @override
+  String get loadingTipLabel => 'معلومة';
+
+  @override
+  String get loadingTip1 => 'المس أي دولة لترى حالتها وما يمكنك فعله فيها.';
+
+  @override
+  String get loadingTip2 => 'اجمع الفقاعات الذهبية قبل أن تتلاشى؛ هي نقاطك.';
+
+  @override
+  String get loadingTip3 => 'لا تظهر الفقاعات إلا في الدول المخترَقة.';
+
+  @override
+  String get loadingTip4 =>
+      'الألياف تنقل بسرعة على اليابسة، والكابلات البحرية تقفز فوق المحيطات، والأقمار تصل إلى كل مكان لكن ببطء.';
+
+  @override
+  String get loadingTip5 => 'قطع كابل يعزل منطقة، لكنه يكلّف اقتصادها.';
+
+  @override
+  String get loadingTip6 =>
+      'العالم الهادئ ليس آمناً دائماً؛ راقب شريط الانتباه.';
+
+  @override
+  String get loadingTip7 => 'قرّب الخريطة بإصبعين لتظهر أسماء الدول كاملة.';
+
+  @override
+  String get loadingTip8 =>
+      'لكل نوع من الذكاء قاعدة خاصة واحدة؛ اقرأها قبل أن تبدأ.';
+
+  @override
+  String get loadingTip9 =>
+      'أنفق نقاط البحث في المختبر بين المباريات لتفتح خيارات أقوى.';
+
+  @override
+  String get loadingTip10 =>
+      'مشاهدة الإعلان اختيارية دائماً، والمكافأة تأتي بعد المشاهدة الكاملة فقط.';
+
+  @override
+  String get loadingTip11 =>
+      'إن مضت 240 يوماً دون حسم فقد صمد العالم، وهذا فوز للمنقذ.';
+
+  @override
+  String get loadingTip12 =>
+      'أوقف الوقت لتفكّر؛ الأيام لا تمضي إلا حين تسمح لها.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -1253,7 +1302,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsCreditsBody =>
-      'انعدام الرقابة\n\nالصوت:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nالخطوط:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nالأيقونات:\n• Material Design Icons (Apache 2.0)\n\nمحرك اللعبة:\n• محرك انعدام الرقابة بلغة Dart الخالصة (مولّد أرقام عشوائية حتمي)';
+      'انعدام الرقابة\n\nصورة الأرض:\n• NASA Earth Observatory، Blue Marble: Next Generation (Reto Stöckli)\n\nالأيقونات:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nالموسيقى:\n• «Deep Humidity» (TinyWorlds) و«EmptyCity» (yd) — OpenGameArt.org (CC0 1.0)\n\nالصوت:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nالخطوط:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nمحرك اللعبة:\n• محرك انعدام الرقابة بلغة Dart الخالصة (مولّد أرقام عشوائية حتمي)';
 
   @override
   String get economyTitle => 'سجل الاقتصاد (وضع الاختبار)';

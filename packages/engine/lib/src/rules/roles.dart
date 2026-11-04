@@ -251,7 +251,8 @@ class RoleStepSimulator {
     }
 
     if (state.rng.nextDouble() < bubbleChance) {
-      final candidates = state.regions.values.where((r) => r.isRevealed).toList();
+      // G11b (D91): bubbles are pinned on the centres of breached regions only
+      final candidates = state.regions.values.where((r) => r.isRevealed && state.breachedRegionIds.contains(r.id)).toList();
       if (candidates.isEmpty) return;
 
       final targetRegion = candidates[state.rng.nextInt(candidates.length)];

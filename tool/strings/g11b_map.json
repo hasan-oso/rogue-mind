@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "note": "G11b: loading screen (title and 12 tips). No real person, government or flag is named; the tips only teach mechanics.",
+  "keys": {
+    "loading.title": { "ar": "جارٍ التحميل", "tr": "Yükleniyor", "en": "Loading" },
+    "loading.tip_label": { "ar": "معلومة", "tr": "İpucu", "en": "Tip" },
+    "loading.tip_1": {
+      "ar": "المس أي دولة لترى حالتها وما يمكنك فعله فيها.",
+      "tr": "Durumunu ve orada yapabileceklerini görmek için bir ülkeye dokun.",
+      "en": "Tap a country to see its status and what you can do there."
+    },
+    "loading.tip_2": {
+      "ar": "اجمع الفقاعات الذهبية قبل أن تتلاشى؛ هي نقاطك.",
+      "tr": "Altın baloncukları solmadan topla; onlar senin puanların.",
+      "en": "Collect the golden bubbles before they fade; they are your points."
+    },
+    "loading.tip_3": {
+      "ar": "لا تظهر الفقاعات إلا في الدول المخترَقة.",
+      "tr": "Baloncuklar yalnızca ihlal edilmiş ülkelerde belirir.",
+      "en": "Bubbles only appear in breached countries."
+    },
+    "loading.tip_4": {
+      "ar": "الألياف تنقل بسرعة على اليابسة، والكابلات البحرية تقفز فوق المحيطات، والأقمار تصل إلى كل مكان لكن ببطء.",
+      "tr": "Fiber karada hızlı yayar, deniz kabloları okyanusları aşar, uydular her yere ulaşır ama yavaştır.",
+      "en": "Fibre spreads fast over land, undersea cables jump oceans, satellites reach everywhere but slowly."
+    },
+    "loading.tip_5": {
+      "ar": "قطع كابل يعزل منطقة، لكنه يكلّف اقتصادها.",
+      "tr": "Bir kabloyu kesmek bir bölgeyi yalıtır ama ekonomisine mal olur.",
+      "en": "Cutting a cable isolates a region, but it costs its economy."
+    },
+    "loading.tip_6": {
+      "ar": "العالم الهادئ ليس آمناً دائماً؛ راقب شريط الانتباه.",
+      "tr": "Sessiz bir dünya her zaman güvenli değildir; dikkat çubuğunu izle.",
+      "en": "A quiet world is not always a safe one; watch the attention bar."
+    },
+    "loading.tip_7": {
+      "ar": "قرّب الخريطة بإصبعين لتظهر أسماء الدول كاملة.",
+      "tr": "Ülke adlarının tamamını görmek için haritayı iki parmakla yakınlaştır.",
+      "en": "Pinch the map to zoom in and see the full country names."
+    },
+    "loading.tip_8": {
+      "ar": "لكل نوع من الذكاء قاعدة خاصة واحدة؛ اقرأها قبل أن تبدأ.",
+      "tr": "Her yapay zekâ türünün tek bir özel kuralı var; başlamadan önce oku.",
+      "en": "Every AI type has one special rule; read it before you start."
+    },
+    "loading.tip_9": {
+      "ar": "أنفق نقاط البحث في المختبر بين المباريات لتفتح خيارات أقوى.",
+      "tr": "Daha güçlü seçenekler için maçlar arasında araştırma puanlarını laboratuvarda harca.",
+      "en": "Spend research points in the lab between matches to unlock stronger options."
+    },
+    "loading.tip_10": {
+      "ar": "مشاهدة الإعلان اختيارية دائماً، والمكافأة تأتي بعد المشاهدة الكاملة فقط.",
+      "tr": "Reklam izlemek her zaman isteğe bağlıdır; ödül yalnızca tam izlemeden sonra gelir.",
+      "en": "Watching an ad is always optional, and the reward comes only after a full view."
+    },
+    "loading.tip_11": {
+      "ar": "إن مضت 240 يوماً دون حسم فقد صمد العالم، وهذا فوز للمنقذ.",
+      "tr": "240 gün karar çıkmazsa dünya dayanmıştır; bu kurtarıcının zaferidir.",
+      "en": "If 240 days pass without a decision the world held, and the rescuer wins."
+    },
+    "loading.tip_12": {
+      "ar": "أوقف الوقت لتفكّر؛ الأيام لا تمضي إلا حين تسمح لها.",
+      "tr": "Düşünmek için zamanı durdur; günler sen izin verince geçer.",
+      "en": "Pause to think; days only pass when you let them."
+    }
+  }
+}

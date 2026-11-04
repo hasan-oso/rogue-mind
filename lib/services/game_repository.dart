@@ -14,6 +14,7 @@ class GameRepository {
   Map<String, dynamic>? _economyJson;
   Map<String, dynamic>? _adsConfigJson;
   Map<String, dynamic>? _actionsJson;
+  Map<String, dynamic>? _networkJson;
 
   bool _isLoaded = false;
   bool get isLoaded => _isLoaded;
@@ -30,6 +31,8 @@ class GameRepository {
     _economyJson = jsonDecode(await rootBundle.loadString('data/economy.json')) as Map<String, dynamic>;
     _adsConfigJson = jsonDecode(await rootBundle.loadString('data/ads_config.json')) as Map<String, dynamic>;
     _actionsJson = jsonDecode(await rootBundle.loadString('data/actions.json')) as Map<String, dynamic>;
+
+    _networkJson = jsonDecode(await rootBundle.loadString('data/network.json')) as Map<String, dynamic>;
 
     _isLoaded = true;
   }
@@ -69,6 +72,9 @@ class GameRepository {
   Map<String, dynamic> get economy => _economyJson ?? {};
 
   Map<String, dynamic> get adsConfig => _adsConfigJson ?? {};
+
+  /// data/network.json: fibre links, sea cables with landing points and the satellite orbit (G11b).
+  Map<String, dynamic> get networkRaw => _networkJson ?? const {};
 
   /// data/actions.json: strategic and local actions (D75) and the world rules (closures, economy, breach, status).
   Map<String, dynamic> get actionsRaw => _actionsJson ?? {};

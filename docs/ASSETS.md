@@ -39,3 +39,14 @@
 2. حزمتا Kenney → `assets-src/sfx/`.
 3. مسار موسيقى واحد (اختياري) → `assets-src/music/`.
 بعدها يكتب المالك «الأصول موضوعة» ويشغّل الوكيل `tool/process_assets.ps1` (تحويل ونسخ إلى assets/ وتحديث assets_manifest.json وشاشة التراخيص).
+
+## 7. أصول G11 (نُزِّلت في G11b بإذن المالك D91؛ كلها محقَّقة في 2026-11-05)
+
+| الأصل | المصدر | الترخيص كما يُرى | المسار | ملاحظة |
+|---|---|---|---|---|
+| **صورة الأرض** NASA Blue Marble: Next Generation with Topography and Bathymetry (أبريل، 5400×2700) | https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/ ← `world.topo.bathy.200404.3x5400x2700.jpg` على assets.science.nasa.gov | **NASA Images and Media Usage Guidelines**: «NASA content … generally are not subject to copyright in the United States»، مع «NASA should be acknowledged as the source». لا استعمال لشعار NASA. صفحة الصورة لا تحمل علامة طرف ثالث | `assets/map/blue_marble.jpg` (3600×1410، قص خط العرض 84°…−57° الموافق لـ`WorldGeometry`، JPEG جودة 80، 609 KB) | المصدر الأصلي 2.4 MB لا يُضمَّن. الشكر: «Earth imagery: NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)» في الإعدادات |
+| **الأيقونات** (79) game-icons.net | https://game-icons.net — مستودع https://github.com/game-icons/icons (ملف `license.txt` نُسخ إلى `assets/icons/LICENSE.txt`) | **CC BY 3.0** (ويستثني CC0 لمساهمَين لا نستعمل منهما شيئاً)؛ نصه: «Please, include a mention "Icons made by {author}"» | `assets/icons/<id>.svg` و`assets/icons/CREDITS.json` (لكل أيقونة: المصدر، المؤلف، الترخيص، الرابط) | 7 مؤلفين: Delapouite (45) وLorc (27) وSkoll (3) وPriorBlue وGuard13007 وLord Berandas وSbed (1). سكربت التنزيل `tool/fetch_icons.py` (تُرسم بالكود من مسارات SVG؛ لا حزمة SVG). شاشة الشكر في الإعدادات تعدّ المؤلفين |
+| **موسيقى هادئة** «Deep Humidity» | https://opengameart.org/content/deep-humidity (ملف deep-humidity.ogg، 473 KB) | صفحة العنصر: **License(s): CC0** (المرفِع TinyWorlds؛ ملاحظة المؤلف: روابط مواردها، لا شرط ترخيصي) | `assets/music/calm.ogg` (131 ث، أحادي 44.1 kHz) | حلقة هادئة |
+| **موسيقى متوترة** «EmptyCity: Background Music» | https://opengameart.org/content/emptycity-background-music (ملف EmptyCity.ogg، 2.0 MB) | صفحة العنصر: **License(s): CC0** (المرفِع yd؛ مشروع OTS/OGA-Jam-2018) | `assets/music/tense.ogg` (100 ث، استريو 44.1 kHz) | طبقة التوتر، يمازجها المحرك الصوتي بحسب الخطر |
+- مرفوض لحجمه: «Cold Silence» (CC0، 5.1 MB). حجم الموسيقى الإجمالي 2.4 MB (ضمن 4 MB). الموسيقى CC0 فلا يلزم شكر، ويُذكر المصدر في شاشة الشكر تطوعاً.
+- اسم اللعبة وأي نص ظاهر لا يُؤخذ من هذه الأصول؛ لا أسماء ولا رسوم ولا ألوان من اللعبة المرجعية.

@@ -729,6 +729,60 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newslogKindStart => 'Başlangıç';
 
   @override
+  String get loadingTitle => 'Yükleniyor';
+
+  @override
+  String get loadingTipLabel => 'İpucu';
+
+  @override
+  String get loadingTip1 =>
+      'Durumunu ve orada yapabileceklerini görmek için bir ülkeye dokun.';
+
+  @override
+  String get loadingTip2 =>
+      'Altın baloncukları solmadan topla; onlar senin puanların.';
+
+  @override
+  String get loadingTip3 =>
+      'Baloncuklar yalnızca ihlal edilmiş ülkelerde belirir.';
+
+  @override
+  String get loadingTip4 =>
+      'Fiber karada hızlı yayar, deniz kabloları okyanusları aşar, uydular her yere ulaşır ama yavaştır.';
+
+  @override
+  String get loadingTip5 =>
+      'Bir kabloyu kesmek bir bölgeyi yalıtır ama ekonomisine mal olur.';
+
+  @override
+  String get loadingTip6 =>
+      'Sessiz bir dünya her zaman güvenli değildir; dikkat çubuğunu izle.';
+
+  @override
+  String get loadingTip7 =>
+      'Ülke adlarının tamamını görmek için haritayı iki parmakla yakınlaştır.';
+
+  @override
+  String get loadingTip8 =>
+      'Her yapay zekâ türünün tek bir özel kuralı var; başlamadan önce oku.';
+
+  @override
+  String get loadingTip9 =>
+      'Daha güçlü seçenekler için maçlar arasında araştırma puanlarını laboratuvarda harca.';
+
+  @override
+  String get loadingTip10 =>
+      'Reklam izlemek her zaman isteğe bağlıdır; ödül yalnızca tam izlemeden sonra gelir.';
+
+  @override
+  String get loadingTip11 =>
+      '240 gün karar çıkmazsa dünya dayanmıştır; bu kurtarıcının zaferidir.';
+
+  @override
+  String get loadingTip12 =>
+      'Düşünmek için zamanı durdur; günler sen izin verince geçer.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -1256,7 +1310,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsCreditsBody =>
-      'Sıfır Gözetim\n\nSes:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nYazı Tipleri:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nSimgeler:\n• Material Design Icons (Apache 2.0)\n\nOyun Motoru:\n• Sıfır Gözetim Saf Dart Motoru (Deterministik PRNG)';
+      'Sıfır Gözetim\n\nDünya görüntüsü:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nSimgeler:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMüzik:\n• \"Deep Humidity\" (TinyWorlds) ve \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nSes:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nYazı Tipleri:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nOyun Motoru:\n• Sıfır Gözetim Saf Dart Motoru (Deterministik PRNG)';
 
   @override
   String get economyTitle => 'Ekonomi Günlüğü (Test Modu)';

@@ -1,7 +1,10 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
+import '../../core/svg_icon.dart';
 import 'world_geometry.dart';
+import 'world_image.dart';
+import 'world_network.dart';
 import 'world_painter.dart';
 
 /// Pan/zoom world map (A14): real-world region polygons, animated routes, tappable regions and bubbles.
@@ -25,12 +28,16 @@ class WorldMapWidget extends StatefulWidget {
     this.rings = const [],
     this.focusRegionId,
     this.focusToken = 0,
+    this.networkData,
   });
 
   /// Brief zoom on a region (the start of the match): when [focusToken] changes the view zooms on [focusRegionId], holds
   /// a moment and returns to the whole world. A touch on the map cancels it.
   final String? focusRegionId;
   final int focusToken;
+
+  /// Decoded data/network.json (fibre, cables, satellites, G11b); null draws the older route lines.
+  final Map<String, dynamic>? networkData;
 
   final List<RegionState> regions;
 
@@ -82,6 +89,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
   bool _fitting = false;
   String? _prebakedFor;
 
+  ui.Image? _worldImage; // the shared Earth picture (owned by WorldImage, never disposed here)
   ui.Image? _backdrop;
   int _backdropSignature = 0;
   bool _backdropBusy = false;
@@ -92,6 +100,15 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
     _pulse = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
     _focusCtl = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))..addListener(_onFocusTick);
     _transform.addListener(_onTransform);
+    _worldImage = WorldImage.image;
+    if (_worldImage == null) {
+      WorldImage.load().then((img) {
+        if (mounted && img != null) setState(() => _worldImage = img);
+      });
+    }
+    SvgIcons.load('satellite').then((_) {
+      if (mounted) setState(() {}); // the satellites switch from dots to their glyph
+    });
   }
 
   /// Full names and full-detail outlines appear once the player zooms in past 1.7x of the fitted view.
@@ -288,6 +305,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
           selectedRegionId: widget.selectedRegionId,
           detail: detail,
           statuses: widget.statuses,
+          worldImage: _worldImage,
         );
         final coarseTerrain = detail == MapDetail.coarse
             ? terrain
@@ -297,6 +315,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
                 selectedRegionId: widget.selectedRegionId,
                 detail: MapDetail.coarse,
                 statuses: widget.statuses,
+                worldImage: _worldImage,
               );
         _ensureBackdrop(coarseTerrain);
         final useBackdrop = _interacting && _backdrop != null && _backdropSignature == coarseTerrain.signature;
@@ -364,6 +383,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
                         role: widget.role,
                         animation: _pulse,
                         rings: widget.rings,
+                        network: widget.networkData == null ? null : WorldNetwork.fromJson(widget.networkData!, geo),
                       ),
                     ),
                   ),

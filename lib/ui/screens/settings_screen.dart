@@ -17,8 +17,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  bool _sfxEnabled = AudioService.instance.sfxEnabled;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -74,16 +72,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Card(
                   child: Column(
                     children: [
+                      _volumeTile(
+                        icon: Icons.music_note,
+                        title: l10n.settingsMusic,
+                        value: AudioService.instance.musicVolume,
+                        onChanged: (v) => setState(() => AudioService.instance.setMusicVolume(v)),
+                      ),
+                      const Divider(height: 1),
+                      _volumeTile(
+                        icon: Icons.volume_up,
+                        title: l10n.settingsSound,
+                        value: AudioService.instance.sfxVolume,
+                        onChanged: (v) => setState(() => AudioService.instance.setSfxVolume(v)),
+                        onChangeEnd: (_) => AudioService.instance.playTap(),
+                      ),
+                      const Divider(height: 1),
                       SwitchListTile(
-                        secondary: const Icon(Icons.volume_up, color: AppColors.primary),
-                        title: Text(l10n.settingsSound),
-                        subtitle: Text(l10n.settingsSoundSub),
-                        value: _sfxEnabled,
+                        secondary: const Icon(Icons.vibration, color: AppColors.primary),
+                        title: Text(l10n.settingsVibration),
+                        value: AudioService.instance.hapticEnabled,
                         onChanged: (val) {
-                          setState(() {
-                            _sfxEnabled = val;
-                            AudioService.instance.sfxEnabled = val;
-                          });
+                          setState(() => AudioService.instance.hapticEnabled = val);
+                          AudioService.instance.save();
                         },
                       ),
                     ],
@@ -175,6 +185,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _showPrivacyPolicy(BuildContext context) {
     _showTextDialog(context, AppLocalizations.of(context).settingsPrivacypolicyBtn,
         AppLocalizations.of(context).settingsPrivacyBody);
+  }
+
+  Widget _volumeTile({
+    required IconData icon,
+    required String title,
+    required double value,
+    required ValueChanged<double> onChanged,
+    ValueChanged<double>? onChangeEnd,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16, vertical: AppSizes.space8),
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.primary),
+          const SizedBox(width: AppSizes.space12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title),
+                Slider(
+                  value: value,
+                  onChanged: onChanged,
+                  onChangeEnd: (v) {
+                    AudioService.instance.save();
+                    onChangeEnd?.call(v);
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showCredits(BuildContext context) {

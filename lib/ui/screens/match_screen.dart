@@ -6,6 +6,7 @@ import '../../core/icons.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
+import '../../services/audio_service.dart';
 import '../../services/match_controller.dart';
 import '../../services/progress_service.dart';
 import '../widgets/top_bar.dart';
@@ -82,6 +83,7 @@ class _MatchScreenState extends State<MatchScreen> {
           ownedLabFeatures: ProgressService.instance.ownedFeatures,
         );
     _controller.addListener(_onControllerUpdate);
+    AudioService.instance.startMusic(); // the danger follows once the controller notifies (it may not be initialised yet)
     if (_ownsController) _controller.init();
 
     // the rescuer chooses a first base before anything else happens; the guided tour waits for that choice
@@ -155,12 +157,14 @@ class _MatchScreenState extends State<MatchScreen> {
     _tourEntry = null;
     _tour?.dispose();
     _controller.removeListener(_onControllerUpdate);
+    AudioService.instance.stopMusic();
     if (_ownsController) _controller.dispose();
     super.dispose();
   }
 
   void _onControllerUpdate() {
     if (!mounted) return;
+    AudioService.instance.setDangerFromProgress(_controller.opponentProgress);
 
     // G10f: windows only for decisions (events with choices) and for the end of the match; news is in the news bar.
     final ev = _controller.pendingEvent;
@@ -373,6 +377,7 @@ class _MatchScreenState extends State<MatchScreen> {
                   child: WorldMapWidget(
                     regions: state.regions.values.toList(),
                     worldData: repo.regionsRaw,
+                    networkData: repo.networkRaw.isEmpty ? null : repo.networkRaw,
                     role: state.role,
                     bubbles: state.bubbles,
                     selectedRegionId: _controller.selectedRegionId,

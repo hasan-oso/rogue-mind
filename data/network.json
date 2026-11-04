@@ -1,0 +1,649 @@
+{
+    "schemaVersion": 1,
+    "note": "G11 spread channels (D82/D84). fibre: land links; cables: sea cables with landing points; satellite: slow channel to every region (jammed, never cut). Built by tool/geo/build_network.py.",
+    "channels": {
+        "fibre": {
+            "speed": 1.0,
+            "cutCostPerDay": 1
+        },
+        "cable": {
+            "speed": 1.3,
+            "cutCostPerDay": 2
+        },
+        "satellite": {
+            "speed": 0.25,
+            "jamFactor": 0.7
+        }
+    },
+    "fibre": [
+        [
+            "alvessa",
+            "brenmoor"
+        ],
+        [
+            "alvessa",
+            "mitlan"
+        ],
+        [
+            "alvessa",
+            "nerrick"
+        ],
+        [
+            "alvessa",
+            "orlocay"
+        ],
+        [
+            "alvessa",
+            "rhoden"
+        ],
+        [
+            "alvessa",
+            "tunrick"
+        ],
+        [
+            "amavi",
+            "lirren"
+        ],
+        [
+            "amavi",
+            "nurmak"
+        ],
+        [
+            "baskoy",
+            "corvane"
+        ],
+        [
+            "baskoy",
+            "ithmar"
+        ],
+        [
+            "baskoy",
+            "mitlan"
+        ],
+        [
+            "baskoy",
+            "tunrick"
+        ],
+        [
+            "brenmoor",
+            "corvane"
+        ],
+        [
+            "brenmoor",
+            "oskary"
+        ],
+        [
+            "corvane",
+            "oskary"
+        ],
+        [
+            "corvane",
+            "tunrick"
+        ],
+        [
+            "dorsan",
+            "grestad"
+        ],
+        [
+            "dorsan",
+            "kresmir"
+        ],
+        [
+            "dorsan",
+            "veldra"
+        ],
+        [
+            "dorsan",
+            "wendrel"
+        ],
+        [
+            "dorsan",
+            "yelvane"
+        ],
+        [
+            "elune",
+            "marrabel"
+        ],
+        [
+            "elune",
+            "oyonde"
+        ],
+        [
+            "elune",
+            "qasserin"
+        ],
+        [
+            "falreach",
+            "grestad"
+        ],
+        [
+            "falreach",
+            "nerrick"
+        ],
+        [
+            "falreach",
+            "umbrad"
+        ],
+        [
+            "grestad",
+            "umbrad"
+        ],
+        [
+            "hesmark",
+            "kresmir"
+        ],
+        [
+            "hesmark",
+            "talow"
+        ],
+        [
+            "isbrae",
+            "nurmak"
+        ],
+        [
+            "isbrae",
+            "tivara"
+        ],
+        [
+            "ithmar",
+            "mitlan"
+        ],
+        [
+            "kessol",
+            "marrabel"
+        ],
+        [
+            "kessol",
+            "tivara"
+        ],
+        [
+            "kresmir",
+            "soriq"
+        ],
+        [
+            "kresmir",
+            "veldra"
+        ],
+        [
+            "kresmir",
+            "wendrel"
+        ],
+        [
+            "marrabel",
+            "oyonde"
+        ],
+        [
+            "marrabel",
+            "qasserin"
+        ],
+        [
+            "marrabel",
+            "tivara"
+        ],
+        [
+            "mitlan",
+            "orlocay"
+        ],
+        [
+            "mitlan",
+            "rhoden"
+        ],
+        [
+            "mitlan",
+            "tunrick"
+        ],
+        [
+            "nerrick",
+            "umbrad"
+        ],
+        [
+            "oskary",
+            "talow"
+        ],
+        [
+            "oskary",
+            "veldra"
+        ],
+        [
+            "oyonde",
+            "qasserin"
+        ],
+        [
+            "pollarn",
+            "wendrel"
+        ],
+        [
+            "pollarn",
+            "yelvane"
+        ],
+        [
+            "qasserin",
+            "tivara"
+        ],
+        [
+            "soriq",
+            "wendrel"
+        ],
+        [
+            "talow",
+            "veldra"
+        ],
+        [
+            "wendrel",
+            "yelvane"
+        ]
+    ],
+    "cables": [
+        {
+            "id": "c01",
+            "a": "amavi",
+            "b": "haldis",
+            "landA": [
+                -74.0,
+                40.5
+            ],
+            "landB": [
+                -5.0,
+                50.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c02",
+            "a": "amavi",
+            "b": "grestad",
+            "landA": [
+                -74.0,
+                39.8
+            ],
+            "landB": [
+                -9.2,
+                38.7
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c03",
+            "a": "amavi",
+            "b": "tessane",
+            "landA": [
+                -80.1,
+                25.8
+            ],
+            "landB": [
+                -76.8,
+                18.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c04",
+            "a": "amavi",
+            "b": "zorane",
+            "landA": [
+                -122.4,
+                37.8
+            ],
+            "landB": [
+                140.0,
+                35.4
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c05",
+            "a": "amavi",
+            "b": "mitlan",
+            "landA": [
+                -122.4,
+                37.5
+            ],
+            "landB": [
+                121.5,
+                31.2
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c06",
+            "a": "tessane",
+            "b": "kessol",
+            "landA": [
+                -66.5,
+                18.2
+            ],
+            "landB": [
+                -66.9,
+                10.6
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c07",
+            "a": "marrabel",
+            "b": "pollarn",
+            "landA": [
+                -38.5,
+                -12.9
+            ],
+            "landB": [
+                3.4,
+                6.4
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c08",
+            "a": "marrabel",
+            "b": "amavi",
+            "landA": [
+                -43.2,
+                -22.9
+            ],
+            "landB": [
+                -80.1,
+                25.4
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c09",
+            "a": "falreach",
+            "b": "dorsan",
+            "landA": [
+                12.5,
+                38.0
+            ],
+            "landB": [
+                10.2,
+                36.8
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c10",
+            "a": "falreach",
+            "b": "veldra",
+            "landA": [
+                18.0,
+                40.0
+            ],
+            "landB": [
+                31.0,
+                31.2
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c11",
+            "a": "veldra",
+            "b": "baskoy",
+            "landA": [
+                32.5,
+                30.0
+            ],
+            "landB": [
+                72.8,
+                19.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c12",
+            "a": "baskoy",
+            "b": "hesmark",
+            "landA": [
+                72.8,
+                19.0
+            ],
+            "landB": [
+                58.5,
+                23.6
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c13",
+            "a": "baskoy",
+            "b": "perrow",
+            "landA": [
+                80.2,
+                13.1
+            ],
+            "landB": [
+                103.8,
+                1.3
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c14",
+            "a": "perrow",
+            "b": "mitlan",
+            "landA": [
+                103.8,
+                1.3
+            ],
+            "landB": [
+                113.5,
+                22.5
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c15",
+            "a": "perrow",
+            "b": "dunvar",
+            "landA": [
+                103.8,
+                1.3
+            ],
+            "landB": [
+                115.8,
+                -32.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c16",
+            "a": "dunvar",
+            "b": "ardasca",
+            "landA": [
+                151.2,
+                -33.9
+            ],
+            "landB": [
+                147.2,
+                -9.4
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c17",
+            "a": "zorane",
+            "b": "rhoden",
+            "landA": [
+                129.8,
+                33.0
+            ],
+            "landB": [
+                129.1,
+                35.1
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c18",
+            "a": "lumenne",
+            "b": "ithmar",
+            "landA": [
+                121.0,
+                14.6
+            ],
+            "landB": [
+                106.7,
+                10.8
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c19",
+            "a": "sarnol",
+            "b": "perrow",
+            "landA": [
+                106.8,
+                -6.1
+            ],
+            "landB": [
+                103.8,
+                1.3
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c20",
+            "a": "kresmir",
+            "b": "baskoy",
+            "landA": [
+                39.3,
+                -6.8
+            ],
+            "landB": [
+                72.8,
+                19.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c21",
+            "a": "soriq",
+            "b": "pollarn",
+            "landA": [
+                18.4,
+                -33.9
+            ],
+            "landB": [
+                3.4,
+                6.4
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c22",
+            "a": "soriq",
+            "b": "kresmir",
+            "landA": [
+                31.0,
+                -29.9
+            ],
+            "landB": [
+                39.3,
+                -4.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c23",
+            "a": "yelvane",
+            "b": "grestad",
+            "landA": [
+                -17.4,
+                14.7
+            ],
+            "landB": [
+                -9.2,
+                38.7
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c24",
+            "a": "yelvane",
+            "b": "marrabel",
+            "landA": [
+                -17.4,
+                14.7
+            ],
+            "landB": [
+                -34.9,
+                -8.1
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c25",
+            "a": "solwyn",
+            "b": "haldis",
+            "landA": [
+                5.3,
+                60.4
+            ],
+            "landB": [
+                -3.0,
+                58.5
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c26",
+            "a": "umbrad",
+            "b": "haldis",
+            "landA": [
+                9.9,
+                54.0
+            ],
+            "landB": [
+                1.3,
+                52.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c27",
+            "a": "alvessa",
+            "b": "zorane",
+            "landA": [
+                131.9,
+                43.1
+            ],
+            "landB": [
+                138.5,
+                37.0
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c28",
+            "a": "elune",
+            "b": "marrabel",
+            "landA": [
+                -58.4,
+                -34.6
+            ],
+            "landB": [
+                -43.2,
+                -22.9
+            ],
+            "speed": 1.3
+        },
+        {
+            "id": "c29",
+            "a": "qasserin",
+            "b": "amavi",
+            "landA": [
+                -77.1,
+                -12.0
+            ],
+            "landB": [
+                -118.2,
+                33.7
+            ],
+            "speed": 1.3
+        }
+    ],
+    "satellite": {
+        "count": 3,
+        "periodSec": 46,
+        "amplitudeDeg": 38
+    }
+}

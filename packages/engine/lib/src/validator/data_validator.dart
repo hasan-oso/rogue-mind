@@ -94,6 +94,7 @@ class DataValidator {
       'ads_config.json',
       'actions.json',
       'ui_strings.json',
+      'network.json',
     ];
 
     for (final f in files) {
@@ -125,6 +126,7 @@ class DataValidator {
       'ads_config.json',
       'actions.json',
       'ui_strings.json',
+      'network.json',
     ];
 
     for (final f in files) {
@@ -171,6 +173,9 @@ class DataValidator {
 
     // 9. actions.json (D75)
     _validateActions(errors, warnings);
+
+    // 10. network.json (G11b)
+    _validateNetwork(errors, warnings);
 
     return ValidationResult(errors: errors, warnings: warnings);
   }
@@ -444,6 +449,73 @@ class DataValidator {
       if (!rateCaps.containsKey(rc)) {
         errors.add('balance.json rateCaps missing: $rc');
       }
+    }
+  }
+
+  /// data/network.json (G11b): fibre links, sea cables with landing points, the satellite orbit.
+  void _validateNetwork(List<String> errors, List<String> warnings) {
+    final net = data['network'] as Map<String, dynamic>?;
+    if (net == null) {
+      errors.add('Missing network.json data');
+      return;
+    }
+    final regData = data['regions'] as Map<String, dynamic>? ?? const {};
+    final ids = {for (final r in (regData['regions'] as List? ?? [])) (r as Map)['id'] as String};
+
+    final channels = net['channels'] as Map<String, dynamic>? ?? const {};
+    for (final c in ['fibre', 'cable', 'satellite']) {
+      final ch = channels[c];
+      if (ch is! Map || ch['speed'] is! num || (ch['speed'] as num) <= 0) {
+        errors.add('network.json channels.$c needs a positive speed');
+      }
+    }
+
+    final seenFibre = <String>{};
+    for (final f in (net['fibre'] as List? ?? [])) {
+      if (f is! List || f.length != 2 || f[0] == f[1]) {
+        errors.add('network.json fibre entry must be two different region ids: $f');
+        continue;
+      }
+      for (final id in f) {
+        if (!ids.contains(id)) errors.add('network.json fibre names an unknown region: $id');
+      }
+      final key = ([f[0] as String, f[1] as String]..sort()).join('|');
+      if (!seenFibre.add(key)) errors.add('network.json duplicate fibre link: $key');
+    }
+    if (seenFibre.isEmpty) errors.add('network.json has no fibre links');
+
+    final cableIds = <String>{};
+    final cables = net['cables'] as List? ?? [];
+    if (cables.isEmpty) errors.add('network.json has no cables');
+    for (final c in cables) {
+      if (c is! Map) {
+        errors.add('network.json cable must be an object');
+        continue;
+      }
+      final id = c['id'] as String? ?? '';
+      if (id.isEmpty || !cableIds.add(id)) errors.add('network.json cable id missing or duplicated: $id');
+      final a = c['a'], b = c['b'];
+      if (a == b) errors.add('network.json cable $id joins a region to itself');
+      for (final r in [a, b]) {
+        if (!ids.contains(r)) errors.add('network.json cable $id names an unknown region: $r');
+      }
+      for (final k in ['landA', 'landB']) {
+        final l = c[k];
+        if (l is! List || l.length != 2 || l[0] is! num || l[1] is! num) {
+          errors.add('network.json cable $id.$k must be [lon, lat]');
+        } else if ((l[0] as num).abs() > 180 || (l[1] as num) > 84 || (l[1] as num) < -57) {
+          errors.add('network.json cable $id.$k lies outside the map: $l');
+        }
+      }
+      if (c['speed'] is! num || (c['speed'] as num) <= 0) errors.add('network.json cable $id needs a positive speed');
+    }
+
+    final sat = net['satellite'] as Map<String, dynamic>? ?? const {};
+    final count = sat['count'];
+    if (count is! int || count < 1 || count > 6) errors.add('network.json satellite.count must be 1..6');
+    if (sat['periodSec'] is! num || (sat['periodSec'] as num) <= 0) errors.add('network.json satellite.periodSec must be positive');
+    if (sat['amplitudeDeg'] is! num || (sat['amplitudeDeg'] as num) <= 0 || (sat['amplitudeDeg'] as num) > 60) {
+      errors.add('network.json satellite.amplitudeDeg must be 1..60');
     }
   }
 

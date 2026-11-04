@@ -731,6 +731,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newslogKindStart => 'Start';
 
   @override
+  String get loadingTitle => 'Loading';
+
+  @override
+  String get loadingTipLabel => 'Tip';
+
+  @override
+  String get loadingTip1 =>
+      'Tap a country to see its status and what you can do there.';
+
+  @override
+  String get loadingTip2 =>
+      'Collect the golden bubbles before they fade; they are your points.';
+
+  @override
+  String get loadingTip3 => 'Bubbles only appear in breached countries.';
+
+  @override
+  String get loadingTip4 =>
+      'Fibre spreads fast over land, undersea cables jump oceans, satellites reach everywhere but slowly.';
+
+  @override
+  String get loadingTip5 =>
+      'Cutting a cable isolates a region, but it costs its economy.';
+
+  @override
+  String get loadingTip6 =>
+      'A quiet world is not always a safe one; watch the attention bar.';
+
+  @override
+  String get loadingTip7 =>
+      'Pinch the map to zoom in and see the full country names.';
+
+  @override
+  String get loadingTip8 =>
+      'Every AI type has one special rule; read it before you start.';
+
+  @override
+  String get loadingTip9 =>
+      'Spend research points in the lab between matches to unlock stronger options.';
+
+  @override
+  String get loadingTip10 =>
+      'Watching an ad is always optional, and the reward comes only after a full view.';
+
+  @override
+  String get loadingTip11 =>
+      'If 240 days pass without a decision the world held, and the rescuer wins.';
+
+  @override
+  String get loadingTip12 =>
+      'Pause to think; days only pass when you let them.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -1256,7 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCreditsBody =>
-      'Zero Oversight\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nIcons:\n• Material Design Icons (Apache 2.0)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)';
+      'Zero Oversight\n\nEarth imagery:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nIcons:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMusic:\n• \"Deep Humidity\" (TinyWorlds) and \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)';
 
   @override
   String get economyTitle => 'Economy Log (Test Mode)';

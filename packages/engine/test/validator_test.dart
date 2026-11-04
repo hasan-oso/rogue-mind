@@ -195,6 +195,38 @@ void main() {
       expect(result.errors.any((e) => e.contains('Live ad unit found in data')), isTrue);
     });
 
+    test('network.json: unknown region, duplicate fibre, bad landing point and missing cables are refused', () {
+      final net = validBaseData['network'] as Map<String, dynamic>;
+      (net['fibre'] as List).add(['nowhere', 'amavi']);
+      (net['fibre'] as List).add(List.of((net['fibre'] as List).first as List));
+      ((net['cables'] as List).first as Map)['landA'] = [500, 10];
+      ((net['cables'] as List)[1] as Map)['b'] = ((net['cables'] as List)[1] as Map)['a'];
+      final result = DataValidator(validBaseData).validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('unknown region: nowhere')), isTrue);
+      expect(result.errors.any((e) => e.contains('duplicate fibre link')), isTrue);
+      expect(result.errors.any((e) => e.contains('lies outside the map')), isTrue);
+      expect(result.errors.any((e) => e.contains('joins a region to itself')), isTrue);
+
+      final bare = jsonDecode(jsonEncode(validBaseData)) as Map<String, dynamic>;
+      (bare['network'] as Map)['cables'] = [];
+      (bare['network'] as Map)['satellite'] = {'count': 0, 'periodSec': 0, 'amplitudeDeg': 99};
+      final r2 = DataValidator(bare).validateAll();
+      expect(r2.errors.any((e) => e.contains('has no cables')), isTrue);
+      expect(r2.errors.any((e) => e.contains('satellite.count')), isTrue);
+      expect(r2.errors.any((e) => e.contains('satellite.amplitudeDeg')), isTrue);
+    });
+
+    test('network.json: every region has at least one fibre link or cable', () {
+      final net = validBaseData['network'] as Map<String, dynamic>;
+      final regions = [for (final r in (validBaseData['regions']['regions'] as List)) (r as Map)['id'] as String];
+      final linked = <String>{
+        for (final f in net['fibre'] as List) ...(f as List).cast<String>(),
+        for (final c in net['cables'] as List) ...[(c as Map)['a'] as String, c['b'] as String],
+      };
+      expect(regions.where((r) => !linked.contains(r)), isEmpty, reason: 'a region without any channel could never be reached');
+    });
+
     test('fails when balance.json is missing mandatory constant', () {
       (validBaseData['balance']['constants'] as Map).remove('spreadBase');
       final validator = DataValidator(validBaseData);

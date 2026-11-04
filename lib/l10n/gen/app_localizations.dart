@@ -1390,6 +1390,90 @@ abstract class AppLocalizations {
   /// **'Start'**
   String get newslogKindStart;
 
+  /// No description provided for @loadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingTitle;
+
+  /// No description provided for @loadingTipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get loadingTipLabel;
+
+  /// No description provided for @loadingTip1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a country to see its status and what you can do there.'**
+  String get loadingTip1;
+
+  /// No description provided for @loadingTip2.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the golden bubbles before they fade; they are your points.'**
+  String get loadingTip2;
+
+  /// No description provided for @loadingTip3.
+  ///
+  /// In en, this message translates to:
+  /// **'Bubbles only appear in breached countries.'**
+  String get loadingTip3;
+
+  /// No description provided for @loadingTip4.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibre spreads fast over land, undersea cables jump oceans, satellites reach everywhere but slowly.'**
+  String get loadingTip4;
+
+  /// No description provided for @loadingTip5.
+  ///
+  /// In en, this message translates to:
+  /// **'Cutting a cable isolates a region, but it costs its economy.'**
+  String get loadingTip5;
+
+  /// No description provided for @loadingTip6.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet world is not always a safe one; watch the attention bar.'**
+  String get loadingTip6;
+
+  /// No description provided for @loadingTip7.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch the map to zoom in and see the full country names.'**
+  String get loadingTip7;
+
+  /// No description provided for @loadingTip8.
+  ///
+  /// In en, this message translates to:
+  /// **'Every AI type has one special rule; read it before you start.'**
+  String get loadingTip8;
+
+  /// No description provided for @loadingTip9.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend research points in the lab between matches to unlock stronger options.'**
+  String get loadingTip9;
+
+  /// No description provided for @loadingTip10.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching an ad is always optional, and the reward comes only after a full view.'**
+  String get loadingTip10;
+
+  /// No description provided for @loadingTip11.
+  ///
+  /// In en, this message translates to:
+  /// **'If 240 days pass without a decision the world held, and the rescuer wins.'**
+  String get loadingTip11;
+
+  /// No description provided for @loadingTip12.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause to think; days only pass when you let them.'**
+  String get loadingTip12;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:
@@ -2203,7 +2287,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCreditsBody.
   ///
   /// In en, this message translates to:
-  /// **'Zero Oversight\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nIcons:\n• Material Design Icons (Apache 2.0)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)'**
+  /// **'Zero Oversight\n\nEarth imagery:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nIcons:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMusic:\n• \"Deep Humidity\" (TinyWorlds) and \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)'**
   String get settingsCreditsBody;
 
   /// No description provided for @economyTitle.

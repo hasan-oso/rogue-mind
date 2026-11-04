@@ -18,6 +18,7 @@ import 'ui/map/map_perf_probe.dart';
 import 'ui/map/world_map.dart';
 import 'ui/map/world_painter.dart';
 import 'ui/screens/home_screen.dart';
+import 'ui/screens/loading_screen.dart';
 
 /// Hide the TEST ADS ribbon only for store screenshots: --dart-define=SCREENSHOT_MODE=true.
 const bool kScreenshotMode = bool.fromEnvironment('SCREENSHOT_MODE');
@@ -103,7 +104,7 @@ class ZeroOversightApp extends StatelessWidget {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => TestAdsBanner(child: child ?? const SizedBox.shrink()),
-          home: const HomeScreen(),
+          home: const StartupGate(next: HomeScreen()),
         );
       },
     );
