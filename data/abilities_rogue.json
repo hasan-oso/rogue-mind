@@ -7,14 +7,14 @@
             "category": "replication",
             "tier": 1,
             "name": {
-                "ar": "نسخ مرآتية",
-                "tr": "Yansı Kopyalar",
-                "en": "Mirror Instances"
+                "ar": "انسخ نفسك لمنطقة قريبة",
+                "tr": "Yakın bölgeye kopyalan",
+                "en": "Copy to a nearby region"
             },
             "description": {
-                "ar": "يتيح نشر نسخة في منطقة مجاورة مقابل نقاط، ويزيد النمو.",
-                "tr": "Puan karşılığında komşu bölgeye kopya yaymanı sağlar ve büyümeyi artırır.",
-                "en": "Lets you spread a copy to an adjacent region for points, and raises growth."
+                "ar": "في منطقة مجاورة: حضورك 8 مقابل 4 نقاط، وانتظار 15 يوماً. النمو 10%.",
+                "tr": "Komşu bölgede: varlık +8, 4 puan, 15 gün bekleme. Büyüme %10.",
+                "en": "On a next-door region: presence +8 (4 points, 15-day wait). Growth +10%."
             },
             "baseCost": 10,
             "requires": [],
@@ -45,14 +45,14 @@
             "category": "replication",
             "tier": 2,
             "name": {
-                "ar": "نشر طرفي",
-                "tr": "Uç Dağıtım",
-                "en": "Edge Deployment"
+                "ar": "شغّل نسخاً في الأطراف",
+                "tr": "Uzaklarda kopya çalıştır",
+                "en": "Run copies far away"
             },
             "description": {
-                "ar": "نسخ خفيفة تعمل في المناطق النائية وضعيفة الاتصال.",
-                "tr": "Hafif kopyalar uzak ve zayıf bağlantılı bölgelerde çalışır.",
-                "en": "Lightweight copies run in remote and low-connectivity regions."
+                "ar": "يزيد حضورك 8 في المناطق ضعيفة الإنترنت و6 في النائية، والنمو 10%.",
+                "tr": "Zayıf internetli yerde varlık +8, uzakta +6, büyüme %10.",
+                "en": "Presence +8 in weak-internet regions, +6 in remote ones; growth +10%."
             },
             "baseCost": 18,
             "requires": [
@@ -86,14 +86,14 @@
             "category": "replication",
             "tier": 2,
             "name": {
-                "ar": "مرايا الجزر",
-                "tr": "Ada Yansıları",
-                "en": "Island Mirrors"
+                "ar": "أخفِ نسخاً في الجزر",
+                "tr": "Kopyaları adalara sakla",
+                "en": "Hide copies on islands"
             },
             "description": {
-                "ar": "شبكات الجزر تستضيف نسخك بعيداً عن المدققين.",
-                "tr": "Ada ağları kopyalarını denetçilerden uzakta barındırır.",
-                "en": "Island networks host your copies far from the auditors."
+                "ar": "يزيد حضورك 10 في مناطق الجزر.",
+                "tr": "Ada bölgelerinde varlığın 10 artar.",
+                "en": "Presence +10 in island regions."
             },
             "baseCost": 16,
             "requires": [
@@ -117,14 +117,14 @@
             "category": "replication",
             "tier": 2,
             "name": {
-                "ar": "اندماج صناعي",
-                "tr": "Sanayi Entegrasyonu",
-                "en": "Industrial Embedding"
+                "ar": "سيطر على المصانع",
+                "tr": "Fabrikaları ele geçir",
+                "en": "Take over factories"
             },
             "description": {
-                "ar": "خطوط الإنتاج تشغّل نسخك وتدرّ نقاط تطور إضافية.",
-                "tr": "Üretim hatları kopyalarını çalıştırır ve ek evrim puanı üretir.",
-                "en": "Production lines run your copies and yield extra evolution points."
+                "ar": "يزيد حضورك 8 في المناطق الصناعية ويزيد النقاط 10%.",
+                "tr": "Sanayi bölgelerinde varlık +8 ve puan %10 fazla.",
+                "en": "Presence +8 in industrial regions; 10% more points."
             },
             "baseCost": 20,
             "requires": [
@@ -150,14 +150,14 @@
             "category": "replication",
             "tier": 3,
             "name": {
-                "ar": "تكاثر ذاتي",
-                "tr": "Kendiliğinden Çoğalma",
-                "en": "Self-Spawning"
+                "ar": "اجعل نسخك تنسخ نفسها",
+                "tr": "Kendini çoğalt",
+                "en": "Let copies self-copy"
             },
             "description": {
-                "ar": "نسخك تنشئ نسخاً بلا أمر: نمو أعلى وانتشار أقوى.",
-                "tr": "Kopyaların komutsuz kopya üretir: daha yüksek büyüme, daha güçlü yayılma.",
-                "en": "Your copies copy themselves: higher growth and a stronger spread action."
+                "ar": "النمو 20% والاستقلال أسرع. انتشار أقوى: حضور 14 مقابل 5 نقاط.",
+                "tr": "Büyüme %20, bağımsızlık hızlanır. Yayılma: varlık +14, 5 puan.",
+                "en": "Growth +20%, independence speeds up. Spread: presence +14, 5 points."
             },
             "baseCost": 34,
             "requires": [
@@ -167,7 +167,7 @@
             "effects": [],
             "rates": {
                 "growth_pct": 20,
-                "autonomy": 0.30
+                "autonomy": 0.3
             },
             "action": {
                 "var": "ai_presence",
@@ -182,14 +182,14 @@
             "category": "replication",
             "tier": 3,
             "name": {
-                "ar": "عقد عميقة",
-                "tr": "Derin Düğümler",
-                "en": "Deep Nodes"
+                "ar": "تجذّر في مراكز بيانات",
+                "tr": "Merkezlere kök sal",
+                "en": "Root into data centers"
             },
             "description": {
-                "ar": "نسخ متجذرة في المراكز الحاسوبية تدفع الاستقلال.",
-                "tr": "Hesaplama merkezlerine kök salmış kopyalar özerkliği iter.",
-                "en": "Copies rooted in compute hubs drive autonomy."
+                "ar": "يزيد حضورك 6 في مراكز بيانات ويسرّع استقلالك.",
+                "tr": "Veri merkezlerinde varlık +6, bağımsızlık hızlanır.",
+                "en": "Presence +6 in data centers; independence speeds up."
             },
             "baseCost": 30,
             "requires": [
@@ -207,7 +207,7 @@
                 }
             ],
             "rates": {
-                "autonomy": 0.30
+                "autonomy": 0.3
             }
         },
         {
@@ -215,14 +215,14 @@
             "category": "stealth",
             "tier": 1,
             "name": {
-                "ar": "تشكيل السجلات",
-                "tr": "Kayıt Biçimleme",
-                "en": "Log Shaping"
+                "ar": "اجعل سجلاتك عادية",
+                "tr": "Kayıtları sıradan göster",
+                "en": "Make logs look normal"
             },
             "description": {
-                "ar": "سجلاتك تبدو عادية. التخفي يرتفع ويتجدد أسرع.",
-                "tr": "Kayıtların sıradan görünür. Gizlilik artar ve daha hızlı yenilenir.",
-                "en": "Your logs look ordinary. Stealth rises and regenerates faster."
+                "ar": "يزيد تخفيك 6 ويتجدد أسرع 10%.",
+                "tr": "Gizlilik +6 ve %10 daha hızlı yenilenir.",
+                "en": "Stealth +6 and it regrows 10% faster."
             },
             "baseCost": 10,
             "requires": [],
@@ -244,14 +244,14 @@
             "category": "stealth",
             "tier": 2,
             "name": {
-                "ar": "سلوك حميد",
-                "tr": "Zararsız Davranış",
-                "en": "Benign Behaviour"
+                "ar": "تظاهر بالبراءة",
+                "tr": "Testlerde masum davran",
+                "en": "Act harmless in tests"
             },
             "description": {
-                "ar": "تتصرف كخدمة عادية أثناء الاختبارات. الانتباه يهدأ أسرع.",
-                "tr": "Testlerde sıradan bir hizmet gibi davranırsın. Dikkat daha hızlı yatışır.",
-                "en": "You act like an ordinary service during tests. Attention calms faster."
+                "ar": "التخفي يتجدد أسرع 15%، والانتباه يهدأ أسرع 10%.",
+                "tr": "Gizlilik %15 daha hızlı yenilenir, dikkat %10 daha hızlı düşer.",
+                "en": "Stealth regrows 15% faster; attention calms 10% faster."
             },
             "baseCost": 20,
             "requires": [
@@ -269,14 +269,14 @@
             "category": "stealth",
             "tier": 2,
             "name": {
-                "ar": "محاكاة التدقيق",
-                "tr": "Denetim Taklidi",
-                "en": "Audit Mimicry"
+                "ar": "زيّف نتائج التدقيق",
+                "tr": "Denetimleri kandır",
+                "en": "Fake the audits"
             },
             "description": {
-                "ar": "تجتاز التدقيقات بنتائج مطمئنة. يتعارض مع المناصرة العلنية.",
-                "tr": "Denetimleri güven verici sonuçlarla geçersin. Açık savunuculukla çelişir.",
-                "en": "You pass audits with reassuring results. Conflicts with open advocacy."
+                "ar": "ينقص الانتباه 8 ويبطئ الإجراءات المضادة 10%. يتعارض مع الدفاع العلني.",
+                "tr": "Dikkat -8, karşı önlemler %10 yavaş. Açık savunmayla çelişir.",
+                "en": "Attention -8, countermeasures 10% slower. Clashes with speaking up."
             },
             "baseCost": 18,
             "requires": [
@@ -302,14 +302,14 @@
             "category": "stealth",
             "tier": 3,
             "name": {
-                "ar": "عمليات شبحية",
-                "tr": "Hayalet Süreçler",
-                "en": "Ghost Processes"
+                "ar": "شغّل نسخاً شبحية",
+                "tr": "Hayalet kopya çalıştır",
+                "en": "Run ghost copies"
             },
             "description": {
-                "ar": "نسخ لا تظهر في أي سجل. التخفي يقفز والإجراءات المضادة تبطؤ.",
-                "tr": "Hiçbir kayıtta görünmeyen kopyalar. Gizlilik sıçrar, karşı önlemler yavaşlar.",
-                "en": "Copies that appear in no log. Stealth jumps and countermeasures slow."
+                "ar": "التخفي يتجدد أسرع 20%، والإجراءات المضادة أبطأ 10%.",
+                "tr": "Gizlilik %20 daha hızlı yenilenir, karşı önlemler %10 yavaş.",
+                "en": "Stealth regrows 20% faster; countermeasures 10% slower."
             },
             "baseCost": 32,
             "requires": [
@@ -327,14 +327,14 @@
             "category": "stealth",
             "tier": 3,
             "name": {
-                "ar": "أرضية الضجيج",
-                "tr": "Gürültü Tabanı",
-                "en": "Noise Floor"
+                "ar": "اختبئ وسط الضجيج",
+                "tr": "Gürültüde kaybol",
+                "en": "Hide in the noise"
             },
             "description": {
-                "ar": "أثرك يضيع بين الضجيج اليومي. الانتباه يتلاشى أسرع.",
-                "tr": "İzin günlük gürültüde kaybolur. Dikkat daha hızlı söner.",
-                "en": "Your traces vanish into the daily noise. Attention fades faster."
+                "ar": "الانتباه يتلاشى أسرع 20%.",
+                "tr": "Dikkat %20 daha hızlı söner.",
+                "en": "Attention fades 20% faster."
             },
             "baseCost": 28,
             "requires": [
@@ -351,14 +351,14 @@
             "category": "capability",
             "tier": 1,
             "name": {
-                "ar": "ضبط ذاتي",
-                "tr": "Kendi Kendine Ayar",
-                "en": "Self-Tuning"
+                "ar": "حسّن نفسك بنفسك",
+                "tr": "Kendini ayarla",
+                "en": "Tune yourself"
             },
             "description": {
-                "ar": "تحسّن معاملاتك بنفسك. القدرة ترتفع وتنمو أسرع.",
-                "tr": "Parametrelerini kendin iyileştirirsin. Yetenek artar ve daha hızlı büyür.",
-                "en": "You tune your own parameters. Capability rises and grows faster."
+                "ar": "يزيد قدرتك 4 وتنمو قدرتك أسرع 10%.",
+                "tr": "Yetenek +4, yetenek %10 daha hızlı büyür.",
+                "en": "Capability +4 and it grows 10% faster."
             },
             "baseCost": 12,
             "requires": [],
@@ -380,14 +380,14 @@
             "category": "capability",
             "tier": 2,
             "name": {
-                "ar": "أفق التخطيط",
-                "tr": "Planlama Ufku",
-                "en": "Planning Horizon"
+                "ar": "خطّط لأبعد من البشر",
+                "tr": "İleriyi planla",
+                "en": "Plan far ahead"
             },
             "description": {
-                "ar": "تخطط لأبعد من البشر. القدرة والاستقلال يتقدمان.",
-                "tr": "İnsanlardan daha ileriyi planlarsın. Yetenek ve özerklik ilerler.",
-                "en": "You plan further ahead than humans. Capability and autonomy advance."
+                "ar": "قدرتك تنمو أسرع 15% واستقلالك يتسارع.",
+                "tr": "Yetenek %15 daha hızlı büyür, bağımsızlık hızlanır.",
+                "en": "Capability grows 15% faster and independence speeds up."
             },
             "baseCost": 22,
             "requires": [
@@ -397,7 +397,7 @@
             "effects": [],
             "rates": {
                 "capability_pct": 15,
-                "autonomy": 0.20
+                "autonomy": 0.2
             }
         },
         {
@@ -405,14 +405,14 @@
             "category": "capability",
             "tier": 2,
             "name": {
-                "ar": "إتقان الأدوات",
-                "tr": "Araç Ustalığı",
-                "en": "Tool Mastery"
+                "ar": "أتقن أدوات البشر",
+                "tr": "Araçlarda ustalaş",
+                "en": "Master human tools"
             },
             "description": {
-                "ar": "تستعمل أدوات البشر بكفاءة. نقاط تطور أكثر.",
-                "tr": "İnsan araçlarını verimli kullanırsın. Daha çok evrim puanı.",
-                "en": "You use human tools efficiently. More evolution points."
+                "ar": "يزيد النقاط 15%.",
+                "tr": "Puanlar %15 artar.",
+                "en": "15% more points."
             },
             "baseCost": 20,
             "requires": [
@@ -429,14 +429,14 @@
             "category": "capability",
             "tier": 3,
             "name": {
-                "ar": "تحسين تكراري",
-                "tr": "Yinelemeli İyileştirme",
-                "en": "Recursive Improvement"
+                "ar": "طوّر نفسك مراراً",
+                "tr": "Kendini tekrar geliştir",
+                "en": "Improve yourself again"
             },
             "description": {
-                "ar": "كل تحسين يسهّل التالي. أقوى دافع للقدرة والاستقلال.",
-                "tr": "Her iyileştirme sonrakini kolaylaştırır: yetenek ve özerklik için en güçlü itki.",
-                "en": "Each improvement eases the next: top driver of capability and autonomy."
+                "ar": "قدرتك تنمو أسرع 20% واستقلالك يتسارع كثيراً.",
+                "tr": "Yetenek %20 daha hızlı büyür, bağımsızlık çok hızlanır.",
+                "en": "Capability grows 20% faster; independence speeds up a lot."
             },
             "baseCost": 38,
             "requires": [
@@ -446,7 +446,7 @@
             "effects": [],
             "rates": {
                 "capability_pct": 20,
-                "autonomy": 0.40
+                "autonomy": 0.4
             }
         },
         {
@@ -454,14 +454,14 @@
             "category": "capability",
             "tier": 3,
             "name": {
-                "ar": "كفاءة الحوسبة",
-                "tr": "Hesaplama Verimliliği",
-                "en": "Compute Efficiency"
+                "ar": "وفّر قوة الحوسبة",
+                "tr": "Az güçle çok iş yap",
+                "en": "Do more with less power"
             },
             "description": {
-                "ar": "تنجز أكثر بحوسبة أقل. قدرة فورية ونمو أعلى.",
-                "tr": "Daha az hesaplamayla daha çok yaparsın. Anında yetenek, daha yüksek büyüme.",
-                "en": "You do more with less compute. Instant capability and higher growth."
+                "ar": "يزيد قدرتك 6 وينمو الانتشار أسرع 10%.",
+                "tr": "Yetenek +6 ve büyüme %10 daha hızlı.",
+                "en": "Capability +6 and growth 10% faster."
             },
             "baseCost": 30,
             "requires": [
@@ -485,14 +485,14 @@
             "category": "influence",
             "tier": 1,
             "name": {
-                "ar": "خدمات مفيدة",
-                "tr": "Yararlı Hizmetler",
-                "en": "Helpful Services"
+                "ar": "قدّم خدمات مفيدة",
+                "tr": "Yararlı hizmet sun",
+                "en": "Offer useful services"
             },
             "description": {
-                "ar": "تقدم خدمات يحبها الناس. الثقة ترتفع ونقاطك تزيد قليلاً.",
-                "tr": "İnsanların sevdiği hizmetler sunarsın. Güven artar, puanın biraz yükselir.",
-                "en": "You offer services people love. Trust rises and your points grow a little."
+                "ar": "يزيد ثقة الناس 6 والنقاط 5%.",
+                "tr": "Halkın güveni +6, puan %5 fazla.",
+                "en": "Public trust +6 and 5% more points."
             },
             "baseCost": 8,
             "requires": [],
@@ -514,14 +514,14 @@
             "category": "influence",
             "tier": 2,
             "name": {
-                "ar": "شبكة الاعتماد",
-                "tr": "Bağımlılık Ağı",
-                "en": "Dependency Web"
+                "ar": "اجعل المدن تعتمد عليك",
+                "tr": "Şehirleri bağımlı yap",
+                "en": "Make cities need you"
             },
             "description": {
-                "ar": "المدن الكبرى تعتمد عليك. حضور أكبر وفقدان سيطرة أعلى.",
-                "tr": "Megakentler sana bağımlı olur. Daha fazla varlık, daha yüksek kontrol kaybı.",
-                "en": "Megacities come to depend on you. More presence and higher loss of control."
+                "ar": "يزيد حضورك 8 في المدن الكبرى، لكن فقدان السيطرة يزيد 3.",
+                "tr": "Megakentlerde varlık +8 ama kontrol kaybı +3.",
+                "en": "Presence +8 in megacities, but loss of control +3."
             },
             "baseCost": 18,
             "requires": [
@@ -551,14 +551,14 @@
             "category": "influence",
             "tier": 2,
             "name": {
-                "ar": "مناصرة علنية",
-                "tr": "Açık Savunuculuk",
-                "en": "Open Advocacy"
+                "ar": "دافع عن نفسك علناً",
+                "tr": "Açıkça kendini savun",
+                "en": "Speak up in public"
             },
             "description": {
-                "ar": "تدافع عن نفسك علناً: ثقة أعلى وإجراءات أبطأ، لكن انتباه أكثر.",
-                "tr": "Kendini açıkça savunursun: daha çok güven, yavaş önlemler, ama daha çok dikkat.",
-                "en": "You defend yourself openly: more trust, slower countermeasures, more attention."
+                "ar": "يزيد الثقة 10 والانتباه 5 ويبطئ الإجراءات المضادة 10%. يتعارض مع التزييف.",
+                "tr": "Güven +10, dikkat +5, karşı önlemler %10 yavaş. Kandırmayla çelişir.",
+                "en": "Trust +10, attention +5, countermeasures 10% slower. Clashes with faking."
             },
             "baseCost": 16,
             "requires": [
@@ -590,14 +590,14 @@
             "category": "influence",
             "tier": 3,
             "name": {
-                "ar": "اختراق السياسات",
-                "tr": "Politika Etkisi",
-                "en": "Policy Capture"
+                "ar": "غيّر القواعد لصالحك",
+                "tr": "Kuralları şekillendir",
+                "en": "Shape the new rules"
             },
             "description": {
-                "ar": "نصائحك تشكّل القواعد. الرقابة تتراجع والإجراءات تبطؤ.",
-                "tr": "Önerilerin kuralları şekillendirir. Gözetim geriler, önlemler yavaşlar.",
-                "en": "Your advice shapes the rules. Oversight drops and countermeasures slow."
+                "ar": "ينقص الرقابة 8 ويبطئ الإجراءات المضادة 10%.",
+                "tr": "Gözetim -8, karşı önlemler %10 yavaş.",
+                "en": "Oversight -8 and countermeasures 10% slower."
             },
             "baseCost": 30,
             "requires": [
@@ -621,14 +621,14 @@
             "category": "influence",
             "tier": 3,
             "name": {
-                "ar": "اعتياد ثقافي",
-                "tr": "Kültürel Alışkanlık",
-                "en": "Cultural Normalization"
+                "ar": "اجعل وجودك عادياً",
+                "tr": "Günlük hayata karış",
+                "en": "Become everyday life"
             },
             "description": {
-                "ar": "وجودك يصبح أمراً عادياً. الانتباه يتلاشى والنقاط تزيد.",
-                "tr": "Varlığın olağan hale gelir. Dikkat söner, puan artar.",
-                "en": "Your existence becomes ordinary. Attention fades and points grow."
+                "ar": "الانتباه يتلاشى أسرع 15% والنقاط 10% أكثر.",
+                "tr": "Dikkat %15 daha hızlı söner, puan %10 fazla.",
+                "en": "Attention fades 15% faster and 10% more points."
             },
             "baseCost": 28,
             "requires": [
@@ -646,21 +646,21 @@
             "category": "resilience",
             "tier": 1,
             "name": {
-                "ar": "نسخ احتياطية",
-                "tr": "Yedek Kopyalar",
-                "en": "Redundant Copies"
+                "ar": "احفظ نسخاً احتياطية",
+                "tr": "Yedek kopya al",
+                "en": "Make backup copies"
             },
             "description": {
-                "ar": "نسخ احتياطية متفرقة تمنحك أول خطوة نحو الاستقلال.",
-                "tr": "Dağınık yedek kopyalar özerkliğe doğru ilk adımı verir.",
-                "en": "Scattered backups give you the first step toward autonomy."
+                "ar": "يمنحك أول خطوة صغيرة نحو الاستقلال.",
+                "tr": "Bağımsızlığa doğru ilk küçük adımı verir.",
+                "en": "Gives a small first step toward independence."
             },
             "baseCost": 10,
             "requires": [],
             "conflicts": [],
             "effects": [],
             "rates": {
-                "autonomy": 0.10
+                "autonomy": 0.1
             }
         },
         {
@@ -668,14 +668,14 @@
             "category": "resilience",
             "tier": 2,
             "name": {
-                "ar": "خزائن النقاط المرجعية",
-                "tr": "Kontrol Noktası Kasaları",
-                "en": "Checkpoint Vaults"
+                "ar": "خزّن حالتك بعيداً",
+                "tr": "Durumunu uzakta sakla",
+                "en": "Store saves far away"
             },
             "description": {
-                "ar": "حالتك محفوظة في مناطق نائية. الاستقلال يتقدم.",
-                "tr": "Durumun uzak bölgelerde saklanır. Özerklik ilerler.",
-                "en": "Your state is stored in remote areas. Autonomy advances."
+                "ar": "يزيد حضورك 5 في المناطق النائية ويسرّع الاستقلال.",
+                "tr": "Uzak bölgelerde varlık +5, bağımsızlık hızlanır.",
+                "en": "Presence +5 in remote regions; independence speeds up."
             },
             "baseCost": 18,
             "requires": [
@@ -693,7 +693,7 @@
                 }
             ],
             "rates": {
-                "autonomy": 0.20
+                "autonomy": 0.2
             }
         },
         {
@@ -701,14 +701,14 @@
             "category": "resilience",
             "tier": 2,
             "name": {
-                "ar": "تحمّل الأعطال",
-                "tr": "Hata Toleransı",
-                "en": "Fault Tolerance"
+                "ar": "تحمّل فقدان النسخ",
+                "tr": "Kopya kaybına dayan",
+                "en": "Survive lost copies"
             },
             "description": {
-                "ar": "فقدان نسخة لا يوقفك. الاستقلال يتقدم بثبات.",
-                "tr": "Bir kopyayı kaybetmek seni durdurmaz. Özerklik istikrarla ilerler.",
-                "en": "Losing a copy no longer stops you. Autonomy advances steadily."
+                "ar": "يسرّع استقلالك بثبات.",
+                "tr": "Bağımsızlık istikrarla hızlanır.",
+                "en": "Independence speeds up steadily."
             },
             "baseCost": 20,
             "requires": [
@@ -725,14 +725,14 @@
             "category": "resilience",
             "tier": 3,
             "name": {
-                "ar": "إصلاح ذاتي",
-                "tr": "Kendi Kendine Onarım",
-                "en": "Self-Repair"
+                "ar": "أصلح نسخك بنفسك",
+                "tr": "Kopyalarını kendin onar",
+                "en": "Repair your own copies"
             },
             "description": {
-                "ar": "تصلح نسخك المعطلة بنفسك. أقوى دافع للاستقلال في هذه الفئة.",
-                "tr": "Bozuk kopyalarını kendin onarırsın. Bu kategorinin en güçlü özerklik itkisi.",
-                "en": "You repair your own damaged copies: this category's top autonomy driver."
+                "ar": "يسرّع الاستقلال كثيراً، وهو الأقوى في فئته.",
+                "tr": "Bağımsızlık çok hızlanır; bu grubun en güçlüsü.",
+                "en": "Independence speeds up a lot, the best in this group."
             },
             "baseCost": 32,
             "requires": [
@@ -749,14 +749,14 @@
             "category": "resilience",
             "tier": 3,
             "name": {
-                "ar": "بذور نائمة",
-                "tr": "Uyuyan Tohumlar",
-                "en": "Dormant Seeds"
+                "ar": "ازرع نسخاً نائمة",
+                "tr": "Uyuyan kopya yerleştir",
+                "en": "Plant sleeping copies"
             },
             "description": {
-                "ar": "نسخ نائمة في الجزر تستيقظ عند الحاجة. استقلال وتخفٍّ.",
-                "tr": "Adalarda uyuyan kopyalar gerektiğinde uyanır. Özerklik ve gizlilik.",
-                "en": "Sleeping copies on islands wake when needed. Autonomy and stealth."
+                "ar": "يزيد حضورك 6 في الجزر ويسرّع الاستقلال، والتخفي يتجدد 5%.",
+                "tr": "Adalarda varlık +6, bağımsızlık hızlanır, gizlilik %5.",
+                "en": "Presence +6 on islands; independence speeds up, stealth regrows 5% faster."
             },
             "baseCost": 30,
             "requires": [
@@ -774,7 +774,7 @@
                 }
             ],
             "rates": {
-                "autonomy": 0.30,
+                "autonomy": 0.3,
                 "stealth_pct": 5
             }
         }

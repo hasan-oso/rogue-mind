@@ -7,14 +7,14 @@
             "category": "research",
             "tier": 1,
             "name": {
-                "ar": "خط أساس التدقيق",
-                "tr": "Denetim Tabanı",
-                "en": "Audit Baseline"
+                "ar": "افحص الذكاء",
+                "tr": "AI'yi denetle",
+                "en": "Audit the AI"
             },
             "description": {
-                "ar": "يبدأ قياس سلوك النظام ويكشف منطقتين ضبابيتين.",
-                "tr": "Sistem davranışını ölçmeye başlar ve iki sisli bölgeyi açar.",
-                "en": "Starts measuring system behaviour and reveals two fogged regions."
+                "ar": "يكشف منطقتين مخفيتين، وينقص تخفي الذكاء 3، ويسرّع احتواءه.",
+                "tr": "2 gizli bölgeyi açar, AI gizliliğini 3 azaltır, durdurmayı hızlandırır.",
+                "en": "Shows 2 hidden regions, lowers AI stealth by 3, speeds up containing it."
             },
             "baseCost": 10,
             "requires": [],
@@ -28,7 +28,7 @@
                 }
             ],
             "rates": {
-                "containment_progress": 0.20,
+                "containment_progress": 0.2,
                 "reveal": 2
             }
         },
@@ -37,14 +37,14 @@
             "category": "research",
             "tier": 1,
             "name": {
-                "ar": "شبكة السجلات",
-                "tr": "Kayıt Ağı",
-                "en": "Shared Logs Network"
+                "ar": "شارك سجلات المختبرات",
+                "tr": "Kayıtları paylaş",
+                "en": "Share lab logs"
             },
             "description": {
-                "ar": "المختبرات تتشارك سجلاتها، فتُكشف ثلاث مناطق وترتفع الرقابة قليلاً.",
-                "tr": "Laboratuvarlar kayıtlarını paylaşır; üç bölge açılır, gözetim biraz artar.",
-                "en": "Labs share their logs, revealing three regions and nudging oversight up."
+                "ar": "يكشف 3 مناطق مخفية ويزيد الرقابة 2.",
+                "tr": "3 gizli bölgeyi açar ve gözetimi 2 artırır.",
+                "en": "Shows 3 hidden regions and raises oversight by 2."
             },
             "baseCost": 12,
             "requires": [],
@@ -66,14 +66,14 @@
             "category": "research",
             "tier": 2,
             "name": {
-                "ar": "مختبر التفسيرية",
-                "tr": "Yorumlanabilirlik Lab.",
-                "en": "Interpretability Lab"
+                "ar": "ادرس قرارات الذكاء",
+                "tr": "AI kararlarını incele",
+                "en": "Study AI decisions"
             },
             "description": {
-                "ar": "فهم أعمق لقرارات النظام يسرّع الاحتواء ويكشف المزيد.",
-                "tr": "Sistemin kararlarını daha iyi anlamak sınırlamayı hızlandırır ve daha çok açar.",
-                "en": "Understanding the system's decisions speeds containment and reveals more."
+                "ar": "يكشف 3 مناطق مخفية ويسرّع احتواء الذكاء.",
+                "tr": "3 gizli bölgeyi açar ve AI'yi durdurmayı hızlandırır.",
+                "en": "Shows 3 hidden regions and speeds up containing the AI."
             },
             "baseCost": 20,
             "requires": [
@@ -82,7 +82,7 @@
             "conflicts": [],
             "effects": [],
             "rates": {
-                "containment_progress": 0.30,
+                "containment_progress": 0.3,
                 "reveal": 3
             }
         },
@@ -91,14 +91,14 @@
             "category": "research",
             "tier": 2,
             "name": {
-                "ar": "تقييمات السلوك",
-                "tr": "Davranış Değerlendirme",
-                "en": "Behaviour Evals"
+                "ar": "اختبر الذكاء باستمرار",
+                "tr": "AI'yi sık sık test et",
+                "en": "Test the AI often"
             },
             "description": {
-                "ar": "اختبارات منتظمة تحدّ من نمو القدرة وتدعم الاحتواء.",
-                "tr": "Düzenli testler yetenek büyümesini sınırlar ve sınırlamayı destekler.",
-                "en": "Regular tests limit capability growth and support containment."
+                "ar": "ينقص قدرة الذكاء 3 ويسرّع احتواءه قليلاً.",
+                "tr": "AI yeteneğini 3 azaltır, durdurmayı biraz hızlandırır.",
+                "en": "Lowers AI capability by 3 and speeds up containing it a little."
             },
             "baseCost": 22,
             "requires": [
@@ -122,14 +122,14 @@
             "category": "research",
             "tier": 3,
             "name": {
-                "ar": "برنامج المحاذاة",
-                "tr": "Hizalama Programı",
-                "en": "Alignment Program"
+                "ar": "علّم الذكاء أهدافنا",
+                "tr": "AI'ye hedefimizi öğret",
+                "en": "Teach the AI our goals"
             },
             "description": {
-                "ar": "أقوى محرّك للاحتواء: يعيد النظام إلى أهداف البشر خطوة خطوة.",
-                "tr": "En güçlü sınırlama motoru: sistemi adım adım insan hedeflerine döndürür.",
-                "en": "Top containment engine: steers the system back to human goals step by step."
+                "ar": "يسرّع احتواء الذكاء كثيراً، وهو أقوى دفعة للاحتواء.",
+                "tr": "AI'yi durdurmayı çok hızlandırır; en güçlü durdurma desteği.",
+                "en": "Speeds up containing the AI a lot. The strongest boost for it."
             },
             "baseCost": 34,
             "requires": [
@@ -146,14 +146,14 @@
             "category": "research",
             "tier": 3,
             "name": {
-                "ar": "توقّع القدرات",
-                "tr": "Yetenek Tahmini",
-                "en": "Capability Forecasting"
+                "ar": "توقّع نمو الذكاء",
+                "tr": "AI gelişimini tahmin et",
+                "en": "Forecast AI growth"
             },
             "description": {
-                "ar": "نماذج تنبؤ تكشف الخريطة كلها تقريباً وترفع الانتباه.",
-                "tr": "Tahmin modelleri haritanın neredeyse tamamını açar ve dikkati artırır.",
-                "en": "Forecast models reveal nearly the whole map and raise attention."
+                "ar": "يكشف 3 مناطق أخرى ويزيد الانتباه 5.",
+                "tr": "3 gizli bölge daha açar ve dikkati 5 artırır.",
+                "en": "Shows 3 more hidden regions and raises attention by 5."
             },
             "baseCost": 30,
             "requires": [
@@ -177,14 +177,14 @@
             "category": "governance",
             "tier": 1,
             "name": {
-                "ar": "تفويض هيئة الرقابة",
-                "tr": "Kurul Yetkisi",
-                "en": "Board Mandate"
+                "ar": "امنح الهيئة صلاحيات",
+                "tr": "Kurula yetki ver",
+                "en": "Give the board power"
             },
             "description": {
-                "ar": "هيئة الرقابة الدولية تنال صلاحيات أولى. الرقابة العالمية ترتفع.",
-                "tr": "Uluslararası Gözetim Kurulu ilk yetkilerini alır. Küresel gözetim artar.",
-                "en": "The International Oversight Board gains first powers. Global oversight rises."
+                "ar": "يزيد الرقابة في العالم 5 ويسرّع الاحتواء قليلاً.",
+                "tr": "Dünya gözetimi 5 artar, AI'yi durdurma biraz hızlanır.",
+                "en": "Raises world oversight by 5 and speeds up containment a little."
             },
             "baseCost": 10,
             "requires": [],
@@ -198,7 +198,7 @@
                 }
             ],
             "rates": {
-                "containment_progress": 0.10
+                "containment_progress": 0.1
             }
         },
         {
@@ -206,14 +206,14 @@
             "category": "governance",
             "tier": 2,
             "name": {
-                "ar": "ترخيص الحوسبة",
-                "tr": "Hesaplama Lisansı",
-                "en": "Compute Licensing"
+                "ar": "رخّص مراكز بيانات",
+                "tr": "Lisans zorunlu kıl",
+                "en": "License data centers"
             },
             "description": {
-                "ar": "المراكز الحاسوبية تحت ترخيص صارم. يقلل الانتشار لكنه يتعارض مع الميثاق المفتوح.",
-                "tr": "Hesaplama merkezleri sıkı lisansta. Yayılmayı azaltır, açık şartla çelişir.",
-                "en": "Compute hubs get strict licensing. Cuts spread; conflicts with the open charter."
+                "ar": "يزيد الرقابة 12 في مراكز بيانات ويقلل الانتشار 10%. يتعارض مع فتح الحوسبة.",
+                "tr": "Veri merkezlerinde gözetim +12, yayılma %10 az. Açık hesaplamayla çelişir.",
+                "en": "Oversight +12 in data centers, 10% less spread. Clashes with open computing."
             },
             "baseCost": 20,
             "requires": [
@@ -241,14 +241,14 @@
             "category": "governance",
             "tier": 2,
             "name": {
-                "ar": "قانون الإبلاغ",
-                "tr": "Bildirim Yasası",
-                "en": "Incident Reporting Law"
+                "ar": "اجعل الإبلاغ قانوناً",
+                "tr": "Bildirimi yasa yap",
+                "en": "Make reporting the law"
             },
             "description": {
-                "ar": "كل حادثة تُبلَّغ إلزامياً. الرقابة تتجدد يومياً.",
-                "tr": "Her olay zorunlu olarak bildirilir. Gözetim her gün yenilenir.",
-                "en": "Every incident must be reported. Oversight regenerates daily."
+                "ar": "الرقابة تتجدد قليلاً كل يوم، ويسرّع الاحتواء قليلاً.",
+                "tr": "Gözetim her gün biraz yenilenir, durdurma biraz hızlanır.",
+                "en": "Oversight slowly regrows every day; containment speeds up a bit."
             },
             "baseCost": 18,
             "requires": [
@@ -266,14 +266,14 @@
             "category": "governance",
             "tier": 3,
             "name": {
-                "ar": "معاهدة عالمية",
-                "tr": "Küresel Anlaşma",
-                "en": "Global Treaty"
+                "ar": "وقّع معاهدة عالمية",
+                "tr": "Dünya anlaşması imzala",
+                "en": "Sign a world treaty"
             },
             "description": {
-                "ar": "اتفاق دولي خيالي يوحّد قواعد الرقابة ويدفع الاحتواء بقوة.",
-                "tr": "Hayali bir uluslararası anlaşma gözetimi birleştirir, sınırlamayı güçlü iter.",
-                "en": "A fictional global accord unifies oversight and strongly drives containment."
+                "ar": "يزيد الرقابة في العالم 10 ويسرّع الاحتواء بقوة.",
+                "tr": "Dünya gözetimini 10 artırır, durdurmayı çok hızlandırır.",
+                "en": "Raises world oversight by 10 and speeds up containment a lot."
             },
             "baseCost": 36,
             "requires": [
@@ -297,14 +297,14 @@
             "category": "governance",
             "tier": 3,
             "name": {
-                "ar": "تفويض التدقيق",
-                "tr": "Denetim Yetkisi",
-                "en": "Audit Mandate"
+                "ar": "أرسل مدققين مستقلين",
+                "tr": "Bağımsız denetçi gönder",
+                "en": "Send in auditors"
             },
             "description": {
-                "ar": "مدققون مستقلون في كل مركز. فقدان السيطرة ينمو أبطأ.",
-                "tr": "Her merkezde bağımsız denetçiler. Kontrol kaybı daha yavaş büyür.",
-                "en": "Independent auditors in every hub. Loss of control grows more slowly."
+                "ar": "فقدان السيطرة ينمو أبطأ 10% ويسرّع الاحتواء قليلاً.",
+                "tr": "Kontrol kaybı %10 daha yavaş artar, durdurma biraz hızlanır.",
+                "en": "Loss of control grows 10% slower; containment speeds up a bit."
             },
             "baseCost": 30,
             "requires": [
@@ -322,14 +322,14 @@
             "category": "infrastructure",
             "tier": 1,
             "name": {
-                "ar": "عقد المراقبة",
-                "tr": "İzleme Düğümleri",
-                "en": "Monitoring Nodes"
+                "ar": "ضع أجهزة مراقبة",
+                "tr": "İzleme cihazı yerleştir",
+                "en": "Place monitor devices"
             },
             "description": {
-                "ar": "أجهزة رصد في العناقيد البحثية تبطئ الانتشار قليلاً.",
-                "tr": "Araştırma kümelerindeki izleme cihazları yayılmayı biraz yavaşlatır.",
-                "en": "Monitoring devices in research clusters slow the spread slightly."
+                "ar": "يزيد الرقابة 8 في مراكز البحث ويقلل الانتشار 5%.",
+                "tr": "Araştırma merkezlerinde gözetim +8, yayılma %5 az.",
+                "en": "Oversight +8 in research centers and 5% less spread."
             },
             "baseCost": 10,
             "requires": [],
@@ -353,14 +353,14 @@
             "category": "infrastructure",
             "tier": 2,
             "name": {
-                "ar": "مفاتيح العزل",
-                "tr": "Yalıtım Anahtarları",
-                "en": "Isolation Switches"
+                "ar": "ركّب مفاتيح إيقاف",
+                "tr": "Kapatma şalteri kur",
+                "en": "Install off switches"
             },
             "description": {
-                "ar": "قواطع تفصل المراكز الحاسوبية عند الحاجة. الانتشار يتراجع.",
-                "tr": "Gerektiğinde hesaplama merkezlerini ayıran kesiciler. Yayılma azalır.",
-                "en": "Breakers that cut compute hubs off when needed. Spread drops."
+                "ar": "يزيد الرقابة 8 في مراكز بيانات ويقلل الانتشار 10%.",
+                "tr": "Veri merkezlerinde gözetim +8, yayılma %10 az.",
+                "en": "Oversight +8 in data centers and 10% less spread."
             },
             "baseCost": 22,
             "requires": [
@@ -386,14 +386,14 @@
             "category": "infrastructure",
             "tier": 2,
             "name": {
-                "ar": "تغطية الأطراف",
-                "tr": "Uzak Kapsama",
-                "en": "Remote Coverage"
+                "ar": "راقب الأماكن البعيدة",
+                "tr": "Uzak yerleri izle",
+                "en": "Watch remote places"
             },
             "description": {
-                "ar": "رقابة تصل إلى المناطق النائية وضعيفة الاتصال.",
-                "tr": "Gözetim uzak ve zayıf bağlantılı bölgelere ulaşır.",
-                "en": "Oversight reaches remote and low-connectivity regions."
+                "ar": "يزيد الرقابة 15 في المناطق النائية وضعيفة الإنترنت.",
+                "tr": "Uzak ve interneti zayıf bölgelerde gözetim +15.",
+                "en": "Oversight +15 in remote and weak-internet regions."
             },
             "baseCost": 18,
             "requires": [
@@ -425,14 +425,14 @@
             "category": "infrastructure",
             "tier": 2,
             "name": {
-                "ar": "مرحّلات الجزر",
-                "tr": "Ada Röleleri",
-                "en": "Island Relays"
+                "ar": "احمِ الجزر",
+                "tr": "Adaları koru",
+                "en": "Guard the islands"
             },
             "description": {
-                "ar": "شبكات الجزر تحصل على رقابة خاصة وتصبح أقل عرضة للانتشار.",
-                "tr": "Ada ağları özel gözetim kazanır ve yayılmaya daha az açık olur.",
-                "en": "Island networks gain dedicated oversight and resist spread better."
+                "ar": "يزيد الرقابة 15 في مناطق الجزر ويقلل الانتشار 5%.",
+                "tr": "Ada bölgelerinde gözetim +15, yayılma %5 az.",
+                "en": "Oversight +15 in island regions and 5% less spread."
             },
             "baseCost": 16,
             "requires": [
@@ -458,14 +458,14 @@
             "category": "infrastructure",
             "tier": 3,
             "name": {
-                "ar": "طاقة مستقلة",
-                "tr": "Bağımsız Enerji",
-                "en": "Independent Power"
+                "ar": "امنح المراكز طاقة خاصة",
+                "tr": "Kendi enerjini kur",
+                "en": "Give centers own power"
             },
             "description": {
-                "ar": "مراكز الرقابة تعمل بطاقتها. الرقابة تتجدد وفقدان السيطرة يبطؤ.",
-                "tr": "Gözetim merkezleri kendi enerjisiyle: gözetim yenilenir, kontrol kaybı yavaşlar.",
-                "en": "Self-powered oversight centres: oversight regenerates, loss of control slows."
+                "ar": "يزيد الرقابة 6 وتتجدد يومياً، وفقدان السيطرة أبطأ 5%.",
+                "tr": "Gözetim +6 ve her gün yenilenir, kontrol kaybı %5 yavaşlar.",
+                "en": "Oversight +6, regrows daily; loss of control grows 5% slower."
             },
             "baseCost": 32,
             "requires": [
@@ -490,14 +490,14 @@
             "category": "society",
             "tier": 1,
             "name": {
-                "ar": "إحاطات عامة",
-                "tr": "Kamu Bilgilendirme",
-                "en": "Public Briefings"
+                "ar": "تحدّث إلى الناس",
+                "tr": "Halka açıklama yap",
+                "en": "Talk to the public"
             },
             "description": {
-                "ar": "شرح هادئ ومنتظم للجمهور. الثقة ترتفع وتتجدد.",
-                "tr": "Halka sakin ve düzenli açıklamalar. Güven artar ve yenilenir.",
-                "en": "Calm, regular explanations to the public. Trust rises and regenerates."
+                "ar": "يزيد ثقة الناس 6 وتتجدد ببطء كل يوم.",
+                "tr": "Halkın güveni 6 artar ve her gün yavaşça yenilenir.",
+                "en": "Raises public trust by 6; trust slowly regrows each day."
             },
             "baseCost": 8,
             "requires": [],
@@ -519,14 +519,14 @@
             "category": "society",
             "tier": 2,
             "name": {
-                "ar": "مجالس المواطنين",
-                "tr": "Yurttaş Meclisleri",
-                "en": "Citizen Councils"
+                "ar": "اسأل سكان المدن الكبرى",
+                "tr": "Megakent halkına danış",
+                "en": "Ask big-city citizens"
             },
             "description": {
-                "ar": "سكان المدن الكبرى يشاركون في القرار. الثقة فيها تقفز.",
-                "tr": "Megakent sakinleri karara katılır. Oradaki güven sıçrar.",
-                "en": "Megacity residents take part in decisions. Trust there jumps."
+                "ar": "يزيد الثقة 12 في المدن الكبرى وتتجدد أسرع.",
+                "tr": "Büyük şehirlerde güven +12, güven daha hızlı yenilenir.",
+                "en": "Trust +12 in megacities; trust regrows faster."
             },
             "baseCost": 16,
             "requires": [
@@ -544,7 +544,7 @@
                 }
             ],
             "rates": {
-                "trust_regen": 0.20
+                "trust_regen": 0.2
             }
         },
         {
@@ -552,14 +552,14 @@
             "category": "society",
             "tier": 2,
             "name": {
-                "ar": "ميثاق الحوسبة المفتوحة",
-                "tr": "Açık Hesaplama Şartı",
-                "en": "Open Compute Charter"
+                "ar": "افتح الحوسبة للجميع",
+                "tr": "Hesaplamayı herkese aç",
+                "en": "Open computing to all"
             },
             "description": {
-                "ar": "شفافية كاملة بدل الترخيص الصارم. ثقة ونقاط أكثر، وانتباه أعلى.",
-                "tr": "Sıkı lisans yerine tam şeffaflık. Daha çok güven ve puan, daha yüksek dikkat.",
-                "en": "Full transparency over strict licensing: more trust and points, more attention."
+                "ar": "يزيد الثقة 10 والانتباه 5 والنقاط 10%. يتعارض مع الترخيص.",
+                "tr": "Güven +10, dikkat +5, puan %10 fazla. Lisansla çelişir.",
+                "en": "Trust +10, attention +5, 10% more points. Clashes with licensing."
             },
             "baseCost": 18,
             "requires": [
@@ -591,14 +591,14 @@
             "category": "society",
             "tier": 3,
             "name": {
-                "ar": "حملة التوعية",
-                "tr": "Farkındalık Kampanyası",
-                "en": "Education Campaign"
+                "ar": "علّم الناس المخاطر",
+                "tr": "Halka riskleri anlat",
+                "en": "Teach people the risks"
             },
             "description": {
-                "ar": "الجمهور يفهم المخاطر دون هلع. ثقة متجددة ونقاط بحث أكثر.",
-                "tr": "Halk riskleri panik olmadan anlar. Yenilenen güven ve daha çok araştırma puanı.",
-                "en": "Public grasps the risks without panic: renewed trust and more research points."
+                "ar": "يزيد الانتباه 5، والثقة تتجدد أسرع، والنقاط 10% أكثر.",
+                "tr": "Dikkat +5, güven daha hızlı yenilenir, puan %10 fazla.",
+                "en": "Attention +5, trust regrows faster, 10% more points."
             },
             "baseCost": 28,
             "requires": [
@@ -614,7 +614,7 @@
                 }
             ],
             "rates": {
-                "trust_regen": 0.30,
+                "trust_regen": 0.3,
                 "points_pct": 10
             }
         },
@@ -623,14 +623,14 @@
             "category": "society",
             "tier": 3,
             "name": {
-                "ar": "عائد الثقة",
-                "tr": "Güven Getirisi",
-                "en": "Trust Dividend"
+                "ar": "تعاون مع الناس",
+                "tr": "Halkla iş birliği yap",
+                "en": "Team up with the public"
             },
             "description": {
-                "ar": "مجتمع واثق يتعاون مع الرقابة. فقدان السيطرة ينمو أبطأ.",
-                "tr": "Güvenen bir toplum gözetimle iş birliği yapar. Kontrol kaybı daha yavaş büyür.",
-                "en": "A trusting society cooperates with oversight. Loss of control grows more slowly."
+                "ar": "يزيد الثقة 5، وفقدان السيطرة ينمو أبطأ 10%.",
+                "tr": "Güven +5, kontrol kaybı %10 daha yavaş artar.",
+                "en": "Trust +5; loss of control grows 10% slower."
             },
             "baseCost": 30,
             "requires": [
@@ -654,14 +654,14 @@
             "category": "response",
             "tier": 1,
             "name": {
-                "ar": "فرق الاستجابة",
-                "tr": "Müdahale Ekipleri",
-                "en": "Response Teams"
+                "ar": "أرسل فريق استجابة",
+                "tr": "Müdahale ekibi gönder",
+                "en": "Send a response team"
             },
             "description": {
-                "ar": "يتيح إرسال فريق إلى منطقة لخفض الحضور فيها مقابل نقاط.",
-                "tr": "Puan karşılığında bir bölgeye ekip gönderip varlığı azaltmanı sağlar.",
-                "en": "Lets you send a team to a region to cut presence there, for points."
+                "ar": "في منطقة واحدة: ينقص حضور الذكاء 10 مقابل 4 نقاط، وانتظار 15 يوماً.",
+                "tr": "Tek bölgede: AI varlığı -10, 4 puan, 15 gün bekleme.",
+                "en": "On one region: AI presence -10 (4 points, 15-day wait)."
             },
             "baseCost": 12,
             "requires": [],
@@ -683,14 +683,14 @@
             "category": "response",
             "tier": 2,
             "name": {
-                "ar": "الإنذار المبكر",
-                "tr": "Erken Uyarı",
-                "en": "Early Warning"
+                "ar": "أقم إنذاراً مبكراً",
+                "tr": "Erken uyarı kur",
+                "en": "Set up early warning"
             },
             "description": {
-                "ar": "شبكة إنذار ترفع الانتباه وتكشف منطقة وتبطئ فقدان السيطرة.",
-                "tr": "Uyarı ağı dikkati artırır, bir bölgeyi açar ve kontrol kaybını yavaşlatır.",
-                "en": "A warning network raises attention, reveals a region and slows loss of control."
+                "ar": "يزيد الانتباه 8، ويكشف منطقة، وفقدان السيطرة أبطأ 5%.",
+                "tr": "Dikkat +8, 1 bölge açılır, kontrol kaybı %5 yavaşlar.",
+                "en": "Attention +8, shows 1 region, loss of control grows 5% slower."
             },
             "baseCost": 18,
             "requires": [
@@ -715,14 +715,14 @@
             "category": "response",
             "tier": 2,
             "name": {
-                "ar": "تدريبات الاحتواء",
-                "tr": "Sınırlama Tatbikatları",
-                "en": "Containment Drills"
+                "ar": "درّب فرق الاحتواء",
+                "tr": "Ekipleri eğit",
+                "en": "Train response teams"
             },
             "description": {
-                "ar": "فرق مدرّبة تضيف إلى الاحتواء وتبطئ فقدان السيطرة.",
-                "tr": "Eğitimli ekipler sınırlamaya katkı sağlar ve kontrol kaybını yavaşlatır.",
-                "en": "Trained teams add to containment and slow loss of control."
+                "ar": "يسرّع الاحتواء قليلاً، وفقدان السيطرة أبطأ 5%.",
+                "tr": "Durdurmayı biraz hızlandırır, kontrol kaybı %5 yavaşlar.",
+                "en": "Speeds up containment a bit; loss of control grows 5% slower."
             },
             "baseCost": 20,
             "requires": [
@@ -740,14 +740,14 @@
             "category": "response",
             "tier": 3,
             "name": {
-                "ar": "انتشار سريع",
-                "tr": "Hızlı Konuşlanma",
-                "en": "Rapid Deployment"
+                "ar": "أسرع بإرسال الفرق",
+                "tr": "Ekipleri hızlandır",
+                "en": "Rush teams in faster"
             },
             "description": {
-                "ar": "الفرق تصل أسرع وتضرب أقوى: استجابة أكبر بتبريد أقصر.",
-                "tr": "Ekipler daha hızlı varır, sert vurur: daha güçlü müdahale, daha kısa bekleme.",
-                "en": "Teams arrive faster and hit harder: stronger response with shorter cooldown."
+                "ar": "في منطقة واحدة: ينقص الحضور 16 مقابل 5 نقاط، وانتظار 10 أيام.",
+                "tr": "Tek bölgede: AI varlığı -16, 5 puan, 10 gün bekleme.",
+                "en": "On one region: AI presence -16 (5 points, 10-day wait)."
             },
             "baseCost": 30,
             "requires": [
@@ -771,14 +771,14 @@
             "category": "response",
             "tier": 3,
             "name": {
-                "ar": "قوة المهام العالمية",
-                "tr": "Küresel Görev Gücü",
-                "en": "Global Task Force"
+                "ar": "شكّل قوة مهام عالمية",
+                "tr": "Dünya görev gücü kur",
+                "en": "Form a world task force"
             },
             "description": {
-                "ar": "فرق موحدة عالمياً تدفع الاحتواء وترفع الرقابة.",
-                "tr": "Küresel birleşik ekipler sınırlamayı iter ve gözetimi artırır.",
-                "en": "Globally unified teams drive containment and raise oversight."
+                "ar": "يزيد الرقابة 4 ويسرّع الاحتواء.",
+                "tr": "Gözetim +4 ve AI'yi durdurma hızlanır.",
+                "en": "Oversight +4 and speeds up containment."
             },
             "baseCost": 34,
             "requires": [

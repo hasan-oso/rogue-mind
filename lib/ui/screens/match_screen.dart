@@ -17,6 +17,7 @@ import '../widgets/news_log_sheet.dart';
 import '../widgets/news_ticker_bar.dart';
 import '../widgets/event_dialog.dart';
 import '../map/world_map.dart';
+import '../map/world_painter.dart';
 import 'match_result_screen.dart';
 
 class MatchScreen extends StatefulWidget {
@@ -185,14 +186,14 @@ class _MatchScreenState extends State<MatchScreen> {
           return RegionSheet(
             region: region,
             role: state.role,
-            points: state.globalVars.points,
-            actionCooldown: state.cooldowns['purge_node'] ?? state.cooldowns['seed_cluster'] ?? 0,
+            status: _controller.regionStatus(region),
+            actions: _controller.localActionsFor(region),
             neighbors: neighbors,
             airClosed: _controller.isAirportClosed(region),
             seaClosed: _controller.isSeaportClosed(region),
             borderClosed: _controller.isBorderClosed(region),
             onClose: () => Navigator.of(ctx).pop(),
-            onUseAction: (actId) => _controller.useDirectedAction(abilityId: actId, regionId: region.id),
+            onPerform: (o) => _controller.performOption(o, regionId: region.id),
             onSelectNeighbor: (r) => _controller.selectRegion(r.id),
           );
         },
@@ -280,6 +281,10 @@ class _MatchScreenState extends State<MatchScreen> {
                     selectedRegionId: _controller.selectedRegionId,
                     onRegionSelected: (reg) => _openRegionSheet(reg.id),
                     onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
+                    statuses: _controller.regionStatusIndex,
+                    rings: [
+                      for (final f in _controller.activeFlashes) MapRing(f.regionId, f.kind, state.day - f.day),
+                    ],
                   ),
                 ),
 

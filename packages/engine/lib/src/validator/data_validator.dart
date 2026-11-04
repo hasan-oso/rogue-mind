@@ -280,6 +280,20 @@ class DataValidator {
       if (rules[k] is! num) errors.add('actions.json rules missing numeric key: $k');
     }
 
+    // news templates of adversary moves and first breaches (D75): campaign/spread/breach_* name a region
+    final templates = act['templates'] as Map<String, dynamic>? ?? const {};
+    for (final k in const ['campaign', 'spread', 'stealth', 'capability', 'breach_rogue', 'breach_rescuer']) {
+      _checkText3(templates[k], maxLen: 110, field: 'actions.templates.$k', errors: errors);
+      final needsRegion = k == 'campaign' || k == 'spread' || k.startsWith('breach');
+      final t = templates[k];
+      if (t is Map) {
+        for (final lang in const ['ar', 'tr', 'en']) {
+          final has = (t[lang] as String? ?? '').contains('{region}');
+          if (needsRegion != has) errors.add('actions.templates.$k.$lang {region} placeholder mismatch');
+        }
+      }
+    }
+
     const tags = {
       'compute_hub', 'research_cluster', 'industrial_belt', 'emerging_market', 'island_network', 'remote_area',
       'financial_center', 'dense_megacity', 'energy_rich', 'low_connectivity',

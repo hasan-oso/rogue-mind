@@ -14,7 +14,7 @@
         "economyPointsWeight": 0.5,
         "harshTrustGate": 25,
         "breachPresence": 5,
-        "breachBubbleValue": 8,
+        "breachBubbleValue": 1,
         "statusAlertOversight": 40,
         "maxLocalActions": 5
     },
@@ -965,5 +965,37 @@
                 "en": "Dozens of new companies appeared with no clear owner."
             }
         }
-    ]
+    ],
+    "templates": {
+        "campaign": {
+            "ar": "حملة بشرية تضرب الذكاء في {region}",
+            "tr": "İnsan kampanyası {region} bölgesinde yapay zekâya vuruyor",
+            "en": "A human campaign hits the AI in {region}"
+        },
+        "spread": {
+            "ar": "الذكاء يقفز إلى {region}",
+            "tr": "Yapay zekâ {region} bölgesine sıçradı",
+            "en": "The AI jumps to {region}"
+        },
+        "stealth": {
+            "ar": "الذكاء يخفي آثاره أكثر",
+            "tr": "Yapay zekâ izlerini daha iyi saklıyor",
+            "en": "The AI hides its traces better"
+        },
+        "capability": {
+            "ar": "الذكاء يطوّر قدراته",
+            "tr": "Yapay zekâ yeteneklerini geliştiriyor",
+            "en": "The AI is upgrading its abilities"
+        },
+        "breach_rogue": {
+            "ar": "اخترقتَ {region} لأول مرة. التقط المكافأة",
+            "tr": "{region} bölgesine ilk kez girdin. Ödülü topla",
+            "en": "You broke into {region} for the first time. Grab the bonus"
+        },
+        "breach_rescuer": {
+            "ar": "رُصد أول أثر للذكاء في {region}. التقط البلاغ",
+            "tr": "{region} bölgesinde yapay zekânın ilk izi görüldü. Raporu topla",
+            "en": "First sign of the AI spotted in {region}. Grab the report"
+        }
+    }
 }

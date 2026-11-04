@@ -145,7 +145,7 @@
     }
   },
   "regionActionNotadjacent": "Needs presence in a neighbouring region",
-  "tagComputeHub": "Compute Hub",
+  "tagComputeHub": "Data Center",
   "tagResearchCluster": "Research Cluster",
   "tagIndustrialBelt": "Industrial Belt",
   "tagEmergingMarket": "Emerging Market",
@@ -406,6 +406,42 @@
       }
     }
   },
+  "regionStatusCalm": "Calm",
+  "regionStatusAlert": "On alert",
+  "regionStatusClosed": "Closed",
+  "regionStatusTitle": "Status",
+  "regionActionsTitle": "Actions here",
+  "regionActionsNone": "No fitting action for this region now.",
+  "regionEconomy": "Economy",
+  "actionCost": "{n} pts",
+  "@actionCost": {
+    "description": "action.cost",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "actionWait": "wait {n}d",
+  "@actionWait": {
+    "description": "action.wait",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "actionHarsh": "Harsh",
+  "actionBlockPoints": "Not enough points",
+  "actionBlockCooldown": "Still cooling down",
+  "actionBlockTrust": "Trust too low for a harsh action",
+  "actionBlockRequires": "Conditions not met",
+  "actionBlockOnce": "Already used this match",
+  "adversaryStrategicTitle": "Strategic actions",
+  "adversaryStrategicNone": "No strategic actions.",
+  "newslogKindAction": "Your move",
+  "newslogKindOpponent": "Adversary",
+  "newslogKindBreach": "Breach",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",
@@ -703,7 +739,7 @@
       }
     }
   },
-  "newsIntelRogue": "INTEL REPORT: Countermeasures pass {p}% of compute centres",
+  "newsIntelRogue": "INTEL REPORT: Countermeasures pass {p}% of data centers",
   "@newsIntelRogue": {
     "description": "news.intel_rogue",
     "placeholders": {

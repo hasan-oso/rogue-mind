@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "note": "G10b (D75): actions, region status, strategic actions, news kinds. Names/descriptions/news of the actions themselves live in data/actions.json.",
+  "keys": {
+    "region.status.calm": { "ar": "هادئة", "tr": "Sakin", "en": "Calm" },
+    "region.status.alert": { "ar": "متنبهة", "tr": "Tetikte", "en": "On alert" },
+    "region.status.closed": { "ar": "مغلقة", "tr": "Kapalı", "en": "Closed" },
+    "region.status.title": { "ar": "الحالة", "tr": "Durum", "en": "Status" },
+    "region.actions.title": { "ar": "أفعال هذه المنطقة", "tr": "Bu bölgenin eylemleri", "en": "Actions here" },
+    "region.actions.none": { "ar": "لا فعل مناسباً لهذه المنطقة الآن.", "tr": "Bu bölge için uygun eylem yok.", "en": "No fitting action for this region now." },
+    "region.economy": { "ar": "الاقتصاد", "tr": "Ekonomi", "en": "Economy" },
+    "action.cost": { "ar": "{n} نقاط", "tr": "{n} puan", "en": "{n} pts" },
+    "action.wait": { "ar": "انتظار {n} يوم", "tr": "{n} gün bekle", "en": "wait {n}d" },
+    "action.harsh": { "ar": "قاسٍ", "tr": "Sert", "en": "Harsh" },
+    "action.block.points": { "ar": "نقاطك لا تكفي", "tr": "Puanın yetmiyor", "en": "Not enough points" },
+    "action.block.cooldown": { "ar": "ما زال في فترة الانتظار", "tr": "Bekleme süresinde", "en": "Still cooling down" },
+    "action.block.trust": { "ar": "الثقة منخفضة جداً لفعل قاسٍ", "tr": "Sert eylem için güven çok düşük", "en": "Trust too low for a harsh action" },
+    "action.block.requires": { "ar": "شروط الفعل غير متحققة", "tr": "Eylemin koşulları sağlanmadı", "en": "Conditions not met" },
+    "action.block.once": { "ar": "استُعمل في هذه المباراة", "tr": "Bu maçta kullanıldı", "en": "Already used this match" },
+    "adversary.strategic.title": { "ar": "أفعال استراتيجية", "tr": "Stratejik eylemler", "en": "Strategic actions" },
+    "adversary.strategic.none": { "ar": "لا أفعال استراتيجية.", "tr": "Stratejik eylem yok.", "en": "No strategic actions." },
+    "newslog.kind.action": { "ar": "فعلك", "tr": "Eylemin", "en": "Your move" },
+    "newslog.kind.opponent": { "ar": "الخصم", "tr": "Rakip", "en": "Adversary" },
+    "newslog.kind.breach": { "ar": "اختراق", "tr": "İlk iz", "en": "Breach" }
+  }
+}

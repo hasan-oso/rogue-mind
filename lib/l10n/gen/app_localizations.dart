@@ -523,7 +523,7 @@ abstract class AppLocalizations {
   /// No description provided for @tagComputeHub.
   ///
   /// In en, this message translates to:
-  /// **'Compute Hub'**
+  /// **'Data Center'**
   String get tagComputeHub;
 
   /// No description provided for @tagResearchCluster.
@@ -1168,6 +1168,126 @@ abstract class AppLocalizations {
   /// **'{n}d'**
   String effectDays(Object n);
 
+  /// No description provided for @regionStatusCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get regionStatusCalm;
+
+  /// No description provided for @regionStatusAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'On alert'**
+  String get regionStatusAlert;
+
+  /// No description provided for @regionStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get regionStatusClosed;
+
+  /// No description provided for @regionStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get regionStatusTitle;
+
+  /// No description provided for @regionActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions here'**
+  String get regionActionsTitle;
+
+  /// No description provided for @regionActionsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No fitting action for this region now.'**
+  String get regionActionsNone;
+
+  /// No description provided for @regionEconomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy'**
+  String get regionEconomy;
+
+  /// action.cost
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pts'**
+  String actionCost(Object n);
+
+  /// action.wait
+  ///
+  /// In en, this message translates to:
+  /// **'wait {n}d'**
+  String actionWait(Object n);
+
+  /// No description provided for @actionHarsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Harsh'**
+  String get actionHarsh;
+
+  /// No description provided for @actionBlockPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough points'**
+  String get actionBlockPoints;
+
+  /// No description provided for @actionBlockCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Still cooling down'**
+  String get actionBlockCooldown;
+
+  /// No description provided for @actionBlockTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust too low for a harsh action'**
+  String get actionBlockTrust;
+
+  /// No description provided for @actionBlockRequires.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions not met'**
+  String get actionBlockRequires;
+
+  /// No description provided for @actionBlockOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used this match'**
+  String get actionBlockOnce;
+
+  /// No description provided for @adversaryStrategicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategic actions'**
+  String get adversaryStrategicTitle;
+
+  /// No description provided for @adversaryStrategicNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No strategic actions.'**
+  String get adversaryStrategicNone;
+
+  /// No description provided for @newslogKindAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Your move'**
+  String get newslogKindAction;
+
+  /// No description provided for @newslogKindOpponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Adversary'**
+  String get newslogKindOpponent;
+
+  /// No description provided for @newslogKindBreach.
+  ///
+  /// In en, this message translates to:
+  /// **'Breach'**
+  String get newslogKindBreach;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:
@@ -1531,7 +1651,7 @@ abstract class AppLocalizations {
   /// news.intel_rogue
   ///
   /// In en, this message translates to:
-  /// **'INTEL REPORT: Countermeasures pass {p}% of compute centres'**
+  /// **'INTEL REPORT: Countermeasures pass {p}% of data centers'**
   String newsIntelRogue(Object p);
 
   /// No description provided for @worldSheetTitle.

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "note": "Owner wording decisions that replace a string of the frozen data/ui_strings.json (read by tool/gen_arb.dart after all shards).",
+  "overrides": {
+    "tag.compute_hub": { "ar": "مركز بيانات", "tr": "Veri Merkezi", "en": "Data Center" }
+  }
+}

@@ -138,8 +138,8 @@ void main() {
                     child: RegionSheet(
                       region: region,
                       role: 'rescuer',
-                      points: 50.0,
-                      actionCooldown: 0,
+                      status: 'alert',
+                      actions: const [],
                       neighbors: [
                         RegionState(id: 'veldra', name: 'فيلدرا', continent: 'auren', tags: ['compute_hub'], compute: 92, connectivity: 88, pop: 5, col: 0, row: 0, isRevealed: true),
                       ],
@@ -147,7 +147,7 @@ void main() {
                       seaClosed: true,
                       borderClosed: false,
                       onClose: () {},
-                      onUseAction: (_) {},
+                      onPerform: (_) {},
                       onSelectNeighbor: (_) {},
                     ),
                   ),

@@ -6,6 +6,8 @@ import '../../core/icons.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
+import '../../services/match_controller.dart';
+import 'action_tile.dart';
 
 /// Region sheet (A13): wide, short bottom sheet shown on a region tap.
 /// Name, status, state bars, tags and linked regions; no continent line, no disease terms.
@@ -14,27 +16,30 @@ class RegionSheet extends StatelessWidget {
     super.key,
     required this.region,
     required this.role,
-    required this.points,
-    required this.actionCooldown,
+    required this.status,
+    required this.actions,
     required this.neighbors,
     required this.airClosed,
     required this.seaClosed,
     required this.borderClosed,
     required this.onClose,
-    required this.onUseAction,
+    required this.onPerform,
     required this.onSelectNeighbor,
   });
 
   final RegionState region;
   final String role;
-  final double points;
-  final int actionCooldown;
+  /// calm / alert / closed (the engine's regionStatus).
+  final String status;
+
+  /// Local actions offered here (at most 5): the controller already filtered them by the region's tags.
+  final List<ActionOption> actions;
   final List<RegionState> neighbors;
   final bool airClosed;
   final bool seaClosed;
   final bool borderClosed;
   final VoidCallback onClose;
-  final ValueChanged<String> onUseAction;
+  final ValueChanged<ActionOption> onPerform;
   final ValueChanged<RegionState> onSelectNeighbor;
 
   /// Localized region name from data/regions.json ({ar,tr,en}); falls back to the state name, then the id.
@@ -87,16 +92,9 @@ class RegionSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRescuer = role == 'rescuer'; // l10n-ok: role id
     final langCode = Localizations.localeOf(context).languageCode;
     final l = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
-
-    final directedAbilityId = isRescuer ? 'purge_node' : 'seed_cluster'; // l10n-ok: ability ids, not text
-    final actionCost = isRescuer ? 250 : 150;
-    final canAffordAction = points >= actionCost;
-    final isCooldownActive = actionCooldown > 0;
-    final actionLabel = isRescuer ? l.regionActionDeploy(nf.n(actionCost)) : l.regionActionSeed(nf.n(actionCost));
 
     final revealed = region.isRevealed;
 
@@ -117,7 +115,14 @@ class RegionSheet extends StatelessWidget {
       bar(l.regionTrust, region.trust, AppColors.publicTrust),
       bar(l.regionCompute, region.compute.toDouble(), AppColors.textSecondary, dynamicVar: false),
       bar(l.regionConnectivity, region.connectivity.toDouble(), AppColors.textSecondary, dynamicVar: false),
+      bar(l.regionEconomy, region.economy, AppColors.success),
     ];
+
+    final (statusLabel, statusTint) = switch (status) {
+      'closed' => (l.regionStatusClosed, AppColors.presence), // l10n-ok: status code, not text
+      'alert' => (l.regionStatusAlert, AppColors.warning), // l10n-ok: status code, not text
+      _ => (l.regionStatusCalm, AppColors.success),
+    };
 
     final statusColor = revealed ? AppColors.success : AppColors.textMuted;
 
@@ -151,6 +156,8 @@ class RegionSheet extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  _Chip(key: const Key('region_status'), label: '${l.regionStatusTitle}: $statusLabel', color: statusTint),
+                  const SizedBox(width: AppSizes.space8),
                   Icon(revealed ? Icons.visibility : Icons.visibility_off, size: 16, color: statusColor),
                   const SizedBox(width: AppSizes.space4),
                   Text(
@@ -218,16 +225,7 @@ class RegionSheet extends StatelessWidget {
                                 for (final t in region.tags) _Chip(label: _tagLabel(l, t), color: AppColors.primary),
                               ],
                             ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: AppSizes.space16),
-                      // Column 3: linked regions + action
-                      Expanded(
-                        flex: 4,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+                            const SizedBox(height: AppSizes.space8),
                             _SectionTitle(l.regionsheetLinked),
                             Wrap(
                               spacing: AppSizes.space4,
@@ -241,31 +239,24 @@ class RegionSheet extends StatelessWidget {
                                   ),
                               ],
                             ),
-                            const SizedBox(height: AppSizes.space12),
-                            SizedBox(
-                              width: double.infinity,
-                              height: 40,
-                              child: ElevatedButton.icon(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: isRescuer ? AppColors.primary : AppColors.secondary,
-                                  foregroundColor: AppColors.sea,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                  ),
-                                ),
-                                icon: Icon(isRescuer ? Icons.shield : Icons.hub, size: 16),
-                                label: Text(
-                                  isCooldownActive ? l.regionCooldownBtn(nf.n(actionCooldown)) : actionLabel,
-                                  style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                onPressed: (!isCooldownActive && canAffordAction)
-                                    ? () => onUseAction(directedAbilityId)
-                                    : null,
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: AppSizes.space16),
+                      // Column 3: local actions (at most 5, those that fit the region's tags)
+                      Expanded(
+                        flex: 6,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SectionTitle(l.regionActionsTitle),
+                            if (actions.isEmpty)
+                              Text(
+                                l.regionActionsNone,
+                                key: const Key('region_actions_none'),
+                                style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
                               ),
-                            ),
+                            for (final o in actions) ActionTile(option: o, onTap: () => onPerform(o)),
                           ],
                         ),
                       ),
@@ -395,7 +386,7 @@ class _PortRow extends StatelessWidget {
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.label, required this.color, this.onTap});
+  const _Chip({super.key, required this.label, required this.color, this.onTap});
   final String label;
   final Color color;
   final VoidCallback? onTap;

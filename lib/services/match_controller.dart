@@ -63,6 +63,48 @@ class NewsItem {
   final Map<String, dynamic>? adHookOffer;
 }
 
+/// One action the player can take (D75): a local action of a region, a strategic (global) action, or the targeted action
+/// of an owned ability. [block] is why it cannot be used right now (points / cooldown / trust / requires / once), or null.
+class ActionOption {
+  const ActionOption({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.cost,
+    required this.harsh,
+    required this.cooldownDays,
+    required this.cooldownLeft,
+    required this.block,
+    required this.isAbility,
+    required this.global,
+  });
+
+  final String id;
+  final Map<String, dynamic> name; // {ar, tr, en}
+  final Map<String, dynamic> description;
+  final int cost;
+  final bool harsh;
+  final int cooldownDays;
+  final int cooldownLeft;
+  final String? block;
+
+  /// The targeted action of an owned ability (engine UseAction) rather than a data/actions.json action.
+  final bool isAbility;
+  final bool global;
+
+  bool get enabled => block == null;
+}
+
+/// A short-lived ring on the map: the adversary moved or the AI broke into a region (D75).
+class MapFlash {
+  const MapFlash(this.regionId, this.kind, this.day);
+  final String regionId;
+
+  /// campaign / spread / breach / action
+  final String kind;
+  final int day;
+}
+
 class MatchController extends ChangeNotifier {
   MatchController({
     required this.scenarioId,
@@ -164,16 +206,165 @@ class MatchController extends ChangeNotifier {
     return out.toList();
   }
 
-  bool isAirportClosed(RegionState r) {
-    return state.globalVars.attention > 60 || state.globalVars.containmentProgress > 50 || r.oversight > 75;
+  // The closures are the engine's: the same predicates decide what the simulation blocks and what the player reads.
+  bool isAirportClosed(RegionState r) => _engine.isAirportClosed(r);
+
+  bool isSeaportClosed(RegionState r) => _engine.isSeaportClosed(r);
+
+  bool isBorderClosed(RegionState r) => _engine.isBorderClosed(r);
+
+  /// calm / alert / closed (D75): drawn on the map in colour and written on the region sheet.
+  String regionStatus(RegionState r) => _engine.regionStatus(r);
+
+  /// Status per region as the index the map painter uses: 0 calm, 1 alert, 2 closed.
+  Map<String, int> get regionStatusIndex => {
+        for (final r in state.regions.values) r.id: const {'calm': 0, 'alert': 1, 'closed': 2}[_engine.regionStatus(r)]!,
+      };
+
+  final List<MapFlash> _flashes = [];
+
+  /// Rings still shown on the map (adversary moves and first breaches of the last two days).
+  List<MapFlash> get activeFlashes => [for (final f in _flashes) if (state.day - f.day <= 2) f];
+
+  /// Localized region name for a news line; follows data/regions.json.
+  static String regionNameFor(String id, String lang) {
+    for (final d in GameRepository.instance.regionsData) {
+      if (d['id'] == id) {
+        final name = d['name'];
+        if (name is Map) return (name[lang] ?? name['en'] ?? id).toString();
+      }
+    }
+    return id;
   }
 
-  bool isSeaportClosed(RegionState r) {
-    return state.globalVars.attention > 75 || state.globalVars.containmentProgress > 65 || r.oversight > 85;
+  /// News text for every language from a {ar,tr,en} template with an optional {region}.
+  Map<String, dynamic> _localizedNews(Map<String, dynamic> template, String? regionId) => {
+        for (final lang in const ['ar', 'tr', 'en'])
+          lang: ((template[lang] ?? template['en']) as String).replaceAll(
+            '{region}',
+            regionId == null ? '' : regionNameFor(regionId, lang),
+          ),
+      };
+
+  void _addNews(String kind, Map<String, dynamic> text, {String id = ''}) {
+    _newsHistory.add(NewsItem(day: state.day, eventId: id, kind: kind, text: text, isDecision: false));
   }
 
-  bool isBorderClosed(RegionState r) {
-    return r.oversight > 80 || state.globalVars.containmentProgress > 80;
+  /// Turns the engine's events of a command or a day into headlines and map rings (D75): the player's own actions, the
+  /// adversary's moves and the first breaches.
+  void _handleEngineEvents(List<EngineEvent> events) {
+    final actions = (GameRepository.instance.actionsRaw['actions'] as List? ?? const []).cast<Map<String, dynamic>>();
+    final templates = (GameRepository.instance.actionsRaw['templates'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in events) {
+      switch (e) {
+        case ActionPerformed(:final actionId, :final regionId):
+          final def = actions.where((a) => a['id'] == actionId).firstOrNull;
+          if (def != null) {
+            _addNews('action', _localizedNews((def['news'] as Map).cast<String, dynamic>(), regionId), id: 'action_$actionId');
+          }
+          if (regionId != null) _flashes.add(MapFlash(regionId, 'action', state.day));
+        case OpponentMoved(:final kind, :final regionId):
+          final t = templates[kind];
+          if (t is Map) _addNews('opponent', _localizedNews(t.cast<String, dynamic>(), regionId), id: 'opp_$kind');
+          if (regionId != null) _flashes.add(MapFlash(regionId, kind, state.day));
+        case RegionBreached(:final regionId):
+          final t = templates[isRescuer ? 'breach_rescuer' : 'breach_rogue']; // l10n-ok: data key
+          if (t is Map) _addNews('breach', _localizedNews(t.cast<String, dynamic>(), regionId), id: 'breach_$regionId');
+          _flashes.add(MapFlash(regionId, 'breach', state.day));
+        default:
+          break;
+      }
+    }
+    _flashes.removeWhere((f) => state.day - f.day > 3);
+  }
+
+  int get _maxLocalActions => ((_engine.rules['maxLocalActions']) as num).toInt();
+
+  /// The local actions offered on a region sheet: the targeted actions of owned abilities first, then the actions of
+  /// data/actions.json that fit the region's tags (those that name a tag the region has come before the universal
+  /// ones), at most `maxLocalActions` in all (D75).
+  List<ActionOption> localActionsFor(RegionState region) {
+    final out = <ActionOption>[];
+    final repo = GameRepository.instance;
+
+    for (final ab in repo.abilitiesForRole(state.role)) {
+      final act = ab['action'] as Map<String, dynamic>?;
+      if (act == null || !state.ownedAbilityIds.contains(ab['id'])) continue;
+      final cd = state.cooldowns['action_${ab['id']}'] ?? 0;
+      final cost = (act['costPoints'] as num).toInt();
+      String? block;
+      if (cd > 0) {
+        block = 'cooldown';
+      } else if (state.globalVars.points < cost) {
+        block = 'points';
+      } else if (act['adjacencyRequired'] == true &&
+          !neighborsOf(region.id).any((n) => (state.regions[n]?.aiPresence ?? 0) > 10)) {
+        block = 'requires';
+      }
+      out.add(ActionOption(
+        id: ab['id'] as String,
+        name: (ab['name'] as Map).cast<String, dynamic>(),
+        description: (ab['description'] as Map).cast<String, dynamic>(),
+        cost: cost,
+        harsh: false,
+        cooldownDays: (act['cooldownDays'] as num).toInt(),
+        cooldownLeft: cd,
+        block: block,
+        isAbility: true,
+        global: false,
+      ));
+    }
+
+    final defs = _engine.actionDefs.where((a) => a['role'] == state.role && a['scope'] == 'local').toList();
+    bool fits(Map<String, dynamic> a) => (a['fitTags'] as List).any((t) => region.tags.contains(t));
+    final specific = defs.where((a) => (a['fitTags'] as List).isNotEmpty && fits(a));
+    final universal = defs.where((a) => (a['fitTags'] as List).isEmpty);
+    for (final a in [...specific, ...universal]) {
+      if (out.length >= _maxLocalActions) break;
+      out.add(_optionFor(a, region.id));
+    }
+    return out;
+  }
+
+  /// The strategic (global) actions of this role: shown on the adversary screen (D75).
+  List<ActionOption> get strategicActions => [
+        for (final a in _engine.actionDefs.where((a) => a['role'] == state.role && a['scope'] == 'global')) _optionFor(a, null),
+      ];
+
+  ActionOption _optionFor(Map<String, dynamic> a, String? regionId) {
+    final id = a['id'] as String;
+    final global = a['scope'] == 'global';
+    final cdKey = global ? 'action_a_$id' : 'action_a_$id@$regionId'; // l10n-ok: cooldown key
+    final left = state.cooldowns[cdKey] ?? 0;
+    var block = _engine.actionBlock(id, regionId);
+    if (block == 'cooldown' && a['once'] == true) block = 'once';
+    return ActionOption(
+      id: id,
+      name: (a['name'] as Map).cast<String, dynamic>(),
+      description: (a['description'] as Map).cast<String, dynamic>(),
+      cost: (a['costPoints'] as num).toInt(),
+      harsh: a['harsh'] == true,
+      cooldownDays: (a['cooldownDays'] as num).toInt(),
+      cooldownLeft: a['once'] == true ? 0 : left,
+      block: block,
+      isAbility: false,
+      global: global,
+    );
+  }
+
+  /// Performs an option: an ability action goes through UseAction, anything else through PerformAction. Returns whether
+  /// the engine accepted it.
+  bool performOption(ActionOption o, {String? regionId}) {
+    final events = o.isAbility
+        ? _engine.apply(UseAction(abilityId: o.id, regionId: regionId!))
+        : _engine.apply(PerformAction(o.id, o.global ? null : regionId));
+    final ok = events.every((e) => e is! CommandRejected);
+    if (ok) {
+      _handleEngineEvents(o.isAbility ? [ActionPerformed(actionId: o.id, regionId: regionId)] : events);
+      AudioService.instance.playBuy();
+    }
+    notifyListeners();
+    return ok;
   }
 
   void init() {
@@ -198,6 +389,7 @@ class MatchController extends ChangeNotifier {
     );
     _progressHistory.clear();
     _newsHistory.clear();
+    _flashes.clear();
     _recordProgress();
 
     _startTicker();
@@ -365,6 +557,7 @@ class MatchController extends ChangeNotifier {
 
     final emitted = _engine.apply(const AdvanceDay());
     _recordProgress();
+    _handleEngineEvents(emitted);
     _surfaceTodaysEvent(emitted);
     notifyListeners();
   }

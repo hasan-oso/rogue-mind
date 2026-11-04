@@ -21,9 +21,17 @@ class WorldMapWidget extends StatefulWidget {
     this.onRegionSelected,
     this.onBubbleTapped,
     this.labelFontFamily,
+    this.statuses = const {},
+    this.rings = const [],
   });
 
   final List<RegionState> regions;
+
+  /// Region status index (0 calm, 1 alert, 2 closed), drawn on the outlines.
+  final Map<String, int> statuses;
+
+  /// Recent events drawn as rings.
+  final List<MapRing> rings;
 
   /// Decoded data/regions.json (polygons, centroids, links, seaRoutes).
   final Map<String, dynamic> worldData;
@@ -210,6 +218,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
           regions: widget.regions,
           selectedRegionId: widget.selectedRegionId,
           detail: detail,
+          statuses: widget.statuses,
         );
         final coarseTerrain = detail == MapDetail.coarse
             ? terrain
@@ -218,6 +227,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
                 regions: widget.regions,
                 selectedRegionId: widget.selectedRegionId,
                 detail: MapDetail.coarse,
+                statuses: widget.statuses,
               );
         _ensureBackdrop(coarseTerrain);
         final useBackdrop = _interacting && _backdrop != null && _backdropSignature == coarseTerrain.signature;
@@ -284,6 +294,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
                         selectedRegionId: widget.selectedRegionId,
                         role: widget.role,
                         animation: _pulse,
+                        rings: widget.rings,
                       ),
                     ),
                   ),

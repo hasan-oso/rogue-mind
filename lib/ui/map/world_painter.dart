@@ -6,6 +6,17 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import 'world_geometry.dart';
 
+/// A ring on the map for a recent event (an adversary move, a first breach, the player's own action). [age] is in
+/// simulated days (0 = today); the ring fades as it grows older.
+class MapRing {
+  const MapRing(this.regionId, this.kind, this.age);
+  final String regionId;
+
+  /// campaign / spread / breach / action
+  final String kind;
+  final int age;
+}
+
 /// One label rendered to a bitmap, with its logical size (shadow padding included).
 class BakedLabel {
   const BakedLabel(this.image, this.size, this.pixelWidth, this.pixelHeight);
@@ -139,6 +150,20 @@ class _Brushes {
     ..strokeJoin = StrokeJoin.round
     ..color = AppColors.hexBorderSelected;
   static final fill = Paint();
+  static final alertBorder = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2.0
+    ..strokeJoin = StrokeJoin.round
+    ..color = AppColors.warning;
+  static final closedBorder = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2.6
+    ..strokeJoin = StrokeJoin.round
+    ..color = AppColors.presence;
+  static final ring = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 3.0;
+  static final breachFill = Paint()..color = AppColors.presence;
   static final labelBitmap = Paint()..filterQuality = FilterQuality.medium;
   static final presenceHalo = Paint()..color = AppColors.presence.withValues(alpha: 0.5);
   static final presenceDot = Paint()..color = AppColors.presence;
@@ -184,6 +209,7 @@ void paintWorldTerrain(
   required List<RegionState> regions,
   required String? selectedRegionId,
   required MapDetail detail,
+  Map<String, int> statuses = const {},
 }) {
   canvas.drawRect(Offset.zero & size, _Brushes.ocean);
   for (var lon = -180; lon <= 180; lon += 30) {
@@ -210,7 +236,9 @@ void paintWorldTerrain(
     }
     final path = wr.pathFor(detail);
     canvas.drawPath(path, _Brushes.fill..color = fill);
-    canvas.drawPath(path, _Brushes.border);
+    // D75: the region's status is drawn on its outline: calm = normal, alert = amber, closed = red
+    final status = statuses[wr.id] ?? 0;
+    canvas.drawPath(path, status == 2 ? _Brushes.closedBorder : (status == 1 ? _Brushes.alertBorder : _Brushes.border));
   }
 
   final sel = selectedRegionId == null ? null : geometry.regions[selectedRegionId];
@@ -297,12 +325,16 @@ class WorldTerrainPainter extends CustomPainter {
     required this.regions,
     required this.selectedRegionId,
     required this.detail,
-  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), detail);
+    this.statuses = const {},
+  }) : signature = Object.hash(_stateSignature(regions, selectedRegionId), detail, Object.hashAll(statuses.values));
 
   final WorldGeometry geometry;
   final List<RegionState> regions;
   final String? selectedRegionId;
   final MapDetail detail;
+
+  /// Region status index (0 calm, 1 alert, 2 closed) drawn on the outlines.
+  final Map<String, int> statuses;
   final int signature;
 
   @override
@@ -313,6 +345,7 @@ class WorldTerrainPainter extends CustomPainter {
         regions: regions,
         selectedRegionId: selectedRegionId,
         detail: detail,
+        statuses: statuses,
       );
 
   @override
@@ -419,6 +452,7 @@ class WorldDynamicPainter extends CustomPainter {
     required this.selectedRegionId,
     required this.role,
     required Animation<double> animation,
+    this.rings = const [],
   })  : _animation = animation,
         super(repaint: animation);
 
@@ -427,6 +461,7 @@ class WorldDynamicPainter extends CustomPainter {
   final List<Bubble> bubbles;
   final String? selectedRegionId;
   final String role;
+  final List<MapRing> rings;
   final Animation<double> _animation;
 
   static final Map<int, TextPainter> _bubbleText = {};
@@ -468,6 +503,25 @@ class WorldDynamicPainter extends CustomPainter {
     final sel = selectedRegionId == null ? null : geometry.regions[selectedRegionId];
     if (sel != null) _reticle(canvas, sel.centroid);
 
+    // rings of recent events: they grow while they fade, and fade out over three days
+    for (final ring in rings) {
+      final wr = geometry.regions[ring.regionId];
+      if (wr == null) continue;
+      final color = switch (ring.kind) {
+        'campaign' => AppColors.oversight, // l10n-ok: kind code, not text
+        'spread' => AppColors.presence, // l10n-ok: kind code, not text
+        'breach' => AppColors.bubble, // l10n-ok: kind code, not text
+        _ => AppColors.primary,
+      };
+      final fade = (1.0 - ring.age / 3.0).clamp(0.0, 1.0);
+      final grow = (t * 3.0) % 1.0;
+      canvas.drawCircle(
+        wr.centroid,
+        16.0 + grow * 34.0,
+        _Brushes.ring..color = color.withValues(alpha: fade * (1.0 - grow) * 0.9),
+      );
+    }
+
     final pulse = math.sin(t * 2 * math.pi) * 3.0;
     for (final b in bubbles) {
       final wr = geometry.regions[b.regionId];
@@ -476,7 +530,7 @@ class WorldDynamicPainter extends CustomPainter {
       final r = AppSizes.bubbleDiameter / 2.0 + pulse;
       canvas.drawCircle(center, r + 6, _Brushes.bubbleHalo);
       canvas.drawCircle(center, r + 2, _Brushes.bubbleRing);
-      canvas.drawCircle(center, r, _Brushes.bubbleFill);
+      canvas.drawCircle(center, r, b.isBreach ? _Brushes.breachFill : _Brushes.bubbleFill);
       canvas.drawCircle(center, r, _Brushes.bubbleStroke);
       final tp = _bubbleLabel(b.value);
       tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));

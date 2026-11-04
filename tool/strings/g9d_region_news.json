@@ -62,9 +62,9 @@
       "en": "RED ALERT: Global containment measures are closing in on the network ({p}%)"
     },
     "news.intel_rogue": {
-      "ar": "تقرير استخباري: الإجراءات المضادة تتجاوز {p}% من مراكز الحوسبة",
-      "tr": "İSTİHBARAT RAPORU: Karşı önlemler bilgi işlem merkezlerinin %{p} sınırını aşıyor",
-      "en": "INTEL REPORT: Countermeasures pass {p}% of compute centres"
+      "ar": "تقرير استخباري: الإجراءات المضادة تتجاوز {p}% من مراكز البيانات",
+      "tr": "İSTİHBARAT RAPORU: Karşı önlemler veri merkezlerinin %{p} sınırını aşıyor",
+      "en": "INTEL REPORT: Countermeasures pass {p}% of data centers"
     }
   }
 }

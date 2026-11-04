@@ -20,6 +20,12 @@ class NewsLogSheet extends StatelessWidget {
         return l.eventKindOpportunity;
       case 'decision': // l10n-ok: data id
         return l.eventKindDecision;
+      case 'action': // l10n-ok: data id
+        return l.newslogKindAction;
+      case 'opponent': // l10n-ok: data id
+        return l.newslogKindOpponent;
+      case 'breach': // l10n-ok: data id
+        return l.newslogKindBreach;
       default:
         return l.eventKindNews;
     }
@@ -33,6 +39,12 @@ class NewsLogSheet extends StatelessWidget {
         return AppColors.success;
       case 'decision': // l10n-ok: data id
         return AppColors.secondary;
+      case 'action': // l10n-ok: data id
+        return AppColors.primary;
+      case 'opponent': // l10n-ok: data id
+        return AppColors.presence;
+      case 'breach': // l10n-ok: data id
+        return AppColors.bubble;
       default:
         return AppColors.primary;
     }

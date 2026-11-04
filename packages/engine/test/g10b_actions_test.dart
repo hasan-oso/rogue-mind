@@ -181,7 +181,7 @@ void main() {
       final ev = e.step();
       expect(ev.whereType<RegionBreached>().map((x) => x.regionId), contains(fresh.id));
       final bubble = e.state.bubbles.singleWhere((b) => b.id == 'breach_${fresh.id}');
-      expect(bubble.value, 8);
+      expect(bubble.value, 1);
       expect(bubble.isBreach, isTrue);
       // not again, even after collecting
       e.apply(CollectBubble(bubble.id));

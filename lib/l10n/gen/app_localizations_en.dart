@@ -240,7 +240,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Needs presence in a neighbouring region';
 
   @override
-  String get tagComputeHub => 'Compute Hub';
+  String get tagComputeHub => 'Data Center';
 
   @override
   String get tagResearchCluster => 'Research Cluster';
@@ -603,6 +603,70 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get regionStatusCalm => 'Calm';
+
+  @override
+  String get regionStatusAlert => 'On alert';
+
+  @override
+  String get regionStatusClosed => 'Closed';
+
+  @override
+  String get regionStatusTitle => 'Status';
+
+  @override
+  String get regionActionsTitle => 'Actions here';
+
+  @override
+  String get regionActionsNone => 'No fitting action for this region now.';
+
+  @override
+  String get regionEconomy => 'Economy';
+
+  @override
+  String actionCost(Object n) {
+    return '$n pts';
+  }
+
+  @override
+  String actionWait(Object n) {
+    return 'wait ${n}d';
+  }
+
+  @override
+  String get actionHarsh => 'Harsh';
+
+  @override
+  String get actionBlockPoints => 'Not enough points';
+
+  @override
+  String get actionBlockCooldown => 'Still cooling down';
+
+  @override
+  String get actionBlockTrust => 'Trust too low for a harsh action';
+
+  @override
+  String get actionBlockRequires => 'Conditions not met';
+
+  @override
+  String get actionBlockOnce => 'Already used this match';
+
+  @override
+  String get adversaryStrategicTitle => 'Strategic actions';
+
+  @override
+  String get adversaryStrategicNone => 'No strategic actions.';
+
+  @override
+  String get newslogKindAction => 'Your move';
+
+  @override
+  String get newslogKindOpponent => 'Adversary';
+
+  @override
+  String get newslogKindBreach => 'Breach';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -842,7 +906,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String newsIntelRogue(Object p) {
-    return 'INTEL REPORT: Countermeasures pass $p% of compute centres';
+    return 'INTEL REPORT: Countermeasures pass $p% of data centers';
   }
 
   @override

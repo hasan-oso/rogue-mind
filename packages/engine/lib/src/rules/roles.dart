@@ -1,4 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
+import 'dart:math' as math;
+
 import '../model/bubble.dart';
 import '../model/match_state.dart';
 import 'effects.dart';
@@ -222,8 +224,10 @@ class RoleStepSimulator {
   double _incomeFactor(MatchState state) {
     var f = EffectApplier.getMulMultiplier(state, 'points_income');
     if (state.role == 'rescuer') {
+      // relative to the start value: an untouched world pays full income, a poorer one less
       final avg = state.regions.values.fold<double>(0.0, (a, r) => a + r.economy) / state.regions.length;
-      f *= 1.0 - (rules['economyPointsWeight'] as num).toDouble() * (1.0 - avg / 100.0);
+      final start = (rules['economyStart'] as num).toDouble();
+      f *= 1.0 - (rules['economyPointsWeight'] as num).toDouble() * (1.0 - math.min(1.0, avg / start));
     }
     return f;
   }

@@ -46,6 +46,20 @@ void main() {
     }
   }
 
+  // Owner wording decisions that replace a frozen string (D75: "data center"): tool/strings_overrides.json
+  // {"overrides": {key: {ar, tr, en}}}; an override of an unknown key is an error.
+  final overridesFile = File('tool/strings_overrides.json');
+  if (overridesFile.existsSync()) {
+    final ov = jsonDecode(overridesFile.readAsStringSync()) as Map<String, dynamic>;
+    for (final e in (ov['overrides'] as Map<String, dynamic>? ?? {}).entries) {
+      if (!keys.containsKey(e.key)) {
+        stderr.writeln('Override of unknown key ${e.key}');
+        exit(1);
+      }
+      keys[e.key] = e.value;
+    }
+  }
+
   final l10nDir = Directory('lib/l10n');
   if (!l10nDir.existsSync()) {
     l10nDir.createSync(recursive: true);

@@ -239,7 +239,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get regionActionNotadjacent => 'يلزم حضور في منطقة مجاورة';
 
   @override
-  String get tagComputeHub => 'مركز حاسوبي';
+  String get tagComputeHub => 'مركز بيانات';
 
   @override
   String get tagResearchCluster => 'عنقود بحثي';
@@ -601,6 +601,70 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get regionStatusCalm => 'هادئة';
+
+  @override
+  String get regionStatusAlert => 'متنبهة';
+
+  @override
+  String get regionStatusClosed => 'مغلقة';
+
+  @override
+  String get regionStatusTitle => 'الحالة';
+
+  @override
+  String get regionActionsTitle => 'أفعال هذه المنطقة';
+
+  @override
+  String get regionActionsNone => 'لا فعل مناسباً لهذه المنطقة الآن.';
+
+  @override
+  String get regionEconomy => 'الاقتصاد';
+
+  @override
+  String actionCost(Object n) {
+    return '$n نقاط';
+  }
+
+  @override
+  String actionWait(Object n) {
+    return 'انتظار $n يوم';
+  }
+
+  @override
+  String get actionHarsh => 'قاسٍ';
+
+  @override
+  String get actionBlockPoints => 'نقاطك لا تكفي';
+
+  @override
+  String get actionBlockCooldown => 'ما زال في فترة الانتظار';
+
+  @override
+  String get actionBlockTrust => 'الثقة منخفضة جداً لفعل قاسٍ';
+
+  @override
+  String get actionBlockRequires => 'شروط الفعل غير متحققة';
+
+  @override
+  String get actionBlockOnce => 'استُعمل في هذه المباراة';
+
+  @override
+  String get adversaryStrategicTitle => 'أفعال استراتيجية';
+
+  @override
+  String get adversaryStrategicNone => 'لا أفعال استراتيجية.';
+
+  @override
+  String get newslogKindAction => 'فعلك';
+
+  @override
+  String get newslogKindOpponent => 'الخصم';
+
+  @override
+  String get newslogKindBreach => 'اختراق';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -840,7 +904,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String newsIntelRogue(Object p) {
-    return 'تقرير استخباري: الإجراءات المضادة تتجاوز $p% من مراكز الحوسبة';
+    return 'تقرير استخباري: الإجراءات المضادة تتجاوز $p% من مراكز البيانات';
   }
 
   @override

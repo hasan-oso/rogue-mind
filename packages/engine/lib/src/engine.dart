@@ -538,7 +538,7 @@ class Engine {
       region = regionId == null ? null : state.regions[regionId];
       if (region == null) return 'region';
     }
-    final key = local ? 'action_a_${actionId}@$regionId' : 'action_a_$actionId';
+    final key = local ? 'action_a_$actionId@$regionId' : 'action_a_$actionId';
     if ((state.cooldowns[key] ?? 0) > 0) return 'cooldown';
     if (state.globalVars.points < (def['costPoints'] as num).toDouble()) return 'points';
     final gate = (rules['harshTrustGate'] as num).toDouble();
@@ -571,7 +571,7 @@ class Engine {
     state.globalVars.points -= (def['costPoints'] as num).toDouble();
     final cdMult = EffectApplier.getMulMultiplier(state, 'action_cooldown');
     final cd = def['once'] == true ? 999 : ((def['cooldownDays'] as num) * cdMult).round();
-    state.cooldowns[local ? 'action_a_${actionId}@$regionId' : 'action_a_$actionId'] = cd;
+    state.cooldowns[local ? 'action_a_$actionId@$regionId' : 'action_a_$actionId'] = cd;
 
     List<dynamic> resolved(List<dynamic> effects) => [
           for (final e in effects)

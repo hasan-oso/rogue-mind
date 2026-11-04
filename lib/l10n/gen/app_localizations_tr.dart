@@ -239,7 +239,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get regionActionNotadjacent => 'Komşu bölgede varlık gerekli';
 
   @override
-  String get tagComputeHub => 'Hesaplama Merkezi';
+  String get tagComputeHub => 'Veri Merkezi';
 
   @override
   String get tagResearchCluster => 'Araştırma Kümesi';
@@ -601,6 +601,70 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get regionStatusCalm => 'Sakin';
+
+  @override
+  String get regionStatusAlert => 'Tetikte';
+
+  @override
+  String get regionStatusClosed => 'Kapalı';
+
+  @override
+  String get regionStatusTitle => 'Durum';
+
+  @override
+  String get regionActionsTitle => 'Bu bölgenin eylemleri';
+
+  @override
+  String get regionActionsNone => 'Bu bölge için uygun eylem yok.';
+
+  @override
+  String get regionEconomy => 'Ekonomi';
+
+  @override
+  String actionCost(Object n) {
+    return '$n puan';
+  }
+
+  @override
+  String actionWait(Object n) {
+    return '$n gün bekle';
+  }
+
+  @override
+  String get actionHarsh => 'Sert';
+
+  @override
+  String get actionBlockPoints => 'Puanın yetmiyor';
+
+  @override
+  String get actionBlockCooldown => 'Bekleme süresinde';
+
+  @override
+  String get actionBlockTrust => 'Sert eylem için güven çok düşük';
+
+  @override
+  String get actionBlockRequires => 'Eylemin koşulları sağlanmadı';
+
+  @override
+  String get actionBlockOnce => 'Bu maçta kullanıldı';
+
+  @override
+  String get adversaryStrategicTitle => 'Stratejik eylemler';
+
+  @override
+  String get adversaryStrategicNone => 'Stratejik eylem yok.';
+
+  @override
+  String get newslogKindAction => 'Eylemin';
+
+  @override
+  String get newslogKindOpponent => 'Rakip';
+
+  @override
+  String get newslogKindBreach => 'İlk iz';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -840,7 +904,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String newsIntelRogue(Object p) {
-    return 'İSTİHBARAT RAPORU: Karşı önlemler bilgi işlem merkezlerinin %$p sınırını aşıyor';
+    return 'İSTİHBARAT RAPORU: Karşı önlemler veri merkezlerinin %$p sınırını aşıyor';
   }
 
   @override

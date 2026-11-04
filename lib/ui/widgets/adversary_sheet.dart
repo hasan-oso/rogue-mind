@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'action_tile.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
@@ -82,13 +83,56 @@ class AdversarySheet extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(flex: 5, child: _ProgressCard(controller: controller, onWatchAd: onWatchAd, adEnabled: adEnabled)),
-                    const SizedBox(width: AppSizes.space16),
-                    Expanded(flex: 5, child: _ReasonsCard(controller: controller)),
+                    Expanded(flex: 4, child: _ProgressCard(controller: controller, onWatchAd: onWatchAd, adEnabled: adEnabled)),
+                    const SizedBox(width: AppSizes.space12),
+                    Expanded(flex: 4, child: _ReasonsCard(controller: controller)),
+                    const SizedBox(width: AppSizes.space12),
+                    Expanded(flex: 6, child: _StrategicCard(controller: controller)),
                   ],
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Strategic (global) actions of this role (D75): chip embargo / international deal / kill switch for the rescuer;
+/// buy compute time / earn trust / sabotage ... for the AI.
+class _StrategicCard extends StatelessWidget {
+  const _StrategicCard({required this.controller});
+
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final options = controller.strategicActions;
+    return Container(
+      key: const Key('strategic_actions'),
+      padding: const EdgeInsets.all(AppSizes.space12),
+      decoration: _cardDecoration(),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.adversaryStrategicTitle,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: AppSizes.fontBodySmall,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            const SizedBox(height: AppSizes.space8),
+            if (options.isEmpty)
+              Text(
+                l10n.adversaryStrategicNone,
+                style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
+              ),
+            for (final o in options) ActionTile(option: o, onTap: () => controller.performOption(o)),
           ],
         ),
       ),
