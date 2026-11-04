@@ -12,10 +12,14 @@ import 'core/theme.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'services/game_repository.dart';
 import 'services/progress_service.dart';
+import 'ui/map/map_perf_probe.dart';
 import 'ui/screens/home_screen.dart';
 
 /// Hide the TEST ADS ribbon only for store screenshots: --dart-define=SCREENSHOT_MODE=true.
 const bool kScreenshotMode = bool.fromEnvironment('SCREENSHOT_MODE');
+
+/// Frame-timing probe of the world map (tool/perf_phone.ps1): --dart-define=PERF_PROBE=true.
+const bool kPerfProbe = bool.fromEnvironment('PERF_PROBE');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,6 +62,10 @@ Future<void> main() async {
     }
   }
 
+  if (kPerfProbe) {
+    runApp(MaterialApp(debugShowCheckedModeBanner: false, theme: AppTheme.darkTheme, home: const MapPerfProbe()));
+    return;
+  }
   runApp(const ZeroOversightApp());
 }
 

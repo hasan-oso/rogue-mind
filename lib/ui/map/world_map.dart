@@ -1,9 +1,15 @@
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
 import 'world_geometry.dart';
 import 'world_painter.dart';
 
 /// Pan/zoom world map (A14): real-world region polygons, animated routes, tappable regions and bubbles.
+///
+/// Performance (G10e): outlines are cached `Path`s in two levels of detail; terrain, markers and the animated routes
+/// are separate repaint boundaries; while the player moves or zooms the map the terrain is replaced by a cached bitmap
+/// of itself, the small gauges are dropped and the ambient animation is paused, so a camera frame costs one
+/// textured quad plus the labels. Full detail returns as soon as the gesture ends.
 class WorldMapWidget extends StatefulWidget {
   const WorldMapWidget({
     super.key,
@@ -33,6 +39,9 @@ class WorldMapWidget extends StatefulWidget {
   /// Font family for region labels; null uses the ambient default (set only by PNG/golden renders).
   final String? labelFontFamily;
 
+  /// Resolution of the cached terrain bitmap relative to the map's logical size.
+  static const double backdropScale = 1.5;
+
   @override
   State<WorldMapWidget> createState() => _WorldMapWidgetState();
 }
@@ -44,6 +53,12 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
   Size? _fittedFor;
   double _fit0 = 1.0;
   bool _zoomedIn = false;
+  bool _interacting = false;
+  bool _fitting = false;
+
+  ui.Image? _backdrop;
+  int _backdropSignature = 0;
+  bool _backdropBusy = false;
 
   @override
   void initState() {
@@ -52,10 +67,23 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     _transform.addListener(_onTransform);
   }
 
-  /// Full names appear once the player zooms in past 1.7x of the fitted view.
+  /// Full names and full-detail outlines appear once the player zooms in past 1.7x of the fitted view.
   void _onTransform() {
+    if (_fitting) return;
     final zoomed = _transform.value.getMaxScaleOnAxis() > _fit0 * 1.7;
     if (zoomed != _zoomedIn) setState(() => _zoomedIn = zoomed);
+  }
+
+  void _onInteractionStart(ScaleStartDetails _) {
+    if (_interacting) return;
+    _pulse.stop();
+    setState(() => _interacting = true);
+  }
+
+  void _onInteractionEnd(ScaleEndDetails _) {
+    if (!_interacting) return;
+    _pulse.repeat();
+    setState(() => _interacting = false);
   }
 
   @override
@@ -63,6 +91,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     _pulse.dispose();
     _transform.removeListener(_onTransform);
     _transform.dispose();
+    _backdrop?.dispose();
     super.dispose();
   }
 
@@ -82,9 +111,46 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     _fit0 = s;
     final dx = (viewport.width - map.width * s) / 2;
     final dy = (viewport.height - map.height * s) / 2;
+    _fitting = true;
     _transform.value = Matrix4.identity()
       ..translateByDouble(dx, dy, 0, 1)
       ..scaleByDouble(s, s, 1, 1);
+    _fitting = false;
+  }
+
+  /// Renders the coarse terrain once per simulation state into a bitmap (async, off the gesture path).
+  void _ensureBackdrop(WorldTerrainPainter terrain) {
+    if (_backdropBusy || (_backdrop != null && _backdropSignature == terrain.signature)) return;
+    _backdropBusy = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      const k = WorldMapWidget.backdropScale;
+      final size = WorldGeometry.size;
+      final recorder = ui.PictureRecorder();
+      final canvas = Canvas(recorder)..scale(k);
+      terrain.paint(canvas, size);
+      final picture = recorder.endRecording();
+      ui.Image? image;
+      try {
+        image = await picture.toImage((size.width * k).round(), (size.height * k).round());
+      } catch (_) {
+        image = null; // no bitmap: the vector terrain keeps being drawn
+      } finally {
+        picture.dispose();
+      }
+      _backdropBusy = false;
+      if (!mounted) {
+        image?.dispose();
+        return;
+      }
+      if (image != null) {
+        final old = _backdrop;
+        setState(() {
+          _backdrop = image;
+          _backdropSignature = terrain.signature;
+        });
+        old?.dispose();
+      }
+    });
   }
 
   void _onTapUp(TapUpDetails details, WorldGeometry geo) {
@@ -118,11 +184,33 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
         final viewport = Size(constraints.maxWidth, constraints.maxHeight);
         _fit(viewport);
         final fit = _fitScale(viewport);
+
+        final detail = (_zoomedIn && !_interacting) ? MapDetail.fine : MapDetail.coarse;
+        final terrain = WorldTerrainPainter(
+          geometry: geo,
+          regions: widget.regions,
+          selectedRegionId: widget.selectedRegionId,
+          detail: detail,
+        );
+        final coarseTerrain = detail == MapDetail.coarse
+            ? terrain
+            : WorldTerrainPainter(
+                geometry: geo,
+                regions: widget.regions,
+                selectedRegionId: widget.selectedRegionId,
+                detail: MapDetail.coarse,
+              );
+        _ensureBackdrop(coarseTerrain);
+        final useBackdrop = _interacting && _backdrop != null && _backdropSignature == coarseTerrain.signature;
+        final mapSize = WorldGeometry.size;
+
         return InteractiveViewer(
           transformationController: _transform,
           constrained: false,
           minScale: fit,
           maxScale: fit * 6,
+          onInteractionStart: _onInteractionStart,
+          onInteractionEnd: _onInteractionEnd,
           boundaryMargin: EdgeInsets.symmetric(
             horizontal: (viewport.width / fit) * 0.15,
             vertical: (viewport.height / fit) * 0.15,
@@ -131,27 +219,42 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => _onTapUp(d, geo),
             child: SizedBox(
-              width: WorldGeometry.size.width,
-              height: WorldGeometry.size.height,
+              width: mapSize.width,
+              height: mapSize.height,
               child: Stack(
                 children: [
+                  // terrain: cached bitmap while the camera moves, crisp vectors otherwise
+                  if (useBackdrop)
+                    RawImage(
+                      image: _backdrop,
+                      width: mapSize.width,
+                      height: mapSize.height,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.low,
+                    ),
+                  Offstage(
+                    offstage: useBackdrop,
+                    child: RepaintBoundary(
+                      child: CustomPaint(size: mapSize, painter: terrain),
+                    ),
+                  ),
                   RepaintBoundary(
                     child: CustomPaint(
-                      size: WorldGeometry.size,
-                      painter: WorldStaticPainter(
+                      size: mapSize,
+                      painter: WorldMarkerPainter(
                         geometry: geo,
                         regions: widget.regions,
-                        selectedRegionId: widget.selectedRegionId,
                         lang: lang,
                         textDirection: dir,
                         labels: _labels,
                         zoomedIn: _zoomedIn,
+                        withGauges: !_interacting,
                       ),
                     ),
                   ),
                   RepaintBoundary(
                     child: CustomPaint(
-                      size: WorldGeometry.size,
+                      size: mapSize,
                       painter: WorldDynamicPainter(
                         geometry: geo,
                         regions: widget.regions,
