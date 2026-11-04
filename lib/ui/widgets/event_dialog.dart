@@ -14,6 +14,7 @@ class EventDialog extends StatelessWidget {
     required this.onChoose,
     this.onAcknowledge,
     this.onAdHook,
+    this.adHookEnabled = true,
   });
 
   final Map<String, dynamic> eventData;
@@ -21,6 +22,9 @@ class EventDialog extends StatelessWidget {
   final ValueChanged<int> onChoose;
   final VoidCallback? onAcknowledge;
   final VoidCallback? onAdHook;
+
+  /// False while a pacing rule blocks the ad: the button stays visible but disabled.
+  final bool adHookEnabled;
 
   String _getLocalized(dynamic textObj, String langCode, String fallback) {
     if (textObj is Map) {
@@ -244,7 +248,7 @@ class EventDialog extends StatelessWidget {
                               ),
                             ],
                           ),
-                          onPressed: onAdHook,
+                          onPressed: adHookEnabled ? onAdHook : null,
                         ),
                       ],
                     ],

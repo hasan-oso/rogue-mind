@@ -160,14 +160,19 @@
                     [35.0, 29.4]
                 ]
             ],
+            "shortName": {
+                "ar": "المشرق",
+                "tr": "Levant",
+                "en": "Levant"
+            },
             "centroid": [40.6, 33.5]
         },
         {
             "id": "brenmoor",
             "name": {
-                "ar": "تركيا",
-                "tr": "Türkiye",
-                "en": "Turkey"
+                "ar": "تركيا والقوقاز",
+                "tr": "Türkiye ve Kafkasya",
+                "en": "Turkey & Caucasus"
             },
             "continent": "auren",
             "tags": [
@@ -240,6 +245,11 @@
                     [26.1, 40.8]
                 ]
             ],
+            "shortName": {
+                "ar": "تركيا",
+                "tr": "Türkiye",
+                "en": "Turkey"
+            },
             "centroid": [35.4, 39.6]
         },
         {
@@ -373,6 +383,11 @@
                     [51.4, 24.6]
                 ]
             ],
+            "shortName": {
+                "ar": "الجزيرة العربية",
+                "tr": "Arap Y.",
+                "en": "Arabia"
+            },
             "centroid": [55.8, 19.6]
         },
         {
@@ -534,6 +549,11 @@
                     [178.6, -16.6]
                 ]
             ],
+            "shortName": {
+                "ar": "المحيط الهادئ",
+                "tr": "Pasifik",
+                "en": "Pacific"
+            },
             "centroid": [144.4, -6.3]
         },
         {
@@ -678,6 +698,11 @@
                     [102.1, 6.2]
                 ]
             ],
+            "shortName": {
+                "ar": "ماليزيا",
+                "tr": "Malezya",
+                "en": "Malaysia"
+            },
             "centroid": [102.0, 4.2]
         },
         {
@@ -839,6 +864,11 @@
                     [148.4, -42.1]
                 ]
             ],
+            "shortName": {
+                "ar": "أستراليا",
+                "tr": "Avustralya",
+                "en": "Australia"
+            },
             "centroid": [134.0, -25.0]
         },
         {
@@ -1129,6 +1159,11 @@
                     [102.1, 6.2]
                 ]
             ],
+            "shortName": {
+                "ar": "جنوب شرق آسيا",
+                "tr": "Güneydoğu Asya",
+                "en": "SE Asia"
+            },
             "centroid": [100.5, 17.0]
         },
         {
@@ -1209,6 +1244,11 @@
                     [-66.9, 1.3]
                 ]
             ],
+            "shortName": {
+                "ar": "فنزويلا",
+                "tr": "Venezuela",
+                "en": "Venezuela"
+            },
             "centroid": [-63.7, 6.5]
         },
         {
@@ -1399,6 +1439,11 @@
                     [-54.6, -25.7]
                 ]
             ],
+            "shortName": {
+                "ar": "بوليفيا",
+                "tr": "Bolivya",
+                "en": "Bolivia"
+            },
             "centroid": [-63.4, -18.6]
         },
         {
@@ -1475,6 +1520,11 @@
                     [-80.3, -3.4]
                 ]
             ],
+            "shortName": {
+                "ar": "كولومبيا",
+                "tr": "Kolombiya",
+                "en": "Colombia"
+            },
             "centroid": [-72.3, 3.5]
         },
         {
@@ -1674,6 +1724,11 @@
                     [-58.5, -51.1]
                 ]
             ],
+            "shortName": {
+                "ar": "الأرجنتين",
+                "tr": "Arjantin",
+                "en": "Argentina"
+            },
             "centroid": [-65.0, -35.6]
         },
         {
@@ -1871,6 +1926,11 @@
                     [23.5, 35.3]
                 ]
             ],
+            "shortName": {
+                "ar": "إيطاليا",
+                "tr": "İtalya",
+                "en": "Italy"
+            },
             "centroid": [13.0, 42.5]
         },
         {
@@ -1957,6 +2017,11 @@
                     [9.2, 41.4]
                 ]
             ],
+            "shortName": {
+                "ar": "فرنسا",
+                "tr": "Fransa",
+                "en": "France"
+            },
             "centroid": [-1.0, 44.0]
         },
         {
@@ -2221,6 +2286,11 @@
                     [10.9, 55.8]
                 ]
             ],
+            "shortName": {
+                "ar": "الشمال",
+                "tr": "Kuzey",
+                "en": "Nordic"
+            },
             "centroid": [15.0, 63.5]
         },
         {
@@ -2277,6 +2347,11 @@
                     [6.8, 46.0]
                 ]
             ],
+            "shortName": {
+                "ar": "ألمانيا",
+                "tr": "Almanya",
+                "en": "Germany"
+            },
             "centroid": [10.0, 51.2]
         },
         {
@@ -2346,6 +2421,11 @@
                     [-6.0, 53.2]
                 ]
             ],
+            "shortName": {
+                "ar": "بريطانيا",
+                "tr": "Britanya",
+                "en": "UK"
+            },
             "centroid": [-3.5, 56.8]
         },
         {
@@ -2782,6 +2862,11 @@
                     [124.3, 39.9]
                 ]
             ],
+            "shortName": {
+                "ar": "كوريا",
+                "tr": "Kore",
+                "en": "Korea"
+            },
             "centroid": [127.8, 37.3]
         },
         {
@@ -3518,6 +3603,11 @@
                     [-7.7, 4.4]
                 ]
             ],
+            "shortName": {
+                "ar": "الساحل",
+                "tr": "Sahel",
+                "en": "Sahel"
+            },
             "centroid": [-3.0, 15.0]
         },
         {
@@ -3757,6 +3847,11 @@
                     [14.2, 12.5]
                 ]
             ],
+            "shortName": {
+                "ar": "نيجيريا",
+                "tr": "Nijerya",
+                "en": "Nigeria"
+            },
             "centroid": [7.0, 8.0]
         },
         {

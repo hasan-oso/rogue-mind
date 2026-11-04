@@ -1,8 +1,27 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:engine/engine.dart';
+import '../ads/ad_service.dart';
+import '../ads/ads_hub.dart';
+import '../ads/match_ad_gate.dart';
 import 'audio_service.dart';
 import 'game_repository.dart';
+import 'progress_service.dart';
+
+/// Result of pressing an ad button (A13/g9e): a reward is only ever granted after a completed watch.
+enum AdWatchOutcome {
+  /// The ad was watched to the end and the reward was applied.
+  granted,
+
+  /// The ad was closed early / failed / timed out: nothing is granted or consumed.
+  notEarned,
+
+  /// A pacing rule blocked the button (see [MatchController.adBlock]); no ad was shown.
+  blocked,
+
+  /// The ad completed but the engine refused the reward (e.g. its own cap): nothing is granted.
+  rejected,
+}
 
 /// One day of the two sides' progress (0..100), for the world chart (A13 item 6).
 class ProgressPoint {
@@ -56,6 +75,8 @@ class MatchController extends ChangeNotifier {
   bool showInfoEvents;
 
   late final Engine _engine;
+  late MatchAdGate _gate;
+  bool _adBusy = false;
   Timer? _ticker;
   int _speed = 1; // 0=pause, 1=1x, 2=2x, 4=4x
   String? _selectedRegionId;
@@ -77,6 +98,20 @@ class MatchController extends ChangeNotifier {
   String? get selectedRegionId => _selectedRegionId;
   Map<String, dynamic>? get pendingEvent => _pendingEvent;
   Map<String, dynamic>? get infoEvent => _infoEvent;
+
+  /// An ad is being shown or loaded: the day clock is stopped and every ad button is disabled.
+  bool get adBusy => _adBusy;
+
+  /// Why the ad button of [hookId] cannot be used now, or null when it can (drives the disabled state of the buttons).
+  MatchAdBlock? adBlock(String hookId) {
+    final status = AdsHub.service.rewardedStatusFor(RewardedKind.matchHook);
+    return _gate.blockFor(
+      hookId,
+      day: state.day,
+      busy: _adBusy || status == RewardedStatus.loading,
+      adAvailable: status != RewardedStatus.unavailable && status != RewardedStatus.grace,
+    );
+  }
 
   bool get isRescuer => _engine.state.role == 'rescuer';
 
@@ -152,6 +187,11 @@ class MatchController extends ChangeNotifier {
       ownedLabFeaturesCount: ownedLabFeatures.length,
     );
 
+    _gate = MatchAdGate(
+      adsConfig: repo.adsConfig,
+      adHooksStartDay: (scJson['adHooksStartDay'] as num?)?.toInt() ?? 30,
+      rewardedToday: () => ProgressService.instance.rewardedToday,
+    );
     _progressHistory.clear();
     _newsHistory.clear();
     _recordProgress();
@@ -226,10 +266,53 @@ class MatchController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void applyAdReward(String hookId) {
-    _engine.apply(ApplyAdReward(hookId));
-    AudioService.instance.playBuy();
+  /// Starts the rewarded ad for [hookId] through the shared ad service (AdFlow). The match clock is stopped while the
+  /// ad runs. The reward is applied only when the ad was watched to the end; a dismissed or failed ad consumes nothing.
+  Future<AdWatchOutcome> watchAdFor(String hookId) async {
+    if (_adBusy || adBlock(hookId) != null) return AdWatchOutcome.blocked;
+    _adBusy = true;
     notifyListeners();
+
+    var earned = false;
+    try {
+      earned = await AdsHub.service.showRewarded(RewardedKind.matchHook);
+    } catch (_) {
+      earned = false;
+    } finally {
+      _adBusy = false;
+      _gate.recordShown();
+    }
+
+    if (!earned) {
+      notifyListeners();
+      return AdWatchOutcome.notEarned;
+    }
+
+    if (!_gate.isEndOfMatch(hookId) || hookId == 'second_chance') {
+      final res = _engine.apply(ApplyAdReward(hookId));
+      if (res.any((e) => e is CommandRejected)) {
+        notifyListeners();
+        return AdWatchOutcome.rejected;
+      }
+    }
+    _gate.recordEarned(hookId);
+    if (!_gate.isEndOfMatch(hookId)) ProgressService.instance.countRewardedToday();
+    AudioService.instance.playBuy();
+    if (hookId == 'second_chance') resumeAfterSecondChance();
+    notifyListeners();
+    return AdWatchOutcome.granted;
+  }
+
+  /// Test hook: shows [event] as a news-type window (no choices) as if the engine had fired it.
+  @visibleForTesting
+  void debugOpenInfoEvent(Map<String, dynamic> event) {
+    _infoEvent = event;
+    notifyListeners();
+  }
+
+  /// After a granted second chance the engine reopened the match: restart the day clock.
+  void resumeAfterSecondChance() {
+    if (_speed > 0 && !isFinished && !_eventOpen) _startTicker();
   }
 
   void _startTicker() {
@@ -244,6 +327,7 @@ class MatchController extends ChangeNotifier {
   /// Advances one simulated day and surfaces at most one event for it (A15).
   @visibleForTesting
   void stepDay() {
+    if (_adBusy) return;
     if (isFinished) {
       _ticker?.cancel();
       if (endingId == 'win' || endingId == 'narrowWin') {

@@ -217,11 +217,27 @@ void main() {
     // links (21) + sea routes between non-touching neighbours, de-duplicated
     expect(geo.routes.length, greaterThanOrEqualTo(21));
     expect(geo.routes.where((x) => x.sea).length, greaterThanOrEqualTo(3));
-    // a route that wraps the date line is split into two segments
-    expect(geo.routes.every((x) => x.segments.length <= 2), isTrue);
+    // g9e: every route is ONE arc inside the map (no cut at the date-line edge)
+    expect(geo.routes.every((x) => x.segments.length == 1), isTrue);
+    for (final r in geo.routes) {
+      for (final p in r.segments.first) {
+        expect(p.dx, inInclusiveRange(0, WorldGeometry.size.width));
+        expect(p.dy, inInclusiveRange(0, WorldGeometry.size.height));
+      }
+    }
+    // Turkey carries the Caucasus in its name, and the crowded European regions have short zoomed-out labels
+    expect(geo.regions.values.any((r) => r.names['en'] == 'Turkey & Caucasus' && r.names['ar'] == 'تركيا والقوقاز' && r.names['tr'] == 'Türkiye ve Kafkasya'), isTrue);
+    final europe = ['UK & Ireland', 'Germany & Central Europe', 'France & Iberia', 'Italy & Greece'];
+    for (final n in europe) {
+      final r = geo.regions.values.firstWhere((x) => x.names['en'] == n);
+      expect(r.shortNames.isNotEmpty, isTrue, reason: n);
+      for (final lang in ['ar', 'tr', 'en']) {
+        expect(r.shortNameFor(lang).length, lessThan(r.nameFor(lang).length), reason: '$n/$lang');
+      }
+    }
   });
 
-  testWidgets('MatchResultScreen displays victory and double reward AD', (tester) async {
+  testWidgets('MatchResultScreen displays victory, no ad buttons without a controller', (tester) async {
     final state = MatchState(
       scenarioId: 's1_first_signal',
       difficulty: 'normal',
@@ -247,7 +263,8 @@ void main() {
 
     final l = AppLocalizations.of(tester.element(find.byType(MatchResultScreen)));
     expect(find.text(l.resultTitleWin), findsOneWidget);
-    expect(find.text(l.resultDoubleBtn), findsOneWidget);
+    // g9e: the ad buttons need the finished match's controller (AdFlow); without one they are not offered at all
+    expect(find.text(l.resultDoubleBtn), findsNothing);
     expect(find.text(l.resultContinueBtn), findsOneWidget);
   });
 }

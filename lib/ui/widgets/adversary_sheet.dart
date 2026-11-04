@@ -13,12 +13,16 @@ class AdversarySheet extends StatelessWidget {
     super.key,
     required this.controller,
     this.onWatchAd,
+    this.adEnabled = true,
   });
 
   final MatchController controller;
 
   /// Optional rewarded "delay the adversary" ad. Null: no ad area is shown.
   final VoidCallback? onWatchAd;
+
+  /// False while a pacing rule blocks the ad (the button stays visible but disabled).
+  final bool adEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +82,7 @@ class AdversarySheet extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(flex: 5, child: _ProgressCard(controller: controller, onWatchAd: onWatchAd)),
+                    Expanded(flex: 5, child: _ProgressCard(controller: controller, onWatchAd: onWatchAd, adEnabled: adEnabled)),
                     const SizedBox(width: AppSizes.space16),
                     Expanded(flex: 5, child: _ReasonsCard(controller: controller)),
                   ],
@@ -99,10 +103,11 @@ BoxDecoration _cardDecoration() => BoxDecoration(
     );
 
 class _ProgressCard extends StatelessWidget {
-  const _ProgressCard({required this.controller, required this.onWatchAd});
+  const _ProgressCard({required this.controller, required this.onWatchAd, required this.adEnabled});
 
   final MatchController controller;
   final VoidCallback? onWatchAd;
+  final bool adEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -158,7 +163,7 @@ class _ProgressCard extends StatelessWidget {
                 style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary),
               ),
               const SizedBox(height: AppSizes.space8),
-              _DelayAdButton(onPressed: onWatchAd!),
+              _DelayAdButton(onPressed: adEnabled ? onWatchAd : null),
             ],
           ],
         ),
@@ -222,7 +227,7 @@ class _ThresholdBar extends StatelessWidget {
 class _DelayAdButton extends StatelessWidget {
   const _DelayAdButton({required this.onPressed});
 
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {

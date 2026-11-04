@@ -244,7 +244,9 @@ class Engine {
 
   /// Applies a player command. Returns list of emitted events or [CommandRejected].
   List<EngineEvent> apply(Command cmd) {
-    if (state.ended) {
+    // The only command accepted after the end is the one-time second chance (g9e).
+    final isSecondChance = cmd is ApplyAdReward && cmd.hookId == 'second_chance';
+    if (state.ended && !isSecondChance) {
       return [const CommandRejected('Match has already ended')];
     }
 
@@ -458,7 +460,36 @@ class Engine {
     return [ActionUsedEvent(abilityId: abilityId, regionId: regionId)];
   }
 
+  /// Second chance (ads_config endOfMatch.secondChance): after a loss by loss of control / complete countermeasures
+  /// (never a time-out) the match reopens once, with the loss variable pulled back.
+  List<EngineEvent> _applySecondChance() {
+    final cfg = ((data['ads_config'] as Map<String, dynamic>)['endOfMatch'] as Map<String, dynamic>)['secondChance']
+        as Map<String, dynamic>;
+    if (cfg['enabled'] != true) return [const CommandRejected('Second chance is disabled')];
+    final lost = state.endResult == 'lose' || state.endResult == 'narrowLose';
+    if (!state.ended || !lost) return [const CommandRejected('Second chance is only available after a loss')];
+    if (state.endReason == 'time_expired') return [const CommandRejected('Second chance cannot undo a time-out')];
+    if (state.secondChanceUsed) return [const CommandRejected('Second chance already used')];
+    final minDay = (cfg['minDay'] as num?)?.toInt() ?? 0;
+    if (state.day < minDay) return [const CommandRejected('Second chance is not available yet')];
+
+    final eff = cfg['effect'] as Map<String, dynamic>;
+    if (state.role == 'rescuer') {
+      final reset = (eff['lossOfControlResetTo'] as num).toDouble();
+      if (state.globalVars.lossOfControl > reset) state.globalVars.lossOfControl = reset;
+    } else {
+      final cut = (eff['countermeasureCut'] as num).toDouble();
+      state.globalVars.countermeasureProgress = math.max(0.0, state.globalVars.countermeasureProgress - cut);
+    }
+    state.ended = false;
+    state.endResult = null;
+    state.endReason = null;
+    state.secondChanceUsed = true;
+    return [];
+  }
+
   List<EngineEvent> _applyAdReward(String hookId, Map<String, dynamic>? payload) {
+    if (hookId == 'second_chance') return _applySecondChance();
     final adsCfg = data['ads_config'] as Map<String, dynamic>;
     final caps = adsCfg['caps'] as Map<String, dynamic>;
     final maxPerMatch = caps['rewardedPerMatch'] as int;

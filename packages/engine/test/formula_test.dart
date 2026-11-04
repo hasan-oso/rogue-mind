@@ -41,9 +41,11 @@ void main() {
 
     test('Rescuer LoC, containment, capability and stealth formulas match exact numbers', () {
       final constants = data['balance']['constants'] as Map<String, dynamic>;
-      final locBase = (constants['locBase'] as num).toDouble(); // 1.1
+      // GAME_DESIGN baseline values: this test verifies the FORMULAS by hand, independent of the G5 calibration of
+      // balance.json (which moves locBase / autBase / ... on purpose).
+      const locBase = 1.1;
       final locRecover = (constants['locRecover'] as num).toDouble(); // 0.45
-      final contBase = (constants['contBase'] as num).toDouble(); // 1.0
+      const contBase = 1.0;
       final capBase = (constants['capBase'] as num).toDouble(); // 0.9
 
       const P_w = 0.25;
@@ -70,10 +72,10 @@ void main() {
     });
 
     test('Rogue AI autonomy and countermeasures formulas match exact numbers', () {
-      final constants = data['balance']['constants'] as Map<String, dynamic>;
-      final autBase = (constants['autBase'] as num).toDouble(); // 0.9
-      final cmBase = (constants['cmBase'] as num).toDouble(); // 1.0
-      final cmReg = (constants['cmReg'] as num).toDouble(); // 0.25
+      // GAME_DESIGN baseline values (balance.json is calibrated separately in G5).
+      const autBase = 0.9;
+      const cmBase = 1.0;
+      const cmReg = 0.25;
 
       const C = 20.0;
       const P_c = 0.4;

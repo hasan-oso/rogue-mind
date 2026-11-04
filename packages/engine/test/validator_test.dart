@@ -145,6 +145,13 @@ void main() {
       expect(result.errors.any((e) => e.contains('seaRoutes entry')), isTrue);
     });
 
+    test('fails when a short name is empty in one language (g9e)', () {
+      final regions = validBaseData['regions']['regions'] as List;
+      regions[0]['shortName'] = {'ar': 'x', 'tr': '', 'en': 'x'};
+      final result = DataValidator(validBaseData).validateAll();
+      expect(result.isValid, isFalse);
+    });
+
     test('fails when a region name exceeds 28 characters (D71)', () {
       final regions = validBaseData['regions']['regions'] as List;
       regions[0]['name']['en'] = 'x' * 29;

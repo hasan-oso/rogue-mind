@@ -101,6 +101,7 @@ class RewardedLimits {
       case RewardedKind.autoCollect:
       case RewardedKind.freeUpgradeAll:
       case RewardedKind.helicopter:
+      case RewardedKind.matchHook:
         return null;
     }
   }
@@ -140,6 +141,7 @@ class RewardedLimits {
       case RewardedKind.autoCollect:
       case RewardedKind.freeUpgradeAll:
       case RewardedKind.helicopter:
+      case RewardedKind.matchHook:
         return Duration.zero;
     }
   }
@@ -177,6 +179,7 @@ class RewardedLimits {
       case RewardedKind.autoCollect:
       case RewardedKind.freeUpgradeAll:
       case RewardedKind.helicopter:
+      case RewardedKind.matchHook:
         break;
     }
   }

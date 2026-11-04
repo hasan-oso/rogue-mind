@@ -46,7 +46,8 @@ class WorldStaticPainter extends CustomPainter {
     required this.lang,
     required this.textDirection,
     required this.labels,
-  }) : signature = _signature(regions, selectedRegionId, lang, textDirection);
+    this.zoomedIn = false,
+  }) : signature = _signature(regions, selectedRegionId, lang, textDirection, zoomedIn);
 
   final WorldGeometry geometry;
   final List<RegionState> regions;
@@ -54,10 +55,13 @@ class WorldStaticPainter extends CustomPainter {
   final String lang;
   final TextDirection textDirection;
   final WorldLabelCache labels;
+
+  /// Zoomed in: full region names; zoomed out: the short names where a region has one (labels would collide).
+  final bool zoomedIn;
   final int signature;
 
-  static int _signature(List<RegionState> regions, String? selected, String lang, TextDirection dir) {
-    var h = Object.hash(selected, lang, dir);
+  static int _signature(List<RegionState> regions, String? selected, String lang, TextDirection dir, bool zoomedIn) {
+    var h = Object.hash(selected, lang, dir, zoomedIn);
     for (final r in regions) {
       h = Object.hash(h, r.id, r.isRevealed, r.aiPresence.round(), r.oversight.round());
     }
@@ -138,8 +142,8 @@ class WorldStaticPainter extends CustomPainter {
       }
 
       final tp = labels.label(
-        '${wr.id}|$lang',
-        wr.nameFor(lang),
+        '${wr.id}|$lang|${zoomedIn ? 'full' : 'short'}', // l10n-ok: label cache key, never shown
+        zoomedIn ? wr.nameFor(lang) : wr.shortNameFor(lang),
         textDirection,
         color: revealed ? AppColors.text : AppColors.text.withValues(alpha: 0.55),
         size: 12.0,

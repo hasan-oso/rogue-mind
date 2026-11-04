@@ -42,16 +42,26 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
   final TransformationController _transform = TransformationController();
   late final WorldLabelCache _labels = WorldLabelCache(fontFamily: widget.labelFontFamily ?? WorldMapWidget.defaultLabelFontFamily);
   Size? _fittedFor;
+  double _fit0 = 1.0;
+  bool _zoomedIn = false;
 
   @override
   void initState() {
     super.initState();
     _pulse = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
+    _transform.addListener(_onTransform);
+  }
+
+  /// Full names appear once the player zooms in past 1.7x of the fitted view.
+  void _onTransform() {
+    final zoomed = _transform.value.getMaxScaleOnAxis() > _fit0 * 1.7;
+    if (zoomed != _zoomedIn) setState(() => _zoomedIn = zoomed);
   }
 
   @override
   void dispose() {
     _pulse.dispose();
+    _transform.removeListener(_onTransform);
     _transform.dispose();
     super.dispose();
   }
@@ -69,6 +79,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     _fittedFor = viewport;
     final map = WorldGeometry.size;
     final s = _fitScale(viewport);
+    _fit0 = s;
     final dx = (viewport.width - map.width * s) / 2;
     final dy = (viewport.height - map.height * s) / 2;
     _transform.value = Matrix4.identity()
@@ -134,6 +145,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
                         lang: lang,
                         textDirection: dir,
                         labels: _labels,
+                        zoomedIn: _zoomedIn,
                       ),
                     ),
                   ),

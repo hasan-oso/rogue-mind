@@ -333,6 +333,11 @@ class DataValidator {
       // D71: real-geography names (e.g. "Argentina, Chile & Uruguay") need up to 28 characters.
       _checkText3(name, maxLen: 28, field: 'region.$id.name', errors: errors);
       _validateRegionGeometry(r as Map<String, dynamic>, errors);
+      // g9e: optional short label shown while the map is zoomed out (never longer than the full name)
+      final shortName = r['shortName'];
+      if (shortName != null) {
+        _checkText3(shortName, maxLen: 28, field: 'region.$id.shortName', errors: errors);
+      }
 
       final tags = (r['tags'] as List? ?? []).cast<String>();
       if (tags.isEmpty || tags.length > 2) {

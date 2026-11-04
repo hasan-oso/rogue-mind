@@ -54,6 +54,8 @@ class ProgressService extends ChangeNotifier {
   String? _dailyLastDate;
   String? _languageCode;
   bool _showInfoEvents = true;
+  String _rewardedDay = '';
+  int _rewardedCount = 0;
 
   final List<EconomyLogEntry> _economyLog = [];
 
@@ -67,6 +69,23 @@ class ProgressService extends ChangeNotifier {
   /// A15: when false, no-choice events appear in the news ticker only (no pop-up).
   bool get showInfoEvents => _showInfoEvents;
   List<EconomyLogEntry> get economyLog => List.unmodifiable(_economyLog);
+
+  static String _today() {
+    final n = DateTime.now();
+    return '${n.year}-${n.month}-${n.day}';
+  }
+
+  /// Rewarded ads earned today (a new calendar day starts from zero): `caps.rewardedPerDay` in ads_config.json.
+  int get rewardedToday => _rewardedDay == _today() ? _rewardedCount : 0;
+
+  void countRewardedToday() {
+    if (_rewardedDay != _today()) {
+      _rewardedDay = _today();
+      _rewardedCount = 0;
+    }
+    _rewardedCount++;
+    save();
+  }
 
   Future<void> setShowInfoEvents(bool value) async {
     _showInfoEvents = value;
@@ -101,6 +120,8 @@ class ProgressService extends ChangeNotifier {
         _dailyLastDate = map['dailyLastDate'] as String?;
         _languageCode = map['languageCode'] as String?;
         _showInfoEvents = (map['showInfoEvents'] as bool?) ?? true;
+        _rewardedDay = (map['rewardedDay'] as String?) ?? '';
+        _rewardedCount = (map['rewardedCount'] as int?) ?? 0;
 
         final diffMap = map['completedDifficulties'] as Map<String, dynamic>? ?? {};
         for (final e in diffMap.entries) {
@@ -139,6 +160,8 @@ class ProgressService extends ChangeNotifier {
         'dailyLastDate': _dailyLastDate,
         'languageCode': _languageCode,
         'showInfoEvents': _showInfoEvents,
+        'rewardedDay': _rewardedDay,
+        'rewardedCount': _rewardedCount,
       };
 
       await prefs.setString(_storageKey, jsonEncode(data));

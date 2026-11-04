@@ -7,7 +7,7 @@ sys.path.insert(0, 'tool/geo')
 exec(open('tool/geo/gen_doc.py', encoding='utf-8').read())
 TR = dict(brazil='Brezilya', venz='Venezuela ve Guyana', colec='Kolombiya ve Ekvador', peru='Peru', bolpar='Bolivya ve Paraguay',
  sc='Arjantin, Şili ve Uruguay', ger='Almanya ve Orta Avrupa', uk='Birleşik Krallık ve İrlanda', weur='Fransa ve İber Yarımadası',
- seur='İtalya ve Yunanistan', eeur='Doğu Avrupa', nordic='Kuzey Ülkeleri', mashriq='Levant ve Irak', turkey='Türkiye', iran='İran',
+ seur='İtalya ve Yunanistan', eeur='Doğu Avrupa', nordic='Kuzey Ülkeleri', mashriq='Levant ve Irak', turkey='Türkiye ve Kafkasya', iran='İran',
  gulf='Arap Yarımadası', saudi='Suudi Arabistan', egypt='Mısır', china='Çin', korea='Kore Yarımadası', russia='Rusya', casia='Orta Asya',
  sasia='Güney Asya', mainsea='Kıta Güneydoğu Asyası', cafr='Orta Afrika', ggui='Nijerya ve Gine Körfezi', sahel='Batı Afrika ve Sahel',
  nafr='Kuzey Afrika', eafr='Doğu Afrika', safr='Güney Afrika Bölgesi', usa='Amerika Birleşik Devletleri', canada='Kanada', mexico='Meksika',
@@ -16,6 +16,16 @@ TR = dict(brazil='Brezilya', venz='Venezuela ve Guyana', colec='Kolombiya ve Ekv
 CENTER_OVERRIDE = dict(nordic=(15.0, 63.5), usa=(-98.0, 39.0), russia=(95.0, 61.0), canada=(-100.0, 60.0), aunz=(134.0, -25.0), carib=(-77.5, 20.0),
  uk=(-3.5, 56.8), ger=(10.0, 51.2), weur=(-1.0, 44.0), seur=(13.0, 42.5), eeur=(28.0, 51.0), japan=(138.5, 36.5), korea=(127.8, 37.3),
  indo=(113.5, -2.5), malsg=(102.0, 4.2), phil=(122.0, 12.0), mainsea=(100.5, 17.0), sahel=(-3.0, 15.0), ggui=(7.0, 8.0))
+
+SHORT = dict(
+ uk=('بريطانيا', 'Britanya', 'UK'), ger=('ألمانيا', 'Almanya', 'Germany'), weur=('فرنسا', 'Fransa', 'France'),
+ seur=('إيطاليا', 'İtalya', 'Italy'), nordic=('الشمال', 'Kuzey', 'Nordic'), mashriq=('المشرق', 'Levant', 'Levant'),
+ turkey=('تركيا', 'Türkiye', 'Turkey'), sc=('الأرجنتين', 'Arjantin', 'Argentina'), venz=('فنزويلا', 'Venezuela', 'Venezuela'),
+ colec=('كولومبيا', 'Kolombiya', 'Colombia'), bolpar=('بوليفيا', 'Bolivya', 'Bolivia'), sahel=('الساحل', 'Sahel', 'Sahel'),
+ ggui=('نيجيريا', 'Nijerya', 'Nigeria'), mainsea=('جنوب شرق آسيا', 'Güneydoğu Asya', 'SE Asia'),
+ malsg=('ماليزيا', 'Malezya', 'Malaysia'), pacific=('المحيط الهادئ', 'Pasifik', 'Pacific'), aunz=('أستراليا', 'Avustralya', 'Australia'),
+ korea=('كوريا', 'Kore', 'Korea'), gulf=('الجزيرة العربية', 'Arap Y.', 'Arabia'),
+)
 SEA_DEG = 1.0
 a3 = json.load(open('tool/geo/assign_option_b.json'))
 src = json.load(open('tool/geo/bundles_option_b.json'))
@@ -39,6 +49,10 @@ for r in data['regions']:
     r['name'] = {'ar': P3AR[key], 'tr': TR[key], 'en': P3EN[key]}
     r['tags'] = list(s['tags']); r['compute'] = s['compute']; r['connectivity'] = s['connectivity']; r['pop'] = s['pop']
     r['polygon'] = W[key]['polygon']
+    if key in SHORT:
+        r['shortName'] = {'ar': SHORT[key][0], 'tr': SHORT[key][1], 'en': SHORT[key][2]}
+    else:
+        r.pop('shortName', None)
     r['centroid'] = center_of(key)
 
 def dist(a, b): return shp[a3[a]].distance(shp[a3[b]])

@@ -1,15 +1,21 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 /// One region of the real-world map (A14): a simplified Natural Earth polygon set, its label anchor and names.
 class WorldRegion {
-  WorldRegion({required this.id, required this.path, required this.centroid, required this.names});
+  WorldRegion({required this.id, required this.path, required this.centroid, required this.names, this.shortNames = const {}});
 
   final String id;
   final Path path;
   final Offset centroid;
   final Map<String, String> names; // {ar, tr, en}
 
+  /// Optional short names ({ar, tr, en}) shown while the map is zoomed out, where neighbouring labels would collide.
+  final Map<String, String> shortNames;
+
   String nameFor(String lang) => names[lang] ?? names['en'] ?? id;
+
+  String shortNameFor(String lang) => shortNames[lang] ?? shortNames['en'] ?? nameFor(lang);
 }
 
 /// A route between two region anchors. `sea` routes are drawn highlighted (sea/air links, D70).
@@ -23,30 +29,22 @@ class WorldRoute {
   final double length;
 
   factory WorldRoute.between(String a, String b, Offset pa, Offset pb, bool sea, double mapWidth) {
-    final segments = <List<Offset>>[];
-    if ((pa.dx - pb.dx).abs() > mapWidth / 2) {
-      // Shortest way round the globe: leave through one edge, re-enter through the other.
-      final leftToRight = pa.dx > pb.dx; // a is on the right, b on the left: exit right edge of a
-      final ghostB = Offset(pb.dx + (leftToRight ? mapWidth : -mapWidth), pb.dy);
-      final t = leftToRight ? (mapWidth - pa.dx) / (ghostB.dx - pa.dx) : (0 - pa.dx) / (ghostB.dx - pa.dx);
-      final edgeY = pa.dy + (ghostB.dy - pa.dy) * t;
-      segments.add([pa, Offset(leftToRight ? mapWidth : 0, edgeY)]);
-      segments.add([Offset(leftToRight ? 0 : mapWidth, edgeY), pb]);
-    } else {
-      final mid = Offset.lerp(pa, pb, 0.5)!;
-      final d = pb - pa;
-      final len = d.distance;
-      final normal = len == 0 ? Offset.zero : Offset(-d.dy, d.dx) / len;
-      final bulge = (normal.dy > 0 ? -normal : normal) * (len * 0.14);
-      final control = mid + bulge;
-      final pts = <Offset>[];
-      for (var i = 0; i <= 18; i++) {
-        final t = i / 18;
-        final u = 1 - t;
-        pts.add(pa * (u * u) + control * (2 * u * t) + pb * (t * t));
-      }
-      segments.add(pts);
+    // One arc that stays inside the map (never cut at the date-line edge): the control point bulges upwards and is
+    // kept below the top edge.
+    final mid = Offset.lerp(pa, pb, 0.5)!;
+    final d = pb - pa;
+    final len = d.distance;
+    final normal = len == 0 ? Offset.zero : Offset(-d.dy, d.dx) / len;
+    final bulge = (normal.dy > 0 ? -normal : normal) * math.min(len * 0.16, 110.0);
+    var control = mid + bulge;
+    control = Offset(control.dx.clamp(0.0, mapWidth), math.max(control.dy, 24.0));
+    final pts = <Offset>[];
+    for (var i = 0; i <= 28; i++) {
+      final t = i / 28;
+      final u = 1 - t;
+      pts.add(pa * (u * u) + control * (2 * u * t) + pb * (t * t));
     }
+    final segments = <List<Offset>>[pts];
     var total = 0.0;
     for (final s in segments) {
       for (var i = 1; i < s.length; i++) {
@@ -103,11 +101,16 @@ class WorldGeometry {
       final names = <String, String>{
         for (final e in (r['name'] as Map).entries) e.key as String: e.value as String,
       };
+      final shortNames = <String, String>{
+        if (r['shortName'] is Map)
+          for (final e in (r['shortName'] as Map).entries) e.key as String: e.value as String,
+      };
       regions[r['id'] as String] = WorldRegion(
         id: r['id'] as String,
         path: path,
         centroid: project((c[0] as num).toDouble(), (c[1] as num).toDouble()),
         names: names,
+        shortNames: shortNames,
       );
     }
 

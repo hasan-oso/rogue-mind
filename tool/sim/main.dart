@@ -1,4 +1,14 @@
 // ignore_for_file: avoid_print
+// Headless balance simulator (G5). Bots follow docs/BALANCE_PLAN.md §2 where the plan defines them:
+//   bot_idle  : buys nothing (lower baseline).
+//   bot_none  : "ordinary player": buys the cheapest available ability whenever points allow, collects 60% of the
+//               bubbles, picks choice 1/2/3 with 50/35/15%.  (plan: "كل 20 يوماً أو عند توافر النقاط")
+//   bot_none20: same, but only checks the shop every 20 days (the stricter reading of the same sentence).
+//   bot_smart : category priorities of the plan (rescuer research>governance>response>society>infrastructure with
+//               "trust < 45 -> society first" and "more than 3 regions infected -> response first"; rogue AI
+//               stealth first when attention >= 50, else resilience>capability>replication>influence).
+//   bot_greedy: NOT in the plan; kept as an upper reference (first affordable ability in file order, every bubble).
+// No lab features and no ads are simulated (the engine applies lab features only through a count).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -39,6 +49,7 @@ class SimResult {
     required this.narrowWins,
     required this.narrowLosses,
     required this.avgDays,
+    required this.avgWinDay,
     required this.avgPoints,
     required this.peakThreat,
   });
@@ -52,10 +63,51 @@ class SimResult {
   final int narrowWins;
   final int narrowLosses;
   final double avgDays;
+  final double avgWinDay; // average ending day of won matches (0 when none)
   final double avgPoints;
   final double peakThreat;
 
   double get winRate => (wins + narrowWins) / matches;
+}
+
+bool _ok(List<EngineEvent> r) => r.every((e) => e is! CommandRejected);
+
+/// Resolves a pending event trying the choices in `order(n)` first, then any choice, so a match never stalls.
+void _resolveEvent(Engine engine, List<int> Function(int n) order) {
+  final pending = engine.state.pendingEvent;
+  if (pending == null) return;
+  final id = pending['id'] as String;
+  final n = (pending['choices'] as List? ?? const []).length;
+  for (final i in order(n)) {
+    if (_ok(engine.apply(ChooseEvent(id, i)))) return;
+  }
+  for (var i = 0; i < n; i++) {
+    if (_ok(engine.apply(ChooseEvent(id, i)))) return;
+  }
+}
+
+List<String> _smartCategoryOrder(Engine engine, String role) {
+  final g = engine.state.globalVars;
+  if (role == 'rescuer') {
+    final order = ['research', 'governance', 'response', 'society', 'infrastructure'];
+    final infected = engine.state.regions.values.where((r) => r.aiPresence > 0).length;
+    if (infected > 3) {
+      order.remove('response');
+      order.insert(0, 'response');
+    }
+    if (g.publicTrust < 45) {
+      order.remove('society');
+      order.insert(0, 'society');
+    }
+    return order;
+  }
+  final order = ['resilience', 'capability', 'replication', 'influence'];
+  if (g.attention >= 50) {
+    order.insert(0, 'stealth');
+  } else {
+    order.add('stealth');
+  }
+  return order;
 }
 
 SimResult runSimulation({
@@ -71,112 +123,86 @@ SimResult runSimulation({
   var losses = 0;
   var narrowLosses = 0;
   var totalDays = 0;
+  var winDays = 0;
   var totalPoints = 0.0;
   var peakThreatSum = 0.0;
 
-  final sc = (data['scenarios']['scenarios'] as List)
-      .firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
+  final sc = (data['scenarios']['scenarios'] as List).firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
   final role = sc['role'] as String;
-  final abilitiesList = (data[role == 'rescuer' ? 'abilities_rescuer' : 'abilities_rogue']['abilities'] as List)
-      .cast<Map<String, dynamic>>();
+  final abilities = (data[role == 'rescuer' ? 'abilities_rescuer' : 'abilities_rogue']['abilities'] as List).cast<Map<String, dynamic>>();
+  final cheapestFirst = [...abilities]..sort((a, b) => (a['baseCost'] as int).compareTo(b['baseCost'] as int));
 
   for (var m = 0; m < matches; m++) {
-    final currentSeed = startSeed + m * 997;
-    final engine = Engine(
-      data: data,
-      scenarioId: scenarioId,
-      difficulty: difficulty,
-      seed: currentSeed,
-    );
-
+    final seed = startSeed + m * 997;
+    final engine = Engine(data: data, scenarioId: scenarioId, difficulty: difficulty, seed: seed);
+    final rnd = math.Random(seed ^ 0x5eed);
     var maxThreat = 0.0;
-    final rnd = math.Random(currentSeed ^ 0x5eed);
-    final cheapestFirst = [...abilitiesList]..sort((a, b) => (a['baseCost'] as int).compareTo(b['baseCost'] as int));
+    var guard = 0;
 
-    while (!engine.state.ended && engine.state.day < 240) {
-      if (bot == 'bot_none') {
-        for (final b in engine.state.bubbles.map((b) => b.id).toList()) {
-          if (rnd.nextDouble() < 0.6) engine.apply(CollectBubble(b));
-        }
-        final pending = engine.state.pendingEvent;
-        if (pending != null) {
-          final choices = pending['choices'] as List? ?? [];
-          final r = rnd.nextDouble();
-          var idx = r < 0.5 ? 0 : (r < 0.85 ? 1 : 2);
-          if (idx >= choices.length) idx = choices.isEmpty ? 0 : choices.length - 1;
-          final cost = choices.isEmpty ? 0 : (choices[idx]['costPoints'] as int? ?? 0);
-          if (engine.state.globalVars.points < cost) idx = 0;
-          engine.apply(ChooseEvent(pending['id'] as String, idx));
-        }
-        if (engine.state.day % 20 == 0) {
-          for (final ab in cheapestFirst) {
-            final id = ab['id'] as String;
-            if (engine.state.ownedAbilityIds.contains(id)) continue;
-            if (engine.state.globalVars.points < (ab['baseCost'] as int)) continue;
-            final res = engine.apply(BuyAbility(id));
-            if (res.every((e) => e is! CommandRejected)) break;
-          }
-        }
-        engine.step();
-        final t = role == 'rescuer' ? engine.state.globalVars.lossOfControl : engine.state.globalVars.countermeasureProgress;
-        if (t > maxThreat) maxThreat = t;
-        continue;
-      }
-
-      // 1. Collect bubbles if bot is greedy/smart
-      if (bot != 'bot_idle' && engine.state.bubbles.isNotEmpty) {
-        final bIds = engine.state.bubbles.map((b) => b.id).toList();
-        for (final bId in bIds) {
-          engine.apply(CollectBubble(bId));
-        }
-      }
-
-      // 2. Event choice
-      if (engine.state.pendingEvent != null) {
-        final evId = engine.state.pendingEvent!['id'] as String;
-        final choices = engine.state.pendingEvent!['choices'] as List? ?? [];
-        if (bot == 'bot_idle' || choices.isEmpty) {
-          engine.apply(ChooseEvent(evId, 0));
-        } else {
-          // Choose lowest cost or best effect
-          var bestIdx = 0;
-          for (var c = 0; c < choices.length; c++) {
-            final cost = choices[c]['costPoints'] as int? ?? 0;
-            if (engine.state.globalVars.points >= cost) {
-              bestIdx = c;
-              break;
-            }
-          }
-          engine.apply(ChooseEvent(evId, bestIdx));
-        }
-      }
-
-      // 3. Buy abilities if greedy or smart
+    while (!engine.state.ended && engine.state.day < 240 && guard++ < 1000) {
+      // bubbles
       if (bot != 'bot_idle') {
-        for (final ab in abilitiesList) {
-          final id = ab['id'] as String;
-          if (!engine.state.ownedAbilityIds.contains(id)) {
-            final cost = ab['baseCost'] as int;
-            if (engine.state.globalVars.points >= cost) {
-              // Try buying
-              final res = engine.apply(BuyAbility(id));
-              if (res.every((e) => e is! CommandRejected)) {
-                // Bought
-                if (bot == 'bot_greedy') break;
-              }
+        final ratio = (bot == 'bot_none' || bot == 'bot_none20') ? 0.6 : 1.0;
+        for (final id in engine.state.bubbles.map((b) => b.id).toList()) {
+          if (ratio >= 1.0 || rnd.nextDouble() < ratio) engine.apply(CollectBubble(id));
+        }
+      }
+
+      // events
+      if (engine.state.pendingEvent != null) {
+        switch (bot) {
+          case 'bot_none':
+          case 'bot_none20':
+            final r = rnd.nextDouble();
+            final first = r < 0.5 ? 0 : (r < 0.85 ? 1 : 2);
+            _resolveEvent(engine, (n) => [first >= n ? n - 1 : first, 0]);
+          default:
+            _resolveEvent(engine, (n) => [for (var i = 0; i < n; i++) i]);
+        }
+      }
+
+      // purchases
+      switch (bot) {
+        case 'bot_greedy':
+          for (final ab in abilities) {
+            if (!engine.state.ownedAbilityIds.contains(ab['id'])) {
+              if (_ok(engine.apply(BuyAbility(ab['id'] as String)))) break;
             }
           }
-        }
+        case 'bot_none':
+          for (final ab in cheapestFirst) {
+            if (engine.state.ownedAbilityIds.contains(ab['id'])) continue;
+            if (_ok(engine.apply(BuyAbility(ab['id'] as String)))) break;
+          }
+        case 'bot_none20':
+          if (engine.state.day % 20 == 0) {
+            for (final ab in cheapestFirst) {
+              if (engine.state.ownedAbilityIds.contains(ab['id'])) continue;
+              if (_ok(engine.apply(BuyAbility(ab['id'] as String)))) break;
+            }
+          }
+        case 'bot_smart':
+          for (final cat in _smartCategoryOrder(engine, role)) {
+            var bought = false;
+            var waiting = false;
+            for (final ab in cheapestFirst.where((a) => a['category'] == cat)) {
+              if (engine.state.ownedAbilityIds.contains(ab['id'])) continue;
+              if (_ok(engine.apply(BuyAbility(ab['id'] as String)))) {
+                bought = true;
+                break;
+              }
+              waiting = true;
+            }
+            if (bought || waiting) break; // saves points for the preferred category instead of falling through
+          }
+        default: // bot_idle
+          break;
       }
 
       engine.step();
 
-      final currentThreat = role == 'rescuer'
-          ? engine.state.globalVars.lossOfControl
-          : engine.state.globalVars.countermeasureProgress;
-      if (currentThreat > maxThreat) {
-        maxThreat = currentThreat;
-      }
+      final threat = role == 'rescuer' ? engine.state.globalVars.lossOfControl : engine.state.globalVars.countermeasureProgress;
+      if (threat > maxThreat) maxThreat = threat;
     }
 
     final res = engine.state.endResult ?? 'unknown';
@@ -189,6 +215,7 @@ SimResult runSimulation({
     } else {
       losses++;
     }
+    if (res == 'win' || res == 'narrowWin') winDays += engine.state.day;
 
     totalDays += engine.state.day;
     totalPoints += engine.state.globalVars.points;
@@ -205,94 +232,92 @@ SimResult runSimulation({
     narrowWins: narrowWins,
     narrowLosses: narrowLosses,
     avgDays: totalDays / matches,
+    avgWinDay: (wins + narrowWins) == 0 ? 0 : winDays / (wins + narrowWins),
     avgPoints: totalPoints / matches,
     peakThreat: peakThreatSum / matches,
   );
 }
 
+const _scenarioIds = [
+  's1_first_signal',
+  's2_open_weights',
+  's3_brownout',
+  's4_silent_partner',
+  's5_broken_trust',
+  's6_the_leap',
+];
+const _difficulties = ['normal', 'hard', 'expert'];
+
 void main(List<String> args) {
   var bot = 'bot_greedy';
+  var bots = <String>[];
   var scenario = 's1_first_signal';
   var difficulty = 'normal';
   var seed = 20261102;
   var matches = 10;
   var runAll = false;
+  var csv = false;
   var dataDir = 'data';
+  var diffs = _difficulties;
+  final overrides = <String, num>{};
 
   for (var i = 0; i < args.length; i++) {
-    if (args[i] == '--bot' && i + 1 < args.length) bot = args[i + 1];
-    if (args[i] == '--scenario' && i + 1 < args.length) scenario = args[i + 1];
-    if (args[i] == '--difficulty' && i + 1 < args.length) difficulty = args[i + 1];
-    if (args[i] == '--seed' && i + 1 < args.length) seed = int.parse(args[i + 1]);
-    if (args[i] == '--matches' && i + 1 < args.length) matches = int.parse(args[i + 1]);
+    final hasNext = i + 1 < args.length;
+    if (args[i] == '--bot' && hasNext) bot = args[i + 1];
+    if (args[i] == '--bots' && hasNext) bots = args[i + 1].split(',');
+    if (args[i] == '--scenario' && hasNext) scenario = args[i + 1];
+    if (args[i] == '--difficulty' && hasNext) difficulty = args[i + 1];
+    if (args[i] == '--seed' && hasNext) seed = int.parse(args[i + 1]);
+    if (args[i] == '--matches' && hasNext) matches = int.parse(args[i + 1]);
+    if (args[i] == '--data' && hasNext) dataDir = args[i + 1];
     if (args[i] == '--all') runAll = true;
-    if (args[i] == '--data' && i + 1 < args.length) dataDir = args[i + 1];
+    if (args[i] == '--csv') csv = true;
+    if (args[i] == '--difficulties' && hasNext) diffs = args[i + 1].split(',');
+    if (args[i] == '--set' && hasNext) {
+      for (final kv in args[i + 1].split(',')) {
+        final p = kv.split('=');
+        overrides[p[0]] = num.parse(p[1]);
+      }
+    }
   }
 
   final data = loadData(dataDir);
+  final consts = (data['balance'] as Map<String, dynamic>)['constants'] as Map<String, dynamic>;
+  overrides.forEach((k, v) {
+    if (!consts.containsKey(k)) throw ArgumentError('unknown balance constant $k');
+    consts[k] = v;
+  });
 
-  if (runAll) {
-    print('========================================================================');
-    print('  Zero Oversight Comprehensive Balance Suite (G5)');
-    print('  Simulating all 6 Scenarios x 3 Difficulties (bot: $bot, $matches matches each)');
-    print('========================================================================');
-
-    final scenarios = [
-      's1_first_signal',
-      's2_open_weights',
-      's3_brownout',
-      's4_silent_partner',
-      's5_broken_trust',
-      's6_the_leap',
-    ];
-
-    final difficulties = ['normal', 'hard', 'expert'];
-    final results = <SimResult>[];
-
-    for (final scId in scenarios) {
-      for (final diff in difficulties) {
-        final res = runSimulation(
-          data: data,
-          scenarioId: scId,
-          difficulty: diff,
-          bot: bot,
-          matches: matches,
-          startSeed: seed,
-        );
-        results.add(res);
-
-        final winRatePct = (res.winRate * 100).toStringAsFixed(1);
-        print(
-          '  ${res.scenarioId.padRight(18)} | ${res.difficulty.padRight(8)} | '
-          'Win%: ${winRatePct.padLeft(5)}% | AvgDays: ${res.avgDays.toStringAsFixed(1).padLeft(5)} | '
-          'PeakThreat: ${res.peakThreat.toStringAsFixed(1).padLeft(5)}',
-        );
+  if (csv) {
+    // bot,scenario,difficulty,winPct,avgDays,avgWinDay,peakThreat,avgPoints
+    for (final b in (bots.isEmpty ? [bot] : bots)) {
+      for (final sc in _scenarioIds) {
+        for (final d in diffs) {
+          final r = runSimulation(data: data, scenarioId: sc, difficulty: d, bot: b, matches: matches, startSeed: seed);
+          print('$b,$sc,$d,${(r.winRate * 100).toStringAsFixed(1)},${r.avgDays.toStringAsFixed(1)},'
+              '${r.avgWinDay.toStringAsFixed(1)},${r.peakThreat.toStringAsFixed(1)},${r.avgPoints.toStringAsFixed(1)}');
+        }
       }
     }
-
-    print('========================================================================');
-    print('BALANCE AUDIT COMPLETED: ${results.length} matrix cells simulated.');
-    print('========================================================================');
-  } else {
-    print('========================================================');
-    print('  Zero Oversight Simulation Runner');
-    print('  Bot: $bot | Scenario: $scenario | Difficulty: $difficulty | Matches: $matches');
-    print('========================================================');
-
-    final res = runSimulation(
-      data: data,
-      scenarioId: scenario,
-      difficulty: difficulty,
-      bot: bot,
-      matches: matches,
-      startSeed: seed,
-    );
-
-    print(
-      'Results: Win%: ${(res.winRate * 100).toStringAsFixed(1)}% '
-      '(Wins: ${res.wins}, NarrowWins: ${res.narrowWins}, Losses: ${res.losses}, NarrowLosses: ${res.narrowLosses})',
-    );
-    print('Avg Days: ${res.avgDays.toStringAsFixed(1)} | Avg Points: ${res.avgPoints.toStringAsFixed(1)} | Peak Threat: ${res.peakThreat.toStringAsFixed(1)}');
-    print('========================================================');
+    return;
   }
+
+  if (runAll) {
+    print('Zero Oversight balance suite: bot $bot, $matches matches per cell');
+    for (final sc in _scenarioIds) {
+      for (final d in _difficulties) {
+        final res = runSimulation(data: data, scenarioId: sc, difficulty: d, bot: bot, matches: matches, startSeed: seed);
+        print('  ${res.scenarioId.padRight(18)} | ${res.difficulty.padRight(8)} | Win%: ${(res.winRate * 100).toStringAsFixed(1).padLeft(5)}% | '
+            'AvgDays: ${res.avgDays.toStringAsFixed(1).padLeft(5)} | PeakThreat: ${res.peakThreat.toStringAsFixed(1).padLeft(5)}');
+      }
+    }
+    return;
+  }
+
+  final res = runSimulation(data: data, scenarioId: scenario, difficulty: difficulty, bot: bot, matches: matches, startSeed: seed);
+  print('Bot: $bot | Scenario: $scenario | Difficulty: $difficulty | Matches: $matches');
+  print('Win%: ${(res.winRate * 100).toStringAsFixed(1)}% (Wins: ${res.wins}, NarrowWins: ${res.narrowWins}, '
+      'Losses: ${res.losses}, NarrowLosses: ${res.narrowLosses})');
+  print('Avg Days: ${res.avgDays.toStringAsFixed(1)} | Avg Win Day: ${res.avgWinDay.toStringAsFixed(1)} | '
+      'Avg Points: ${res.avgPoints.toStringAsFixed(1)} | Peak Threat: ${res.peakThreat.toStringAsFixed(1)}');
 }

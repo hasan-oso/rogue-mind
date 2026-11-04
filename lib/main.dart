@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'ads/admob_ad_service.dart';
+import 'ads/ads_hub.dart';
 
 import 'config/ads_config.dart';
 import 'core/theme.dart';
@@ -30,8 +31,10 @@ Future<void> main() async {
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     try {
       // Initialize AdMob & UMP (safe no-throw wrapper)
-      // ignore: unused_local_variable
+      // The one ad service of the game (test units unless live mode is explicitly enabled): every rewarded button
+      // goes through it (AdsHub -> MatchController.watchAdFor).
       final adService = AdMobAdService();
+      AdsHub.service = adService;
       unawaited(adService.init());
     } catch (e) {
       debugPrint('AdService init note: $e');

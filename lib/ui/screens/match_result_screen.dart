@@ -6,6 +6,7 @@ import '../../core/icons.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
+import '../../services/match_controller.dart';
 import '../../services/progress_service.dart';
 
 class MatchResultScreen extends StatefulWidget {
@@ -15,14 +16,20 @@ class MatchResultScreen extends StatefulWidget {
     required this.difficulty,
     required this.endingId,
     required this.finalState,
-    this.onSecondChance,
+    this.controller,
+    this.rewardsAlreadyGranted = false,
   });
 
   final String scenarioId;
   final String difficulty;
   final String endingId;
   final MatchState finalState;
-  final VoidCallback? onSecondChance;
+
+  /// The finished match: the ad buttons (double reward, second chance) go through it (AdFlow); null hides them.
+  final MatchController? controller;
+
+  /// A second chance ended in another loss: the loss reward was already paid, do not pay it again.
+  final bool rewardsAlreadyGranted;
 
   @override
   State<MatchResultScreen> createState() => _MatchResultScreenState();
@@ -61,6 +68,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
   }
 
   void _recordOutcome() {
+    if (widget.rewardsAlreadyGranted) return;
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
     if (isWin) {
       ProgressService.instance.recordMatchWin(
@@ -78,8 +86,12 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     }
   }
 
-  void _doubleRewardWithAd() {
-    if (_rewardDoubled) return;
+  /// Double reward: paid only after the ad was watched to the end (AdFlow), once per match.
+  Future<void> _doubleRewardWithAd() async {
+    final c = widget.controller;
+    if (_rewardDoubled || c == null) return;
+    final outcome = await c.watchAdFor('double_reward');
+    if (!mounted || outcome != AdWatchOutcome.granted) return;
     setState(() {
       _rewardDoubled = true;
       ProgressService.instance.grantCurrencies(
@@ -88,6 +100,15 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
         reason: 'Double match rewards AD (${widget.scenarioId})',
       );
     });
+  }
+
+  /// Second chance: the match resumes only after the ad was watched to the end; the result route closes with `true`.
+  Future<void> _secondChanceWithAd() async {
+    final c = widget.controller;
+    if (c == null) return;
+    final outcome = await c.watchAdFor('second_chance');
+    if (!mounted || outcome != AdWatchOutcome.granted) return;
+    Navigator.of(context).pop(true);
   }
 
   @override
@@ -117,7 +138,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) Navigator.of(context).pop();
+        if (!didPop) Navigator.of(context).pop(false);
       },
       child: Scaffold(
         body: SafeArea(
@@ -217,7 +238,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                         const SizedBox(height: AppSizes.space12),
 
                         // Double Reward AD button (separated >= 16dp from nav buttons per D33)
-                        if (!_rewardDoubled) ...[
+                        if (!_rewardDoubled && widget.controller != null) ...[
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.bubble,
@@ -236,13 +257,15 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 const _AdTag(),
                               ],
                             ),
-                            onPressed: _doubleRewardWithAd,
+                            onPressed: (widget.controller!.adBusy || widget.controller!.adBlock('double_reward') != null)
+                                ? null
+                                : _doubleRewardWithAd,
                           ),
                           const SizedBox(height: AppSizes.adButtonSeparation), // >= 16dp
                         ],
 
                         // Second Chance AD button if lost
-                        if (!isWin && widget.onSecondChance != null) ...[
+                        if (!isWin && widget.controller != null) ...[
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.primary,
@@ -261,10 +284,9 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 const _AdTag(),
                               ],
                             ),
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                              widget.onSecondChance!();
-                            },
+                            onPressed: (widget.controller!.adBusy || widget.controller!.adBlock('second_chance') != null)
+                                ? null
+                                : _secondChanceWithAd,
                           ),
                           const SizedBox(height: AppSizes.adButtonSeparation),
                         ],
@@ -285,7 +307,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
                           ),
                           onPressed: () {
-                            Navigator.of(context).pop();
+                            Navigator.of(context).pop(false);
                           },
                         ),
                       ],

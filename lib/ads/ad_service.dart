@@ -11,6 +11,8 @@ export 'ad_limits.dart' show AdCounters;
 export 'ad_scheduler.dart' show AdMoment;
 export 'fake_ad_service.dart';
 
+/// [matchHook] is every in-match rewarded button of this game (advisor, delay the adversary, event hooks, double reward,
+/// second chance): one shared unit, paced by `MatchAdGate` (lib/ads/match_ad_gate.dart) from data/ads_config.json.
 /// What a user-initiated rewarded ad pays out (the UI grants the reward when the future returns true).
 /// Every kind is started by a labelled "AD" button, is hidden in the first-session grace window and is never held
 /// back by the forced-ad pacing. [freeCoins] is the "watch an ad, get coins" button and the only kind with its own
@@ -19,7 +21,7 @@ export 'fake_ad_service.dart';
 /// offered while a disaster is active; [halfPriceUpgrade] (the next upgrade / build costs half) has a 240 s cooldown
 /// and 8 per day; [emergencyHelp] (help during a disaster) has no limit of its own. The limits are enforced by the
 /// service (lib/ads/ad_limits.dart): `rewardedStatusFor` says `loading` / `unavailable` and `showRewarded` refuses.
-enum RewardedKind { incomeBoost, offlineDouble, questDouble, goldMultiply, freeCoins, lowMoney, halfPriceUpgrade, emergencyHelp, autoCollect, freeUpgradeAll, helicopter }
+enum RewardedKind { incomeBoost, offlineDouble, questDouble, goldMultiply, freeCoins, lowMoney, halfPriceUpgrade, emergencyHelp, autoCollect, freeUpgradeAll, helicopter, matchHook }
 
 extension RewardedKindUnit on RewardedKind {
   /// Only the free-coins button uses its own AdMob unit (and its own preloaded ad).

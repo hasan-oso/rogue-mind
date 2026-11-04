@@ -38,7 +38,7 @@ void main() {
 
     test('lowMoney, halfPriceUpgrade, emergencyHelp and autoCollect exist next to the old kinds', () {
       expect(RewardedKind.values, containsAll(<RewardedKind>[...userKinds, RewardedKind.freeCoins]));
-      expect(RewardedKind.values, hasLength(11));
+      expect(RewardedKind.values, hasLength(12)); // + matchHook (g9e: every in-match rewarded button)
     });
 
     test('only freeCoins has its own unit (unit 2); every other kind uses the shared rewarded unit', () {

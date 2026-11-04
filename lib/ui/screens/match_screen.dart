@@ -25,11 +25,15 @@ class MatchScreen extends StatefulWidget {
     required this.scenarioId,
     required this.difficulty,
     this.seed,
+    this.controller,
   });
 
   final String scenarioId;
   final String difficulty;
   final int? seed;
+
+  /// Tests inject an already initialised controller; the screen then does not own (dispose) it.
+  final MatchController? controller;
 
   @override
   State<MatchScreen> createState() => _MatchScreenState();
@@ -37,27 +41,31 @@ class MatchScreen extends StatefulWidget {
 
 class _MatchScreenState extends State<MatchScreen> {
   late final MatchController _controller;
+  late final bool _ownsController;
   bool _dialogOpen = false;
   bool _resultShown = false;
+  bool _lossRewardPaid = false;
 
   @override
   void initState() {
     super.initState();
-    _controller = MatchController(
-      scenarioId: widget.scenarioId,
-      difficulty: widget.difficulty,
-      seed: widget.seed,
-      ownedLabFeatures: ProgressService.instance.ownedFeatures,
-      showInfoEvents: ProgressService.instance.showInfoEvents,
-    )..addListener(_onControllerUpdate);
-
-    _controller.init();
+    _ownsController = widget.controller == null;
+    _controller = widget.controller ??
+        MatchController(
+          scenarioId: widget.scenarioId,
+          difficulty: widget.difficulty,
+          seed: widget.seed,
+          ownedLabFeatures: ProgressService.instance.ownedFeatures,
+          showInfoEvents: ProgressService.instance.showInfoEvents,
+        );
+    _controller.addListener(_onControllerUpdate);
+    if (_ownsController) _controller.init();
   }
 
   @override
   void dispose() {
     _controller.removeListener(_onControllerUpdate);
-    _controller.dispose();
+    if (_ownsController) _controller.dispose();
     super.dispose();
   }
 
@@ -87,10 +95,13 @@ class _MatchScreenState extends State<MatchScreen> {
               _dialogOpen = false;
               _controller.dismissInfoEvent();
             },
-            onAdHook: () {
+            adHookEnabled: ev['adHook'] != null && _controller.adBlock(ev['adHook'] as String) == null,
+            onAdHook: () async {
+              final hook = ev['adHook'] as String;
+              final outcome = await _controller.watchAdFor(hook);
+              if (outcome != AdWatchOutcome.granted || !ctx.mounted) return;
               Navigator.of(ctx).pop();
               _dialogOpen = false;
-              _controller.applyAdReward(ev['adHook'] as String);
               if (!isDecision) _controller.dismissInfoEvent();
             },
           ),
@@ -98,25 +109,33 @@ class _MatchScreenState extends State<MatchScreen> {
       });
     }
 
-    // Check for match finish
+    // Check for match finish: the result is pushed over the match, so a second chance can resume the same match
     if (_controller.isFinished && !_resultShown) {
       _resultShown = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute<void>(
+        final ending = _controller.endingId ?? 'win';
+        final isLoss = ending != 'win' && ending != 'narrowWin';
+        final resume = await Navigator.of(context).push<bool>(
+          MaterialPageRoute<bool>(
             builder: (_) => MatchResultScreen(
               scenarioId: widget.scenarioId,
               difficulty: widget.difficulty,
-              endingId: _controller.endingId ?? 'win',
+              endingId: ending,
               finalState: _controller.state,
-              onSecondChance: () {
-                _controller.applyAdReward('second_chance');
-                _resultShown = false;
-              },
+              controller: _controller,
+              // a second chance that ends in another loss must not pay the loss reward twice
+              rewardsAlreadyGranted: _lossRewardPaid && isLoss,
             ),
           ),
         );
+        if (isLoss) _lossRewardPaid = true;
+        if (!mounted) return;
+        if (resume == true) {
+          _resultShown = false; // the engine reopened the match: keep playing
+        } else {
+          Navigator.of(context).pop();
+        }
       });
     }
   }
@@ -151,7 +170,8 @@ class _MatchScreenState extends State<MatchScreen> {
   void _openAdversarySheet() => _openFullScreen(
         () => AdversarySheet(
           controller: _controller,
-          onWatchAd: () => _controller.applyAdReward('delay_opponent'),
+          adEnabled: _controller.adBlock('delay_opponent') == null,
+          onWatchAd: () => _controller.watchAdFor('delay_opponent'),
         ),
       );
 
@@ -339,6 +359,7 @@ class _MatchScreenState extends State<MatchScreen> {
                         if (state.day >= 30) ...[
                           const SizedBox(width: AppSizes.adButtonSeparation),
                           OutlinedButton.icon(
+                            key: const Key('btn_advisor'),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.bubble,
                               side: const BorderSide(color: AppColors.bubble),
@@ -353,7 +374,7 @@ class _MatchScreenState extends State<MatchScreen> {
                                 Text(l.matchAdBadge, style: const TextStyle(fontSize: 9, color: AppColors.bubble)),
                               ],
                             ),
-                            onPressed: () => _controller.applyAdReward('research_boost'),
+                            onPressed: _controller.adBlock('advisor') == null ? () => _controller.watchAdFor('advisor') : null,
                           ),
                         ],
                       ],
