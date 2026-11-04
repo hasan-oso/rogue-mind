@@ -66,6 +66,25 @@ class Engine {
   Map<String, dynamic> get balanceConstants =>
       data['balance']['constants'] as Map<String, dynamic>;
 
+  /// g9f: per-scenario calibration knobs live in balance.json `scenarioOverrides` (1.0 = the global constants).
+  /// Keys: opponentPowerMult (all opponent parameters), locMult (AI progress: loss of control / autonomy), cmMult (human
+  /// progress: containment / countermeasures).
+  double scenarioOverride(String key) {
+    final all = data['balance']['scenarioOverrides'] as Map<String, dynamic>?;
+    final mine = all?[scenarioId] as Map<String, dynamic>?;
+    final v = mine?[key];
+    if (v == null) {
+      throw StateError('balance.json scenarioOverrides.$scenarioId.$key is missing');
+    }
+    return (v as num).toDouble();
+  }
+
+  /// g9f: which opponent parameters the Hard/Expert multiplier scales (balance.json `difficultyScope`, per role).
+  bool _difficultyScales(String role, String param) {
+    final scope = data['balance']['difficultyScope'] as Map<String, dynamic>;
+    return (scope[role] as List).contains(param);
+  }
+
   void _initRules() {
     final regionList = (data['regions']['regions'] as List)
         .map((r) => RegionState.fromJson(r as Map<String, dynamic>))
@@ -76,8 +95,16 @@ class Engine {
     );
 
     _spreadSim = SpreadSimulator(links: links, constants: balanceConstants);
-    _roleSim = RoleStepSimulator(balanceConstants);
-    _opponentSim = OpponentSimulator(constants: balanceConstants, links: links);
+    _roleSim = RoleStepSimulator(
+      balanceConstants,
+      locMult: scenarioOverride('locMult'),
+      cmMult: scenarioOverride('cmMult'),
+    );
+    _opponentSim = OpponentSimulator(
+      constants: balanceConstants,
+      links: links,
+      scaleMovePeriod: _difficultyScales(scenarioJson['role'] as String, 'move_period'),
+    );
     _eventSim = EventSimulator(
       eventsJson: scenarioJson['events'] as List,
       milestonesJson: scenarioJson['milestones'] as List? ?? const [],
@@ -124,18 +151,23 @@ class Engine {
       labSpeedMult += labEffects.opponentSpeedPct / 100.0;
     }
 
-    final totalMult = diffMult * adaptMult * labSpeedMult;
+    // g9f: scenario power knob (balance.json) on every parameter; the difficulty multiplier only on the scoped ones.
+    final sharedMult = adaptMult * labSpeedMult * scenarioOverride('opponentPowerMult');
+    double p(String key) {
+      final diff = _difficultyScales(role, key) ? diffMult : 1.0;
+      return (opp[key] as num).toDouble() * diff * sharedMult;
+    }
 
     if (role == 'rescuer') {
-      _oppParam1 = (opp['ai_growth_rate'] as num).toDouble() * totalMult;
-      _oppParam2 = (opp['ai_stealth_base'] as num).toDouble() * totalMult;
-      _oppParam3 = (opp['ai_adaptation'] as num).toDouble() * totalMult;
-      _oppParam4 = (opp['ai_spread_rate'] as num).toDouble() * totalMult;
+      _oppParam1 = p('ai_growth_rate');
+      _oppParam2 = p('ai_stealth_base');
+      _oppParam3 = p('ai_adaptation');
+      _oppParam4 = p('ai_spread_rate');
     } else {
-      _oppParam1 = (opp['human_response_rate'] as num).toDouble() * totalMult;
-      _oppParam2 = (opp['detection_sensitivity'] as num).toDouble() * totalMult;
-      _oppParam3 = (opp['regulation_speed'] as num).toDouble() * totalMult;
-      _oppParam4 = (opp['public_alarm_decay'] as num).toDouble() * totalMult;
+      _oppParam1 = p('human_response_rate');
+      _oppParam2 = p('detection_sensitivity');
+      _oppParam3 = p('regulation_speed');
+      _oppParam4 = p('public_alarm_decay');
     }
   }
 
@@ -311,7 +343,8 @@ class Engine {
 
     final diffMults = balanceConstants['difficultyCostMult'] as List;
     double diffCostMult;
-    switch (difficulty) {
+    // g9f: the cost multiplier only applies when difficultyScope lists 'cost' for this role.
+    switch (_difficultyScales(state.role, 'cost') ? difficulty : 'normal') {
       case 'expert':
         diffCostMult = (diffMults[2] as num).toDouble();
         break;

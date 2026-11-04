@@ -86,7 +86,29 @@ void _resolveEvent(Engine engine, List<int> Function(int n) order) {
   }
 }
 
-List<String> _smartCategoryOrder(Engine engine, String role) {
+/// Smart bot's use of abilities that carry an action: rescuer cuts the AI presence of the most infected region,
+/// rogue AI adds presence in the highest-compute region it can reach. Keeps a small reserve for purchases.
+void _smartActions(Engine engine, List<Map<String, dynamic>> abilities, String role) {
+  for (final ab in abilities) {
+    final act = ab['action'] as Map<String, dynamic>?;
+    if (act == null || !engine.state.ownedAbilityIds.contains(ab['id'])) continue;
+    if ((engine.state.cooldowns['action_${ab['id']}'] ?? 0) > 0) continue;
+    if (engine.state.globalVars.points < (act['costPoints'] as int) + 6) continue;
+    final regions = engine.state.regions.values.toList();
+    if (role == 'rescuer') {
+      regions.sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
+      if (regions.first.aiPresence < 15) continue;
+      engine.apply(UseAction(abilityId: ab['id'] as String, regionId: regions.first.id));
+    } else {
+      final cand = regions.where((r) => r.aiPresence < 60).toList()..sort((a, b) => b.compute.compareTo(a.compute));
+      for (final r in cand.take(4)) {
+        if (_ok(engine.apply(UseAction(abilityId: ab['id'] as String, regionId: r.id)))) break;
+      }
+    }
+  }
+}
+
+List<String> _smartCategoryOrder(Engine engine, String role, double lossLimit) {
   final g = engine.state.globalVars;
   if (role == 'rescuer') {
     final order = ['research', 'governance', 'response', 'society', 'infrastructure'];
@@ -94,6 +116,11 @@ List<String> _smartCategoryOrder(Engine engine, String role) {
     if (infected > 3) {
       order.remove('response');
       order.insert(0, 'response');
+    }
+    // g9f "حسب الحاجة": when loss of control is already above 45% of the losing line, oversight comes first.
+    if (smartOpts['loc'] == 1 && g.lossOfControl >= 0.45 * lossLimit) {
+      order.remove('governance');
+      order.insert(0, 'governance');
     }
     if (g.publicTrust < 45) {
       order.remove('society');
@@ -109,6 +136,12 @@ List<String> _smartCategoryOrder(Engine engine, String role) {
   }
   return order;
 }
+
+/// Ablation switches for bot_smart (--smart actions=0,loc=0,score=0).
+bool traceMatch = false;
+double smartWaitPts = 10;
+double smartRevealW = 0.1;
+final Map<String, int> smartOpts = {'actions': 0, 'loc': 1, 'score': 1};
 
 SimResult runSimulation({
   required Map<String, dynamic> data,
@@ -129,6 +162,7 @@ SimResult runSimulation({
 
   final sc = (data['scenarios']['scenarios'] as List).firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
   final role = sc['role'] as String;
+  final lossLimit = ((sc['loseCondition'] as Map<String, dynamic>)['value'] as num?)?.toDouble() ?? 100.0;
   final abilities = (data[role == 'rescuer' ? 'abilities_rescuer' : 'abilities_rogue']['abilities'] as List).cast<Map<String, dynamic>>();
   final cheapestFirst = [...abilities]..sort((a, b) => (a['baseCost'] as int).compareTo(b['baseCost'] as int));
 
@@ -182,24 +216,47 @@ SimResult runSimulation({
             }
           }
         case 'bot_smart':
-          for (final cat in _smartCategoryOrder(engine, role)) {
-            var bought = false;
-            var waiting = false;
-            for (final ab in cheapestFirst.where((a) => a['category'] == cat)) {
-              if (engine.state.ownedAbilityIds.contains(ab['id'])) continue;
-              if (_ok(engine.apply(BuyAbility(ab['id'] as String)))) {
-                bought = true;
-                break;
-              }
-              waiting = true;
+          // g9f: category priorities of the plan; inside the chosen category the ability with the best progress rate
+          // per point among those that can actually be bought (prerequisites met, no conflict); points are saved
+          // for it instead of being spent on a lower category. Bubbles: all; no ads, no lab features.
+          if (smartOpts['actions'] == 1) _smartActions(engine, abilities, role);
+          for (final cat in _smartCategoryOrder(engine, role, lossLimit)) {
+            final owned = engine.state.ownedAbilityIds;
+            final open = abilities.where((a) {
+              if (a['category'] != cat || owned.contains(a['id'])) return false;
+              final req = (a['requires'] as List? ?? const []).cast<String>();
+              final conf = (a['conflicts'] as List? ?? const []).cast<String>();
+              return req.every(owned.contains) && !conf.any(owned.contains);
+            }).toList();
+            if (open.isEmpty) continue;
+            double score(Map<String, dynamic> a) {
+              final rates = (a['rates'] as Map<String, dynamic>? ?? const {});
+              final main = ((rates[role == 'rescuer' ? 'containment_progress' : 'autonomy'] ?? 0) as num).toDouble();
+              final side = ((rates['loc_reduce_pct'] ?? rates['cm_reduce_pct'] ?? 0) as num).toDouble() / 100.0;
+              final reveal = ((rates['reveal'] ?? 0) as num).toDouble() * smartRevealW;
+              if (smartOpts['score'] != 1) return 0.0;
+              return (main + side + reveal) / (a['baseCost'] as int);
             }
-            if (bought || waiting) break; // saves points for the preferred category instead of falling through
+            open.sort((a, b) {
+              final c = score(b).compareTo(score(a));
+              return c != 0 ? c : (a['baseCost'] as int).compareTo(b['baseCost'] as int);
+            });
+            // Buy the best one of the category when affordable; wait for it only when it is almost affordable,
+            // otherwise try the next category (saving for 25 days idles the whole economy).
+            final res = engine.apply(BuyAbility(open.first['id'] as String));
+            if (_ok(res)) break;
+            final m = RegExp(r'need (\d+), have ([\d.]+)').firstMatch(res.whereType<CommandRejected>().first.reason);
+            if (m != null && int.parse(m.group(1)!) - double.parse(m.group(2)!) <= smartWaitPts) break;
           }
         default: // bot_idle
           break;
       }
 
       engine.step();
+      if (traceMatch && m == 0 && engine.state.day % 20 == 0) {
+        final g = engine.state.globalVars;
+        print('  d${engine.state.day} LoC=${g.lossOfControl.toStringAsFixed(1)} cont=${g.containmentProgress.toStringAsFixed(1)} aut=${g.autonomyProgress.toStringAsFixed(1)} cm=${g.countermeasureProgress.toStringAsFixed(1)} Og=${g.oversightGlobal.toStringAsFixed(0)} T=${g.publicTrust.toStringAsFixed(0)} C=${g.aiCapability.toStringAsFixed(0)} S=${g.aiStealth.toStringAsFixed(0)} A=${g.attention.toStringAsFixed(0)} pts=${g.points.toStringAsFixed(0)} own=${engine.state.ownedAbilityIds.length} rates=${engine.state.rates}');
+      }
 
       final threat = role == 'rescuer' ? engine.state.globalVars.lossOfControl : engine.state.globalVars.countermeasureProgress;
       if (threat > maxThreat) maxThreat = threat;
@@ -260,9 +317,30 @@ void main(List<String> args) {
   var dataDir = 'data';
   var diffs = _difficulties;
   final overrides = <String, num>{};
+  String? scopeArg;
+  String? periodsArg;
+  String? costsArg;
+  var only = <String>[];
 
   for (var i = 0; i < args.length; i++) {
     final hasNext = i + 1 < args.length;
+    if (args[i] == '--trace') traceMatch = true;
+    if (args[i] == '--scope' && hasNext) scopeArg = args[i + 1];
+    if (args[i] == '--smart' && hasNext) {
+      for (final kv in args[i + 1].split(',')) {
+        final p = kv.split('=');
+        if (p[0] == 'wait') {
+          smartWaitPts = double.parse(p[1]);
+        } else if (p[0] == 'reveal') {
+          smartRevealW = double.parse(p[1]);
+        } else {
+          smartOpts[p[0]] = int.parse(p[1]);
+        }
+      }
+    }
+    if (args[i] == '--periods' && hasNext) periodsArg = args[i + 1];
+    if (args[i] == '--costs' && hasNext) costsArg = args[i + 1];
+    if (args[i] == '--only' && hasNext) only = args[i + 1].split(',');
     if (args[i] == '--bot' && hasNext) bot = args[i + 1];
     if (args[i] == '--bots' && hasNext) bots = args[i + 1].split(',');
     if (args[i] == '--scenario' && hasNext) scenario = args[i + 1];
@@ -282,16 +360,43 @@ void main(List<String> args) {
   }
 
   final data = loadData(dataDir);
-  final consts = (data['balance'] as Map<String, dynamic>)['constants'] as Map<String, dynamic>;
+  final balance = data['balance'] as Map<String, dynamic>;
+  final consts = balance['constants'] as Map<String, dynamic>;
+  // --set key=value : a constant, or a dotted path into balance.json (scenarioOverrides.s1_first_signal.locMult=0.9)
   overrides.forEach((k, v) {
-    if (!consts.containsKey(k)) throw ArgumentError('unknown balance constant $k');
-    consts[k] = v;
+    if (!k.contains('.')) {
+      if (!consts.containsKey(k)) throw ArgumentError('unknown balance constant $k');
+      consts[k] = v;
+      return;
+    }
+    final parts = k.split('.');
+    var node = balance;
+    for (var i = 0; i < parts.length - 1; i++) {
+      node = node[parts[i]] as Map<String, dynamic>;
+    }
+    if (!node.containsKey(parts.last)) throw ArgumentError('unknown balance key $k');
+    node[parts.last] = v;
   });
+  // --scope rescuer=a|b|c;rogue_ai=x|y : which opponent parameters the Hard/Expert multiplier scales
+  if (scopeArg != null) {
+    final scope = balance['difficultyScope'] as Map<String, dynamic>;
+    for (final part in scopeArg.split(';')) {
+      final kv = part.split('=');
+      scope[kv[0]] = kv[1].isEmpty ? <String>[] : kv[1].split('|');
+    }
+  }
+  if (costsArg != null) {
+    consts['difficultyCostMult'] = costsArg.split(':').map(double.parse).toList();
+  }
+  if (periodsArg != null) {
+    consts['opponentMovePeriodDays'] = periodsArg.split(':').map(int.parse).toList();
+  }
 
   if (csv) {
     // bot,scenario,difficulty,winPct,avgDays,avgWinDay,peakThreat,avgPoints
     for (final b in (bots.isEmpty ? [bot] : bots)) {
       for (final sc in _scenarioIds) {
+        if (only.isNotEmpty && !only.any(sc.startsWith)) continue;
         for (final d in diffs) {
           final r = runSimulation(data: data, scenarioId: sc, difficulty: d, bot: b, matches: matches, startSeed: seed);
           print('$b,$sc,$d,${(r.winRate * 100).toStringAsFixed(1)},${r.avgDays.toStringAsFixed(1)},'

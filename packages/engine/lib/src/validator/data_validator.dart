@@ -283,6 +283,43 @@ class DataValidator {
       }
     }
 
+    // g9f: per-scenario calibration knobs and the difficulty scope are mandatory data, not code.
+    final overrides = bal['scenarioOverrides'] as Map<String, dynamic>?;
+    final scenarioList = (data['scenarios'] as Map<String, dynamic>?)?['scenarios'] as List? ?? const [];
+    if (overrides == null) {
+      errors.add('balance.json missing scenarioOverrides');
+    } else {
+      for (final sc in scenarioList) {
+        final id = sc['id'] as String;
+        final ov = overrides[id] as Map<String, dynamic>?;
+        if (ov == null) {
+          errors.add('balance.json scenarioOverrides missing scenario $id');
+          continue;
+        }
+        for (final k in ['opponentPowerMult', 'locMult', 'cmMult']) {
+          final v = ov[k];
+          if (v is! num || v < 0.2 || v > 3.0) {
+            errors.add('balance.json scenarioOverrides.$id.$k must be a number in 0.2..3.0');
+          }
+        }
+      }
+    }
+    final scope = bal['difficultyScope'] as Map<String, dynamic>?;
+    if (scope == null) {
+      errors.add('balance.json missing difficultyScope');
+    } else {
+      const known = {
+        'rescuer': ['ai_growth_rate', 'ai_stealth_base', 'ai_adaptation', 'ai_spread_rate', 'cost', 'move_period'],
+        'rogue_ai': ['human_response_rate', 'detection_sensitivity', 'regulation_speed', 'public_alarm_decay', 'cost'],
+      };
+      for (final role in known.keys) {
+        final list = scope[role];
+        if (list is! List || list.any((e) => !known[role]!.contains(e))) {
+          errors.add('balance.json difficultyScope.$role must list opponent parameters of that role');
+        }
+      }
+    }
+
     final rateCaps = c['rateCaps'] as Map<String, dynamic>? ?? {};
     final expectedRateCaps = [
       'containment_progress', 'autonomy', 'reveal', 'points_pct',

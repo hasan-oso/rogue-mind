@@ -6,8 +6,11 @@ class OpponentSimulator {
   OpponentSimulator({
     required this.constants,
     required this.links,
+    this.scaleMovePeriod = true,
   });
 
+  /// g9f: whether Hard/Expert shorten the rescuer-opponent move period (balance.json difficultyScope 'move_period').
+  final bool scaleMovePeriod;
   final Map<String, dynamic> constants;
   final Map<String, List<HexLink>> links;
 
@@ -34,7 +37,7 @@ class OpponentSimulator {
     // Determine period based on difficulty
     final periods = constants['opponentMovePeriodDays'] as List;
     int period;
-    switch (state.difficulty) {
+    switch (scaleMovePeriod ? state.difficulty : 'normal') {
       case 'expert':
         period = periods[2] as int;
         break;

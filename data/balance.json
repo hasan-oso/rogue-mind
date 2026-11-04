@@ -55,8 +55,8 @@
         ],
         "difficultyCostMult": [
             1.0,
-            1.1,
-            1.2
+            1.03,
+            1.06
         ],
         "dayDurationSec": 3.0,
         "speeds": [
@@ -104,5 +104,47 @@
         "advisorCooldownSec": 240,
         "secondChanceLocReset": 70,
         "secondChanceCmCut": 20
+    },
+    "scenarioOverrides": {
+        "s1_first_signal": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 0.557
+        },
+        "s2_open_weights": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 1.01
+        },
+        "s3_brownout": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 0.59
+        },
+        "s4_silent_partner": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 1.6
+        },
+        "s5_broken_trust": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 1.0
+        },
+        "s6_the_leap": {
+            "opponentPowerMult": 0.5,
+            "locMult": 2.0,
+            "cmMult": 0.5
+        }
+    },
+    "difficultyScope": {
+        "rescuer": [
+            "ai_growth_rate",
+            "cost"
+        ],
+        "rogue_ai": [
+            "regulation_speed",
+            "cost"
+        ]
     }
 }

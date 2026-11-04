@@ -4,8 +4,14 @@ import '../model/match_state.dart';
 import 'effects.dart';
 
 class RoleStepSimulator {
-  RoleStepSimulator(this.constants);
+  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0});
   final Map<String, dynamic> constants;
+
+  /// g9f scenario overrides (balance.json scenarioOverrides): locMult scales how fast the AI gains ground (rescuer:
+  /// loss of control, rogue: autonomy); cmMult scales how fast humans gain ground (rescuer: containment, rogue:
+  /// countermeasures).
+  final double locMult;
+  final double cmMult;
 
   void step(
     MatchState state, {
@@ -65,7 +71,7 @@ class RoleStepSimulator {
     required double aiStealthBase,
     required double aiAdaptation,
   }) {
-    var locBase = (constants['locBase'] as num).toDouble();
+    var locBase = (constants['locBase'] as num).toDouble() * locMult;
     if (state.rates.containsKey('loc_reduce_pct')) {
       locBase *= (1.0 - state.rates['loc_reduce_pct']! / 100.0);
     }
@@ -102,7 +108,7 @@ class RoleStepSimulator {
       progressMult += state.labEffects.progressRatePct / 100.0;
     }
     final deltaCont =
-        contBase * R_cont * (0.5 + Og / 200.0) * (1.0 - S / 200.0) * progressMult;
+        contBase * R_cont * (0.5 + Og / 200.0) * (1.0 - S / 200.0) * progressMult * cmMult;
     state.globalVars.containmentProgress += deltaCont;
 
     // AI Capability update
@@ -170,6 +176,7 @@ class RoleStepSimulator {
       progressMult += state.labEffects.progressRatePct / 100.0;
     }
     final deltaAut = autBase *
+        locMult *
         (0.3 + C / 100.0) *
         (0.3 + P_c) *
         (1.0 + R_aut) *
@@ -183,7 +190,7 @@ class RoleStepSimulator {
             (0.3 + Og / 100.0) *
             (1.0 - S / 150.0) +
         cmReg * regulationSpeed * (1.0 - T / 100.0);
-    state.globalVars.countermeasureProgress += deltaCm;
+    state.globalVars.countermeasureProgress += deltaCm * cmMult;
 
     // Capability update
     final deltaC = capBaseR * P_c * (1.0 - C / 100.0) * (1.0 + R_cap);
