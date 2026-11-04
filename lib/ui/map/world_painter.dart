@@ -45,8 +45,12 @@ class WorldLabelCache {
   /// A region label as a ready bitmap (G10e). Text with blurred shadows is far too expensive to rasterize on every
   /// frame of a pinch (measured 36 ms/frame on the phone, Impeller/OpenGLES); a bitmap costs one textured quad.
   /// Null when bitmaps cannot be created (the caller then draws the text).
-  BakedLabel? baked(String key, String text, TextDirection dir, {required double size, required double ratio}) {
+  BakedLabel? baked(String key, String text, TextDirection dir,
+      {required double size, required double ratio, bool create = true}) {
     final k = '$key|${dir.index}|$size|$ratio';
+    // painting must not create 42 bitmaps in one frame (a 200 ms hitch measured on the phone): with create=false it
+    // only uses what the prebake has made so far and draws the plain text for the rest
+    if (!create && !_baked.containsKey(k)) return null;
     return _baked.putIfAbsent(k, () {
       try {
         final tp = label(key, text, dir, color: AppColors.text, size: size);
@@ -68,7 +72,8 @@ class WorldLabelCache {
 
   /// Bakes the labels of both zoom modes ahead of time, [perFrame] at a time, so that crossing the zoom threshold in the
   /// middle of a pinch does not create 42 bitmaps in one frame. [done] runs when everything is baked.
-  void prebake(WorldGeometry geometry, String lang, TextDirection dir, {int perFrame = 6, VoidCallback? done}) {
+  void prebake(WorldGeometry geometry, String lang, TextDirection dir,
+      {int perFrame = 6, VoidCallback? progress, VoidCallback? done}) {
     final jobs = <(String, String, double)>[
       for (final wr in geometry.regions.values) ...[
         ('${wr.id}|$lang|short', wr.shortNameFor(lang), bakeRatioFar), // l10n-ok: cache key
@@ -82,6 +87,8 @@ class WorldLabelCache {
         final j = jobs[next];
         baked(j.$1, j.$2, dir, size: 12.0, ratio: j.$3);
       }
+      version++;
+      progress?.call();
       if (next < jobs.length) {
         WidgetsBinding.instance.addPostFrameCallback((_) => step());
         WidgetsBinding.instance.scheduleFrame();
@@ -92,6 +99,9 @@ class WorldLabelCache {
 
     WidgetsBinding.instance.addPostFrameCallback((_) => step());
   }
+
+  /// Bumped every time the prebake has made more bitmaps: the marker painter repaints to use them.
+  int version = 0;
 
   /// Forgets the bitmaps of the other zoom mode (their memory is released by the garbage collector; a frame that is
   /// still being rasterized may hold them).
@@ -255,6 +265,7 @@ void paintWorldMarkers(
   required WorldLabelCache labels,
   required bool zoomedIn,
   bool withGauges = true,
+  bool bakeOnDemand = true,
 }) {
   final byId = {for (final r in regions) r.id: r};
   for (final wr in geometry.regions.values) {
@@ -279,6 +290,7 @@ void paintWorldMarkers(
       textDirection,
       size: 12.0,
       ratio: zoomedIn ? WorldLabelCache.bakeRatioNear : WorldLabelCache.bakeRatioFar,
+      create: bakeOnDemand,
     );
     final tp = labels.label(key, text, textDirection, color: AppColors.text, size: 12.0);
     if (baked != null) {
@@ -362,7 +374,7 @@ class WorldMarkerPainter extends CustomPainter {
     required this.labels,
     required this.zoomedIn,
     this.withGauges = true,
-  }) : signature = Object.hash(_stateSignature(regions, null), lang, textDirection, zoomedIn, withGauges);
+  }) : signature = Object.hash(_stateSignature(regions, null), lang, textDirection, zoomedIn, withGauges, labels.version);
 
   final WorldGeometry geometry;
   final List<RegionState> regions;
@@ -383,6 +395,7 @@ class WorldMarkerPainter extends CustomPainter {
         labels: labels,
         zoomedIn: zoomedIn,
         withGauges: withGauges,
+        bakeOnDemand: false,
       );
 
   @override

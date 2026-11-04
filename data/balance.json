@@ -109,42 +109,42 @@
         "s1_first_signal": {
             "opponentPowerMult": 1.0,
             "locMult": 1.0,
-            "cmMult": 0.557
+            "cmMult": 0.535
         },
         "s2_open_weights": {
             "opponentPowerMult": 1.0,
             "locMult": 1.0,
-            "cmMult": 1.01
+            "cmMult": 1.055
         },
         "s3_brownout": {
             "opponentPowerMult": 1.0,
             "locMult": 1.0,
-            "cmMult": 0.59
+            "cmMult": 0.512
         },
         "s4_silent_partner": {
             "opponentPowerMult": 1.0,
             "locMult": 1.0,
-            "cmMult": 1.6
+            "cmMult": 1.83
         },
         "s5_broken_trust": {
             "opponentPowerMult": 1.0,
             "locMult": 1.0,
-            "cmMult": 1.0
+            "cmMult": 0.785
         },
         "s6_the_leap": {
-            "opponentPowerMult": 0.5,
+            "opponentPowerMult": 0.515,
             "locMult": 2.0,
             "cmMult": 0.5
         }
     },
     "difficultyScope": {
         "rescuer": [
-            "ai_growth_rate",
-            "cost"
+            "cost",
+            "ai_adaptation"
         ],
         "rogue_ai": [
-            "regulation_speed",
-            "cost"
+            "cost",
+            "regulation_speed"
         ]
     }
 }

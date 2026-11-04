@@ -97,7 +97,9 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     if (_prebakedFor == key) return;
     _prebakedFor = key;
     _labels.keepBoth = true;
-    _labels.prebake(geo, lang, dir);
+    _labels.prebake(geo, lang, dir, progress: () {
+      if (mounted) setState(() {}); // repaint the markers with the bitmaps made so far
+    });
   }
 
   void _onInteractionStart(ScaleStartDetails _) {
