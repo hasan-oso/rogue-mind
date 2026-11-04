@@ -41,6 +41,12 @@ class ChooseStartRegion extends Command {
   final String regionId;
 }
 
+/// Finance type, "liquidity": buys [abilityId] at the discounted price (once per period, see data/ai_types.json).
+class UseLiquidity extends Command {
+  const UseLiquidity(this.abilityId);
+  final String abilityId;
+}
+
 class ApplyAdReward extends Command {
   const ApplyAdReward(this.hookId, [this.payload]);
   final String hookId;
@@ -121,6 +127,18 @@ class OpponentMoved extends EngineEvent {
 class StartRegionChosen extends EngineEvent {
   const StartRegionChosen(this.regionId);
   final String regionId;
+}
+
+/// Swarm type: two more distant regions were added to the AI's start (named in the start news).
+class StartRegionsExtended extends EngineEvent {
+  const StartRegionsExtended(this.regionIds);
+  final List<String> regionIds;
+}
+
+/// Research type, "learning": the cheapest available ability was granted for free.
+class FreeUpgradeGranted extends EngineEvent {
+  const FreeUpgradeGranted(this.abilityId);
+  final String abilityId;
 }
 
 class MatchEnded extends EngineEvent {

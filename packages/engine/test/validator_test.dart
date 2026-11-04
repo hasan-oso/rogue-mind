@@ -227,6 +227,20 @@ void main() {
       expect(regions.where((r) => !linked.contains(r)), isEmpty, reason: 'a region without any channel could never be reached');
     });
 
+    test('ai_types.json and free_play.json: wrong order, missing parameter, long text and missing overrides are refused', () {
+      final types = (validBaseData['ai_types']['types'] as List);
+      (types[3]['params'] as Map).remove('campaignMult'); // military
+      (types[1]['rule']['description'] as Map)['en'] = 'x' * 200; // finance
+      types.insert(0, types.removeLast());
+      (validBaseData['balance']['scenarioOverrides'] as Map).remove('free_rogue');
+      final result = DataValidator(validBaseData).validateAll();
+      expect(result.isValid, isFalse);
+      expect(result.errors.any((e) => e.contains('exactly the types')), isTrue);
+      expect(result.errors.any((e) => e.contains('params.campaignMult')), isTrue);
+      expect(result.errors.any((e) => e.contains('rule.description')), isTrue);
+      expect(result.errors.any((e) => e.contains('missing free scenario free_rogue')), isTrue);
+    });
+
     test('fails when balance.json is missing mandatory constant', () {
       (validBaseData['balance']['constants'] as Map).remove('spreadBase');
       final validator = DataValidator(validBaseData);

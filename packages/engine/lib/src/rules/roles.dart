@@ -6,7 +6,10 @@ import '../model/match_state.dart';
 import 'effects.dart';
 
 class RoleStepSimulator {
-  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0, required this.rules});
+  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0, this.autonomyMult = 1.0, required this.rules});
+
+  /// Research type: the AI gains autonomy faster (data/ai_types.json).
+  final double autonomyMult;
   final Map<String, dynamic> constants;
 
   /// data/actions.json `rules` (economyPointsWeight).
@@ -182,6 +185,7 @@ class RoleStepSimulator {
     }
     final deltaAut = autBase *
         locMult *
+        autonomyMult *
         (0.3 + C / 100.0) *
         (0.3 + P_c) *
         (1.0 + R_aut) *

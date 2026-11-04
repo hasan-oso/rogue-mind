@@ -8,6 +8,7 @@ import 'model/lab_effects.dart';
 import 'model/match_state.dart';
 import 'model/region_state.dart';
 import 'rng.dart';
+import 'rules/ai_types.dart';
 import 'rules/effects.dart';
 import 'rules/endings.dart';
 import 'rules/events.dart';
@@ -24,6 +25,7 @@ class Engine {
     LabEffects? labEffects,
     int? seed,
     this.ownedLabFeaturesCount = 0,
+    this.aiTypeId,
   })  : labEffects = labEffects ?? LabEffects(),
         seed = seed ?? DateTime.now().millisecondsSinceEpoch {
     _initNewMatch();
@@ -36,7 +38,8 @@ class Engine {
         difficulty = state.difficulty,
         labEffects = state.labEffects,
         seed = state.seed,
-        ownedLabFeaturesCount = 0 {
+        ownedLabFeaturesCount = 0,
+        aiTypeId = state.aiTypeId {
     _initRules();
   }
 
@@ -47,6 +50,12 @@ class Engine {
   final int seed;
   final int ownedLabFeaturesCount;
 
+  /// The AI type of the match (data/ai_types.json). Free-play rescuer matches draw it from the seed when null.
+  final String? aiTypeId;
+
+  /// Free play (docs/G11_SPEC.md): the pseudo scenarios of data/free_play.json.
+  bool get isFree => scenarioId.startsWith('free_');
+
   late MatchState state;
   late SpreadSimulator _spreadSim;
   late Closures _closures;
@@ -54,6 +63,11 @@ class Engine {
   late OpponentSimulator _opponentSim;
   late EventSimulator _eventSim;
   late EndingEvaluator _endingEvaluator;
+  AiTypeRules _type = AiTypeRules.none;
+  final Map<String, List<double>> _centroids = {};
+
+  /// Rules of this match's AI type (neutral without a type).
+  AiTypeRules get type => _type;
 
   // Active opponent parameters after difficulty & adaptive scaling
   double _oppParam1 = 1.0;
@@ -62,7 +76,10 @@ class Engine {
   double _oppParam4 = 1.0;
 
   Map<String, dynamic> get scenarioJson {
-    final list = data['scenarios']['scenarios'] as List;
+    final list = [
+      ...(data['scenarios']['scenarios'] as List),
+      ...((data['free_play'] as Map<String, dynamic>?)?['scenarios'] as List? ?? const []),
+    ];
     return list.firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
   }
 
@@ -111,6 +128,11 @@ class Engine {
       data['regions']['links'] as List,
     );
 
+    _type = AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>?, state.aiTypeId);
+    for (final r in (data['regions']['regions'] as List).cast<Map<String, dynamic>>()) {
+      final c = (r['centroid'] as List).cast<num>();
+      _centroids[r['id'] as String] = [c[0].toDouble(), c[1].toDouble()];
+    }
     _closures = Closures(rules);
     _spreadSim = SpreadSimulator(links: links, constants: balanceConstants, closures: _closures);
     _roleSim = RoleStepSimulator(
@@ -118,11 +140,13 @@ class Engine {
       rules: rules,
       locMult: scenarioOverride('locMult'),
       cmMult: scenarioOverride('cmMult'),
+      autonomyMult: _type.autonomyMult,
     );
     _opponentSim = OpponentSimulator(
       constants: balanceConstants,
       links: links,
       scaleMovePeriod: _difficultyScales(scenarioJson['role'] as String, 'move_period'),
+      campaignMult: _type.campaignMult,
     );
     _eventSim = EventSimulator(
       eventsJson: scenarioJson['events'] as List,
@@ -131,7 +155,7 @@ class Engine {
       constants: balanceConstants,
       rules: rules,
     );
-    _endingEvaluator = EndingEvaluator(balanceConstants);
+    _endingEvaluator = EndingEvaluator(balanceConstants, freeRuleset: isFree);
 
     _calcOpponentParams();
   }
@@ -290,9 +314,20 @@ class Engine {
       labEffects: labEffects,
       day: 0,
       startRegionIds: startIds,
+      aiTypeId: aiTypeId ?? _drawEnemyType(role),
     );
 
     _initRules();
+
+    // swarm enemy of a rescuer match: two more distant regions start infected too (the AI player's own swarm: see
+    // ChooseStartRegion); the start news names them
+    if (state.role == 'rescuer' && _type.extraStartRegions > 0 && startIds.isNotEmpty) {
+      final extra = _pickDistantRegions(startIds.first, _type.extraStartRegions);
+      for (final id in extra) {
+        state.regions[id]!.aiPresence = state.regions[startIds.first]!.aiPresence;
+        state.startRegionIds.add(id);
+      }
+    }
 
     // the player always knows where the AI began: its first region is shown from day 0 (fogged maps included)
     if (startIds.isNotEmpty) state.regions[startIds.first]!.isRevealed = true;
@@ -338,6 +373,9 @@ class Engine {
       case PerformAction(actionId: final aId, regionId: final regId):
         return _applyPerformAction(aId, regId);
 
+      case UseLiquidity(abilityId: final id):
+        return _applyUseLiquidity(id);
+
       case ChooseStartRegion(regionId: final regId):
         return _applyChooseStartRegion(regId);
 
@@ -346,7 +384,7 @@ class Engine {
     }
   }
 
-  List<EngineEvent> _applyBuyAbility(String abilityId) {
+  List<EngineEvent> _applyBuyAbility(String abilityId, {double priceFactor = 1.0, bool free = false}) {
     if (state.ownedAbilityIds.contains(abilityId)) {
       return [const CommandRejected('Ability already owned')];
     }
@@ -403,7 +441,9 @@ class Engine {
     if (labEffects.abilityCostPct != 0) {
       cost = (cost * (1.0 + labEffects.abilityCostPct / 100.0)).round();
     }
+    if (priceFactor != 1.0) cost = (cost * priceFactor).round();
     if (cost < 1) cost = 1;
+    if (free) cost = 0;
 
     if (state.globalVars.points < cost) {
       return [CommandRejected('Not enough points: need $cost, have ${state.globalVars.points}')];
@@ -711,16 +751,106 @@ class Engine {
 
   /// Rescuer only, day 0, once: the first base. The region is revealed and gets a little oversight and trust.
   List<EngineEvent> _applyChooseStartRegion(String regionId) {
-    if (state.role != 'rescuer') return [const CommandRejected('Only the rescuer chooses a start region')];
+    if (state.role != 'rescuer' && !(state.role == 'rogue_ai' && isFree)) {
+      return [const CommandRejected('Only the rescuer (and the free-play AI) chooses a start region')];
+    }
     if (state.day != 0 || state.baseRegionId != null) return [const CommandRejected('The start region is already chosen')];
     final r = state.regions[regionId];
     if (r == null) return [const CommandRejected('Region not found')];
+    if (state.role == 'rogue_ai') {
+      // the AI begins in the chosen country (and, for a swarm, in two distant ones the engine adds)
+      state.baseRegionId = regionId;
+      final presence = (rules['freeStartPresence'] as num).toDouble();
+      r.aiPresence = presence;
+      r.isRevealed = true;
+      state.startRegionIds
+        ..clear()
+        ..add(regionId);
+      state.breachedRegionIds.add(regionId);
+      final extra = _pickDistantRegions(regionId, _type.extraStartRegions);
+      for (final id in extra) {
+        final x = state.regions[id]!;
+        x.aiPresence = presence;
+        x.isRevealed = true;
+        state.startRegionIds.add(id);
+        state.breachedRegionIds.add(id);
+      }
+      return [StartRegionChosen(regionId), if (extra.isNotEmpty) StartRegionsExtended(extra)];
+    }
     state.baseRegionId = regionId;
     r.isRevealed = true;
     r.oversight += (rules['startBaseOversight'] as num).toDouble();
     r.trust += (rules['startBaseTrust'] as num).toDouble();
     r.clampAll();
     return [StartRegionChosen(regionId)];
+  }
+
+  /// Free-play rescuer matches: the enemy type is drawn from the seed (a separate stream, the match RNG is untouched).
+  String? _drawEnemyType(String role) {
+    if (!isFree || role != 'rescuer') return null;
+    final types = ((data['ai_types'] as Map<String, dynamic>?)?['types'] as List?) ?? const [];
+    if (types.isEmpty) return null;
+    final r = Rng(seed ^ 0x5eed5);
+    return (types[r.nextInt(types.length)] as Map<String, dynamic>)['id'] as String;
+  }
+
+  double _degDistance(String a, String b) {
+    final ca = _centroids[a]!, cb = _centroids[b]!;
+    var dx = (ca[0] - cb[0]).abs();
+    if (dx > 180) dx = 360 - dx;
+    final dy = ca[1] - cb[1];
+    return math.sqrt(dx * dx + dy * dy);
+  }
+
+  /// [count] regions at least `minStartDistanceDeg` from [anchor] and from each other, picked with the match RNG.
+  List<String> _pickDistantRegions(String anchor, int count) {
+    if (count <= 0) return const [];
+    final minD = _type.minStartDistanceDeg;
+    final chosen = <String>[];
+    final ids = state.regions.keys.toList()..sort();
+    for (var k = 0; k < count; k++) {
+      final ok = ids.where((id) => id != anchor && !chosen.contains(id) && _degDistance(id, anchor) >= minD && chosen.every((c) => _degDistance(id, c) >= minD)).toList();
+      if (ok.isEmpty) break;
+      chosen.add(ok[state.rng.nextInt(ok.length)]);
+    }
+    return chosen;
+  }
+
+  /// Research type, "learning": the cheapest ability whose prerequisites hold and that conflicts with nothing is
+  /// granted for free. Returns its id, or null when nothing is available.
+  String? _cheapestAvailableAbility() {
+    final list = (data['abilities_rogue']['abilities'] as List).cast<Map<String, dynamic>>();
+    final catMults = scenarioJson['categoryCostMultipliers'] as Map<String, dynamic>;
+    String? best;
+    var bestCost = double.infinity;
+    for (final ab in list) {
+      final id = ab['id'] as String;
+      if (state.ownedAbilityIds.contains(id)) continue;
+      if (!((ab['requires'] as List? ?? const []).every((r) => state.ownedAbilityIds.contains(r)))) continue;
+      if ((ab['conflicts'] as List? ?? const []).any((c) => state.ownedAbilityIds.contains(c))) continue;
+      final cost = (ab['baseCost'] as num).toDouble() * ((catMults[ab['category']] as num?)?.toDouble() ?? 1.0);
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = id;
+      }
+    }
+    return best;
+  }
+
+  List<EngineEvent> _applyUseLiquidity(String abilityId) {
+    final period = _type.liquidityPeriodDays;
+    if (period == null || state.role != 'rogue_ai') return [const CommandRejected('Liquidity belongs to the finance AI')];
+    if (state.day < (state.cooldowns['liquidity_ready_day'] ?? 0)) return [const CommandRejected('Liquidity is not ready yet')];
+    final events = _applyBuyAbility(abilityId, priceFactor: _type.liquidityDiscount);
+    if (events.any((e) => e is AbilityBought)) state.cooldowns['liquidity_ready_day'] = state.day + period;
+    return events;
+  }
+
+  /// Days until liquidity can be used again (0 = ready); null for a type without the rule.
+  int? get liquidityDaysLeft {
+    if (_type.liquidityPeriodDays == null) return null;
+    final left = (state.cooldowns['liquidity_ready_day'] ?? 0) - state.day;
+    return left < 0 ? 0 : left;
   }
 
   List<EngineEvent> _scanBreaches() {
@@ -740,6 +870,9 @@ class Engine {
   /// Advances the match by one day (D04).
   List<EngineEvent> step() {
     if (state.ended) return [];
+    if (isFree && state.role == 'rogue_ai' && state.baseRegionId == null) {
+      return [const CommandRejected('Choose a start country first')];
+    }
     if (state.pendingEvent != null) {
       return [const CommandRejected('Cannot advance day while event choice is pending')];
     }
@@ -747,6 +880,15 @@ class Engine {
     final emitted = <EngineEvent>[];
     state.day++;
     emitted.add(DayAdvanced(state.day));
+
+    // research type, "learning": every N days the cheapest available ability is free (AI role)
+    final learnEvery = _type.freeUpgradePeriodDays;
+    if (learnEvery != null && state.role == 'rogue_ai' && state.day % learnEvery == 0) {
+      final id = _cheapestAvailableAbility();
+      if (id != null && _applyBuyAbility(id, free: true).any((e) => e is AbilityBought)) {
+        emitted.add(FreeUpgradeGranted(id));
+      }
+    }
 
     // Decrement action cooldowns at day start
     for (final k in state.cooldowns.keys.toList()) {
@@ -780,6 +922,7 @@ class Engine {
       detectionSensitivity: state.role == 'rogue_ai' ? _oppParam2 : 1.0,
       publicAlarmDecay: state.role == 'rogue_ai' ? _oppParam4 : 1.0,
       regulationSpeed: state.role == 'rogue_ai' ? _oppParam3 : 1.0,
+      type: _type,
     );
 
     // 4b. First foothold in a region: a one-time bubble (D75)

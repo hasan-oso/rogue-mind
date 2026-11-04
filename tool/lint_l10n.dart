@@ -118,6 +118,10 @@ List<String> lintSources({String dir = 'lib'}) {
         continue;
       }
       if (line.contains('l10n-ok')) continue;
+      // G11c: the game's name lives only in tool/app_name.json (tool/gen_app_name.dart spreads it)
+      for (final n in _appNames) {
+        if (line.toLowerCase().contains(n)) errors.add('$rel:${i + 1}: the game name is spelled in code (use appName from ARB): ${line.trim()}');
+      }
       // join with the next lines so `Text(\n 'x')` is caught
       final window = [line, if (i + 1 < lines.length) lines[i + 1]].join(' ');
 
@@ -138,6 +142,14 @@ List<String> lintSources({String dir = 'lib'}) {
   }
   return errors;
 }
+
+/// The game's names (lower case) from tool/app_name.json: they may not appear in lib/ code.
+final List<String> _appNames = () {
+  final f = File('tool/app_name.json');
+  if (!f.existsSync()) return <String>[];
+  final m = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+  return [for (final v in m.values) (v as String).toLowerCase()];
+}();
 
 void main() {
   final errors = [...lintArbs(), ...lintSources()];

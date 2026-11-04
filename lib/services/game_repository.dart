@@ -15,6 +15,8 @@ class GameRepository {
   Map<String, dynamic>? _adsConfigJson;
   Map<String, dynamic>? _actionsJson;
   Map<String, dynamic>? _networkJson;
+  Map<String, dynamic>? _aiTypesJson;
+  Map<String, dynamic>? _freePlayJson;
 
   bool _isLoaded = false;
   bool get isLoaded => _isLoaded;
@@ -33,6 +35,9 @@ class GameRepository {
     _actionsJson = jsonDecode(await rootBundle.loadString('data/actions.json')) as Map<String, dynamic>;
 
     _networkJson = jsonDecode(await rootBundle.loadString('data/network.json')) as Map<String, dynamic>;
+
+    _aiTypesJson = jsonDecode(await rootBundle.loadString('data/ai_types.json')) as Map<String, dynamic>;
+    _freePlayJson = jsonDecode(await rootBundle.loadString('data/free_play.json')) as Map<String, dynamic>;
 
     _isLoaded = true;
   }
@@ -76,6 +81,14 @@ class GameRepository {
   /// data/network.json: fibre links, sea cables with landing points and the satellite orbit (G11b).
   Map<String, dynamic> get networkRaw => _networkJson ?? const {};
 
+  /// data/ai_types.json: the six AI types (G11c).
+  Map<String, dynamic> get aiTypesRaw => _aiTypesJson ?? const {};
+
+  List<Map<String, dynamic>> get aiTypes => (_aiTypesJson?['types'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  /// data/free_play.json: the free-play pseudo scenarios (G11c).
+  Map<String, dynamic> get freePlayRaw => _freePlayJson ?? const {};
+
   /// data/actions.json: strategic and local actions (D75) and the world rules (closures, economy, breach, status).
   Map<String, dynamic> get actionsRaw => _actionsJson ?? {};
 
@@ -89,5 +102,7 @@ class GameRepository {
         'economy': _economyJson ?? {},
         'ads_config': _adsConfigJson ?? {},
         'actions': _actionsJson ?? {},
+        'ai_types': _aiTypesJson ?? {},
+        'free_play': _freePlayJson ?? {},
       };
 }

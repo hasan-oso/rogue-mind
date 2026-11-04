@@ -4,10 +4,13 @@ $mutex = New-Object System.Threading.Mutex($false, 'Global\zerooversight_gen_l10
 [void]$mutex.WaitOne()
 $code = 0
 try {
-    dart run tool/gen_arb.dart
+    dart run tool/gen_app_name.dart
     if ($LASTEXITCODE -ne 0) { $code = 1 } else {
-        flutter gen-l10n
-        if ($LASTEXITCODE -ne 0) { $code = 1 }
+        dart run tool/gen_arb.dart
+        if ($LASTEXITCODE -ne 0) { $code = 1 } else {
+            flutter gen-l10n
+            if ($LASTEXITCODE -ne 0) { $code = 1 }
+        }
     }
 } finally {
     $mutex.ReleaseMutex()

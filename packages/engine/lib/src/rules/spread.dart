@@ -1,6 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import '../model/match_state.dart';
 import '../model/region_state.dart';
+import 'ai_types.dart';
 import 'closures.dart';
 import 'effects.dart';
 
@@ -90,6 +91,7 @@ class SpreadSimulator {
     required double detectionSensitivity,
     required double publicAlarmDecay,
     required double regulationSpeed,
+    AiTypeRules type = AiTypeRules.none,
   }) {
     final spreadBase = (constants['spreadBase'] as num).toDouble();
     final growthBase = (constants['growthBase'] as num).toDouble();
@@ -143,7 +145,7 @@ class SpreadSimulator {
         final neighbor = state.regions[link.targetId]!;
         final c_j = neighbor.connectivity;
         if (closures.linkClosed(state, r, neighbor, sea: link.sea)) continue;
-        final L_ji = link.weight * ((c_i + c_j) / 200.0) * linkMult[r.id]! * linkMult[neighbor.id]!;
+        final L_ji = link.weight * ((c_i + c_j) / 200.0) * linkMult[r.id]! * linkMult[neighbor.id]! * type.linkMult(sea: link.sea);
         inflowSum += L_ji * (neighbor.aiPresence / 100.0);
       }
 
@@ -159,7 +161,8 @@ class SpreadSimulator {
           (1.0 - P_i / 100.0) *
           (0.5 + k_i / 200.0) *
           (0.6 + C / 250.0) *
-          (1.0 - 0.5 * o_i / 100.0);
+          (1.0 - 0.5 * o_i / 100.0) *
+          type.growthMult(r);
 
       final decay_i = decayBase * (o_i / 100.0) * (1.0 - S / 150.0);
 
@@ -179,10 +182,12 @@ class SpreadSimulator {
     for (final r in state.regions.values) {
       final deltaP = deltaPMap[r.id] ?? 0.0;
       r.aiPresence += deltaP;
+      final cap = type.presenceCap;
+      if (cap != null && r.aiPresence > cap) r.aiPresence = cap;
 
       final w_i = r.pop / totalPop;
       if (deltaP > 0) {
-        detectionSum += deltaP * w_i;
+        detectionSum += deltaP * w_i * type.detectionRegionMult(r);
       }
     }
 
@@ -190,7 +195,8 @@ class SpreadSimulator {
     final deltaA = detBase *
             detectionSensitivity *
             detectionSum *
-            (1.0 - S / 120.0) -
+            (1.0 - S / 120.0) *
+            type.detectionMult -
         effectiveAlarmDecayBase * publicAlarmDecay * (state.globalVars.attention / 100.0);
 
     state.globalVars.attention += deltaA;

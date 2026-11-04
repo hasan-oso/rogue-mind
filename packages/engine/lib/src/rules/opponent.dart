@@ -9,7 +9,11 @@ class OpponentSimulator {
     required this.constants,
     required this.links,
     this.scaleMovePeriod = true,
+    this.campaignMult = 1.0,
   });
+
+  /// Military type, "shield": a human campaign cuts only this share of its usual cut.
+  final double campaignMult;
 
   /// g9f: whether Hard/Expert shorten the rescuer-opponent move period (balance.json difficultyScope 'move_period').
   final bool scaleMovePeriod;
@@ -138,7 +142,7 @@ class OpponentSimulator {
 
       final target = exposed.first;
       final cut = (constants['humanCampaignCut'] as num).toDouble();
-      target.aiPresence -= cut * humanResponseRate;
+      target.aiPresence -= cut * humanResponseRate * campaignMult;
       if (target.aiPresence < 0) target.aiPresence = 0;
       return [OpponentMoved('campaign', target.id)];
     }

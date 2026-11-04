@@ -10,6 +10,7 @@
         "closeBorderOversight": 80,
         "closeBorderContainment": 80,
         "economyStart": 70,
+        "freeStartPresence": 10,
         "economyRecover": 0.3,
         "economyPointsWeight": 0.5,
         "harshTrustGate": 25,

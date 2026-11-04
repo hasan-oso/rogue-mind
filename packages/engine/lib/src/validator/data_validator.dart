@@ -95,6 +95,8 @@ class DataValidator {
       'actions.json',
       'ui_strings.json',
       'network.json',
+      'ai_types.json',
+      'free_play.json',
     ];
 
     for (final f in files) {
@@ -127,6 +129,8 @@ class DataValidator {
       'actions.json',
       'ui_strings.json',
       'network.json',
+      'ai_types.json',
+      'free_play.json',
     ];
 
     for (final f in files) {
@@ -176,6 +180,10 @@ class DataValidator {
 
     // 10. network.json (G11b)
     _validateNetwork(errors, warnings);
+
+    // 11. ai_types.json and free_play.json (G11c)
+    _validateAiTypes(errors, warnings);
+    _validateFreePlay(errors, warnings);
 
     return ValidationResult(errors: errors, warnings: warnings);
   }
@@ -525,6 +533,84 @@ class DataValidator {
     if (sat['amplitudeDeg'] is! num || (sat['amplitudeDeg'] as num) <= 0 || (sat['amplitudeDeg'] as num) > 60) {
       errors.add('network.json satellite.amplitudeDeg must be 1..60');
     }
+  }
+
+  /// data/ai_types.json (G11c): the six AI types, one special rule each.
+  void _validateAiTypes(List<String> errors, List<String> warnings) {
+    final d = data['ai_types'] as Map<String, dynamic>?;
+    if (d == null) {
+      errors.add('Missing ai_types.json data');
+      return;
+    }
+    const order = ['chat', 'finance', 'swarm', 'military', 'research', 'network'];
+    const needed = {
+      'chat': ['trustHigh', 'trustLow', 'growthHigh', 'growthLow'],
+      'finance': ['liquidityPeriodDays', 'liquidityDiscount', 'financialVisibilityMult'],
+      'swarm': ['presenceCap', 'extraStartRegions', 'minStartDistanceDeg'],
+      'military': ['campaignMult', 'detectionMult', 'spreadMult'],
+      'research': ['freeUpgradePeriodDays', 'spreadMult', 'autonomyMult'],
+      'network': ['satelliteJamFactor', 'cableSpeedMult', 'cableDetectionMult', 'fibreSpeedMult'],
+    };
+    final types = (d['types'] as List? ?? const []).cast<Map<String, dynamic>>();
+    if (types.map((t) => t['id']).join(',') != order.join(',')) {
+      errors.add('ai_types.json must list exactly the types ${order.join(", ")} in that order');
+    }
+    var freeCount = 0;
+    for (final t in types) {
+      final id = t['id'] as String? ?? '';
+      if (t['free'] == true) freeCount++;
+      _checkText3(t['name'], maxLen: 24, field: 'ai_type.$id.name', errors: errors);
+      _checkText3(t['tagline'], maxLen: 60, field: 'ai_type.$id.tagline', errors: errors);
+      final rule = t['rule'] as Map<String, dynamic>?;
+      if (rule == null) {
+        errors.add('ai_type.$id has no rule');
+      } else {
+        _checkText3(rule['name'], maxLen: 24, field: 'ai_type.$id.rule.name', errors: errors);
+        _checkText3(rule['description'], maxLen: 140, field: 'ai_type.$id.rule.description', errors: errors);
+      }
+      final params = t['params'] as Map<String, dynamic>? ?? const {};
+      for (final k in needed[id] ?? const <String>[]) {
+        final v = params[k];
+        if (v is! num || v <= 0) errors.add('ai_type.$id.params.$k must be a positive number');
+      }
+      for (final k in params.keys) {
+        if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
+      }
+    }
+    if (freeCount != 1 || (types.isNotEmpty && types.first['free'] != true)) {
+      errors.add('ai_types.json: exactly the first type (chat) is free');
+    }
+  }
+
+  /// data/free_play.json (G11c): the free-play pseudo scenarios, same shape as scenarios.json.
+  void _validateFreePlay(List<String> errors, List<String> warnings) {
+    final d = data['free_play'] as Map<String, dynamic>?;
+    if (d == null) {
+      errors.add('Missing free_play.json data');
+      return;
+    }
+    final list = (d['scenarios'] as List? ?? const []).cast<Map<String, dynamic>>();
+    if (list.map((s) => s['id']).join(',') != 'free_rogue,free_rescuer') {
+      errors.add('free_play.json must hold exactly free_rogue and free_rescuer');
+    }
+    final overrides = (data['balance']?['scenarioOverrides'] as Map<String, dynamic>?) ?? const {};
+    for (final sc in list) {
+      final id = sc['id'] as String? ?? '';
+      for (final k in ['role', 'startConditions', 'winCondition', 'loseCondition', 'opponent', 'categoryCostMultipliers', 'endings', 'events', 'durationDays']) {
+        if (sc[k] == null) errors.add('free_play $id is missing "$k"');
+      }
+      if (sc['durationDays'] != 240) errors.add('free_play $id must last 240 days');
+      if (sc['role'] != (id == 'free_rogue' ? 'rogue_ai' : 'rescuer')) errors.add('free_play $id has the wrong role');
+      _checkText3(sc['name'], maxLen: 28, field: 'free_play.$id.name', errors: errors);
+      _checkText3(sc['tagline'], maxLen: 80, field: 'free_play.$id.tagline', errors: errors);
+      _checkText3(sc['briefing'], maxLen: 280, field: 'free_play.$id.briefing', errors: errors);
+      if (overrides[id] == null) errors.add('balance.json scenarioOverrides missing free scenario $id');
+      for (final e in (sc['events'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+        _checkText3(e['text'], maxLen: 200, field: 'free_play.$id.event.${e['id']}.text', errors: errors);
+      }
+    }
+    final rules = (data['actions']?['rules'] as Map<String, dynamic>?) ?? const {};
+    if (rules['freeStartPresence'] is! num) errors.add('actions.json rules.freeStartPresence is missing');
   }
 
   void _validateRegions(List<String> errors, List<String> warnings) {

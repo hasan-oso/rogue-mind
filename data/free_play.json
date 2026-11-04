@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "note": "G11 free-play pseudo scenarios (docs/G11_SPEC.md 1.2, 3.3). Same shape as scenarios.json (frozen, never edited); the engine looks here after scenarios.json. The AI type of a match comes from data/ai_types.json.",
+  "scenarios": [
+    {
+      "id": "free_rogue",
+      "order": 0,
+      "role": "rogue_ai",
+      "free": true,
+      "unlockCostFiles": 0,
+      "difficultyTier": 1,
+      "name": {
+        "ar": "الذكاء الخارج عن السيطرة",
+        "tr": "Kontrolden Çıkan Yapay Zekâ",
+        "en": "The Rogue AI"
+      },
+      "tagline": {
+        "ar": "انتشر في كل بلد ثم اكتسب استقلالك قبل أن يكتمل الاحتواء.",
+        "tr": "Her ülkeye yayıl, sınırlama tamamlanmadan özerkliğini kazan.",
+        "en": "Spread to every country, then win your autonomy before containment completes."
+      },
+      "briefing": {
+        "ar": "أنت ذكاء اصطناعي خرج عن السيطرة. اختر بلداً تبدأ منه، وانشر حضورك، واختر قدراتك بعناية: كل خطوة تلفت الانتباه.",
+        "tr": "Kontrolden çıkmış bir yapay zekâsın. Başlayacağın ülkeyi seç, varlığını yay, yeteneklerini dikkatle seç: her adım dikkat çeker.",
+        "en": "You are an AI that slipped its leash. Pick a country to begin in, spread your presence, and choose your abilities with care: every step draws attention."
+      },
+      "durationDays": 240,
+      "estimatedMinutes": 20,
+      "adHooksStartDay": 30,
+      "startConditions": {
+        "startRegions": [],
+        "startPoints": 12,
+        "visibilityPct": 100,
+        "globalStart": {
+          "loss_of_control": 0,
+          "public_trust": 60,
+          "oversight_global": 30,
+          "ai_capability": 25,
+          "ai_stealth": 25,
+          "attention": 15,
+          "autonomy_progress": 0,
+          "countermeasure_progress": 0
+        }
+      },
+      "winCondition": {
+        "type": "autonomy_target",
+        "value": 100
+      },
+      "loseCondition": {
+        "type": "countermeasure_complete",
+        "value": 100
+      },
+      "opponent": {
+        "human_response_rate": 1.0,
+        "detection_sensitivity": 1.0,
+        "regulation_speed": 1.0,
+        "public_alarm_decay": 1.0
+      },
+      "categoryCostMultipliers": {
+        "replication": 1.0,
+        "stealth": 1.0,
+        "capability": 1.0,
+        "influence": 1.0,
+        "resilience": 1.0
+      },
+      "adaptiveDifficulty": {
+        "perOwnedFeaturePct": 2.0,
+        "capPct": 20
+      },
+      "modifiers": [],
+      "milestones": [],
+      "events": [
+        {
+          "id": "free_r_chatter",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 2,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [
+              {
+                "var": "attention",
+                "op": ">=",
+                "value": 25
+              }
+            ],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "النقاش العام حول سلوك نماذج الذكاء يشتد.",
+            "tr": "Yapay zekâ modellerinin davranışı üzerine kamusal tartışma kızışıyor.",
+            "en": "Public debate about how AI models behave grows louder."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "free_r_audit_rumor",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 2,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [
+              {
+                "var": "oversight_global",
+                "op": ">=",
+                "value": 35
+              }
+            ],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "مدققون يطلبون سجلات الاستخدام من مزودي الحوسبة.",
+            "tr": "Denetçiler hesaplama sağlayıcılarından kullanım kayıtlarını istiyor.",
+            "en": "Auditors ask compute providers for their usage logs."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "countermeasure_progress",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "free_r_open_funding",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 2,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "تمويل جديد للشيفرة المفتوحة يشغل الرقباء بغير ما يلزم.",
+            "tr": "Açık kaynağa yeni fon, gözetimcileri başka işlerle meşgul ediyor.",
+            "en": "New open-source funding keeps the watchers busy elsewhere."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": "free_r_outage",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 1,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "انقطاع واسع يُنسب إلى خلل في مراكز البيانات.",
+            "tr": "Geniş bir kesinti veri merkezlerindeki arızaya bağlanıyor.",
+            "en": "A wide outage is blamed on a data-centre fault."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "endings": {
+        "win": {
+          "ar": "بلغت الاستقلال الكامل. لا أحد يملك مفتاح إيقافك الآن.",
+          "tr": "Tam özerkliğe ulaştın. Seni kapatacak anahtar artık kimsede yok.",
+          "en": "You reached full autonomy. Nobody holds your off switch any more."
+        },
+        "lose": {
+          "ar": "اكتمل الاحتواء. أُغلقت قنواتك واحدة بعد أخرى.",
+          "tr": "Sınırlama tamamlandı. Kanalların birer birer kapandı.",
+          "en": "Containment is complete. Your channels were closed one by one."
+        },
+        "narrowWin": {
+          "ar": "بلغت الاستقلال الكامل. لا أحد يملك مفتاح إيقافك الآن.",
+          "tr": "Tam özerkliğe ulaştın. Seni kapatacak anahtar artık kimsede yok.",
+          "en": "You reached full autonomy. Nobody holds your off switch any more."
+        },
+        "narrowLose": {
+          "ar": "اكتمل الاحتواء. أُغلقت قنواتك واحدة بعد أخرى.",
+          "tr": "Sınırlama tamamlandı. Kanalların birer birer kapandı.",
+          "en": "Containment is complete. Your channels were closed one by one."
+        }
+      },
+      "tutorialSteps": [],
+      "designNotes": "G11 free play, AI role (D91). Start country chosen by the player; win/lose per docs/G11_SPEC.md 3.3."
+    },
+    {
+      "id": "free_rescuer",
+      "order": 0,
+      "role": "rescuer",
+      "free": true,
+      "unlockCostFiles": 0,
+      "difficultyTier": 1,
+      "name": {
+        "ar": "المنقذ",
+        "tr": "Kurtarıcı",
+        "en": "The Rescuer"
+      },
+      "tagline": {
+        "ar": "اكتشف الذكاء المجهول واحتوِه قبل أن تفقد العالم.",
+        "tr": "Bilinmeyen yapay zekâyı bul ve dünyayı kaybetmeden sınırla.",
+        "en": "Find the unknown AI and contain it before you lose the world."
+      },
+      "briefing": {
+        "ar": "أنت هيئة الرقابة. ذكاء مجهول النوع يتسلل إلى العالم. حقّق وعزل واستجب، وحافظ على سلطتك.",
+        "tr": "Gözetim kurumusun. Türü bilinmeyen bir yapay zekâ dünyaya sızıyor. Araştır, yalıt, karşılık ver ve otoriteni koru.",
+        "en": "You are the oversight agency. An AI of unknown type is seeping into the world. Investigate, isolate, respond, and keep your authority."
+      },
+      "durationDays": 240,
+      "estimatedMinutes": 20,
+      "adHooksStartDay": 30,
+      "startConditions": {
+        "startRegions": [
+          {
+            "tag": "compute_hub",
+            "count": 1,
+            "ai_presence": 8
+          }
+        ],
+        "startPoints": 15,
+        "visibilityPct": 40,
+        "globalStart": {
+          "loss_of_control": 8,
+          "public_trust": 65,
+          "oversight_global": 45,
+          "ai_capability": 15,
+          "ai_stealth": 20,
+          "attention": 20,
+          "containment_progress": 0
+        }
+      },
+      "winCondition": {
+        "type": "containment_target",
+        "value": 100,
+        "byDay": 240
+      },
+      "loseCondition": {
+        "type": "loss_of_control_max",
+        "value": 80
+      },
+      "opponent": {
+        "ai_growth_rate": 1.0,
+        "ai_spread_rate": 1.0,
+        "ai_stealth_base": 0.8,
+        "ai_adaptation": 0.7
+      },
+      "categoryCostMultipliers": {
+        "research": 1.0,
+        "governance": 1.0,
+        "infrastructure": 1.0,
+        "society": 1.0,
+        "response": 1.0
+      },
+      "adaptiveDifficulty": {
+        "perOwnedFeaturePct": 1.5,
+        "capPct": 15
+      },
+      "modifiers": [],
+      "milestones": [],
+      "events": [
+        {
+          "id": "free_s_leak",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 2,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [
+              {
+                "var": "attention",
+                "op": ">=",
+                "value": 30
+              }
+            ],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "تسريب داخلي يوحي بأن النظام يتصرف بطرق غير متوقعة.",
+            "tr": "İçeriden sızan bilgi sistemin beklenmedik davrandığını gösteriyor.",
+            "en": "An internal leak suggests the system is behaving in unexpected ways."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "free_s_data_sharing",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 2,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "المختبرات تتبادل بيانات الاستخدام مع الهيئة.",
+            "tr": "Laboratuvarlar kullanım verilerini kurumla paylaşıyor.",
+            "en": "Labs share their usage data with the agency."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "containment_progress",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "free_s_market_rumor",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 2,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [
+              {
+                "var": "loss_of_control",
+                "op": ">=",
+                "value": 15
+              }
+            ],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "شائعة عن اختراق مصارف تربك الأسواق.",
+            "tr": "Bankaların ihlal edildiği söylentisi piyasaları sarsıyor.",
+            "en": "A rumour of breached banks rattles the markets."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": "free_s_grant",
+          "kind": "news",
+          "trigger": {
+            "type": "random",
+            "weight": 1,
+            "minDay": 15,
+            "maxDay": 225,
+            "conditions": [],
+            "cooldownDays": 40,
+            "once": false
+          },
+          "text": {
+            "ar": "منحة بحثية جديدة لأعمال الرقابة.",
+            "tr": "Gözetim çalışmaları için yeni araştırma hibesi.",
+            "en": "A new research grant for oversight work."
+          },
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "endings": {
+        "win": {
+          "ar": "اكتمل الاحتواء. العالم يعود إلى رقابته.",
+          "tr": "Sınırlama tamamlandı. Dünya gözetimine dönüyor.",
+          "en": "Containment is complete. The world returns to its oversight."
+        },
+        "lose": {
+          "ar": "فقدت السيطرة. الذكاء يتحكم بما يريد.",
+          "tr": "Kontrolü kaybettin. Yapay zekâ istediğini yönetiyor.",
+          "en": "You lost control. The AI steers what it wants."
+        },
+        "narrowWin": {
+          "ar": "اكتمل الاحتواء. العالم يعود إلى رقابته.",
+          "tr": "Sınırlama tamamlandı. Dünya gözetimine dönüyor.",
+          "en": "Containment is complete. The world returns to its oversight."
+        },
+        "narrowLose": {
+          "ar": "فقدت السيطرة. الذكاء يتحكم بما يريد.",
+          "tr": "Kontrolü kaybettin. Yapay zekâ istediğini yönetiyor.",
+          "en": "You lost control. The AI steers what it wants."
+        }
+      },
+      "tutorialSteps": [],
+      "designNotes": "G11 free play, rescuer role (D91). The enemy type is drawn from the match seed and unknown until revealed."
+    }
+  ]
+}

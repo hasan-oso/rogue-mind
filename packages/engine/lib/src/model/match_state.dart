@@ -27,6 +27,7 @@ class MatchState {
     List<String>? startRegionIds,
     Set<String>? deferredEventIds,
     this.baseRegionId,
+    this.aiTypeId,
     this.lastDecisionDay = -1000,
     this.pendingEvent,
     this.ended = false,
@@ -72,8 +73,11 @@ class MatchState {
   /// Scripted decisions whose day passed while the decision gate was closed (they fire at the first allowed day).
   final Set<String> deferredEventIds;
 
-  /// Rescuer: the base the player chose at day 0 (null until chosen).
+  /// Rescuer: the base the player chose at day 0 (null until chosen). AI role (free play): the start country.
   String? baseRegionId;
+
+  /// The AI type of this match (data/ai_types.json); null in the six scenarios.
+  final String? aiTypeId;
 
   /// Day of the last decision window (event with choices): decisions keep a minimum gap (D75/G10).
   int lastDecisionDay;
@@ -110,6 +114,7 @@ class MatchState {
         'start_region_ids': startRegionIds,
         'deferred_event_ids': deferredEventIds.toList(),
         if (baseRegionId != null) 'base_region_id': baseRegionId,
+        if (aiTypeId != null) 'ai_type_id': aiTypeId,
         'last_decision_day': lastDecisionDay,
         if (pendingEvent != null) 'pending_event': pendingEvent,
         'ended': ended,
@@ -149,6 +154,7 @@ class MatchState {
         startRegionIds: ((json['start_region_ids'] as List?) ?? const []).map((e) => e as String).toList(),
         deferredEventIds: ((json['deferred_event_ids'] as List?) ?? const []).map((e) => e as String).toSet(),
         baseRegionId: json['base_region_id'] as String?,
+        aiTypeId: json['ai_type_id'] as String?,
         lastDecisionDay: json['last_decision_day'] as int? ?? -1000,
         pendingEvent: json['pending_event'] as Map<String, dynamic>?,
         ended: json['ended'] as bool,

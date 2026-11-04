@@ -33,7 +33,7 @@
         "alertBubbleShare": 0.25,
         "alertBubbleValue": 4,
         "randomEventChance": 0.12,
-        "randomEventChanceStarved": 0.20,
+        "randomEventChanceStarved": 0.2,
         "randomStarveDays": 12,
         "opponentMovePeriodDays": [
             10,
@@ -135,6 +135,16 @@
             "opponentPowerMult": 0.515,
             "locMult": 2.0,
             "cmMult": 0.5
+        },
+        "free_rogue": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 1.0
+        },
+        "free_rescuer": {
+            "opponentPowerMult": 1.0,
+            "locMult": 1.0,
+            "cmMult": 0.6
         }
     },
     "difficultyScope": {

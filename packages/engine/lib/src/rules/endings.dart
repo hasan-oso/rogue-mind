@@ -2,8 +2,11 @@ import '../commands.dart';
 import '../model/match_state.dart';
 
 class EndingEvaluator {
-  EndingEvaluator(this.constants);
+  EndingEvaluator(this.constants, {this.freeRuleset = false});
   final Map<String, dynamic> constants;
+
+  /// Free play (D91): 240 days without a decision mean the world held: the rescuer wins (a smaller win) and the AI loses.
+  final bool freeRuleset;
 
   /// Evaluates end conditions for [state]. Returns [MatchEnded] event if game ended, or null.
   MatchEnded? evaluate(MatchState state, {required int durationDays}) {
@@ -29,6 +32,12 @@ class EndingEvaluator {
       }
 
       // Lose condition
+      if (freeRuleset && loc < 80.0 && state.day >= durationDays) {
+        state.ended = true;
+        state.endResult = 'narrowWin';
+        state.endReason = 'world_held';
+        return const MatchEnded(result: 'narrowWin', endingKey: 'narrowWin');
+      }
       if (loc >= 80.0 || state.day >= durationDays) {
         state.ended = true;
         final isNarrow = cont >= narrowLoseProgressMin;
@@ -58,7 +67,7 @@ class EndingEvaluator {
         final isNarrow = aut >= narrowLoseProgressMin;
         final result = isNarrow ? 'narrowLose' : 'lose';
         state.endResult = result;
-        state.endReason = cm >= 100.0 ? 'countermeasures_completed' : 'time_expired';
+        state.endReason = cm >= 100.0 ? 'countermeasures_completed' : (freeRuleset ? 'world_held' : 'time_expired');
         return MatchEnded(result: result, endingKey: result);
       }
     }
