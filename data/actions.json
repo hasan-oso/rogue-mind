@@ -1,5 +1,23 @@
 {
     "schemaVersion": 1,
+    "rules": {
+        "closeAirAttention": 60,
+        "closeAirContainment": 50,
+        "closeAirOversight": 75,
+        "closeSeaAttention": 75,
+        "closeSeaContainment": 65,
+        "closeSeaOversight": 85,
+        "closeBorderOversight": 80,
+        "closeBorderContainment": 80,
+        "economyStart": 70,
+        "economyRecover": 0.3,
+        "economyPointsWeight": 0.5,
+        "harshTrustGate": 25,
+        "breachPresence": 5,
+        "breachBubbleValue": 8,
+        "statusAlertOversight": 40,
+        "maxLocalActions": 5
+    },
     "actions": [
         {
             "id": "cut_internet",

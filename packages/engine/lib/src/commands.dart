@@ -27,6 +27,13 @@ class UseAction extends Command {
   final String regionId;
 }
 
+/// A strategic or local action of data/actions.json (D75). [regionId] is required for local actions.
+class PerformAction extends Command {
+  const PerformAction(this.actionId, [this.regionId]);
+  final String actionId;
+  final String? regionId;
+}
+
 class ApplyAdReward extends Command {
   const ApplyAdReward(this.hookId, [this.payload]);
   final String hookId;
@@ -82,6 +89,26 @@ class ActionUsedEvent extends EngineEvent {
   const ActionUsedEvent({required this.abilityId, required this.regionId});
   final String abilityId;
   final String regionId;
+}
+
+class ActionPerformed extends EngineEvent {
+  const ActionPerformed({required this.actionId, this.regionId});
+  final String actionId;
+  final String? regionId;
+}
+
+/// The AI got its first foothold in [regionId] (a first-breach bubble appeared there).
+class RegionBreached extends EngineEvent {
+  const RegionBreached(this.regionId);
+  final String regionId;
+}
+
+/// A move of the adversary: kind = campaign (humans cut presence in [regionId]), spread (the AI jumped to [regionId]),
+/// stealth, capability.
+class OpponentMoved extends EngineEvent {
+  const OpponentMoved(this.kind, [this.regionId]);
+  final String kind;
+  final String? regionId;
 }
 
 class MatchEnded extends EngineEvent {

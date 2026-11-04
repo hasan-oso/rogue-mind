@@ -13,6 +13,7 @@ class GameRepository {
   Map<String, dynamic>? _labFeaturesJson;
   Map<String, dynamic>? _economyJson;
   Map<String, dynamic>? _adsConfigJson;
+  Map<String, dynamic>? _actionsJson;
 
   bool _isLoaded = false;
   bool get isLoaded => _isLoaded;
@@ -28,6 +29,7 @@ class GameRepository {
     _labFeaturesJson = jsonDecode(await rootBundle.loadString('data/lab_features.json')) as Map<String, dynamic>;
     _economyJson = jsonDecode(await rootBundle.loadString('data/economy.json')) as Map<String, dynamic>;
     _adsConfigJson = jsonDecode(await rootBundle.loadString('data/ads_config.json')) as Map<String, dynamic>;
+    _actionsJson = jsonDecode(await rootBundle.loadString('data/actions.json')) as Map<String, dynamic>;
 
     _isLoaded = true;
   }
@@ -68,6 +70,9 @@ class GameRepository {
 
   Map<String, dynamic> get adsConfig => _adsConfigJson ?? {};
 
+  /// data/actions.json: strategic and local actions (D75) and the world rules (closures, economy, breach, status).
+  Map<String, dynamic> get actionsRaw => _actionsJson ?? {};
+
   Map<String, dynamic> get fullData => {
         'scenarios': _scenariosJson ?? {},
         'regions': _regionsJson ?? {},
@@ -77,5 +82,6 @@ class GameRepository {
         'lab_features': _labFeaturesJson ?? {},
         'economy': _economyJson ?? {},
         'ads_config': _adsConfigJson ?? {},
+        'actions': _actionsJson ?? {},
       };
 }

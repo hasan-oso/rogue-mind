@@ -23,6 +23,7 @@ class MatchState {
     Map<String, double>? rates,
     Map<String, int>? cooldowns,
     Set<String>? firedEventIds,
+    Set<String>? breachedRegionIds,
     this.pendingEvent,
     this.ended = false,
     this.endResult,
@@ -36,7 +37,8 @@ class MatchState {
         ownedAbilityIds = ownedAbilityIds ?? {},
         rates = rates ?? {},
         cooldowns = cooldowns ?? {},
-        firedEventIds = firedEventIds ?? {};
+        firedEventIds = firedEventIds ?? {},
+        breachedRegionIds = breachedRegionIds ?? {};
 
   final String scenarioId;
   final String difficulty;
@@ -54,6 +56,9 @@ class MatchState {
   final Map<String, double> rates;
   final Map<String, int> cooldowns;
   final Set<String> firedEventIds;
+
+  /// Regions where the AI has already got a foothold (a first-breach bubble was offered once for each, D75).
+  final Set<String> breachedRegionIds;
   Map<String, dynamic>? pendingEvent;
   bool ended;
   String? endResult;
@@ -83,6 +88,7 @@ class MatchState {
         'rates': rates,
         'cooldowns': cooldowns,
         'fired_event_ids': firedEventIds.toList(),
+        'breached_region_ids': breachedRegionIds.toList(),
         if (pendingEvent != null) 'pending_event': pendingEvent,
         'ended': ended,
         if (endResult != null) 'end_result': endResult,
@@ -117,6 +123,7 @@ class MatchState {
         cooldowns: (json['cooldowns'] as Map<String, dynamic>)
             .map((k, v) => MapEntry(k, v as int)),
         firedEventIds: (json['fired_event_ids'] as List).map((e) => e as String).toSet(),
+        breachedRegionIds: ((json['breached_region_ids'] as List?) ?? const []).map((e) => e as String).toSet(),
         pendingEvent: json['pending_event'] as Map<String, dynamic>?,
         ended: json['ended'] as bool,
         endResult: json['end_result'] as String?,

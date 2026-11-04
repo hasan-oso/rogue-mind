@@ -39,6 +39,8 @@ class EffectApplier {
 
     if (rawTarget == 'global') {
       targetType = 'global';
+    } else if (rawTarget == 'all') {
+      targetType = 'all'; // every region (D75)
     } else if (rawTarget is Map<String, dynamic>) {
       if (rawTarget.containsKey('tag')) {
         targetType = 'tag';
@@ -197,6 +199,8 @@ class EffectApplier {
     for (final eff in state.activeEffects) {
       if (eff.op != 'mul' || eff.variable != varName) continue;
       if (eff.target == 'global') {
+        mult *= eff.value;
+      } else if (eff.target == 'all') {
         mult *= eff.value;
       } else if (eff.target == 'tag' && tags != null && eff.tag != null && tags.contains(eff.tag)) {
         mult *= eff.value;

@@ -92,6 +92,7 @@ class DataValidator {
       'lab_features.json',
       'economy.json',
       'ads_config.json',
+      'actions.json',
       'ui_strings.json',
     ];
 
@@ -122,6 +123,7 @@ class DataValidator {
       'lab_features.json',
       'economy.json',
       'ads_config.json',
+      'actions.json',
       'ui_strings.json',
     ];
 
@@ -166,6 +168,9 @@ class DataValidator {
 
     // 8. ui_strings.json
     _validateUiStrings(errors, warnings);
+
+    // 9. actions.json (D75)
+    _validateActions(errors, warnings);
 
     return ValidationResult(errors: errors, warnings: warnings);
   }
@@ -255,6 +260,97 @@ class DataValidator {
       for (final tut in tutorials) {
         _checkText3(tut['text'], maxLen: 120, field: 'tutorial.${sc['id']}.${tut['id']}.text', errors: errors);
       }
+    }
+  }
+
+  void _validateActions(List<String> errors, List<String> warnings) {
+    final act = data['actions'] as Map<String, dynamic>?;
+    if (act == null) {
+      errors.add('Missing actions.json data');
+      return;
+    }
+    const ruleKeys = [
+      'closeAirAttention', 'closeAirContainment', 'closeAirOversight', 'closeSeaAttention', 'closeSeaContainment',
+      'closeSeaOversight', 'closeBorderOversight', 'closeBorderContainment', 'economyStart', 'economyRecover',
+      'economyPointsWeight', 'harshTrustGate', 'breachPresence', 'breachBubbleValue', 'statusAlertOversight',
+      'maxLocalActions',
+    ];
+    final rules = act['rules'] as Map<String, dynamic>? ?? const {};
+    for (final k in ruleKeys) {
+      if (rules[k] is! num) errors.add('actions.json rules missing numeric key: $k');
+    }
+
+    const tags = {
+      'compute_hub', 'research_cluster', 'industrial_belt', 'emerging_market', 'island_network', 'remote_area',
+      'financial_center', 'dense_megacity', 'energy_rich', 'low_connectivity',
+    };
+    const regionVars = {'ai_presence', 'oversight', 'trust', 'economy'};
+    const globalVars = {
+      'public_trust', 'attention', 'ai_stealth', 'ai_capability', 'oversight_global', 'autonomy_progress',
+      'countermeasure_progress', 'points',
+    };
+    const mulVars = {'ai_presence', 'link_weight', 'campaign_shield', 'points_income', 'action_cooldown', 'ai_capability'};
+
+    void checkEffects(String id, List effects) {
+      for (final e in effects) {
+        final target = e['target'];
+        final v = e['var'] as String?;
+        final op = e['op'];
+        if (op != 'add' && op != 'mul') errors.add('Action $id effect has invalid op: $op');
+        final isRegionTarget = target == '@region' || target == 'all' || (target is Map && target.containsKey('tag'));
+        if (target is Map && target.containsKey('tag') && !tags.contains(target['tag'])) {
+          errors.add('Action $id references unknown tag ${target['tag']}');
+        }
+        if (target != '@region' && target != 'all' && target != 'global' && target is! Map) {
+          errors.add('Action $id has invalid target: $target');
+        }
+        if (op == 'mul') {
+          if (!mulVars.contains(v)) errors.add('Action $id mul on unsupported var: $v');
+          if (e['durationDays'] == null && v != 'ai_presence') errors.add('Action $id mul $v needs durationDays');
+        } else if (isRegionTarget) {
+          if (!regionVars.contains(v)) errors.add('Action $id region effect on unknown var: $v');
+        } else if (!globalVars.contains(v)) {
+          errors.add('Action $id global effect on unknown var: $v');
+        }
+        if (e['value'] is! num) errors.add('Action $id effect value must be a number');
+      }
+    }
+
+    final ids = <String>{};
+    final perRole = <String, int>{};
+    for (final a in (act['actions'] as List? ?? const [])) {
+      final id = a['id'] as String? ?? '';
+      if (!ids.add(id)) errors.add('Duplicate action id: $id');
+      final role = a['role'];
+      final scope = a['scope'];
+      if (role != 'rescuer' && role != 'rogue_ai') errors.add('Action $id has invalid role: $role');
+      if (scope != 'local' && scope != 'global') errors.add('Action $id has invalid scope: $scope');
+      perRole['$role/$scope'] = (perRole['$role/$scope'] ?? 0) + 1;
+      if (a['costPoints'] is! int || a['costPoints'] < 1) errors.add('Action $id costPoints must be a positive int');
+      if (a['cooldownDays'] is! int || a['cooldownDays'] < 1) errors.add('Action $id cooldownDays must be a positive int');
+      for (final t in (a['fitTags'] as List? ?? const [])) {
+        if (!tags.contains(t)) errors.add('Action $id fitTags has unknown tag: $t');
+      }
+      checkEffects(id, a['effects'] as List? ?? const []);
+      for (final c in (a['chance'] as List? ?? const [])) {
+        final p = c['probability'];
+        if (p is! num || p <= 0 || p >= 1) errors.add('Action $id chance probability must be in (0,1)');
+        checkEffects(id, c['effects'] as List? ?? const []);
+      }
+      _checkText3(a['name'], maxLen: 24, field: 'action.$id.name', errors: errors);
+      _checkText3(a['description'], maxLen: 80, field: 'action.$id.description', errors: errors);
+      _checkText3(a['news'], maxLen: 110, field: 'action.$id.news', errors: errors);
+      final news = a['news'];
+      if (news is Map) {
+        for (final lang in const ['ar', 'tr', 'en']) {
+          final has = (news[lang] as String? ?? '').contains('{region}');
+          if (scope == 'local' && !has) errors.add('Action $id news.$lang must contain {region}');
+          if (scope == 'global' && has) errors.add('Action $id news.$lang must not contain {region}');
+        }
+      }
+    }
+    for (final k in const ['rescuer/local', 'rescuer/global', 'rogue_ai/local', 'rogue_ai/global']) {
+      if ((perRole[k] ?? 0) == 0) errors.add('actions.json has no $k action');
     }
   }
 

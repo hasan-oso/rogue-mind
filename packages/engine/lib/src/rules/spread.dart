@@ -1,19 +1,26 @@
 // ignore_for_file: non_constant_identifier_names
 import '../model/match_state.dart';
 import '../model/region_state.dart';
+import 'closures.dart';
 import 'effects.dart';
 
 class HexLink {
-  HexLink(this.targetId, this.weight);
+  HexLink(this.targetId, this.weight, {this.sea = false});
   final String targetId;
   final double weight;
+
+  /// Sea/air link (data/regions.json links[].sea): subject to airport/seaport closures instead of border closures.
+  final bool sea;
 }
 
 class SpreadSimulator {
   SpreadSimulator({
     required this.links,
     required this.constants,
+    required this.closures,
   });
+
+  final Closures closures;
 
   /// Map of regionId -> list of incoming links (neighbor + extra links)
   final Map<String, List<HexLink>> links;
@@ -65,9 +72,10 @@ class SpreadSimulator {
       final a = l['a'] as String;
       final b = l['b'] as String;
       final w = (l['w'] as num).toDouble();
+      final sea = l['sea'] == true;
       if (graph.containsKey(a) && graph.containsKey(b)) {
-        graph[a]!.add(HexLink(b, w));
-        graph[b]!.add(HexLink(a, w));
+        graph[a]!.add(HexLink(b, w, sea: sea));
+        graph[b]!.add(HexLink(a, w, sea: sea));
       }
     }
 
@@ -114,6 +122,12 @@ class SpreadSimulator {
 
     final deltaPMap = <String, double>{};
 
+    // D75: link cuts from actions (link_weight multipliers) and real closures, evaluated once per day
+    final linkMult = <String, double>{
+      for (final r in state.regions.values)
+        r.id: EffectApplier.getMulMultiplier(state, 'link_weight', regionId: r.id, tags: r.tags),
+    };
+
     // Calculate spread and growth for each region
     for (final r in state.regions.values) {
       final o_i = r.oversight;
@@ -128,7 +142,8 @@ class SpreadSimulator {
       for (final link in incoming) {
         final neighbor = state.regions[link.targetId]!;
         final c_j = neighbor.connectivity;
-        final L_ji = link.weight * ((c_i + c_j) / 200.0);
+        if (closures.linkClosed(state, r, neighbor, sea: link.sea)) continue;
+        final L_ji = link.weight * ((c_i + c_j) / 200.0) * linkMult[r.id]! * linkMult[neighbor.id]!;
         inflowSum += L_ji * (neighbor.aiPresence / 100.0);
       }
 

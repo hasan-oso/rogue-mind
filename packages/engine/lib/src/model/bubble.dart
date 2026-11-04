@@ -14,6 +14,9 @@ class Bubble {
   final int value;
   int remainingDays;
 
+  /// First-breach bubble (id `breach_<region>`): the first foothold of the AI in a region (D75).
+  bool get isBreach => id.startsWith('breach_');
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'region_id': regionId,

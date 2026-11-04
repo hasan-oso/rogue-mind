@@ -25,6 +25,7 @@ Map<String, dynamic> loadData(String rootPath) {
     'ads_config',
     'lab_features',
     'economy',
+    'actions',
   ];
 
   final data = <String, dynamic>{};

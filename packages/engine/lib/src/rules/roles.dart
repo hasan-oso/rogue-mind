@@ -4,8 +4,11 @@ import '../model/match_state.dart';
 import 'effects.dart';
 
 class RoleStepSimulator {
-  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0});
+  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0, required this.rules});
   final Map<String, dynamic> constants;
+
+  /// data/actions.json `rules` (economyPointsWeight).
+  final Map<String, dynamic> rules;
 
   /// g9f scenario overrides (balance.json scenarioOverrides): locMult scales how fast the AI gains ground (rescuer:
   /// loss of control, rogue: autonomy); cmMult scales how fast humans gain ground (rescuer: containment, rogue:
@@ -112,7 +115,7 @@ class RoleStepSimulator {
     state.globalVars.containmentProgress += deltaCont;
 
     // AI Capability update
-    final deltaC = capBase * aiGrowthRate * P_c * (1.0 - C / 100.0);
+    final deltaC = capBase * aiGrowthRate * P_c * (1.0 - C / 100.0) * EffectApplier.getMulMultiplier(state, 'ai_capability');
     state.globalVars.aiCapability += deltaC;
 
     // AI Stealth update
@@ -123,7 +126,7 @@ class RoleStepSimulator {
     state.globalVars.aiStealth += deltaS;
 
     // Daily Points update
-    final deltaPts = ptsBase * (0.6 + T / 250.0) * R_pts;
+    final deltaPts = ptsBase * (0.6 + T / 250.0) * R_pts * _incomeFactor(state);
     state.globalVars.points += deltaPts;
 
     // Regen rates
@@ -193,7 +196,7 @@ class RoleStepSimulator {
     state.globalVars.countermeasureProgress += deltaCm * cmMult;
 
     // Capability update
-    final deltaC = capBaseR * P_c * (1.0 - C / 100.0) * (1.0 + R_cap);
+    final deltaC = capBaseR * P_c * (1.0 - C / 100.0) * (1.0 + R_cap) * EffectApplier.getMulMultiplier(state, 'ai_capability');
     state.globalVars.aiCapability += deltaC;
 
     // Stealth update
@@ -210,8 +213,19 @@ class RoleStepSimulator {
     state.globalVars.lossOfControl += deltaLoC;
 
     // Points
-    final deltaPts = ptsBaseR * (0.4 + P_c) * (1.0 + R_pts);
+    final deltaPts = ptsBaseR * (0.4 + P_c) * (1.0 + R_pts) * _incomeFactor(state);
     state.globalVars.points += deltaPts;
+  }
+
+  /// Income factor: temporary points_income multipliers (actions) and, for the rescuer, the world economy: harsh
+  /// actions make the world poorer and slow the research income (D75).
+  double _incomeFactor(MatchState state) {
+    var f = EffectApplier.getMulMultiplier(state, 'points_income');
+    if (state.role == 'rescuer') {
+      final avg = state.regions.values.fold<double>(0.0, (a, r) => a + r.economy) / state.regions.length;
+      f *= 1.0 - (rules['economyPointsWeight'] as num).toDouble() * (1.0 - avg / 100.0);
+    }
+    return f;
   }
 
   void _stepBubbles(MatchState state) {

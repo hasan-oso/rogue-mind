@@ -11,6 +11,7 @@ Map<String, dynamic> loadTestData([String rootPath = '../../data']) {
     'ads_config',
     'lab_features',
     'economy',
+    'actions',
   ];
 
   final data = <String, dynamic>{};

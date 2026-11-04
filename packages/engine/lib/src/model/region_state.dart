@@ -13,6 +13,7 @@ class RegionState {
     this.aiPresence = 0.0,
     this.oversight = 20.0,
     this.trust = 50.0,
+    this.economy = 70.0,
     this.isRevealed = false,
   });
 
@@ -29,6 +30,9 @@ class RegionState {
   double aiPresence;
   double oversight;
   double trust;
+
+  /// 0..100: falls with harsh actions (cutting links, closing data centers), recovers slowly (D75).
+  double economy;
   bool isRevealed;
 
   double getByName(String name) {
@@ -39,6 +43,8 @@ class RegionState {
         return oversight;
       case 'trust':
         return trust;
+      case 'economy':
+        return economy;
       case 'compute':
         return compute.toDouble();
       case 'connectivity':
@@ -59,6 +65,9 @@ class RegionState {
       case 'trust':
         trust = value;
         break;
+      case 'economy':
+        economy = value;
+        break;
       default:
         throw ArgumentError('Cannot set static region var: $name');
     }
@@ -68,6 +77,7 @@ class RegionState {
     aiPresence = aiPresence.clamp(0.0, 100.0);
     oversight = oversight.clamp(0.0, 100.0);
     trust = trust.clamp(0.0, 100.0);
+    economy = economy.clamp(0.0, 100.0);
   }
 
   RegionState copy() => RegionState(
@@ -83,6 +93,7 @@ class RegionState {
         aiPresence: aiPresence,
         oversight: oversight,
         trust: trust,
+        economy: economy,
         isRevealed: isRevealed,
       );
 
@@ -99,6 +110,7 @@ class RegionState {
         'ai_presence': aiPresence,
         'oversight': oversight,
         'trust': trust,
+        'economy': economy,
         'is_revealed': isRevealed,
       };
 
@@ -123,6 +135,7 @@ class RegionState {
       aiPresence: (json['ai_presence'] as num?)?.toDouble() ?? 0.0,
       oversight: (json['oversight'] as num?)?.toDouble() ?? 20.0,
       trust: (json['trust'] as num?)?.toDouble() ?? 50.0,
+      economy: (json['economy'] as num?)?.toDouble() ?? 70.0,
       isRevealed: json['is_revealed'] as bool? ?? false,
     );
   }

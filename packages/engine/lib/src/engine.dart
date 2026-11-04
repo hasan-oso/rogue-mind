@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'commands.dart';
 import 'model/active_effect.dart';
+import 'model/bubble.dart';
 import 'model/global_vars.dart';
 import 'model/lab_effects.dart';
 import 'model/match_state.dart';
@@ -11,6 +12,7 @@ import 'rules/effects.dart';
 import 'rules/endings.dart';
 import 'rules/events.dart';
 import 'rules/opponent.dart';
+import 'rules/closures.dart';
 import 'rules/roles.dart';
 import 'rules/spread.dart';
 
@@ -47,6 +49,7 @@ class Engine {
 
   late MatchState state;
   late SpreadSimulator _spreadSim;
+  late Closures _closures;
   late RoleStepSimulator _roleSim;
   late OpponentSimulator _opponentSim;
   late EventSimulator _eventSim;
@@ -65,6 +68,20 @@ class Engine {
 
   Map<String, dynamic> get balanceConstants =>
       data['balance']['constants'] as Map<String, dynamic>;
+
+  /// data/actions.json `rules`: closures, economy, first-breach and status thresholds (D75).
+  Map<String, dynamic> get rules => (data['actions'] as Map<String, dynamic>)['rules'] as Map<String, dynamic>;
+
+  /// The strategic and local actions of data/actions.json.
+  List<Map<String, dynamic>> get actionDefs =>
+      ((data['actions'] as Map<String, dynamic>)['actions'] as List).cast<Map<String, dynamic>>();
+
+  bool isAirportClosed(RegionState r) => _closures.airportClosed(state, r);
+  bool isSeaportClosed(RegionState r) => _closures.seaportClosed(state, r);
+  bool isBorderClosed(RegionState r) => _closures.borderClosed(state, r);
+
+  /// calm / alert / closed.
+  String regionStatus(RegionState r) => _closures.status(state, r);
 
   /// g9f: per-scenario calibration knobs live in balance.json `scenarioOverrides` (1.0 = the global constants).
   /// Keys: opponentPowerMult (all opponent parameters), locMult (AI progress: loss of control / autonomy), cmMult (human
@@ -94,9 +111,11 @@ class Engine {
       data['regions']['links'] as List,
     );
 
-    _spreadSim = SpreadSimulator(links: links, constants: balanceConstants);
+    _closures = Closures(rules);
+    _spreadSim = SpreadSimulator(links: links, constants: balanceConstants, closures: _closures);
     _roleSim = RoleStepSimulator(
       balanceConstants,
+      rules: rules,
       locMult: scenarioOverride('locMult'),
       cmMult: scenarioOverride('cmMult'),
     );
@@ -232,6 +251,11 @@ class Engine {
       }
     }
 
+    final economyStart = (rules['economyStart'] as num).toDouble();
+    for (final r in allRegionList) {
+      r.economy = economyStart;
+    }
+
     // 4. Start regions
     final startRegionsList = startCond['startRegions'] as List;
     for (final sr in startRegionsList) {
@@ -266,6 +290,12 @@ class Engine {
 
     _initRules();
 
+    // regions where the AI already stands at the start are not "first breaches"
+    final breachAt = (rules['breachPresence'] as num).toDouble();
+    for (final r in state.regions.values) {
+      if (r.aiPresence >= breachAt) state.breachedRegionIds.add(r.id);
+    }
+
     // 5. Apply scenario modifiers on Day 0
     final mods = sc['modifiers'] as List? ?? const [];
     for (final m in mods) {
@@ -297,6 +327,9 @@ class Engine {
 
       case UseAction(abilityId: final abId, regionId: final regId):
         return _applyUseAction(abId, regId);
+
+      case PerformAction(actionId: final aId, regionId: final regId):
+        return _applyPerformAction(aId, regId);
 
       case ApplyAdReward(hookId: final hId, payload: final p):
         return _applyAdReward(hId, p);
@@ -493,6 +526,77 @@ class Engine {
     return [ActionUsedEvent(abilityId: abilityId, regionId: regionId)];
   }
 
+  /// Why [actionId] cannot be performed now (for the UI and for CommandRejected): points, cooldown, trust gate or a
+  /// requirement. Null when it can.
+  String? actionBlock(String actionId, [String? regionId]) {
+    final def = actionDefs.where((a) => a['id'] == actionId).firstOrNull;
+    if (def == null) return 'unknown';
+    if (def['role'] != state.role) return 'role';
+    final local = def['scope'] == 'local';
+    RegionState? region;
+    if (local) {
+      region = regionId == null ? null : state.regions[regionId];
+      if (region == null) return 'region';
+    }
+    final key = local ? 'action_a_${actionId}@$regionId' : 'action_a_$actionId';
+    if ((state.cooldowns[key] ?? 0) > 0) return 'cooldown';
+    if (state.globalVars.points < (def['costPoints'] as num).toDouble()) return 'points';
+    final gate = (rules['harshTrustGate'] as num).toDouble();
+    if (def['harsh'] == true) {
+      final trust = local ? region!.trust : state.globalVars.publicTrust;
+      if (trust < gate) return 'trust';
+    }
+    final req = def['requires'] as Map<String, dynamic>?;
+    if (req != null) {
+      final minOg = req['minOversightGlobal'] as num?;
+      if (minOg != null && state.globalVars.oversightGlobal < minOg) return 'requires';
+      final maxSt = req['maxStealth'] as num?;
+      if (maxSt != null && state.globalVars.aiStealth >= maxSt) return 'requires';
+      final seaP = req['seaLinkPresence'] as num?;
+      if (seaP != null) {
+        final incoming = _spreadSim.links[regionId] ?? const [];
+        final ok = incoming.any((l) => l.sea && state.regions[l.targetId]!.aiPresence >= seaP);
+        if (!ok) return 'requires';
+      }
+    }
+    return null;
+  }
+
+  List<EngineEvent> _applyPerformAction(String actionId, String? regionId) {
+    final block = actionBlock(actionId, regionId);
+    if (block != null) return [CommandRejected('Action blocked: $block')];
+    final def = actionDefs.firstWhere((a) => a['id'] == actionId);
+    final local = def['scope'] == 'local';
+
+    state.globalVars.points -= (def['costPoints'] as num).toDouble();
+    final cdMult = EffectApplier.getMulMultiplier(state, 'action_cooldown');
+    final cd = def['once'] == true ? 999 : ((def['cooldownDays'] as num) * cdMult).round();
+    state.cooldowns[local ? 'action_a_${actionId}@$regionId' : 'action_a_$actionId'] = cd;
+
+    List<dynamic> resolved(List<dynamic> effects) => [
+          for (final e in effects)
+            {
+              ...(e as Map<String, dynamic>),
+              if (e['target'] == '@region') 'target': {'region': regionId},
+            },
+        ];
+
+    EffectApplier.applyAll(state, resolved(def['effects'] as List), source: 'action', sourceId: 'act_${actionId}_${state.day}');
+    var i = 0;
+    for (final c in (def['chance'] as List? ?? const [])) {
+      i++;
+      if (state.rng.nextDouble() < (c['probability'] as num).toDouble()) {
+        EffectApplier.applyAll(state, resolved(c['effects'] as List), source: 'action', sourceId: 'act_${actionId}_${state.day}_c$i');
+      }
+    }
+    if (def['reveals'] == true && regionId != null) state.regions[regionId]!.isRevealed = true;
+    for (final r in state.regions.values) {
+      r.clampAll();
+    }
+    state.globalVars.clampAll((balanceConstants['pointsMax'] as num).toDouble());
+    return [ActionPerformed(actionId: actionId, regionId: regionId)];
+  }
+
   /// Second chance (ads_config endOfMatch.secondChance): after a loss by loss of control / complete countermeasures
   /// (never a time-out) the match reopens once, with the loss variable pulled back.
   List<EngineEvent> _applySecondChance() {
@@ -595,6 +699,20 @@ class Engine {
     return [];
   }
 
+  List<EngineEvent> _scanBreaches() {
+    final out = <EngineEvent>[];
+    final threshold = (rules['breachPresence'] as num).toDouble();
+    final value = (rules['breachBubbleValue'] as num).toInt();
+    final life = (balanceConstants['bubbleLifeDays'] as num).toInt();
+    for (final r in state.regions.values) {
+      if (r.aiPresence < threshold || state.breachedRegionIds.contains(r.id)) continue;
+      state.breachedRegionIds.add(r.id);
+      state.bubbles.add(Bubble(id: 'breach_${r.id}', regionId: r.id, isAlert: false, value: value, remainingDays: life));
+      out.add(RegionBreached(r.id));
+    }
+    return out;
+  }
+
   /// Advances the match by one day (D04).
   List<EngineEvent> step() {
     if (state.ended) return [];
@@ -624,11 +742,11 @@ class Engine {
     }
 
     // 3. Opponent move (D04)
-    _opponentSim.step(
+    emitted.addAll(_opponentSim.step(
       state,
       aiAdaptation: _oppParam3,
       humanResponseRate: _oppParam1,
-    );
+    ));
 
     // 4. Spread simulation step (D04)
     _spreadSim.step(
@@ -640,6 +758,9 @@ class Engine {
       regulationSpeed: state.role == 'rogue_ai' ? _oppParam3 : 1.0,
     );
 
+    // 4b. First foothold in a region: a one-time bubble (D75)
+    emitted.addAll(_scanBreaches());
+
     // 5. Role growth and rewards step (D04)
     _roleSim.step(
       state,
@@ -647,6 +768,13 @@ class Engine {
       opponentParam2: _oppParam2,
       opponentParam3: _oppParam3,
     );
+
+    // 5b. The world's economy recovers slowly towards its start value (D75)
+    final ecoStart = (rules['economyStart'] as num).toDouble();
+    final ecoRecover = (rules['economyRecover'] as num).toDouble();
+    for (final r in state.regions.values) {
+      if (r.economy < ecoStart) r.economy = math.min(ecoStart, r.economy + ecoRecover);
+    }
 
     // 6. Clamping (0..100, points 0..pointsMax) (D04)
     final pointsMax = (balanceConstants['pointsMax'] as num).toDouble();
