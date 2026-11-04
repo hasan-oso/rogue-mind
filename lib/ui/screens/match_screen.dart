@@ -16,6 +16,7 @@ import '../widgets/adversary_sheet.dart';
 import '../widgets/news_log_sheet.dart';
 import '../widgets/news_ticker_bar.dart';
 import '../widgets/event_dialog.dart';
+import '../widgets/guided_tour.dart';
 import '../map/world_map.dart';
 import '../map/world_painter.dart';
 import 'match_result_screen.dart';
@@ -27,7 +28,12 @@ class MatchScreen extends StatefulWidget {
     required this.difficulty,
     this.seed,
     this.controller,
+    this.showTutorial,
   });
+
+  /// Forces the guided first match on or off; null: shown on the first match of the player (never in injected-controller
+  /// tests).
+  final bool? showTutorial;
 
   final String scenarioId;
   final String difficulty;
@@ -46,6 +52,9 @@ class _MatchScreenState extends State<MatchScreen> {
   bool _dialogOpen = false;
   bool _resultShown = false;
   bool _lossRewardPaid = false;
+  GuidedTourController? _tour;
+  OverlayEntry? _tourEntry;
+  int _tourPrevSpeed = 1;
 
   @override
   void initState() {
@@ -60,10 +69,45 @@ class _MatchScreenState extends State<MatchScreen> {
         );
     _controller.addListener(_onControllerUpdate);
     if (_ownsController) _controller.init();
+
+    final wantTour = widget.showTutorial ?? (_ownsController && !ProgressService.instance.tutorialDone);
+    if (wantTour) WidgetsBinding.instance.addPostFrameCallback((_) => _startTour());
+  }
+
+  /// G10c: the guided first match. The match is paused while it runs; skipping or finishing marks it done for good.
+  void _startTour() {
+    if (!mounted || _tour != null) return;
+    _tourPrevSpeed = _controller.speed == 0 ? 1 : _controller.speed;
+    _controller.setSpeed(0);
+    final tour = GuidedTourController(
+      onFinished: (skipped) {
+        ProgressService.instance.setTutorialDone();
+        _tourEntry?.remove();
+        _tourEntry = null;
+        if (mounted && !_controller.isFinished) _controller.setSpeed(_tourPrevSpeed);
+      },
+      onEnterStep: (step) {
+        // the ability step needs the bottom bar: close the region sheet that the previous steps opened
+        if (step.id == 'ability' && Navigator.of(context).canPop()) Navigator.of(context).pop();
+        // the "action" step talks about the region sheet: open one if the player skipped the tap
+        if (step.id == 'action' && _controller.selectedRegionId == null && _controller.state.regions.isNotEmpty) {
+          _openRegionSheet(_controller.state.regions.keys.first);
+        }
+      },
+    );
+    _tour = tour;
+    _tourEntry = OverlayEntry(
+      builder: (_) => GuidedTourOverlay(tour: tour, rescuer: _controller.isRescuer, anchor: context),
+    );
+    Overlay.of(context, rootOverlay: true).insert(_tourEntry!);
+    tour.begin();
   }
 
   @override
   void dispose() {
+    _tourEntry?.remove();
+    _tourEntry = null;
+    _tour?.dispose();
     _controller.removeListener(_onControllerUpdate);
     if (_ownsController) _controller.dispose();
     super.dispose();
@@ -167,6 +211,7 @@ class _MatchScreenState extends State<MatchScreen> {
   /// Region bottom sheet (A13 item 4): opens on tap, follows the controller's selection, clears it on close.
   void _openRegionSheet(String regionId) {
     _controller.selectRegion(regionId);
+    _tour?.regionTapped();
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,

@@ -53,6 +53,7 @@ class ProgressService extends ChangeNotifier {
   int _dailyStreak = 0;
   String? _dailyLastDate;
   String? _languageCode;
+  bool _tutorialDone = false;
   String _rewardedDay = '';
   int _rewardedCount = 0;
 
@@ -65,6 +66,9 @@ class ProgressService extends ChangeNotifier {
   int get dailyStreak => _dailyStreak;
   String? get dailyLastDate => _dailyLastDate;
   String? get languageCode => _languageCode;
+
+  /// The guided first match (G10c) has been shown or skipped: it never comes back.
+  bool get tutorialDone => _tutorialDone;
   List<EconomyLogEntry> get economyLog => List.unmodifiable(_economyLog);
 
   static String _today() {
@@ -82,6 +86,17 @@ class ProgressService extends ChangeNotifier {
     }
     _rewardedCount++;
     save();
+  }
+
+  /// Tests: brings the guided first match back.
+  @visibleForTesting
+  void resetTutorialForTests() => _tutorialDone = false;
+
+  Future<void> setTutorialDone() async {
+    if (_tutorialDone) return;
+    _tutorialDone = true;
+    await save();
+    notifyListeners();
   }
 
   Future<void> setLanguageCode(String? code) async {
@@ -110,6 +125,7 @@ class ProgressService extends ChangeNotifier {
         _dailyStreak = (map['dailyStreak'] as int?) ?? 0;
         _dailyLastDate = map['dailyLastDate'] as String?;
         _languageCode = map['languageCode'] as String?;
+        _tutorialDone = (map['tutorialDone'] as bool?) ?? false;
         _rewardedDay = (map['rewardedDay'] as String?) ?? '';
         _rewardedCount = (map['rewardedCount'] as int?) ?? 0;
 
@@ -149,6 +165,7 @@ class ProgressService extends ChangeNotifier {
         'dailyStreak': _dailyStreak,
         'dailyLastDate': _dailyLastDate,
         'languageCode': _languageCode,
+        'tutorialDone': _tutorialDone,
         'rewardedDay': _rewardedDay,
         'rewardedCount': _rewardedCount,
       };

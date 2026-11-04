@@ -665,6 +665,52 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newslogKindBreach => 'İlk iz';
 
   @override
+  String get tourStep1Rescuer =>
+      'Bu rakip çubuğu, kontrolden çıkan yapay zekâ. Doldukça tehlike yaklaşır; hep izle.';
+
+  @override
+  String get tourStep1Rogue =>
+      'Bu rakip çubuğu: insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.';
+
+  @override
+  String get tourStep2 =>
+      'Bunlar puanların. Her gün birikir; haritada çıkan baloncuklara dokun, ekstra puan topla.';
+
+  @override
+  String get tourStep3 =>
+      'Durumunu ve eylemlerini görmek için haritada herhangi bir bölgeye dokun.';
+
+  @override
+  String get tourStep4 =>
+      'Bunlar bölgenin eylemleri. Her eylemin puan bedeli var; sert eylemler halkın güvenini azaltır.';
+
+  @override
+  String get tourStep5 =>
+      'Bir yetenek satın al: «Yetenekler»i aç ve en ucuzla başla.';
+
+  @override
+  String get tourStep6Rescuer =>
+      'Güven neden önemli? Bir bölgenin güveni düşerse sert eylemlerini orada reddeder. Nazik başla, sertliği kritik ana sakla.';
+
+  @override
+  String get tourStep6Rogue =>
+      'Güven neden önemli? Halkın güveni gözetimi düşük tutar. Kaybederlerse gözetim sana karşı sertleşir.';
+
+  @override
+  String get tourNext => 'İleri';
+
+  @override
+  String get tourSkip => 'Geç';
+
+  @override
+  String get tourStart => 'Oyuna başla';
+
+  @override
+  String tourProgress(Object n, Object total) {
+    return '$n / $total';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

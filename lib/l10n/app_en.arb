@@ -442,6 +442,29 @@
   "newslogKindAction": "Your move",
   "newslogKindOpponent": "Adversary",
   "newslogKindBreach": "Breach",
+  "tourStep1Rescuer": "This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it.",
+  "tourStep1Rogue": "This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you.",
+  "tourStep2": "These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points.",
+  "tourStep3": "Tap any region on the map to see its status and actions.",
+  "tourStep4": "These are the region's actions. Each one costs points, and harsh ones lower people's trust.",
+  "tourStep5": "Buy an ability: open Abilities and start with the cheapest.",
+  "tourStep6Rescuer": "Why does trust matter? When a region's trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment.",
+  "tourStep6Rogue": "Why does trust matter? People's trust keeps oversight low. If they lose it, oversight tightens around you.",
+  "tourNext": "Next",
+  "tourSkip": "Skip",
+  "tourStart": "Start playing",
+  "tourProgress": "{n} of {total}",
+  "@tourProgress": {
+    "description": "tour.progress",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

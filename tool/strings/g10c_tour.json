@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "note": "G10c: the guided first match (6 short steps, shown once, skippable).",
+  "keys": {
+    "tour.step1.rescuer": { "ar": "هذا شريط الخصم، وهو الذكاء المنفلت. كلما امتلأ اقترب الخطر، فراقبه دائماً.", "tr": "Bu rakip çubuğu, kontrolden çıkan yapay zekâ. Doldukça tehlike yaklaşır; hep izle.", "en": "This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it." },
+    "tour.step1.rogue": { "ar": "هذا شريط الخصم، وهم البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.", "tr": "Bu rakip çubuğu: insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.", "en": "This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you." },
+    "tour.step2": { "ar": "هذه نقاطك. تتجمع كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.", "tr": "Bunlar puanların. Her gün birikir; haritada çıkan baloncuklara dokun, ekstra puan topla.", "en": "These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points." },
+    "tour.step3": { "ar": "انقر على أي منطقة في الخريطة لترى حالتها وأفعالها.", "tr": "Durumunu ve eylemlerini görmek için haritada herhangi bir bölgeye dokun.", "en": "Tap any region on the map to see its status and actions." },
+    "tour.step4": { "ar": "هذه أفعال المنطقة. لكل فعل ثمن بالنقاط، والأفعال القاسية تُنقص ثقة الناس.", "tr": "Bunlar bölgenin eylemleri. Her eylemin puan bedeli var; sert eylemler halkın güvenini azaltır.", "en": "These are the region's actions. Each one costs points, and harsh ones lower people's trust." },
+    "tour.step5": { "ar": "اشترِ قدرة: افتح «القدرات» وابدأ بالأرخص.", "tr": "Bir yetenek satın al: «Yetenekler»i aç ve en ucuzla başla.", "en": "Buy an ability: open Abilities and start with the cheapest." },
+    "tour.step6.rescuer": { "ar": "لماذا الثقة مهمة؟ إذا انخفضت ثقة منطقة رفضت أفعالك القاسية فيها. ابدأ بلطف واحتفظ بالقسوة للحظة الحاسمة.", "tr": "Güven neden önemli? Bir bölgenin güveni düşerse sert eylemlerini orada reddeder. Nazik başla, sertliği kritik ana sakla.", "en": "Why does trust matter? When a region's trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment." },
+    "tour.step6.rogue": { "ar": "لماذا الثقة مهمة؟ ثقة الناس تُبقي رقابتهم منخفضة. إن خسروها اشتدت الرقابة عليك.", "tr": "Güven neden önemli? Halkın güveni gözetimi düşük tutar. Kaybederlerse gözetim sana karşı sertleşir.", "en": "Why does trust matter? People's trust keeps oversight low. If they lose it, oversight tightens around you." },
+    "tour.next": { "ar": "التالي", "tr": "İleri", "en": "Next" },
+    "tour.skip": { "ar": "تخطي", "tr": "Geç", "en": "Skip" },
+    "tour.start": { "ar": "ابدأ اللعب", "tr": "Oyuna başla", "en": "Start playing" },
+    "tour.progress": { "ar": "{n} من {total}", "tr": "{n} / {total}", "en": "{n} of {total}" }
+  }
+}

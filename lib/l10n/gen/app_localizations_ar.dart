@@ -665,6 +665,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newslogKindBreach => 'اختراق';
 
   @override
+  String get tourStep1Rescuer =>
+      'هذا شريط الخصم، وهو الذكاء المنفلت. كلما امتلأ اقترب الخطر، فراقبه دائماً.';
+
+  @override
+  String get tourStep1Rogue =>
+      'هذا شريط الخصم، وهم البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.';
+
+  @override
+  String get tourStep2 =>
+      'هذه نقاطك. تتجمع كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.';
+
+  @override
+  String get tourStep3 => 'انقر على أي منطقة في الخريطة لترى حالتها وأفعالها.';
+
+  @override
+  String get tourStep4 =>
+      'هذه أفعال المنطقة. لكل فعل ثمن بالنقاط، والأفعال القاسية تُنقص ثقة الناس.';
+
+  @override
+  String get tourStep5 => 'اشترِ قدرة: افتح «القدرات» وابدأ بالأرخص.';
+
+  @override
+  String get tourStep6Rescuer =>
+      'لماذا الثقة مهمة؟ إذا انخفضت ثقة منطقة رفضت أفعالك القاسية فيها. ابدأ بلطف واحتفظ بالقسوة للحظة الحاسمة.';
+
+  @override
+  String get tourStep6Rogue =>
+      'لماذا الثقة مهمة؟ ثقة الناس تُبقي رقابتهم منخفضة. إن خسروها اشتدت الرقابة عليك.';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourSkip => 'تخطي';
+
+  @override
+  String get tourStart => 'ابدأ اللعب';
+
+  @override
+  String tourProgress(Object n, Object total) {
+    return '$n من $total';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

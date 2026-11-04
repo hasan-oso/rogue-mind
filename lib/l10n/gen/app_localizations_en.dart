@@ -667,6 +667,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newslogKindBreach => 'Breach';
 
   @override
+  String get tourStep1Rescuer =>
+      'This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it.';
+
+  @override
+  String get tourStep1Rogue =>
+      'This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you.';
+
+  @override
+  String get tourStep2 =>
+      'These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points.';
+
+  @override
+  String get tourStep3 =>
+      'Tap any region on the map to see its status and actions.';
+
+  @override
+  String get tourStep4 =>
+      'These are the region\'s actions. Each one costs points, and harsh ones lower people\'s trust.';
+
+  @override
+  String get tourStep5 =>
+      'Buy an ability: open Abilities and start with the cheapest.';
+
+  @override
+  String get tourStep6Rescuer =>
+      'Why does trust matter? When a region\'s trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment.';
+
+  @override
+  String get tourStep6Rogue =>
+      'Why does trust matter? People\'s trust keeps oversight low. If they lose it, oversight tightens around you.';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourStart => 'Start playing';
+
+  @override
+  String tourProgress(Object n, Object total) {
+    return '$n of $total';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
