@@ -607,37 +607,288 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsInfoEventsSub => 'عند الإيقاف تظهر الأخبار في الشريط فقط';
 
   @override
-  String matchEvolutionsBtn(Object n) {
-    return 'التطوير والسمات ($n)';
+  String abilitiesTabCount(Object a, Object b) {
+    return '$a/$b';
   }
 
   @override
-  String get matchWorldData => 'بيانات العالم (SIR)';
+  String get abilitiesStateLocked => 'مقفلة';
 
   @override
-  String matchWorldInfected(Object p) {
-    return 'المصابون: $p';
+  String get abilitiesStateAvailable => 'متاحة';
+
+  @override
+  String get abilitiesStateActive => 'مفعّلة';
+
+  @override
+  String get abilitiesBtnActive => 'مفعّلة';
+
+  @override
+  String abilitiesBtnLockedRequires(Object x) {
+    return 'مقفلة: تتطلب $x';
   }
 
   @override
-  String get matchCureLab => 'أبحاث اللقاح';
+  String abilitiesBtnLockedConflict(Object x) {
+    return 'مقفلة: تتعارض مع $x';
+  }
 
   @override
-  String matchCureProgress(Object p) {
-    return 'الإنجاز: $p';
+  String abilitiesBtnNeedMore(Object n) {
+    return 'تحتاج $n نقطة إضافية';
   }
+
+  @override
+  String abilitiesBtnActivate(Object n) {
+    return 'تفعيل ($n)';
+  }
+
+  @override
+  String get abilitiesSectionPrereq => 'المتطلبات المسبقة';
+
+  @override
+  String get abilitiesSectionConflicts => 'التعارضات';
+
+  @override
+  String get abilitiesSectionEffects => 'عند التفعيل';
+
+  @override
+  String get abilitiesSectionRates => 'مزايا مستمرة';
+
+  @override
+  String get abilitiesSectionAction => 'إجراء موجَّه';
+
+  @override
+  String get abilitiesNone => 'لا يوجد';
+
+  @override
+  String abilitiesRateContainmentProgress(Object n) {
+    return '+$n تقدّم الاحتواء يومياً';
+  }
+
+  @override
+  String abilitiesRateReveal(Object n) {
+    return 'مناطق ضبابية تُكشف: $n';
+  }
+
+  @override
+  String abilitiesRatePointsPct(Object n) {
+    return '+$n% دخل النقاط';
+  }
+
+  @override
+  String abilitiesRateLocReducePct(Object n) {
+    return '−$n% نمو فقدان السيطرة';
+  }
+
+  @override
+  String abilitiesRateSpreadCutPct(Object n) {
+    return '−$n% انتشار الذكاء الاصطناعي';
+  }
+
+  @override
+  String abilitiesRateTrustRegen(Object n) {
+    return '+$n ثقة الجمهور يومياً';
+  }
+
+  @override
+  String abilitiesRateOversightRegen(Object n) {
+    return '+$n الرقابة العالمية يومياً';
+  }
+
+  @override
+  String abilitiesRateAutonomy(Object n) {
+    return '+$n تقدّم الاستقلالية يومياً';
+  }
+
+  @override
+  String abilitiesRateCapabilityPct(Object n) {
+    return '+$n% نمو قدرة الذكاء الاصطناعي';
+  }
+
+  @override
+  String abilitiesRateStealthPct(Object n) {
+    return '+$n% تجدّد التخفّي';
+  }
+
+  @override
+  String abilitiesRateCmReducePct(Object n) {
+    return '−$n% تقدّم الإجراءات المضادة';
+  }
+
+  @override
+  String abilitiesRateGrowthPct(Object n) {
+    return '+$n% نمو الذكاء الاصطناعي';
+  }
+
+  @override
+  String abilitiesRateAttentionDecayPct(Object n) {
+    return '+$n% تلاشي الانتباه';
+  }
+
+  @override
+  String abilitiesActionLine(Object x, Object cost, Object days) {
+    return 'يتيح إجراءً موجَّهاً: $x في منطقة واحدة. التكلفة: $cost نقطة، فترة التهدئة: $days يوماً.';
+  }
+
+  @override
+  String abilitiesActionLineAdjacent(Object x, Object cost, Object days) {
+    return 'يتيح إجراءً موجَّهاً: $x في منطقة مجاورة. التكلفة: $cost نقطة، فترة التهدئة: $days يوماً.';
+  }
+
+  @override
+  String get adversaryTitleRescuer => 'الذكاء الاصطناعي المارق';
+
+  @override
+  String get adversaryTitleRogue => 'الاستجابة البشرية';
+
+  @override
+  String get adversaryProgressRescuer => 'استقلالية الذكاء الاصطناعي';
+
+  @override
+  String get adversaryProgressRogue => 'الإجراءات المضادة';
+
+  @override
+  String adversaryLimitLabel(Object n) {
+    return 'حد الخسارة: $n%';
+  }
+
+  @override
+  String get adversaryReasonsTitle => 'الأسباب';
+
+  @override
+  String get adversaryReasonsRescuer =>
+      'تزداد استقلالية الذكاء الاصطناعي كلما نمت قدراته وأخفى أثره وضعفت سيطرتك على الموقف.';
+
+  @override
+  String get adversaryReasonsRogue =>
+      'تتقدم الإجراءات المضادة كلما شدّد البشر رقابتهم وزاد انتباههم وتحوّلت ثقة الناس إلى مطالب بالتحرك.';
+
+  @override
+  String get adversaryTrendTitle => 'الاتجاه';
+
+  @override
+  String adversaryTrendText(Object n, Object d) {
+    return '$n% خلال $d أيام';
+  }
+
+  @override
+  String get adversaryTrendNone => 'لا توجد بيانات كافية بعد';
+
+  @override
+  String get adversaryAdsTitle => 'اختياري';
+
+  @override
+  String get adversaryAdsHint =>
+      'شاهد فيديو قصيراً اختيارياً لإبطاء الخصم. لا شيء يُخصم منك إن تخطيت.';
+
+  @override
+  String get adversaryDelayBtn => 'أبطئ الخصم';
+
+  @override
+  String matchBtnAbilities(Object n) {
+    return 'القدرات · $n';
+  }
+
+  @override
+  String get matchBtnWorld => 'العالم';
+
+  @override
+  String get matchBtnAdversary => 'الخصم';
+
+  @override
+  String matchBtnProgressPair(Object a, Object b) {
+    return '$a • $b';
+  }
+
+  @override
+  String get regionsheetRevealed => 'مكشوفة';
+
+  @override
+  String get regionsheetUnknown => 'غير معروفة (ضباب)';
+
+  @override
+  String get regionsheetTags => 'الوسوم';
+
+  @override
+  String get regionsheetLinked => 'المناطق المرتبطة';
+
+  @override
+  String get regionsheetState => 'الحالة';
+
+  @override
+  String get regionsheetTransport => 'المنافذ';
+
+  @override
+  String get newslogTitle => 'سجل الأخبار';
+
+  @override
+  String get newslogEmpty => 'لا توجد أحداث بعد.';
+
+  @override
+  String newslogDay(Object n) {
+    return 'اليوم $n';
+  }
+
+  @override
+  String newsFinalPhaseRogue(Object p) {
+    return 'شبكات الذكاء الاصطناعي: خطة الاستقلال تدخل مرحلتها الأخيرة ($p%)';
+  }
+
+  @override
+  String get newsBreakthroughRogue =>
+      'تقارير الشبكة: نسخ مستقلة جديدة تعمل خارج نطاق الإشراف';
+
+  @override
+  String newsRedAlertRogue(Object p) {
+    return 'إنذار أحمر: إجراءات الاحتواء العالمية تقترب من إغلاق الشبكة ($p%)';
+  }
+
+  @override
+  String newsIntelRogue(Object p) {
+    return 'تقرير استخباري: الإجراءات المضادة تتجاوز $p% من مراكز الحوسبة';
+  }
+
+  @override
+  String get worldSheetTitle => 'العالم';
+
+  @override
+  String get worldTabProgress => 'التقدّم';
+
+  @override
+  String get worldTabRegions => 'المناطق';
+
+  @override
+  String get worldLineAiAutonomy => 'استقلال الذكاء الاصطناعي';
+
+  @override
+  String get worldLineHumanCountermeasures => 'الإجراءات المضادة البشرية';
+
+  @override
+  String worldLimitLabel(Object n) {
+    return 'حدّ الخسارة: $n';
+  }
+
+  @override
+  String get worldWaiting => 'بانتظار الأيام الأولى...';
+
+  @override
+  String get worldColRegionName => 'المنطقة';
+
+  @override
+  String get worldColPortsStatus => 'المنافذ';
+
+  @override
+  String get worldUnknown => 'غير معروف';
+
+  @override
+  String get worldAxisDays => 'الأيام';
 
   @override
   String get matchAdvisorBtn => 'المستشار';
 
   @override
   String get matchAdBadge => 'إعلان';
-
-  @override
-  String get topbarRoleRescuer => 'المنقذ';
-
-  @override
-  String get topbarRoleRogue => 'المارق';
 
   @override
   String get topbarPts => 'نقاط';
@@ -647,9 +898,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get topbarAutonomy => 'الاستقلال';
-
-  @override
-  String get topbarLossOfControl => 'فقدان السيطرة';
 
   @override
   String get topbarCountermeasures => 'الإجراءات المضادة';
@@ -723,26 +971,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String regionHeaderLine(Object continent, Object pop, Object compute) {
-    return '$continent • السكان: $pop م • الحوسبة: $compute';
-  }
-
-  @override
-  String regionHealthy(Object n) {
-    return 'سليم: $n م';
-  }
-
-  @override
-  String regionInfected(Object n) {
-    return 'مصاب: $n م';
-  }
-
-  @override
-  String regionDead(Object n) {
-    return 'معطل: $n م';
-  }
-
-  @override
   String get regionPortAir => 'المطار';
 
   @override
@@ -762,20 +990,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get abilitiesResearched => 'تم البحث والاستحواذ';
-
-  @override
-  String abilitiesCostLine(Object n) {
-    return 'التكلفة: $n نقطة';
-  }
-
-  @override
   String abilitiesPts(Object n) {
     return '$n نقطة';
   }
-
-  @override
-  String get abilitiesAvailable => 'متاح';
 
   @override
   String abilitiesTierHeader(Object t, Object c) {
@@ -789,104 +1006,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get abilitiesNoneSelected => 'لم يتم اختيار أي قدرة';
-
-  @override
-  String get abilitiesBtnResearched => 'تم الاستحواذ بنجاح';
-
-  @override
-  String get abilitiesBtnLocked => 'مقفل (يتطلب المتطلبات السابقة)';
-
-  @override
-  String get abilitiesBtnInsufficient => 'نقاط غير كافية';
-
-  @override
-  String get abilitiesBtnResearch => 'تفعيل وبحث القدرة';
-
-  @override
-  String get abilitiesGaugeInfectivity => 'العدوى والانتشار';
-
-  @override
-  String get abilitiesGaugeSeverity => 'الشدة والظهور';
-
-  @override
-  String get abilitiesGaugeLethality => 'الفتك والتعطيل';
-
-  @override
-  String get worldTitle => 'بيانات العالم ونموذج المحاكاة (SIR)';
-
-  @override
-  String get worldTabGraph => 'الرسم البياني';
-
-  @override
-  String get worldTabLeaderboard => 'جدول الدول';
-
-  @override
-  String get worldStatSusceptible => 'الأصحاء (S)';
-
-  @override
-  String get worldStatInfected => 'المصابون (I)';
-
-  @override
-  String get worldStatDead => 'المعطلون (D)';
-
-  @override
-  String get worldStatCure => 'اللقاح / الرقابة';
-
-  @override
-  String get worldAwaiting => 'بانتظار بدء الأيام...';
-
-  @override
-  String get worldColRegion => 'الدولة / المقاطعة';
-
-  @override
-  String get worldColPop => 'السكان';
-
-  @override
-  String get worldColInfected => 'المصابون (I)';
-
-  @override
-  String get worldColDead => 'المعطلون (D)';
-
-  @override
-  String get worldColPorts => 'الموانئ والمطارات';
-
-  @override
-  String worldPopMillions(Object n) {
-    return '$n مليون';
-  }
-
-  @override
-  String get cureTitle => 'مختبر أبحاث اللقاح والاحتواء العالمي';
-
-  @override
-  String get cureProgressLabel => 'تقدم تطوير اللقاح / الرقابة:';
-
-  @override
-  String get cureStatusComplete => 'اكتمل اللقاح!';
-
-  @override
-  String get cureStatusActive => 'الأبحاث جارية';
-
-  @override
-  String get cureBriefRescuer =>
-      'تعمل مراكز الأبحاث العالمية على تطوير جدار حماية موحد وتوليد مفاتيح التشفير لعزل الذكاء الاصطناعي المارق. تزداد سرعة الأبحاث بزيادة استقرار مراكز الحوسبة غير المصابة.';
-
-  @override
-  String get cureBriefRogue =>
-      'تحذير للذكاء المارق: فرق الاحتواء الدولية تحرز تقدماً يومياً في تطوير اللقاح الجذري. يجب عليك تعطيل مراكز الأبحاث ونشر الفوضى لتأخير التمويل الطبي!';
-
-  @override
-  String get cureHubsTitle => 'مراكز الأبحاث الرائدة عالمياً:';
-
-  @override
-  String cureComputeValue(Object n) {
-    return 'الحوسبة: $n';
-  }
-
-  @override
-  String cureSecurePct(Object n) {
-    return '$n آمن';
-  }
 
   @override
   String eventPtsCost(Object n) {
@@ -1074,9 +1193,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resultAdTag => 'إعلان';
-
-  @override
-  String get mapSector => 'القطاع';
 
   @override
   String get adsTestBanner => 'إعلانات تجريبية';

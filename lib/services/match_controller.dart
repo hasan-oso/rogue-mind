@@ -1,24 +1,24 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:engine/engine.dart';
 import 'audio_service.dart';
 import 'game_repository.dart';
 
-class SirDataPoint {
-  const SirDataPoint({
-    required this.day,
-    required this.susceptible,
-    required this.infected,
-    required this.dead,
-    required this.cure,
-  });
+/// One day of the two sides' progress (0..100), for the world chart (A13 item 6).
+class ProgressPoint {
+  const ProgressPoint({required this.day, required this.own, required this.opponent});
 
   final int day;
-  final double susceptible; // 0..100%
-  final double infected;    // 0..100%
-  final double dead;        // 0..100%
-  final double cure;        // 0..100%
+  final double own; // the player's goal progress
+  final double opponent; // the adversary's progress
+}
+
+/// One driver of the adversary's progress shown on the adversary screen (A13 item 7): a global stat and its value.
+class AdversaryDriver {
+  const AdversaryDriver(this.statKey, this.value);
+
+  final String statKey; // GlobalVars name: e.g. 'ai_capability'
+  final double value; // 0..100
 }
 
 /// One headline in the news log: an event that fired on [day] (A15).
@@ -62,8 +62,8 @@ class MatchController extends ChangeNotifier {
   Map<String, dynamic>? _pendingEvent; // decision with choices, waiting for the player
   Map<String, dynamic>? _infoEvent; // news-type event waiting for "OK"
 
-  final List<SirDataPoint> _sirHistory = [];
-  List<SirDataPoint> get sirHistory => List.unmodifiable(_sirHistory);
+  final List<ProgressPoint> _progressHistory = [];
+  List<ProgressPoint> get progressHistory => List.unmodifiable(_progressHistory);
 
   final List<NewsItem> _newsHistory = [];
   List<NewsItem> get newsHistory => List.unmodifiable(_newsHistory);
@@ -78,44 +78,51 @@ class MatchController extends ChangeNotifier {
   Map<String, dynamic>? get pendingEvent => _pendingEvent;
   Map<String, dynamic>? get infoEvent => _infoEvent;
 
-  // Global Dynamic Simulation Indicators (Plague Inc. Math Model)
-  double get globalInfectivity {
-    return (_engine.state.globalVars.aiCapability * 0.8 + _engine.state.ownedAbilityIds.length * 2.0)
-        .clamp(5.0, 100.0);
+  bool get isRescuer => _engine.state.role == 'rescuer';
+
+  /// The player's goal progress: containment (rescuer) or autonomy (rogue AI), 0..100.
+  double get ownProgress => (isRescuer ? state.globalVars.containmentProgress : state.globalVars.autonomyProgress).clamp(0.0, 100.0);
+
+  /// The adversary's progress: the AI's autonomy (rescuer) or the human countermeasures (rogue AI), 0..100.
+  double get opponentProgress =>
+      (isRescuer ? state.globalVars.autonomyProgress : state.globalVars.countermeasureProgress).clamp(0.0, 100.0);
+
+  /// Loss threshold the adversary is racing towards (loss_of_control 80 for the rescuer, 100 countermeasures for the rogue AI).
+  double get opponentLimit => isRescuer
+      ? ((GameRepository.instance.getScenario(scenarioId)?['loseCondition'] as Map?)?['value'] as num?)?.toDouble() ?? 80.0
+      : 100.0;
+
+  /// Stats that push the adversary forward, strongest first (top 3).
+  List<AdversaryDriver> get opponentDrivers {
+    final g = state.globalVars;
+    final keys = isRescuer
+        ? const ['ai_capability', 'loss_of_control', 'ai_stealth']
+        : const ['oversight_global', 'attention', 'public_trust'];
+    final list = [for (final k in keys) AdversaryDriver(k, g.getByName(k).clamp(0.0, 100.0))];
+    list.sort((a, b) => b.value.compareTo(a.value));
+    return list;
   }
 
-  double get globalSeverity {
-    return (_engine.state.globalVars.attention * 0.6 + _engine.state.globalVars.lossOfControl * 0.4)
-        .clamp(5.0, 100.0);
-  }
-
-  double get globalLethality {
-    return (_engine.state.globalVars.lossOfControl * 0.7 + _engine.state.globalVars.aiCapability * 0.3)
-        .clamp(0.0, 100.0);
-  }
-
-  double get cureProgress => (_engine.state.globalVars.containmentProgress / 100.0).clamp(0.0, 1.0);
-
-  double get totalWorldPopulation {
-    return _engine.state.regions.values.fold<double>(0.0, (acc, r) => acc + (r.pop * 100000000.0));
-  }
-
-  double get totalInfectedPopulation {
-    return _engine.state.regions.values.fold<double>(
-      0.0,
-      (acc, r) => acc + ((r.aiPresence / 100.0) * r.pop * 100000000.0),
-    );
-  }
-
-  double get totalDeadPopulation {
-    return _engine.state.regions.values.fold<double>(
-      0.0,
-      (acc, r) => acc + ((r.aiPresence / 100.0) * (_engine.state.globalVars.lossOfControl / 100.0) * r.pop * 100000000.0),
-    );
-  }
-
-  double get totalHealthyPopulation {
-    return math.max(0.0, totalWorldPopulation - totalInfectedPopulation);
+  /// Ids of the regions linked to [regionId]: hex neighbours (odd-q from col/row) and data links (A13 item 4).
+  List<String> neighborsOf(String regionId) {
+    final regs = state.regions.values.toList();
+    final me = regs.where((r) => r.id == regionId);
+    if (me.isEmpty) return const [];
+    final r = me.first;
+    final c = r.col;
+    final row = r.row;
+    final coords = c.isEven
+        ? [(c - 1, row - 1), (c + 1, row - 1), (c - 1, row), (c + 1, row), (c, row - 1), (c, row + 1)]
+        : [(c - 1, row), (c + 1, row), (c - 1, row + 1), (c + 1, row + 1), (c, row - 1), (c, row + 1)];
+    final out = <String>{};
+    for (final o in regs) {
+      if (coords.contains((o.col, o.row))) out.add(o.id);
+    }
+    for (final l in GameRepository.instance.linksData) {
+      if (l['a'] == regionId) out.add(l['b'] as String);
+      if (l['b'] == regionId) out.add(l['a'] as String);
+    }
+    return out.toList();
   }
 
   bool isAirportClosed(RegionState r) {
@@ -145,28 +152,15 @@ class MatchController extends ChangeNotifier {
       ownedLabFeaturesCount: ownedLabFeatures.length,
     );
 
-    _sirHistory.clear();
+    _progressHistory.clear();
     _newsHistory.clear();
-    _recordSirSnapshot();
+    _recordProgress();
 
     _startTicker();
   }
 
-  void _recordSirSnapshot() {
-    final total = totalWorldPopulation;
-    final inf = totalInfectedPopulation;
-    final dead = totalDeadPopulation;
-    final healthy = math.max(0.0, total - inf);
-
-    _sirHistory.add(
-      SirDataPoint(
-        day: state.day,
-        susceptible: total > 0 ? (healthy / total) * 100.0 : 100.0,
-        infected: total > 0 ? (inf / total) * 100.0 : 0.0,
-        dead: total > 0 ? (dead / total) * 100.0 : 0.0,
-        cure: cureProgress,
-      ),
-    );
+  void _recordProgress() {
+    _progressHistory.add(ProgressPoint(day: state.day, own: ownProgress, opponent: opponentProgress));
   }
 
   void setSpeed(int newSpeed) {
@@ -267,7 +261,7 @@ class MatchController extends ChangeNotifier {
     }
 
     final emitted = _engine.apply(const AdvanceDay());
-    _recordSirSnapshot();
+    _recordProgress();
     _surfaceTodaysEvent(emitted);
     notifyListeners();
   }

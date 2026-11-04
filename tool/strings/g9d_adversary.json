@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "adversary.title_rescuer": {
+      "ar": "الذكاء الاصطناعي المارق",
+      "tr": "Başıbozuk yapay zekâ",
+      "en": "The rogue AI"
+    },
+    "adversary.title_rogue": {
+      "ar": "الاستجابة البشرية",
+      "tr": "İnsan tepkisi",
+      "en": "Human response"
+    },
+    "adversary.progress_rescuer": {
+      "ar": "استقلالية الذكاء الاصطناعي",
+      "tr": "Yapay zekâ özerkliği",
+      "en": "AI autonomy"
+    },
+    "adversary.progress_rogue": {
+      "ar": "الإجراءات المضادة",
+      "tr": "Karşı önlemler",
+      "en": "Countermeasures"
+    },
+    "adversary.limit_label": {
+      "ar": "حد الخسارة: {n}%",
+      "tr": "Kaybetme sınırı: {n}%",
+      "en": "Loss threshold: {n}%"
+    },
+    "adversary.reasons_title": {
+      "ar": "الأسباب",
+      "tr": "Nedenler",
+      "en": "Reasons"
+    },
+    "adversary.reasons_rescuer": {
+      "ar": "تزداد استقلالية الذكاء الاصطناعي كلما نمت قدراته وأخفى أثره وضعفت سيطرتك على الموقف.",
+      "tr": "Yapay zekânın özerkliği, yetenekleri büyüdükçe, izini sakladıkça ve kontrolün zayıfladıkça artar.",
+      "en": "The AI gains autonomy as its capability grows, its stealth hides it, and your control slips."
+    },
+    "adversary.reasons_rogue": {
+      "ar": "تتقدم الإجراءات المضادة كلما شدّد البشر رقابتهم وزاد انتباههم وتحوّلت ثقة الناس إلى مطالب بالتحرك.",
+      "tr": "İnsanlar gözetimi sıkılaştırdıkça, dikkat arttıkça ve halkın güveni harekete geçme talebine dönüştükçe karşı önlemler ilerler.",
+      "en": "Countermeasures advance as humans tighten oversight, attention rises, and public trust turns into demands for action."
+    },
+    "adversary.trend_title": {
+      "ar": "الاتجاه",
+      "tr": "Eğilim",
+      "en": "Trend"
+    },
+    "adversary.trend_text": {
+      "ar": "{n}% خلال {d} أيام",
+      "tr": "{d} günde {n}%",
+      "en": "{n}% in {d} days"
+    },
+    "adversary.trend_none": {
+      "ar": "لا توجد بيانات كافية بعد",
+      "tr": "Henüz yeterli veri yok",
+      "en": "Not enough data yet"
+    },
+    "adversary.ads_title": {
+      "ar": "اختياري",
+      "tr": "İsteğe bağlı",
+      "en": "Optional"
+    },
+    "adversary.ads_hint": {
+      "ar": "شاهد فيديو قصيراً اختيارياً لإبطاء الخصم. لا شيء يُخصم منك إن تخطيت.",
+      "tr": "Rakibi yavaşlatmak için isteğe bağlı kısa bir video izle. Atlarsan hiçbir şey harcanmaz.",
+      "en": "Watch an optional short video to slow the adversary. Nothing is spent if you skip."
+    },
+    "adversary.delay_btn": {
+      "ar": "أبطئ الخصم",
+      "tr": "Rakibi yavaşlat",
+      "en": "Delay the adversary"
+    }
+  }
+}

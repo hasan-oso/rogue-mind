@@ -121,11 +121,6 @@
       "tr": "REKLAM",
       "en": "AD"
     },
-    "map.sector": {
-      "ar": "القطاع",
-      "tr": "SEKTÖR",
-      "en": "SECTOR"
-    },
     "ads.test_banner": {
       "ar": "إعلانات تجريبية",
       "tr": "TEST REKLAMLARI",

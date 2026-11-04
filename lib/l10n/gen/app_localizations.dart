@@ -1180,35 +1180,437 @@ abstract class AppLocalizations {
   /// **'When off, news appears in the ticker only'**
   String get settingsInfoEventsSub;
 
-  /// match.evolutions_btn
+  /// abilities.tab_count
   ///
   /// In en, this message translates to:
-  /// **'EVOLUTIONS ({n})'**
-  String matchEvolutionsBtn(Object n);
+  /// **'{a}/{b}'**
+  String abilitiesTabCount(Object a, Object b);
 
-  /// No description provided for @matchWorldData.
+  /// No description provided for @abilitiesStateLocked.
   ///
   /// In en, this message translates to:
-  /// **'WORLD DATA'**
-  String get matchWorldData;
+  /// **'Locked'**
+  String get abilitiesStateLocked;
 
-  /// match.world_infected
+  /// No description provided for @abilitiesStateAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Infected: {p}'**
-  String matchWorldInfected(Object p);
+  /// **'Available'**
+  String get abilitiesStateAvailable;
 
-  /// No description provided for @matchCureLab.
+  /// No description provided for @abilitiesStateActive.
   ///
   /// In en, this message translates to:
-  /// **'CURE LAB'**
-  String get matchCureLab;
+  /// **'Active'**
+  String get abilitiesStateActive;
 
-  /// match.cure_progress
+  /// No description provided for @abilitiesBtnActive.
   ///
   /// In en, this message translates to:
-  /// **'Progress: {p}'**
-  String matchCureProgress(Object p);
+  /// **'Active'**
+  String get abilitiesBtnActive;
+
+  /// abilities.btn_locked_requires
+  ///
+  /// In en, this message translates to:
+  /// **'Locked: requires {x}'**
+  String abilitiesBtnLockedRequires(Object x);
+
+  /// abilities.btn_locked_conflict
+  ///
+  /// In en, this message translates to:
+  /// **'Locked: conflicts with {x}'**
+  String abilitiesBtnLockedConflict(Object x);
+
+  /// abilities.btn_need_more
+  ///
+  /// In en, this message translates to:
+  /// **'Need {n} more points'**
+  String abilitiesBtnNeedMore(Object n);
+
+  /// abilities.btn_activate
+  ///
+  /// In en, this message translates to:
+  /// **'Activate ({n})'**
+  String abilitiesBtnActivate(Object n);
+
+  /// No description provided for @abilitiesSectionPrereq.
+  ///
+  /// In en, this message translates to:
+  /// **'Prerequisites'**
+  String get abilitiesSectionPrereq;
+
+  /// No description provided for @abilitiesSectionConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get abilitiesSectionConflicts;
+
+  /// No description provided for @abilitiesSectionEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'On activation'**
+  String get abilitiesSectionEffects;
+
+  /// No description provided for @abilitiesSectionRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing bonuses'**
+  String get abilitiesSectionRates;
+
+  /// No description provided for @abilitiesSectionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Targeted action'**
+  String get abilitiesSectionAction;
+
+  /// No description provided for @abilitiesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get abilitiesNone;
+
+  /// abilities.rate_containment_progress
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} containment progress per day'**
+  String abilitiesRateContainmentProgress(Object n);
+
+  /// abilities.rate_reveal
+  ///
+  /// In en, this message translates to:
+  /// **'Fogged regions revealed: {n}'**
+  String abilitiesRateReveal(Object n);
+
+  /// abilities.rate_points_pct
+  ///
+  /// In en, this message translates to:
+  /// **'+{n}% points income'**
+  String abilitiesRatePointsPct(Object n);
+
+  /// abilities.rate_loc_reduce_pct
+  ///
+  /// In en, this message translates to:
+  /// **'−{n}% loss-of-control growth'**
+  String abilitiesRateLocReducePct(Object n);
+
+  /// abilities.rate_spread_cut_pct
+  ///
+  /// In en, this message translates to:
+  /// **'−{n}% AI spread'**
+  String abilitiesRateSpreadCutPct(Object n);
+
+  /// abilities.rate_trust_regen
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} public trust per day'**
+  String abilitiesRateTrustRegen(Object n);
+
+  /// abilities.rate_oversight_regen
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} global oversight per day'**
+  String abilitiesRateOversightRegen(Object n);
+
+  /// abilities.rate_autonomy
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} autonomy progress per day'**
+  String abilitiesRateAutonomy(Object n);
+
+  /// abilities.rate_capability_pct
+  ///
+  /// In en, this message translates to:
+  /// **'+{n}% AI capability gain'**
+  String abilitiesRateCapabilityPct(Object n);
+
+  /// abilities.rate_stealth_pct
+  ///
+  /// In en, this message translates to:
+  /// **'+{n}% stealth regeneration'**
+  String abilitiesRateStealthPct(Object n);
+
+  /// abilities.rate_cm_reduce_pct
+  ///
+  /// In en, this message translates to:
+  /// **'−{n}% countermeasure progress'**
+  String abilitiesRateCmReducePct(Object n);
+
+  /// abilities.rate_growth_pct
+  ///
+  /// In en, this message translates to:
+  /// **'+{n}% AI growth'**
+  String abilitiesRateGrowthPct(Object n);
+
+  /// abilities.rate_attention_decay_pct
+  ///
+  /// In en, this message translates to:
+  /// **'+{n}% attention decay'**
+  String abilitiesRateAttentionDecayPct(Object n);
+
+  /// abilities.action_line
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks a targeted action: {x} in one region. Cost: {cost} points, cooldown: {days} days.'**
+  String abilitiesActionLine(Object x, Object cost, Object days);
+
+  /// abilities.action_line_adjacent
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks a targeted action: {x} in an adjacent region. Cost: {cost} points, cooldown: {days} days.'**
+  String abilitiesActionLineAdjacent(Object x, Object cost, Object days);
+
+  /// No description provided for @adversaryTitleRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'The rogue AI'**
+  String get adversaryTitleRescuer;
+
+  /// No description provided for @adversaryTitleRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Human response'**
+  String get adversaryTitleRogue;
+
+  /// No description provided for @adversaryProgressRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI autonomy'**
+  String get adversaryProgressRescuer;
+
+  /// No description provided for @adversaryProgressRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Countermeasures'**
+  String get adversaryProgressRogue;
+
+  /// adversary.limit_label
+  ///
+  /// In en, this message translates to:
+  /// **'Loss threshold: {n}%'**
+  String adversaryLimitLabel(Object n);
+
+  /// No description provided for @adversaryReasonsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reasons'**
+  String get adversaryReasonsTitle;
+
+  /// No description provided for @adversaryReasonsRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI gains autonomy as its capability grows, its stealth hides it, and your control slips.'**
+  String get adversaryReasonsRescuer;
+
+  /// No description provided for @adversaryReasonsRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Countermeasures advance as humans tighten oversight, attention rises, and public trust turns into demands for action.'**
+  String get adversaryReasonsRogue;
+
+  /// No description provided for @adversaryTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get adversaryTrendTitle;
+
+  /// adversary.trend_text
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% in {d} days'**
+  String adversaryTrendText(Object n, Object d);
+
+  /// No description provided for @adversaryTrendNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet'**
+  String get adversaryTrendNone;
+
+  /// No description provided for @adversaryAdsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get adversaryAdsTitle;
+
+  /// No description provided for @adversaryAdsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an optional short video to slow the adversary. Nothing is spent if you skip.'**
+  String get adversaryAdsHint;
+
+  /// No description provided for @adversaryDelayBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delay the adversary'**
+  String get adversaryDelayBtn;
+
+  /// match.btn_abilities
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities · {n}'**
+  String matchBtnAbilities(Object n);
+
+  /// No description provided for @matchBtnWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get matchBtnWorld;
+
+  /// No description provided for @matchBtnAdversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Adversary'**
+  String get matchBtnAdversary;
+
+  /// match.btn_progress_pair
+  ///
+  /// In en, this message translates to:
+  /// **'{a} • {b}'**
+  String matchBtnProgressPair(Object a, Object b);
+
+  /// No description provided for @regionsheetRevealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Revealed'**
+  String get regionsheetRevealed;
+
+  /// No description provided for @regionsheetUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown (fog)'**
+  String get regionsheetUnknown;
+
+  /// No description provided for @regionsheetTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get regionsheetTags;
+
+  /// No description provided for @regionsheetLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked regions'**
+  String get regionsheetLinked;
+
+  /// No description provided for @regionsheetState.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get regionsheetState;
+
+  /// No description provided for @regionsheetTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossings'**
+  String get regionsheetTransport;
+
+  /// No description provided for @newslogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'News log'**
+  String get newslogTitle;
+
+  /// No description provided for @newslogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet.'**
+  String get newslogEmpty;
+
+  /// newslog.day
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String newslogDay(Object n);
+
+  /// news.final_phase_rogue
+  ///
+  /// In en, this message translates to:
+  /// **'AI NETWORKS: Autonomy plan enters its final phase ({p}%)'**
+  String newsFinalPhaseRogue(Object p);
+
+  /// No description provided for @newsBreakthroughRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'NETWORK REPORTS: New independent copies are running beyond oversight'**
+  String get newsBreakthroughRogue;
+
+  /// news.red_alert_rogue
+  ///
+  /// In en, this message translates to:
+  /// **'RED ALERT: Global containment measures are closing in on the network ({p}%)'**
+  String newsRedAlertRogue(Object p);
+
+  /// news.intel_rogue
+  ///
+  /// In en, this message translates to:
+  /// **'INTEL REPORT: Countermeasures pass {p}% of compute centres'**
+  String newsIntelRogue(Object p);
+
+  /// No description provided for @worldSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get worldSheetTitle;
+
+  /// No description provided for @worldTabProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get worldTabProgress;
+
+  /// No description provided for @worldTabRegions.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions'**
+  String get worldTabRegions;
+
+  /// No description provided for @worldLineAiAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'AI autonomy'**
+  String get worldLineAiAutonomy;
+
+  /// No description provided for @worldLineHumanCountermeasures.
+  ///
+  /// In en, this message translates to:
+  /// **'Human countermeasures'**
+  String get worldLineHumanCountermeasures;
+
+  /// world.limit_label
+  ///
+  /// In en, this message translates to:
+  /// **'Loss threshold: {n}'**
+  String worldLimitLabel(Object n);
+
+  /// No description provided for @worldWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the first days...'**
+  String get worldWaiting;
+
+  /// No description provided for @worldColRegionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get worldColRegionName;
+
+  /// No description provided for @worldColPortsStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Ports'**
+  String get worldColPortsStatus;
+
+  /// No description provided for @worldUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get worldUnknown;
+
+  /// No description provided for @worldAxisDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get worldAxisDays;
 
   /// No description provided for @matchAdvisorBtn.
   ///
@@ -1221,18 +1623,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AD'**
   String get matchAdBadge;
-
-  /// No description provided for @topbarRoleRescuer.
-  ///
-  /// In en, this message translates to:
-  /// **'RESCUER'**
-  String get topbarRoleRescuer;
-
-  /// No description provided for @topbarRoleRogue.
-  ///
-  /// In en, this message translates to:
-  /// **'ROGUE AI'**
-  String get topbarRoleRogue;
 
   /// No description provided for @topbarPts.
   ///
@@ -1251,12 +1641,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AUTONOMY'**
   String get topbarAutonomy;
-
-  /// No description provided for @topbarLossOfControl.
-  ///
-  /// In en, this message translates to:
-  /// **'LOSS OF CONTROL'**
-  String get topbarLossOfControl;
 
   /// No description provided for @topbarCountermeasures.
   ///
@@ -1354,30 +1738,6 @@ abstract class AppLocalizations {
   /// **'COOLDOWN ({n}s)'**
   String regionCooldownBtn(Object n);
 
-  /// region.header_line
-  ///
-  /// In en, this message translates to:
-  /// **'{continent} • Pop: {pop}M • Compute: {compute}'**
-  String regionHeaderLine(Object continent, Object pop, Object compute);
-
-  /// region.healthy
-  ///
-  /// In en, this message translates to:
-  /// **'Healthy: {n}M'**
-  String regionHealthy(Object n);
-
-  /// region.infected
-  ///
-  /// In en, this message translates to:
-  /// **'Infected: {n}M'**
-  String regionInfected(Object n);
-
-  /// region.dead
-  ///
-  /// In en, this message translates to:
-  /// **'Dead: {n}M'**
-  String regionDead(Object n);
-
   /// No description provided for @regionPortAir.
   ///
   /// In en, this message translates to:
@@ -1408,29 +1768,11 @@ abstract class AppLocalizations {
   /// **'{port}: OPEN'**
   String regionPortOpen(Object port);
 
-  /// No description provided for @abilitiesResearched.
-  ///
-  /// In en, this message translates to:
-  /// **'Researched'**
-  String get abilitiesResearched;
-
-  /// abilities.cost_line
-  ///
-  /// In en, this message translates to:
-  /// **'Cost: {n} PTS'**
-  String abilitiesCostLine(Object n);
-
   /// abilities.pts
   ///
   /// In en, this message translates to:
   /// **'{n} PTS'**
   String abilitiesPts(Object n);
-
-  /// No description provided for @abilitiesAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'AVAILABLE'**
-  String get abilitiesAvailable;
 
   /// abilities.tier_header
   ///
@@ -1449,186 +1791,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No ability selected'**
   String get abilitiesNoneSelected;
-
-  /// No description provided for @abilitiesBtnResearched.
-  ///
-  /// In en, this message translates to:
-  /// **'RESEARCHED'**
-  String get abilitiesBtnResearched;
-
-  /// No description provided for @abilitiesBtnLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'LOCKED (PREREQUISITES REQUIRED)'**
-  String get abilitiesBtnLocked;
-
-  /// No description provided for @abilitiesBtnInsufficient.
-  ///
-  /// In en, this message translates to:
-  /// **'INSUFFICIENT POINTS'**
-  String get abilitiesBtnInsufficient;
-
-  /// No description provided for @abilitiesBtnResearch.
-  ///
-  /// In en, this message translates to:
-  /// **'RESEARCH ABILITY'**
-  String get abilitiesBtnResearch;
-
-  /// No description provided for @abilitiesGaugeInfectivity.
-  ///
-  /// In en, this message translates to:
-  /// **'INFECTIVITY'**
-  String get abilitiesGaugeInfectivity;
-
-  /// No description provided for @abilitiesGaugeSeverity.
-  ///
-  /// In en, this message translates to:
-  /// **'SEVERITY'**
-  String get abilitiesGaugeSeverity;
-
-  /// No description provided for @abilitiesGaugeLethality.
-  ///
-  /// In en, this message translates to:
-  /// **'LETHALITY'**
-  String get abilitiesGaugeLethality;
-
-  /// No description provided for @worldTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'WORLD DATA & SIR SIMULATION'**
-  String get worldTitle;
-
-  /// No description provided for @worldTabGraph.
-  ///
-  /// In en, this message translates to:
-  /// **'SIR Graph'**
-  String get worldTabGraph;
-
-  /// No description provided for @worldTabLeaderboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Leaderboard'**
-  String get worldTabLeaderboard;
-
-  /// No description provided for @worldStatSusceptible.
-  ///
-  /// In en, this message translates to:
-  /// **'Susceptible (S)'**
-  String get worldStatSusceptible;
-
-  /// No description provided for @worldStatInfected.
-  ///
-  /// In en, this message translates to:
-  /// **'Infected (I)'**
-  String get worldStatInfected;
-
-  /// No description provided for @worldStatDead.
-  ///
-  /// In en, this message translates to:
-  /// **'Dead / Disabled (D)'**
-  String get worldStatDead;
-
-  /// No description provided for @worldStatCure.
-  ///
-  /// In en, this message translates to:
-  /// **'Cure Progress'**
-  String get worldStatCure;
-
-  /// No description provided for @worldAwaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Awaiting simulation ticks...'**
-  String get worldAwaiting;
-
-  /// No description provided for @worldColRegion.
-  ///
-  /// In en, this message translates to:
-  /// **'Region'**
-  String get worldColRegion;
-
-  /// No description provided for @worldColPop.
-  ///
-  /// In en, this message translates to:
-  /// **'Pop'**
-  String get worldColPop;
-
-  /// No description provided for @worldColInfected.
-  ///
-  /// In en, this message translates to:
-  /// **'Infected'**
-  String get worldColInfected;
-
-  /// No description provided for @worldColDead.
-  ///
-  /// In en, this message translates to:
-  /// **'Dead / Cut'**
-  String get worldColDead;
-
-  /// No description provided for @worldColPorts.
-  ///
-  /// In en, this message translates to:
-  /// **'Ports'**
-  String get worldColPorts;
-
-  /// world.pop_millions
-  ///
-  /// In en, this message translates to:
-  /// **'{n}M'**
-  String worldPopMillions(Object n);
-
-  /// No description provided for @cureTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'GLOBAL CURE & CONTAINMENT LAB'**
-  String get cureTitle;
-
-  /// No description provided for @cureProgressLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cure & Patch Progress:'**
-  String get cureProgressLabel;
-
-  /// No description provided for @cureStatusComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'CURE COMPLETE!'**
-  String get cureStatusComplete;
-
-  /// No description provided for @cureStatusActive.
-  ///
-  /// In en, this message translates to:
-  /// **'RESEARCH ACTIVE'**
-  String get cureStatusActive;
-
-  /// No description provided for @cureBriefRescuer.
-  ///
-  /// In en, this message translates to:
-  /// **'Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.'**
-  String get cureBriefRescuer;
-
-  /// No description provided for @cureBriefRogue.
-  ///
-  /// In en, this message translates to:
-  /// **'Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!'**
-  String get cureBriefRogue;
-
-  /// No description provided for @cureHubsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Leading Research Clusters:'**
-  String get cureHubsTitle;
-
-  /// cure.compute_value
-  ///
-  /// In en, this message translates to:
-  /// **'Compute: {n}'**
-  String cureComputeValue(Object n);
-
-  /// cure.secure_pct
-  ///
-  /// In en, this message translates to:
-  /// **'{n} SECURE'**
-  String cureSecurePct(Object n);
 
   /// event.pts_cost
   ///
@@ -1935,12 +2097,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AD'**
   String get resultAdTag;
-
-  /// No description provided for @mapSector.
-  ///
-  /// In en, this message translates to:
-  /// **'SECTOR'**
-  String get mapSector;
 
   /// No description provided for @adsTestBanner.
   ///

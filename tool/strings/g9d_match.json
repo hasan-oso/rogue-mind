@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "match.btn_abilities": {
+      "ar": "القدرات · {n}",
+      "tr": "Yetenekler · {n}",
+      "en": "Abilities · {n}"
+    },
+    "match.btn_world": {
+      "ar": "العالم",
+      "tr": "Dünya",
+      "en": "World"
+    },
+    "match.btn_adversary": {
+      "ar": "الخصم",
+      "tr": "Rakip",
+      "en": "Adversary"
+    },
+    "match.btn_progress_pair": {
+      "ar": "{a} • {b}",
+      "tr": "{a} • {b}",
+      "en": "{a} • {b}"
+    }
+  }
+}

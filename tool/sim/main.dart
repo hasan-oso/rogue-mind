@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:engine/engine.dart';
 
@@ -89,8 +90,39 @@ SimResult runSimulation({
     );
 
     var maxThreat = 0.0;
+    final rnd = math.Random(currentSeed ^ 0x5eed);
+    final cheapestFirst = [...abilitiesList]..sort((a, b) => (a['baseCost'] as int).compareTo(b['baseCost'] as int));
 
     while (!engine.state.ended && engine.state.day < 240) {
+      if (bot == 'bot_none') {
+        for (final b in engine.state.bubbles.map((b) => b.id).toList()) {
+          if (rnd.nextDouble() < 0.6) engine.apply(CollectBubble(b));
+        }
+        final pending = engine.state.pendingEvent;
+        if (pending != null) {
+          final choices = pending['choices'] as List? ?? [];
+          final r = rnd.nextDouble();
+          var idx = r < 0.5 ? 0 : (r < 0.85 ? 1 : 2);
+          if (idx >= choices.length) idx = choices.isEmpty ? 0 : choices.length - 1;
+          final cost = choices.isEmpty ? 0 : (choices[idx]['costPoints'] as int? ?? 0);
+          if (engine.state.globalVars.points < cost) idx = 0;
+          engine.apply(ChooseEvent(pending['id'] as String, idx));
+        }
+        if (engine.state.day % 20 == 0) {
+          for (final ab in cheapestFirst) {
+            final id = ab['id'] as String;
+            if (engine.state.ownedAbilityIds.contains(id)) continue;
+            if (engine.state.globalVars.points < (ab['baseCost'] as int)) continue;
+            final res = engine.apply(BuyAbility(id));
+            if (res.every((e) => e is! CommandRejected)) break;
+          }
+        }
+        engine.step();
+        final t = role == 'rescuer' ? engine.state.globalVars.lossOfControl : engine.state.globalVars.countermeasureProgress;
+        if (t > maxThreat) maxThreat = t;
+        continue;
+      }
+
       // 1. Collect bubbles if bot is greedy/smart
       if (bot != 'bot_idle' && engine.state.bubbles.isNotEmpty) {
         final bIds = engine.state.bubbles.map((b) => b.id).toList();
@@ -185,6 +217,7 @@ void main(List<String> args) {
   var seed = 20261102;
   var matches = 10;
   var runAll = false;
+  var dataDir = 'data';
 
   for (var i = 0; i < args.length; i++) {
     if (args[i] == '--bot' && i + 1 < args.length) bot = args[i + 1];
@@ -193,9 +226,10 @@ void main(List<String> args) {
     if (args[i] == '--seed' && i + 1 < args.length) seed = int.parse(args[i + 1]);
     if (args[i] == '--matches' && i + 1 < args.length) matches = int.parse(args[i + 1]);
     if (args[i] == '--all') runAll = true;
+    if (args[i] == '--data' && i + 1 < args.length) dataDir = args[i + 1];
   }
 
-  final data = loadData('data');
+  final data = loadData(dataDir);
 
   if (runAll) {
     print('========================================================================');

@@ -13,12 +13,24 @@ class MatchTopBar extends StatelessWidget {
     required this.speed,
     required this.onSpeedChanged,
     required this.onTogglePause,
+    this.ownProgress,
+    this.opponentProgress,
+    this.totalDays = 240,
   });
 
   final MatchState state;
   final int speed;
   final ValueChanged<int> onSpeedChanged;
   final VoidCallback onTogglePause;
+
+  /// The player's goal progress (0..100). Null: derived from the global vars of [state].
+  final double? ownProgress;
+
+  /// The adversary's progress (0..100). Null: derived from the global vars of [state].
+  final double? opponentProgress;
+  final int totalDays;
+
+  static const double _height = 44;
 
   @override
   Widget build(BuildContext context) {
@@ -27,197 +39,161 @@ class MatchTopBar extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
 
-    final roleLabel = isRescuer ? l.topbarRoleRescuer : l.topbarRoleRogue;
-
-    final cureVal = isRescuer ? vars.containmentProgress : vars.autonomyProgress;
-    final threatVal = isRescuer ? vars.lossOfControl : vars.countermeasureProgress;
+    final own = (ownProgress ?? (isRescuer ? vars.containmentProgress : vars.autonomyProgress)).clamp(0.0, 100.0);
+    final opp = (opponentProgress ?? (isRescuer ? vars.autonomyProgress : vars.countermeasureProgress)).clamp(0.0, 100.0);
 
     return Container(
-      height: 44,
+      height: _height,
       color: AppColors.surface.withValues(alpha: 0.95),
       padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            // Role Badge
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: isRescuer ? AppColors.primary.withValues(alpha: 0.2) : AppColors.secondary.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                border: Border.all(color: isRescuer ? AppColors.primary : AppColors.secondary),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    AppIcons.forRole(state.role),
-                    size: 14,
-                    color: isRescuer ? AppColors.primary : AppColors.secondary,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    roleLabel,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      color: isRescuer ? AppColors.primary : AppColors.secondary,
-                    ),
-                  ),
-                ],
-              ),
+      child: Row(
+        children: [
+          // Points pill
+          Container(
+            key: const Key('topbar_points'),
+            padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space4),
+            decoration: BoxDecoration(
+              color: AppColors.bubble.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+              border: Border.all(color: AppColors.bubble.withValues(alpha: 0.5)),
             ),
-
-            const SizedBox(width: AppSizes.space8),
-
-            // Points Pill
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.bubble.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-                border: Border.all(color: AppColors.bubble.withValues(alpha: 0.5)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.flash_on, size: 14, color: AppColors.bubble),
-                  const SizedBox(width: 2),
-                  Text(
-                    nf.n(vars.points),
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.bubble),
-                  ),
-                  const SizedBox(width: 2),
-                  Text(
-                    l.topbarPts,
-                    style: const TextStyle(fontSize: 9, color: AppColors.bubble, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.flash_on, size: 14, color: AppColors.bubble),
+                const SizedBox(width: AppSizes.space2),
+                Text(
+                  nf.n(vars.points),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.bubble),
+                ),
+                const SizedBox(width: AppSizes.space2),
+                Text(
+                  l.topbarPts,
+                  style: const TextStyle(fontSize: 9, color: AppColors.bubble, fontWeight: FontWeight.bold),
+                ),
+              ],
             ),
+          ),
+          const SizedBox(width: AppSizes.space12),
 
-            const SizedBox(width: AppSizes.space12),
-
-            // Metric 1: Containment / Autonomy (Plague Inc. style Cure bar)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceElevated,
-                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                border: Border.all(color: AppColors.oversight.withValues(alpha: 0.4)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.science, size: 14, color: AppColors.oversight),
-                  const SizedBox(width: 6),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        isRescuer ? l.topbarContainment : l.topbarAutonomy,
-                        style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.oversight),
-                      ),
-                      Text(
-                        '${nf.d1(cureVal)}%',
-                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.text),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 6),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(2),
-                    child: SizedBox(
-                      width: 48,
-                      child: LinearProgressIndicator(
-                        value: (cureVal / 100.0).clamp(0.0, 1.0),
-                        backgroundColor: AppColors.card,
-                        valueColor: const AlwaysStoppedAnimation<Color>(AppColors.oversight),
-                        minHeight: 4,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          // Adversary bar: AI autonomy (rescuer) / human countermeasures (rogue AI)
+          Expanded(
+            child: _ProgressBar(
+              key: const Key('topbar_adversary'),
+              icon: Icons.warning_amber_rounded,
+              label: isRescuer ? l.topbarAutonomy : l.topbarCountermeasures,
+              value: opp,
+              color: AppColors.presence,
+              valueText: '${nf.d1(opp)}%',
             ),
+          ),
+          const SizedBox(width: AppSizes.space8),
 
-            const SizedBox(width: AppSizes.space8),
-
-            // Metric 2: Loss of Control / Countermeasures (Spread bar)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceElevated,
-                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                border: Border.all(color: AppColors.presence.withValues(alpha: 0.4)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.warning_amber_rounded, size: 14, color: AppColors.presence),
-                  const SizedBox(width: 6),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        isRescuer ? l.topbarLossOfControl : l.topbarCountermeasures,
-                        style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.presence),
-                      ),
-                      Text(
-                        '${nf.d1(threatVal)}%',
-                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.presence),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 6),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(2),
-                    child: SizedBox(
-                      width: 48,
-                      child: LinearProgressIndicator(
-                        value: (threatVal / 100.0).clamp(0.0, 1.0),
-                        backgroundColor: AppColors.card,
-                        valueColor: const AlwaysStoppedAnimation<Color>(AppColors.presence),
-                        minHeight: 4,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          // Own goal bar: containment (rescuer) / autonomy (rogue AI)
+          Expanded(
+            child: _ProgressBar(
+              key: const Key('topbar_containment'),
+              icon: Icons.science,
+              label: isRescuer ? l.topbarContainment : l.topbarAutonomy,
+              value: own,
+              color: AppColors.oversight,
+              valueText: '${nf.d1(own)}%',
             ),
+          ),
+          const SizedBox(width: AppSizes.space12),
 
-            const SizedBox(width: AppSizes.space12),
-
-            // Day counter
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceElevated,
-                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-              ),
-              child: Text(
-                l.matchDayof(nf.n(state.day), nf.n(240)),
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
-              ),
+          // Day counter
+          Container(
+            key: const Key('topbar_day'),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: AppSizes.space4),
+            decoration: BoxDecoration(
+              color: AppColors.surfaceElevated,
+              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
             ),
-            const SizedBox(width: 4),
-
-            // Speed controls
-            IconButton(
-              iconSize: 16,
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-              tooltip: speed == 0 ? l.topbarResume : l.matchPauseBtn,
-              icon: Icon(speed == 0 ? AppIcons.play : AppIcons.pause, color: AppColors.primary),
-              onPressed: onTogglePause,
+            child: Text(
+              l.matchDayof(nf.n(state.day), nf.n(totalDays)),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
             ),
-            _SpeedButton(label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
-            _SpeedButton(label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, onSelected: onSpeedChanged),
-          ],
-        ),
+          ),
+          const SizedBox(width: AppSizes.space4),
+
+          // Speed controls
+          IconButton(
+            iconSize: 16,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+            tooltip: speed == 0 ? l.topbarResume : l.matchPauseBtn,
+            icon: Icon(speed == 0 ? AppIcons.play : AppIcons.pause, color: AppColors.primary),
+            onPressed: onTogglePause,
+          ),
+          _SpeedButton(label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
+          _SpeedButton(label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, onSelected: onSpeedChanged),
+          _SpeedButton(label: l.topbarSpeedX(nf.n(4)), targetSpeed: 4, currentSpeed: speed, onSelected: onSpeedChanged),
+        ],
+      ),
+    );
+  }
+}
+
+/// A compact labelled bar that fills from the start side (right in RTL).
+class _ProgressBar extends StatelessWidget {
+  const _ProgressBar({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+    required this.valueText,
+  });
+
+  final IconData icon;
+  final String label;
+  final double value; // 0..100
+  final Color color;
+  final String valueText;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space2),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 12, color: color),
+              const SizedBox(width: AppSizes.space4),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: color),
+                ),
+              ),
+              Text(
+                valueText,
+                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.text),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSizes.space2),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppSizes.space2),
+            child: LinearProgressIndicator(
+              value: (value / 100.0).clamp(0.0, 1.0),
+              backgroundColor: AppColors.card,
+              valueColor: AlwaysStoppedAnimation<Color>(color),
+              minHeight: 4,
+            ),
+          ),
+        ],
       ),
     );
   }

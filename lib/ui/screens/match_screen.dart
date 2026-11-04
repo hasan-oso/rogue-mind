@@ -1,3 +1,4 @@
+import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
@@ -10,8 +11,9 @@ import '../../services/progress_service.dart';
 import '../widgets/top_bar.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
-import '../widgets/world_data_sheet.dart';
-import '../widgets/cure_research_sheet.dart';
+import '../widgets/world_sheet.dart';
+import '../widgets/adversary_sheet.dart';
+import '../widgets/news_log_sheet.dart';
 import '../widgets/news_ticker_bar.dart';
 import '../widgets/event_dialog.dart';
 import '../map/world_map.dart';
@@ -119,56 +121,125 @@ class _MatchScreenState extends State<MatchScreen> {
     }
   }
 
-  void _openAbilitiesSheet() {
-    final repo = GameRepository.instance;
-    final abilities = repo.abilitiesForRole(_controller.state.role);
-
+  void _openFullScreen(Widget Function() build) {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
       useSafeArea: false,
       builder: (ctx) => ListenableBuilder(
         listenable: _controller,
+        builder: (context, _) => build(),
+      ),
+    );
+  }
+
+  void _openAbilitiesSheet() {
+    final abilities = GameRepository.instance.abilitiesForRole(_controller.state.role);
+    _openFullScreen(
+      () => AbilitiesSheet(
+        role: _controller.state.role,
+        abilities: abilities,
+        ownedAbilities: _controller.state.ownedAbilityIds,
+        points: _controller.state.globalVars.points,
+        onBuyAbility: (id) => _controller.buyAbility(id),
+      ),
+    );
+  }
+
+  void _openWorldSheet() => _openFullScreen(() => WorldSheet(controller: _controller));
+
+  void _openAdversarySheet() => _openFullScreen(
+        () => AdversarySheet(
+          controller: _controller,
+          onWatchAd: () => _controller.applyAdReward('delay_opponent'),
+        ),
+      );
+
+  void _openNewsLog() => _openFullScreen(() => NewsLogSheet(controller: _controller));
+
+  /// Region bottom sheet (A13 item 4): opens on tap, follows the controller's selection, clears it on close.
+  void _openRegionSheet(String regionId) {
+    _controller.selectRegion(regionId);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.72),
+      builder: (ctx) => ListenableBuilder(
+        listenable: _controller,
         builder: (context, _) {
-          return AbilitiesSheet(
-            role: _controller.state.role,
-            abilities: abilities,
-            ownedAbilities: _controller.state.ownedAbilityIds,
-            points: _controller.state.globalVars.points,
-            infectivity: _controller.globalInfectivity,
-            severity: _controller.globalSeverity,
-            lethality: _controller.globalLethality,
-            onBuyAbility: (id) => _controller.buyAbility(id),
+          final state = _controller.state;
+          final id = _controller.selectedRegionId;
+          final region = id == null ? null : state.regions[id];
+          if (region == null) return const SizedBox.shrink();
+          final neighbors = <RegionState>[
+            for (final n in _controller.neighborsOf(region.id))
+              if (state.regions[n] != null) state.regions[n]!,
+          ];
+          return RegionSheet(
+            region: region,
+            role: state.role,
+            points: state.globalVars.points,
+            actionCooldown: state.cooldowns['purge_node'] ?? state.cooldowns['seed_cluster'] ?? 0,
+            neighbors: neighbors,
+            airClosed: _controller.isAirportClosed(region),
+            seaClosed: _controller.isSeaportClosed(region),
+            borderClosed: _controller.isBorderClosed(region),
+            onClose: () => Navigator.of(ctx).pop(),
+            onUseAction: (actId) => _controller.useDirectedAction(abilityId: actId, regionId: region.id),
+            onSelectNeighbor: (r) => _controller.selectRegion(r.id),
           );
         },
       ),
-    );
+    ).whenComplete(() => _controller.selectRegion(null));
   }
 
-  void _openWorldDataSheet() {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      useSafeArea: false,
-      builder: (ctx) => ListenableBuilder(
-        listenable: _controller,
-        builder: (context, _) {
-          return WorldDataSheet(controller: _controller);
-        },
-      ),
-    );
-  }
-
-  void _openCureResearchSheet() {
-    showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      useSafeArea: false,
-      builder: (ctx) => ListenableBuilder(
-        listenable: _controller,
-        builder: (context, _) {
-          return CureResearchSheet(controller: _controller);
-        },
+  Widget _bottomButton({
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+    Key? key,
+  }) {
+    return Expanded(
+      child: InkWell(
+        key: key,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceElevated,
+            borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+            border: Border.all(color: color.withValues(alpha: 0.7), width: 1.5),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 22, color: color),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppColors.text),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      subtitle,
+                      style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -187,17 +258,10 @@ class _MatchScreenState extends State<MatchScreen> {
             final state = _controller.state;
             final isRescuer = state.role == 'rescuer';
             final themeAccent = isRescuer ? AppColors.primary : AppColors.secondary;
-            final selectedRegion = _controller.selectedRegionId != null
-                ? state.regions[_controller.selectedRegionId]
-                : null;
-
-            final totalPop = _controller.totalWorldPopulation;
-            final infectedPct = totalPop > 0 ? (_controller.totalInfectedPopulation / totalPop).clamp(0.0, 1.0) : 0.0;
-            final curePct = _controller.cureProgress;
 
             return Stack(
               children: [
-                // Layer 1: Fullscreen world map
+                // Layer 1: the world map, always on screen
                 Positioned.fill(
                   child: WorldMapWidget(
                     regions: state.regions.values.toList(),
@@ -205,12 +269,12 @@ class _MatchScreenState extends State<MatchScreen> {
                     role: state.role,
                     bubbles: state.bubbles,
                     selectedRegionId: _controller.selectedRegionId,
-                    onRegionSelected: (reg) => _controller.selectRegion(reg.id),
+                    onRegionSelected: (reg) => _openRegionSheet(reg.id),
                     onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
                   ),
                 ),
 
-                // Layer 2: Slim Top Bar HUD
+                // Layer 2: top bar (points, adversary bar, containment bar, day/240, speed)
                 PositionedDirectional(
                   top: 0,
                   start: 0,
@@ -218,137 +282,60 @@ class _MatchScreenState extends State<MatchScreen> {
                   child: MatchTopBar(
                     state: state,
                     speed: _controller.speed,
+                    ownProgress: _controller.ownProgress,
+                    opponentProgress: _controller.opponentProgress,
                     onSpeedChanged: (s) => _controller.setSpeed(s),
                     onTogglePause: () => _controller.togglePause(),
                   ),
                 ),
 
-                // Layer 3: Dynamic News Ticker Ribbon (Plague Inc. style)
+                // Layer 3: news ticker under the map; a tap opens the news log
                 PositionedDirectional(
                   start: 0,
                   end: 0,
-                  bottom: 52,
-                  child: NewsTickerBar(controller: _controller),
+                  bottom: 56,
+                  child: NewsTickerBar(controller: _controller, onTap: _openNewsLog),
                 ),
 
-                // Layer 4: Floating 3-Button Bottom HUD Bar (Plague Inc. style)
+                // Layer 4: bottom bar with three large buttons: abilities / world / adversary
                 PositionedDirectional(
                   start: 0,
                   end: 0,
                   bottom: 0,
                   child: Container(
-                    height: 52,
+                    height: 56,
                     color: AppColors.surface.withValues(alpha: 0.95),
-                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: 4),
                     child: Row(
                       children: [
-                        // Button 1: Evolutions & Abilities
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: themeAccent,
-                            foregroundColor: AppColors.sea,
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            ),
-                          ),
-                          icon: const Icon(Icons.hub, size: 16),
-                          label: Text(
-                            l.matchEvolutionsBtn(nf.n(state.ownedAbilityIds.length)),
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
-                          ),
-                          onPressed: _openAbilitiesSheet,
+                        _bottomButton(
+                          key: const Key('btn_abilities'),
+                          icon: Icons.hub,
+                          color: themeAccent,
+                          title: l.matchBtnAbilities(nf.n(state.ownedAbilityIds.length)),
+                          subtitle: nf.n(state.globalVars.points),
+                          onTap: _openAbilitiesSheet,
                         ),
-
                         const SizedBox(width: AppSizes.space12),
-
-                        // Button 2: World Data & SIR Simulation
-                        Expanded(
-                          child: InkWell(
-                            onTap: _openWorldDataSheet,
-                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            child: Container(
-                              height: 40,
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceElevated,
-                                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                border: Border.all(color: AppColors.cardBorder),
-                              ),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.public, size: 16, color: AppColors.primary),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          l.matchWorldData,
-                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        Text(
-                                          l.matchWorldInfected('${nf.d1(infectedPct * 100)}%'),
-                                          style: const TextStyle(fontSize: 9, color: AppColors.presence, fontWeight: FontWeight.w600),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const Icon(Icons.show_chart, size: 14, color: AppColors.textSecondary),
-                                ],
-                              ),
-                            ),
-                          ),
+                        _bottomButton(
+                          key: const Key('btn_world'),
+                          icon: Icons.public,
+                          color: AppColors.primary,
+                          title: l.matchBtnWorld,
+                          subtitle: l.matchBtnProgressPair(nf.pct(_controller.ownProgress), nf.pct(_controller.opponentProgress)),
+                          onTap: _openWorldSheet,
                         ),
-
                         const SizedBox(width: AppSizes.space12),
-
-                        // Button 3: Cure & Containment Lab
-                        Expanded(
-                          child: InkWell(
-                            onTap: _openCureResearchSheet,
-                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            child: Container(
-                              height: 40,
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
-                              decoration: BoxDecoration(
-                                color: AppColors.surfaceElevated,
-                                borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                border: Border.all(color: AppColors.oversight.withValues(alpha: 0.6)),
-                              ),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.science, size: 16, color: AppColors.oversight),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          l.matchCureLab,
-                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        Text(
-                                          l.matchCureProgress('${nf.d1(curePct * 100)}%'),
-                                          style: const TextStyle(fontSize: 9, color: AppColors.oversight, fontWeight: FontWeight.w600),
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const Icon(Icons.arrow_forward_ios, size: 12, color: AppColors.textSecondary),
-                                ],
-                              ),
-                            ),
-                          ),
+                        _bottomButton(
+                          key: const Key('btn_adversary'),
+                          icon: Icons.shield_moon,
+                          color: AppColors.presence,
+                          title: l.matchBtnAdversary,
+                          subtitle: nf.pct(_controller.opponentProgress),
+                          onTap: _openAdversarySheet,
                         ),
 
-                        // Advisor Ad Button (If day >= 30) - With AD badge and >= 16dp separation
+                        // Optional advisor ad (from day 30), >= 16 dp from the navigation buttons, clearly marked AD
                         if (state.day >= 30) ...[
                           const SizedBox(width: AppSizes.adButtonSeparation),
                           OutlinedButton.icon(
@@ -356,6 +343,7 @@ class _MatchScreenState extends State<MatchScreen> {
                               foregroundColor: AppColors.bubble,
                               side: const BorderSide(color: AppColors.bubble),
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              minimumSize: const Size(0, AppSizes.minTouch),
                             ),
                             icon: const Icon(AppIcons.ads, size: 14),
                             label: Row(
@@ -372,28 +360,6 @@ class _MatchScreenState extends State<MatchScreen> {
                     ),
                   ),
                 ),
-
-                // Layer 5: Floating Docked Region Detail Card (When region selected)
-                if (selectedRegion != null)
-                  PositionedDirectional(
-                    bottom: 84,
-                    end: 12,
-                    child: RegionDetailSheet(
-                      region: selectedRegion,
-                      role: state.role,
-                      points: state.globalVars.points,
-                      actionCooldown: state.cooldowns['purge_node'] ??
-                          state.cooldowns['seed_cluster'] ??
-                          0,
-                      onClose: () => _controller.selectRegion(null),
-                      onUseAction: (actId) {
-                        _controller.useDirectedAction(
-                          abilityId: actId,
-                          regionId: selectedRegion.id,
-                        );
-                      },
-                    ),
-                  ),
               ],
             );
           },

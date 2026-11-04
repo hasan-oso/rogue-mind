@@ -132,12 +132,24 @@ void main() {
                 left: 20,
                 child: RepaintBoundary(
                   key: keyRegion,
-                  child: RegionDetailSheet(
-                    region: region,
-                    role: 'rescuer',
-                    points: 50.0,
-                    onClose: () {},
-                    onUseAction: (_) {},
+                  child: SizedBox(
+                    width: 1120,
+                    height: 360,
+                    child: RegionSheet(
+                      region: region,
+                      role: 'rescuer',
+                      points: 50.0,
+                      actionCooldown: 0,
+                      neighbors: [
+                        RegionState(id: 'veldra', name: 'فيلدرا', continent: 'auren', tags: ['compute_hub'], compute: 92, connectivity: 88, pop: 5, col: 0, row: 0, isRevealed: true),
+                      ],
+                      airClosed: false,
+                      seaClosed: true,
+                      borderClosed: false,
+                      onClose: () {},
+                      onUseAction: (_) {},
+                      onSelectNeighbor: (_) {},
+                    ),
                   ),
                 ),
               ),

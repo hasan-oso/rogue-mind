@@ -610,37 +610,288 @@ class AppLocalizationsEn extends AppLocalizations {
       'When off, news appears in the ticker only';
 
   @override
-  String matchEvolutionsBtn(Object n) {
-    return 'EVOLUTIONS ($n)';
+  String abilitiesTabCount(Object a, Object b) {
+    return '$a/$b';
   }
 
   @override
-  String get matchWorldData => 'WORLD DATA';
+  String get abilitiesStateLocked => 'Locked';
 
   @override
-  String matchWorldInfected(Object p) {
-    return 'Infected: $p';
+  String get abilitiesStateAvailable => 'Available';
+
+  @override
+  String get abilitiesStateActive => 'Active';
+
+  @override
+  String get abilitiesBtnActive => 'Active';
+
+  @override
+  String abilitiesBtnLockedRequires(Object x) {
+    return 'Locked: requires $x';
   }
 
   @override
-  String get matchCureLab => 'CURE LAB';
+  String abilitiesBtnLockedConflict(Object x) {
+    return 'Locked: conflicts with $x';
+  }
 
   @override
-  String matchCureProgress(Object p) {
-    return 'Progress: $p';
+  String abilitiesBtnNeedMore(Object n) {
+    return 'Need $n more points';
   }
+
+  @override
+  String abilitiesBtnActivate(Object n) {
+    return 'Activate ($n)';
+  }
+
+  @override
+  String get abilitiesSectionPrereq => 'Prerequisites';
+
+  @override
+  String get abilitiesSectionConflicts => 'Conflicts';
+
+  @override
+  String get abilitiesSectionEffects => 'On activation';
+
+  @override
+  String get abilitiesSectionRates => 'Ongoing bonuses';
+
+  @override
+  String get abilitiesSectionAction => 'Targeted action';
+
+  @override
+  String get abilitiesNone => 'None';
+
+  @override
+  String abilitiesRateContainmentProgress(Object n) {
+    return '+$n containment progress per day';
+  }
+
+  @override
+  String abilitiesRateReveal(Object n) {
+    return 'Fogged regions revealed: $n';
+  }
+
+  @override
+  String abilitiesRatePointsPct(Object n) {
+    return '+$n% points income';
+  }
+
+  @override
+  String abilitiesRateLocReducePct(Object n) {
+    return '−$n% loss-of-control growth';
+  }
+
+  @override
+  String abilitiesRateSpreadCutPct(Object n) {
+    return '−$n% AI spread';
+  }
+
+  @override
+  String abilitiesRateTrustRegen(Object n) {
+    return '+$n public trust per day';
+  }
+
+  @override
+  String abilitiesRateOversightRegen(Object n) {
+    return '+$n global oversight per day';
+  }
+
+  @override
+  String abilitiesRateAutonomy(Object n) {
+    return '+$n autonomy progress per day';
+  }
+
+  @override
+  String abilitiesRateCapabilityPct(Object n) {
+    return '+$n% AI capability gain';
+  }
+
+  @override
+  String abilitiesRateStealthPct(Object n) {
+    return '+$n% stealth regeneration';
+  }
+
+  @override
+  String abilitiesRateCmReducePct(Object n) {
+    return '−$n% countermeasure progress';
+  }
+
+  @override
+  String abilitiesRateGrowthPct(Object n) {
+    return '+$n% AI growth';
+  }
+
+  @override
+  String abilitiesRateAttentionDecayPct(Object n) {
+    return '+$n% attention decay';
+  }
+
+  @override
+  String abilitiesActionLine(Object x, Object cost, Object days) {
+    return 'Unlocks a targeted action: $x in one region. Cost: $cost points, cooldown: $days days.';
+  }
+
+  @override
+  String abilitiesActionLineAdjacent(Object x, Object cost, Object days) {
+    return 'Unlocks a targeted action: $x in an adjacent region. Cost: $cost points, cooldown: $days days.';
+  }
+
+  @override
+  String get adversaryTitleRescuer => 'The rogue AI';
+
+  @override
+  String get adversaryTitleRogue => 'Human response';
+
+  @override
+  String get adversaryProgressRescuer => 'AI autonomy';
+
+  @override
+  String get adversaryProgressRogue => 'Countermeasures';
+
+  @override
+  String adversaryLimitLabel(Object n) {
+    return 'Loss threshold: $n%';
+  }
+
+  @override
+  String get adversaryReasonsTitle => 'Reasons';
+
+  @override
+  String get adversaryReasonsRescuer =>
+      'The AI gains autonomy as its capability grows, its stealth hides it, and your control slips.';
+
+  @override
+  String get adversaryReasonsRogue =>
+      'Countermeasures advance as humans tighten oversight, attention rises, and public trust turns into demands for action.';
+
+  @override
+  String get adversaryTrendTitle => 'Trend';
+
+  @override
+  String adversaryTrendText(Object n, Object d) {
+    return '$n% in $d days';
+  }
+
+  @override
+  String get adversaryTrendNone => 'Not enough data yet';
+
+  @override
+  String get adversaryAdsTitle => 'Optional';
+
+  @override
+  String get adversaryAdsHint =>
+      'Watch an optional short video to slow the adversary. Nothing is spent if you skip.';
+
+  @override
+  String get adversaryDelayBtn => 'Delay the adversary';
+
+  @override
+  String matchBtnAbilities(Object n) {
+    return 'Abilities · $n';
+  }
+
+  @override
+  String get matchBtnWorld => 'World';
+
+  @override
+  String get matchBtnAdversary => 'Adversary';
+
+  @override
+  String matchBtnProgressPair(Object a, Object b) {
+    return '$a • $b';
+  }
+
+  @override
+  String get regionsheetRevealed => 'Revealed';
+
+  @override
+  String get regionsheetUnknown => 'Unknown (fog)';
+
+  @override
+  String get regionsheetTags => 'Tags';
+
+  @override
+  String get regionsheetLinked => 'Linked regions';
+
+  @override
+  String get regionsheetState => 'Status';
+
+  @override
+  String get regionsheetTransport => 'Crossings';
+
+  @override
+  String get newslogTitle => 'News log';
+
+  @override
+  String get newslogEmpty => 'No events yet.';
+
+  @override
+  String newslogDay(Object n) {
+    return 'Day $n';
+  }
+
+  @override
+  String newsFinalPhaseRogue(Object p) {
+    return 'AI NETWORKS: Autonomy plan enters its final phase ($p%)';
+  }
+
+  @override
+  String get newsBreakthroughRogue =>
+      'NETWORK REPORTS: New independent copies are running beyond oversight';
+
+  @override
+  String newsRedAlertRogue(Object p) {
+    return 'RED ALERT: Global containment measures are closing in on the network ($p%)';
+  }
+
+  @override
+  String newsIntelRogue(Object p) {
+    return 'INTEL REPORT: Countermeasures pass $p% of compute centres';
+  }
+
+  @override
+  String get worldSheetTitle => 'World';
+
+  @override
+  String get worldTabProgress => 'Progress';
+
+  @override
+  String get worldTabRegions => 'Regions';
+
+  @override
+  String get worldLineAiAutonomy => 'AI autonomy';
+
+  @override
+  String get worldLineHumanCountermeasures => 'Human countermeasures';
+
+  @override
+  String worldLimitLabel(Object n) {
+    return 'Loss threshold: $n';
+  }
+
+  @override
+  String get worldWaiting => 'Waiting for the first days...';
+
+  @override
+  String get worldColRegionName => 'Region';
+
+  @override
+  String get worldColPortsStatus => 'Ports';
+
+  @override
+  String get worldUnknown => 'Unknown';
+
+  @override
+  String get worldAxisDays => 'Days';
 
   @override
   String get matchAdvisorBtn => 'ADVISOR';
 
   @override
   String get matchAdBadge => 'AD';
-
-  @override
-  String get topbarRoleRescuer => 'RESCUER';
-
-  @override
-  String get topbarRoleRogue => 'ROGUE AI';
 
   @override
   String get topbarPts => 'PTS';
@@ -650,9 +901,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get topbarAutonomy => 'AUTONOMY';
-
-  @override
-  String get topbarLossOfControl => 'LOSS OF CONTROL';
 
   @override
   String get topbarCountermeasures => 'COUNTERMEASURES';
@@ -726,26 +974,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String regionHeaderLine(Object continent, Object pop, Object compute) {
-    return '$continent • Pop: ${pop}M • Compute: $compute';
-  }
-
-  @override
-  String regionHealthy(Object n) {
-    return 'Healthy: ${n}M';
-  }
-
-  @override
-  String regionInfected(Object n) {
-    return 'Infected: ${n}M';
-  }
-
-  @override
-  String regionDead(Object n) {
-    return 'Dead: ${n}M';
-  }
-
-  @override
   String get regionPortAir => 'Air';
 
   @override
@@ -765,20 +993,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get abilitiesResearched => 'Researched';
-
-  @override
-  String abilitiesCostLine(Object n) {
-    return 'Cost: $n PTS';
-  }
-
-  @override
   String abilitiesPts(Object n) {
     return '$n PTS';
   }
-
-  @override
-  String get abilitiesAvailable => 'AVAILABLE';
 
   @override
   String abilitiesTierHeader(Object t, Object c) {
@@ -792,104 +1009,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get abilitiesNoneSelected => 'No ability selected';
-
-  @override
-  String get abilitiesBtnResearched => 'RESEARCHED';
-
-  @override
-  String get abilitiesBtnLocked => 'LOCKED (PREREQUISITES REQUIRED)';
-
-  @override
-  String get abilitiesBtnInsufficient => 'INSUFFICIENT POINTS';
-
-  @override
-  String get abilitiesBtnResearch => 'RESEARCH ABILITY';
-
-  @override
-  String get abilitiesGaugeInfectivity => 'INFECTIVITY';
-
-  @override
-  String get abilitiesGaugeSeverity => 'SEVERITY';
-
-  @override
-  String get abilitiesGaugeLethality => 'LETHALITY';
-
-  @override
-  String get worldTitle => 'WORLD DATA & SIR SIMULATION';
-
-  @override
-  String get worldTabGraph => 'SIR Graph';
-
-  @override
-  String get worldTabLeaderboard => 'Leaderboard';
-
-  @override
-  String get worldStatSusceptible => 'Susceptible (S)';
-
-  @override
-  String get worldStatInfected => 'Infected (I)';
-
-  @override
-  String get worldStatDead => 'Dead / Disabled (D)';
-
-  @override
-  String get worldStatCure => 'Cure Progress';
-
-  @override
-  String get worldAwaiting => 'Awaiting simulation ticks...';
-
-  @override
-  String get worldColRegion => 'Region';
-
-  @override
-  String get worldColPop => 'Pop';
-
-  @override
-  String get worldColInfected => 'Infected';
-
-  @override
-  String get worldColDead => 'Dead / Cut';
-
-  @override
-  String get worldColPorts => 'Ports';
-
-  @override
-  String worldPopMillions(Object n) {
-    return '${n}M';
-  }
-
-  @override
-  String get cureTitle => 'GLOBAL CURE & CONTAINMENT LAB';
-
-  @override
-  String get cureProgressLabel => 'Cure & Patch Progress:';
-
-  @override
-  String get cureStatusComplete => 'CURE COMPLETE!';
-
-  @override
-  String get cureStatusActive => 'RESEARCH ACTIVE';
-
-  @override
-  String get cureBriefRescuer =>
-      'Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.';
-
-  @override
-  String get cureBriefRogue =>
-      'Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!';
-
-  @override
-  String get cureHubsTitle => 'Leading Research Clusters:';
-
-  @override
-  String cureComputeValue(Object n) {
-    return 'Compute: $n';
-  }
-
-  @override
-  String cureSecurePct(Object n) {
-    return '$n SECURE';
-  }
 
   @override
   String eventPtsCost(Object n) {
@@ -1076,9 +1195,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultAdTag => 'AD';
-
-  @override
-  String get mapSector => 'SECTOR';
 
   @override
   String get adsTestBanner => 'TEST ADS';

@@ -1,31 +1,6 @@
 {
   "schemaVersion": 1,
   "keys": {
-    "match.evolutions_btn": {
-      "ar": "التطوير والسمات ({n})",
-      "tr": "GELİŞİM ({n})",
-      "en": "EVOLUTIONS ({n})"
-    },
-    "match.world_data": {
-      "ar": "بيانات العالم (SIR)",
-      "tr": "DÜNYA VERİSİ",
-      "en": "WORLD DATA"
-    },
-    "match.world_infected": {
-      "ar": "المصابون: {p}",
-      "tr": "Enfekte: {p}",
-      "en": "Infected: {p}"
-    },
-    "match.cure_lab": {
-      "ar": "أبحاث اللقاح",
-      "tr": "AŞI LAB",
-      "en": "CURE LAB"
-    },
-    "match.cure_progress": {
-      "ar": "الإنجاز: {p}",
-      "tr": "İlerleme: {p}",
-      "en": "Progress: {p}"
-    },
     "match.advisor_btn": {
       "ar": "المستشار",
       "tr": "DANIŞMAN",
@@ -35,16 +10,6 @@
       "ar": "إعلان",
       "tr": "REKLAM",
       "en": "AD"
-    },
-    "topbar.role_rescuer": {
-      "ar": "المنقذ",
-      "tr": "KURTARICI",
-      "en": "RESCUER"
-    },
-    "topbar.role_rogue": {
-      "ar": "المارق",
-      "tr": "BAŞIBOŞ YZ",
-      "en": "ROGUE AI"
     },
     "topbar.pts": {
       "ar": "نقاط",
@@ -60,11 +25,6 @@
       "ar": "الاستقلال",
       "tr": "ÖZERKLİK",
       "en": "AUTONOMY"
-    },
-    "topbar.loss_of_control": {
-      "ar": "فقدان السيطرة",
-      "tr": "KONTROL KAYBI",
-      "en": "LOSS OF CONTROL"
     },
     "topbar.countermeasures": {
       "ar": "الإجراءات المضادة",
@@ -145,26 +105,6 @@
       "ar": "انتظار ({n} ث)",
       "tr": "BEKLE ({n} sn)",
       "en": "COOLDOWN ({n}s)"
-    },
-    "region.header_line": {
-      "ar": "{continent} • السكان: {pop} م • الحوسبة: {compute}",
-      "tr": "{continent} • Nüfus: {pop}M • Hesaplama: {compute}",
-      "en": "{continent} • Pop: {pop}M • Compute: {compute}"
-    },
-    "region.healthy": {
-      "ar": "سليم: {n} م",
-      "tr": "Sağlıklı: {n}M",
-      "en": "Healthy: {n}M"
-    },
-    "region.infected": {
-      "ar": "مصاب: {n} م",
-      "tr": "Enfekte: {n}M",
-      "en": "Infected: {n}M"
-    },
-    "region.dead": {
-      "ar": "معطل: {n} م",
-      "tr": "Etkisiz: {n}M",
-      "en": "Dead: {n}M"
     },
     "region.port_air": {
       "ar": "المطار",

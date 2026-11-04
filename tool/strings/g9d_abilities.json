@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "abilities.tab_count": {
+      "ar": "{a}/{b}",
+      "tr": "{a}/{b}",
+      "en": "{a}/{b}"
+    },
+    "abilities.state_locked": {
+      "ar": "مقفلة",
+      "tr": "Kilitli",
+      "en": "Locked"
+    },
+    "abilities.state_available": {
+      "ar": "متاحة",
+      "tr": "Uygun",
+      "en": "Available"
+    },
+    "abilities.state_active": {
+      "ar": "مفعّلة",
+      "tr": "Etkin",
+      "en": "Active"
+    },
+    "abilities.btn_active": {
+      "ar": "مفعّلة",
+      "tr": "Etkin",
+      "en": "Active"
+    },
+    "abilities.btn_locked_requires": {
+      "ar": "مقفلة: تتطلب {x}",
+      "tr": "Kilitli: {x} gerekli",
+      "en": "Locked: requires {x}"
+    },
+    "abilities.btn_locked_conflict": {
+      "ar": "مقفلة: تتعارض مع {x}",
+      "tr": "Kilitli: {x} ile çakışıyor",
+      "en": "Locked: conflicts with {x}"
+    },
+    "abilities.btn_need_more": {
+      "ar": "تحتاج {n} نقطة إضافية",
+      "tr": "{n} puan daha gerekli",
+      "en": "Need {n} more points"
+    },
+    "abilities.btn_activate": {
+      "ar": "تفعيل ({n})",
+      "tr": "Etkinleştir ({n})",
+      "en": "Activate ({n})"
+    },
+    "abilities.section_prereq": {
+      "ar": "المتطلبات المسبقة",
+      "tr": "Ön koşullar",
+      "en": "Prerequisites"
+    },
+    "abilities.section_conflicts": {
+      "ar": "التعارضات",
+      "tr": "Çakışmalar",
+      "en": "Conflicts"
+    },
+    "abilities.section_effects": {
+      "ar": "عند التفعيل",
+      "tr": "Etkinleştirmede",
+      "en": "On activation"
+    },
+    "abilities.section_rates": {
+      "ar": "مزايا مستمرة",
+      "tr": "Süregelen etkiler",
+      "en": "Ongoing bonuses"
+    },
+    "abilities.section_action": {
+      "ar": "إجراء موجَّه",
+      "tr": "Hedefli eylem",
+      "en": "Targeted action"
+    },
+    "abilities.none": {
+      "ar": "لا يوجد",
+      "tr": "Yok",
+      "en": "None"
+    },
+    "abilities.rate_containment_progress": {
+      "ar": "+{n} تقدّم الاحتواء يومياً",
+      "tr": "Günlük +{n} sınırlama ilerlemesi",
+      "en": "+{n} containment progress per day"
+    },
+    "abilities.rate_reveal": {
+      "ar": "مناطق ضبابية تُكشف: {n}",
+      "tr": "Açılan sisli bölgeler: {n}",
+      "en": "Fogged regions revealed: {n}"
+    },
+    "abilities.rate_points_pct": {
+      "ar": "+{n}% دخل النقاط",
+      "tr": "+{n}% puan geliri",
+      "en": "+{n}% points income"
+    },
+    "abilities.rate_loc_reduce_pct": {
+      "ar": "−{n}% نمو فقدان السيطرة",
+      "tr": "−{n}% kontrol kaybı artışı",
+      "en": "−{n}% loss-of-control growth"
+    },
+    "abilities.rate_spread_cut_pct": {
+      "ar": "−{n}% انتشار الذكاء الاصطناعي",
+      "tr": "−{n}% YZ yayılımı",
+      "en": "−{n}% AI spread"
+    },
+    "abilities.rate_trust_regen": {
+      "ar": "+{n} ثقة الجمهور يومياً",
+      "tr": "Günlük +{n} kamu güveni",
+      "en": "+{n} public trust per day"
+    },
+    "abilities.rate_oversight_regen": {
+      "ar": "+{n} الرقابة العالمية يومياً",
+      "tr": "Günlük +{n} küresel gözetim",
+      "en": "+{n} global oversight per day"
+    },
+    "abilities.rate_autonomy": {
+      "ar": "+{n} تقدّم الاستقلالية يومياً",
+      "tr": "Günlük +{n} özerklik ilerlemesi",
+      "en": "+{n} autonomy progress per day"
+    },
+    "abilities.rate_capability_pct": {
+      "ar": "+{n}% نمو قدرة الذكاء الاصطناعي",
+      "tr": "+{n}% YZ yetenek artışı",
+      "en": "+{n}% AI capability gain"
+    },
+    "abilities.rate_stealth_pct": {
+      "ar": "+{n}% تجدّد التخفّي",
+      "tr": "+{n}% gizlilik yenilenmesi",
+      "en": "+{n}% stealth regeneration"
+    },
+    "abilities.rate_cm_reduce_pct": {
+      "ar": "−{n}% تقدّم الإجراءات المضادة",
+      "tr": "−{n}% karşı önlem ilerlemesi",
+      "en": "−{n}% countermeasure progress"
+    },
+    "abilities.rate_growth_pct": {
+      "ar": "+{n}% نمو الذكاء الاصطناعي",
+      "tr": "+{n}% YZ büyümesi",
+      "en": "+{n}% AI growth"
+    },
+    "abilities.rate_attention_decay_pct": {
+      "ar": "+{n}% تلاشي الانتباه",
+      "tr": "+{n}% dikkat sönümlenmesi",
+      "en": "+{n}% attention decay"
+    },
+    "abilities.action_line": {
+      "ar": "يتيح إجراءً موجَّهاً: {x} في منطقة واحدة. التكلفة: {cost} نقطة، فترة التهدئة: {days} يوماً.",
+      "tr": "Hedefli eylemin kilidini açar: tek bir bölgede {x}. Maliyet: {cost} puan, bekleme süresi: {days} gün.",
+      "en": "Unlocks a targeted action: {x} in one region. Cost: {cost} points, cooldown: {days} days."
+    },
+    "abilities.action_line_adjacent": {
+      "ar": "يتيح إجراءً موجَّهاً: {x} في منطقة مجاورة. التكلفة: {cost} نقطة، فترة التهدئة: {days} يوماً.",
+      "tr": "Hedefli eylemin kilidini açar: komşu bir bölgede {x}. Maliyet: {cost} puan, bekleme süresi: {days} gün.",
+      "en": "Unlocks a targeted action: {x} in an adjacent region. Cost: {cost} points, cooldown: {days} days."
+    }
+  }
+}

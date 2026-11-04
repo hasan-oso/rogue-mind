@@ -27,6 +27,9 @@ class WorldMapWidget extends StatefulWidget {
   final ValueChanged<RegionState>? onRegionSelected;
   final ValueChanged<Bubble>? onBubbleTapped;
 
+  /// Test-only default label font (screenshots load a system font under a test family).
+  static String? defaultLabelFontFamily;
+
   /// Font family for region labels; null uses the ambient default (set only by PNG/golden renders).
   final String? labelFontFamily;
 
@@ -37,7 +40,7 @@ class WorldMapWidget extends StatefulWidget {
 class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProviderStateMixin {
   late final AnimationController _pulse;
   final TransformationController _transform = TransformationController();
-  late final WorldLabelCache _labels = WorldLabelCache(fontFamily: widget.labelFontFamily);
+  late final WorldLabelCache _labels = WorldLabelCache(fontFamily: widget.labelFontFamily ?? WorldMapWidget.defaultLabelFontFamily);
   Size? _fittedFor;
 
   @override

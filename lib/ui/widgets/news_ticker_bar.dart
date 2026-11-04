@@ -6,12 +6,10 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
 
 class NewsTickerBar extends StatelessWidget {
-  const NewsTickerBar({
-    super.key,
-    required this.controller,
-  });
+  const NewsTickerBar({super.key, required this.controller, this.onTap});
 
   final MatchController controller;
+  final VoidCallback? onTap;
 
   String _generateNewsText(BuildContext context) {
     final langCode = Localizations.localeOf(context).languageCode;
@@ -38,20 +36,25 @@ class NewsTickerBar extends StatelessWidget {
       }
     }
 
-    // 2. High Cure / Containment Progress
-    final cure = controller.cureProgress;
-    if (cure >= 0.8) {
-      return l.newsLabsFinal(nf.n((cure * 100).toInt()));
-    } else if (cure >= 0.5) {
-      return l.newsResearchCoalition;
+    // 2. Own progress (containment for the rescuer, autonomy for the rogue AI)
+    final own = controller.ownProgress;
+    final rescuer = controller.isRescuer;
+    if (own >= 80) {
+      return rescuer
+          ? l.newsLabsFinal(nf.n(own))
+          : l.newsFinalPhaseRogue(nf.n(own));
+    } else if (own >= 50) {
+      return rescuer ? l.newsResearchCoalition : l.newsBreakthroughRogue;
     }
 
-    // 3. High Threat / Spread
-    final spread = controller.state.globalVars.lossOfControl;
-    if (spread >= 80.0) {
-      return l.newsRedAlert(nf.n(spread.toInt()));
-    } else if (spread >= 50.0) {
-      return l.newsIntelReport(nf.n(50));
+    // 3. Opponent progress
+    final opp = controller.opponentProgress;
+    if (opp >= 80) {
+      return rescuer
+          ? l.newsRedAlert(nf.n(opp))
+          : l.newsRedAlertRogue(nf.n(opp));
+    } else if (opp >= 50) {
+      return rescuer ? l.newsIntelReport(nf.n(50)) : l.newsIntelRogue(nf.n(50));
     }
 
     // 4. Initial days
@@ -68,58 +71,61 @@ class NewsTickerBar extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final newsText = _generateNewsText(context);
 
-    return Container(
-      height: 26,
-      decoration: BoxDecoration(
-        color: AppColors.sea.withValues(alpha: 0.9),
-        border: const Border(
-          top: BorderSide(color: AppColors.surfaceElevated, width: 1),
-          bottom: BorderSide(color: AppColors.surfaceElevated, width: 1),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        height: 26,
+        decoration: BoxDecoration(
+          color: AppColors.sea.withValues(alpha: 0.9),
+          border: const Border(
+            top: BorderSide(color: AppColors.surfaceElevated, width: 1),
+            bottom: BorderSide(color: AppColors.surfaceElevated, width: 1),
+          ),
         ),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8),
-      child: Row(
-        children: [
-          // Breaking news badge
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: const Color(0xFFD32F2F),
-              borderRadius: BorderRadius.circular(2),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.flash_on, size: 10, color: Colors.white),
-                const SizedBox(width: 3),
-                Text(
-                  l.newsBadge,
-                  style: const TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSizes.space8),
-
-          // News headline
-          Expanded(
-            child: Text(
-              newsText,
-              style: const TextStyle(
-                fontSize: 10,
-                color: AppColors.text,
-                fontWeight: FontWeight.w500,
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8),
+        child: Row(
+          children: [
+            // Breaking news badge
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: const Color(0xFFD32F2F),
+                borderRadius: BorderRadius.circular(2),
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.flash_on, size: 10, color: Colors.white),
+                  const SizedBox(width: 3),
+                  Text(
+                    l.newsBadge,
+                    style: const TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            const SizedBox(width: AppSizes.space8),
+
+            // News headline
+            Expanded(
+              child: Text(
+                newsText,
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: AppColors.text,
+                  fontWeight: FontWeight.w500,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

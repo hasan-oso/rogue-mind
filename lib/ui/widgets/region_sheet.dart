@@ -7,27 +7,87 @@ import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 
-class RegionDetailSheet extends StatelessWidget {
-  const RegionDetailSheet({
+/// Region sheet (A13): wide, short bottom sheet shown on a region tap.
+/// Name, status, state bars, tags and linked regions; no continent line, no disease terms.
+class RegionSheet extends StatelessWidget {
+  const RegionSheet({
     super.key,
     required this.region,
     required this.role,
     required this.points,
+    required this.actionCooldown,
+    required this.neighbors,
+    required this.airClosed,
+    required this.seaClosed,
+    required this.borderClosed,
     required this.onClose,
-    this.onUseAction,
-    this.actionCooldown = 0,
+    required this.onUseAction,
+    required this.onSelectNeighbor,
   });
 
   final RegionState region;
   final String role;
   final double points;
-  final VoidCallback onClose;
-  final void Function(String abilityId)? onUseAction;
   final int actionCooldown;
+  final List<RegionState> neighbors;
+  final bool airClosed;
+  final bool seaClosed;
+  final bool borderClosed;
+  final VoidCallback onClose;
+  final ValueChanged<String> onUseAction;
+  final ValueChanged<RegionState> onSelectNeighbor;
+
+  /// Localized region name from data/regions.json ({ar,tr,en}); falls back to the state name, then the id.
+  static String regionName(RegionState r, String langCode) {
+    for (final d in GameRepository.instance.regionsData) {
+      if (d['id'] == r.id) {
+        final name = d['name'];
+        if (name is Map) {
+          final v = (name[langCode] ?? name['en'])?.toString();
+          if (v != null && v.isNotEmpty) return v;
+        }
+        break;
+      }
+    }
+    return r.name.isNotEmpty ? r.name : r.id;
+  }
+
+  static String _tagLabel(AppLocalizations l, String tag) {
+    switch (tag) {
+      case 'compute_hub': // l10n-ok: data ids, not text
+        return l.tagComputeHub;
+      case 'research_cluster': // l10n-ok: data ids, not text
+        return l.tagResearchCluster;
+      case 'industrial_belt': // l10n-ok: data ids, not text
+        return l.tagIndustrialBelt;
+      case 'emerging_market': // l10n-ok: data ids, not text
+        return l.tagEmergingMarket;
+      case 'island_network': // l10n-ok: data ids, not text
+        return l.tagIslandNetwork;
+      case 'remote_area': // l10n-ok: data ids, not text
+        return l.tagRemoteArea;
+      case 'financial_center': // l10n-ok: data ids, not text
+        return l.tagFinancialCenter;
+      case 'dense_megacity': // l10n-ok: data ids, not text
+        return l.tagDenseMegacity;
+      case 'energy_rich': // l10n-ok: data ids, not text
+        return l.tagEnergyRich;
+      case 'low_connectivity': // l10n-ok: data ids, not text
+        return l.tagLowConnectivity;
+      default:
+        return tag;
+    }
+  }
+
+  static String _rangeLabel(AppLocalizations l, double v) {
+    if (v < 34) return l.regionRangeLow;
+    if (v < 67) return l.regionRangeMid;
+    return l.regionRangeHigh;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final isRescuer = role == 'rescuer';
+    final isRescuer = role == 'rescuer'; // l10n-ok: role id
     final langCode = Localizations.localeOf(context).languageCode;
     final l = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
@@ -36,254 +96,329 @@ class RegionDetailSheet extends StatelessWidget {
     final actionCost = isRescuer ? 250 : 150;
     final canAffordAction = points >= actionCost;
     final isCooldownActive = actionCooldown > 0;
-
     final actionLabel = isRescuer ? l.regionActionDeploy(nf.n(actionCost)) : l.regionActionSeed(nf.n(actionCost));
 
-    // S / I / D Calculations (Plague Inc. SIR Model)
-    final totalPopMillions = region.pop * 100; // e.g. 5 -> 500M
-    final infectedRatio = (region.aiPresence / 100.0).clamp(0.0, 1.0);
-    final deadRatio = (infectedRatio * (region.oversight / 200.0)).clamp(0.0, 1.0);
-    final healthyRatio = (1.0 - infectedRatio).clamp(0.0, 1.0);
+    final revealed = region.isRevealed;
 
-    final infectedCount = (totalPopMillions * infectedRatio).round();
-    final deadCount = (totalPopMillions * deadRatio).round();
-    final healthyCount = (totalPopMillions * healthyRatio).round();
+    Widget bar(String label, double value, Color color, {bool dynamicVar = true}) {
+      final known = !dynamicVar || revealed;
+      return _StateBar(
+        label: label,
+        value: known ? nf.n(value) : _rangeLabel(l, value),
+        fraction: known ? (value / 100).clamp(0.0, 1.0) : 0.0,
+        color: color,
+        dim: !known,
+      );
+    }
 
-    // Transport Ports Status
-    final airportClosed = region.oversight > 65;
-    final seaportClosed = region.oversight > 75;
-    final borderClosed = region.oversight > 85;
+    final bars = <Widget>[
+      bar(l.regionAiPresence, region.aiPresence, AppColors.presence),
+      bar(l.regionOversight, region.oversight, AppColors.oversight),
+      bar(l.regionTrust, region.trust, AppColors.publicTrust),
+      bar(l.regionCompute, region.compute.toDouble(), AppColors.textSecondary, dynamicVar: false),
+      bar(l.regionConnectivity, region.connectivity.toDouble(), AppColors.textSecondary, dynamicVar: false),
+    ];
 
-    return Container(
-      width: 380,
-      margin: const EdgeInsets.all(AppSizes.space12),
-      padding: const EdgeInsets.all(AppSizes.space12),
-      decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.98),
-        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-        border: Border.all(color: AppColors.cardBorder, width: 1.5),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black54,
-            blurRadius: 18,
-            offset: Offset(0, 4),
+    final statusColor = revealed ? AppColors.success : AppColors.textMuted;
+
+    return Material(
+      color: AppColors.surface,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSizes.space16,
+            AppSizes.space8,
+            AppSizes.space16,
+            AppSizes.space12,
           ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header: Name & Close Button
-          Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      region.name,
+              // Header: name + status + close
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      regionName(region, langCode),
                       style: const TextStyle(
-                        fontSize: AppSizes.fontBodyLarge,
+                        fontSize: AppSizes.fontTitle,
                         fontWeight: FontWeight.bold,
                         color: AppColors.text,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Text(
-                      l.regionHeaderLine(_continentName(region.continent, langCode).toUpperCase(), nf.n(totalPopMillions), nf.n(region.compute)),
-                      style: const TextStyle(
-                        fontSize: AppSizes.fontCaption,
-                        color: AppColors.textSecondary,
-                      ),
+                  ),
+                  Icon(revealed ? Icons.visibility : Icons.visibility_off, size: 16, color: statusColor),
+                  const SizedBox(width: AppSizes.space4),
+                  Text(
+                    revealed ? l.regionsheetRevealed : l.regionsheetUnknown,
+                    style: TextStyle(
+                      fontSize: AppSizes.fontBodySmall,
+                      fontWeight: FontWeight.bold,
+                      color: statusColor,
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: AppSizes.space8),
+                  IconButton(
+                    iconSize: 20,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                    tooltip: l.commonCloseBtn,
+                    icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
+                    onPressed: onClose,
+                  ),
+                ],
               ),
-              IconButton(
-                iconSize: 18,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                tooltip: l.commonCloseBtn,
-                icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
-                onPressed: onClose,
+              const Divider(height: AppSizes.space8, color: AppColors.cardBorder),
+              const SizedBox(height: AppSizes.space4),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Column 1: state bars
+                      Expanded(
+                        flex: 5,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SectionTitle(l.regionsheetState),
+                            if (!revealed)
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(bottom: AppSizes.space4),
+                                child: Text(
+                                  l.regionFogged,
+                                  style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
+                                ),
+                              ),
+                            ...bars,
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: AppSizes.space16),
+                      // Column 2: crossings + tags
+                      Expanded(
+                        flex: 4,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SectionTitle(l.regionsheetTransport),
+                            _PortRow(icon: Icons.flight, label: l.regionPortAir, closed: airClosed, l: l),
+                            _PortRow(icon: Icons.directions_boat, label: l.regionPortSea, closed: seaClosed, l: l),
+                            _PortRow(icon: Icons.alt_route, label: l.regionPortLand, closed: borderClosed, l: l),
+                            const SizedBox(height: AppSizes.space8),
+                            _SectionTitle(l.regionsheetTags),
+                            Wrap(
+                              spacing: AppSizes.space4,
+                              runSpacing: AppSizes.space4,
+                              children: [
+                                for (final t in region.tags) _Chip(label: _tagLabel(l, t), color: AppColors.primary),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: AppSizes.space16),
+                      // Column 3: linked regions + action
+                      Expanded(
+                        flex: 4,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SectionTitle(l.regionsheetLinked),
+                            Wrap(
+                              spacing: AppSizes.space4,
+                              runSpacing: AppSizes.space4,
+                              children: [
+                                for (final n in neighbors)
+                                  _Chip(
+                                    label: regionName(n, langCode),
+                                    color: AppColors.secondary,
+                                    onTap: () => onSelectNeighbor(n),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: AppSizes.space12),
+                            SizedBox(
+                              width: double.infinity,
+                              height: 40,
+                              child: ElevatedButton.icon(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: isRescuer ? AppColors.primary : AppColors.secondary,
+                                  foregroundColor: AppColors.sea,
+                                  elevation: 0,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                  ),
+                                ),
+                                icon: Icon(isRescuer ? Icons.shield : Icons.hub, size: 16),
+                                label: Text(
+                                  isCooldownActive ? l.regionCooldownBtn(nf.n(actionCooldown)) : actionLabel,
+                                  style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                onPressed: (!isCooldownActive && canAffordAction)
+                                    ? () => onUseAction(directedAbilityId)
+                                    : null,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
 
-          const SizedBox(height: AppSizes.space8),
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+  final String text;
 
-          // S / I / D Tripartite Progress Bar (Plague Inc. Standard)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceElevated,
-              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-              border: Border.all(color: AppColors.cardBorder),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l.regionHealthy(nf.n(healthyCount)),
-                        style: const TextStyle(fontSize: 9, color: Color(0xFF38BDF8), fontWeight: FontWeight.bold),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        l.regionInfected(nf.n(infectedCount)),
-                        style: const TextStyle(fontSize: 9, color: AppColors.presence, fontWeight: FontWeight.bold),
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        l.regionDead(nf.n(deadCount)),
-                        style: const TextStyle(fontSize: 9, color: AppColors.textMuted, fontWeight: FontWeight.bold),
-                        textAlign: TextAlign.end,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
-                  child: SizedBox(
-                    height: 8,
-                    child: Row(
-                      children: [
-                        if (healthyRatio > 0)
-                          Expanded(
-                            flex: (healthyRatio * 100).round(),
-                            child: Container(color: const Color(0xFF38BDF8)),
-                          ),
-                        if (infectedRatio > 0)
-                          Expanded(
-                            flex: (infectedRatio * 100).round(),
-                            child: Container(color: AppColors.presence),
-                          ),
-                        if (deadRatio > 0)
-                          Expanded(
-                            flex: (deadRatio * 100).round(),
-                            child: Container(color: AppColors.textMuted),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSizes.space4),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: AppSizes.fontCaption,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textSecondary,
+        ),
+      ),
+    );
+  }
+}
 
-          const SizedBox(height: AppSizes.space8),
+/// Label + value row with a bar that fills from the start side (right in RTL).
+class _StateBar extends StatelessWidget {
+  const _StateBar({
+    required this.label,
+    required this.value,
+    required this.fraction,
+    required this.color,
+    this.dim = false,
+  });
 
-          // Transport Ports Status (Plague Inc. Section 6.1)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceElevated,
-              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-            ),
-            child: Row(
-              children: [
-                _buildPortStatus(
-                  icon: Icons.flight,
-                  label: l.regionPortAir,
-                  isClosed: airportClosed,
-                  l: l,
-                ),
-                Container(width: 1, height: 18, color: AppColors.cardBorder),
-                _buildPortStatus(
-                  icon: Icons.directions_boat,
-                  label: l.regionPortSea,
-                  isClosed: seaportClosed,
-                  l: l,
-                ),
-                Container(width: 1, height: 18, color: AppColors.cardBorder),
-                _buildPortStatus(
-                  icon: Icons.alt_route,
-                  label: l.regionPortLand,
-                  isClosed: borderClosed,
-                  l: l,
-                ),
-              ],
-            ),
-          ),
+  final String label;
+  final String value;
+  final double fraction;
+  final Color color;
+  final bool dim;
 
-          const SizedBox(height: AppSizes.space10),
-
-          // Directed Action Button (D27 rules)
-          SizedBox(
-            width: double.infinity,
-            height: 38,
-            child: ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: isRescuer ? AppColors.primary : AppColors.secondary,
-                foregroundColor: AppColors.sea,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSizes.space4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.text),
                 ),
               ),
-              icon: Icon(isRescuer ? Icons.shield : Icons.hub, size: 16),
-              label: Text(
-                isCooldownActive ? l.regionCooldownBtn(nf.n(actionCooldown)) : actionLabel,
-                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: AppSizes.fontCaption,
+                  fontWeight: FontWeight.bold,
+                  color: dim ? AppColors.textMuted : color,
+                ),
               ),
-              onPressed: (!isCooldownActive && canAffordAction && onUseAction != null)
-                  ? () => onUseAction!(directedAbilityId)
-                  : null,
+            ],
+          ),
+          const SizedBox(height: 2),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: Container(
+              height: 6,
+              color: AppColors.surfaceElevated,
+              alignment: AlignmentDirectional.centerStart,
+              child: FractionallySizedBox(
+                widthFactor: fraction,
+                heightFactor: 1,
+                child: ColoredBox(color: color),
+              ),
             ),
           ),
         ],
       ),
     );
   }
+}
 
-  /// Continent display name from regions.json (multilingual data map); falls back to the id.
-  static String _continentName(String id, String langCode) {
-    for (final c in GameRepository.instance.continentsData) {
-      if (c['id'] == id) {
-        final name = c['name'];
-        if (name is Map) return (name[langCode] ?? name['en'] ?? id).toString();
-      }
-    }
-    return id;
-  }
+class _PortRow extends StatelessWidget {
+  const _PortRow({required this.icon, required this.label, required this.closed, required this.l});
+  final IconData icon;
+  final String label;
+  final bool closed;
+  final AppLocalizations l;
 
-  Widget _buildPortStatus({
-    required IconData icon,
-    required String label,
-    required bool isClosed,
-    required AppLocalizations l,
-  }) {
-    return Expanded(
+  @override
+  Widget build(BuildContext context) {
+    final color = closed ? AppColors.warning : AppColors.success;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSizes.space2),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 13, color: isClosed ? AppColors.warning : AppColors.success),
-          const SizedBox(width: 4),
-          Flexible(
+          Icon(icon, size: 14, color: color),
+          const SizedBox(width: AppSizes.space4),
+          Expanded(
             child: Text(
-              isClosed ? l.regionPortClosed(label) : l.regionPortOpen(label),
+              closed ? l.regionPortClosed(label) : l.regionPortOpen(label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 9,
-                fontWeight: FontWeight.bold,
-                color: isClosed ? AppColors.warning : AppColors.success,
-              ),
+              style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: color),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({required this.label, required this.color, this.onTap});
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final chip = Container(
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+        border: Border.all(color: color.withValues(alpha: 0.6)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.w600, color: color),
+      ),
+    );
+    if (onTap == null) return chip;
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+      onTap: onTap,
+      child: chip,
     );
   }
 }

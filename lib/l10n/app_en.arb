@@ -408,43 +408,336 @@
   },
   "settingsInfoEventsTitle": "News pop-ups",
   "settingsInfoEventsSub": "When off, news appears in the ticker only",
-  "matchEvolutionsBtn": "EVOLUTIONS ({n})",
-  "@matchEvolutionsBtn": {
-    "description": "match.evolutions_btn",
+  "abilitiesTabCount": "{a}/{b}",
+  "@abilitiesTabCount": {
+    "description": "abilities.tab_count",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      },
+      "b": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesStateLocked": "Locked",
+  "abilitiesStateAvailable": "Available",
+  "abilitiesStateActive": "Active",
+  "abilitiesBtnActive": "Active",
+  "abilitiesBtnLockedRequires": "Locked: requires {x}",
+  "@abilitiesBtnLockedRequires": {
+    "description": "abilities.btn_locked_requires",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesBtnLockedConflict": "Locked: conflicts with {x}",
+  "@abilitiesBtnLockedConflict": {
+    "description": "abilities.btn_locked_conflict",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesBtnNeedMore": "Need {n} more points",
+  "@abilitiesBtnNeedMore": {
+    "description": "abilities.btn_need_more",
     "placeholders": {
       "n": {
         "type": "Object"
       }
     }
   },
-  "matchWorldData": "WORLD DATA",
-  "matchWorldInfected": "Infected: {p}",
-  "@matchWorldInfected": {
-    "description": "match.world_infected",
+  "abilitiesBtnActivate": "Activate ({n})",
+  "@abilitiesBtnActivate": {
+    "description": "abilities.btn_activate",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesSectionPrereq": "Prerequisites",
+  "abilitiesSectionConflicts": "Conflicts",
+  "abilitiesSectionEffects": "On activation",
+  "abilitiesSectionRates": "Ongoing bonuses",
+  "abilitiesSectionAction": "Targeted action",
+  "abilitiesNone": "None",
+  "abilitiesRateContainmentProgress": "+{n} containment progress per day",
+  "@abilitiesRateContainmentProgress": {
+    "description": "abilities.rate_containment_progress",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateReveal": "Fogged regions revealed: {n}",
+  "@abilitiesRateReveal": {
+    "description": "abilities.rate_reveal",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRatePointsPct": "+{n}% points income",
+  "@abilitiesRatePointsPct": {
+    "description": "abilities.rate_points_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateLocReducePct": "−{n}% loss-of-control growth",
+  "@abilitiesRateLocReducePct": {
+    "description": "abilities.rate_loc_reduce_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateSpreadCutPct": "−{n}% AI spread",
+  "@abilitiesRateSpreadCutPct": {
+    "description": "abilities.rate_spread_cut_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateTrustRegen": "+{n} public trust per day",
+  "@abilitiesRateTrustRegen": {
+    "description": "abilities.rate_trust_regen",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateOversightRegen": "+{n} global oversight per day",
+  "@abilitiesRateOversightRegen": {
+    "description": "abilities.rate_oversight_regen",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateAutonomy": "+{n} autonomy progress per day",
+  "@abilitiesRateAutonomy": {
+    "description": "abilities.rate_autonomy",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateCapabilityPct": "+{n}% AI capability gain",
+  "@abilitiesRateCapabilityPct": {
+    "description": "abilities.rate_capability_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateStealthPct": "+{n}% stealth regeneration",
+  "@abilitiesRateStealthPct": {
+    "description": "abilities.rate_stealth_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateCmReducePct": "−{n}% countermeasure progress",
+  "@abilitiesRateCmReducePct": {
+    "description": "abilities.rate_cm_reduce_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateGrowthPct": "+{n}% AI growth",
+  "@abilitiesRateGrowthPct": {
+    "description": "abilities.rate_growth_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesRateAttentionDecayPct": "+{n}% attention decay",
+  "@abilitiesRateAttentionDecayPct": {
+    "description": "abilities.rate_attention_decay_pct",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesActionLine": "Unlocks a targeted action: {x} in one region. Cost: {cost} points, cooldown: {days} days.",
+  "@abilitiesActionLine": {
+    "description": "abilities.action_line",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      },
+      "cost": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "abilitiesActionLineAdjacent": "Unlocks a targeted action: {x} in an adjacent region. Cost: {cost} points, cooldown: {days} days.",
+  "@abilitiesActionLineAdjacent": {
+    "description": "abilities.action_line_adjacent",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      },
+      "cost": {
+        "type": "Object"
+      },
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "adversaryTitleRescuer": "The rogue AI",
+  "adversaryTitleRogue": "Human response",
+  "adversaryProgressRescuer": "AI autonomy",
+  "adversaryProgressRogue": "Countermeasures",
+  "adversaryLimitLabel": "Loss threshold: {n}%",
+  "@adversaryLimitLabel": {
+    "description": "adversary.limit_label",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "adversaryReasonsTitle": "Reasons",
+  "adversaryReasonsRescuer": "The AI gains autonomy as its capability grows, its stealth hides it, and your control slips.",
+  "adversaryReasonsRogue": "Countermeasures advance as humans tighten oversight, attention rises, and public trust turns into demands for action.",
+  "adversaryTrendTitle": "Trend",
+  "adversaryTrendText": "{n}% in {d} days",
+  "@adversaryTrendText": {
+    "description": "adversary.trend_text",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "d": {
+        "type": "Object"
+      }
+    }
+  },
+  "adversaryTrendNone": "Not enough data yet",
+  "adversaryAdsTitle": "Optional",
+  "adversaryAdsHint": "Watch an optional short video to slow the adversary. Nothing is spent if you skip.",
+  "adversaryDelayBtn": "Delay the adversary",
+  "matchBtnAbilities": "Abilities · {n}",
+  "@matchBtnAbilities": {
+    "description": "match.btn_abilities",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchBtnWorld": "World",
+  "matchBtnAdversary": "Adversary",
+  "matchBtnProgressPair": "{a} • {b}",
+  "@matchBtnProgressPair": {
+    "description": "match.btn_progress_pair",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      },
+      "b": {
+        "type": "Object"
+      }
+    }
+  },
+  "regionsheetRevealed": "Revealed",
+  "regionsheetUnknown": "Unknown (fog)",
+  "regionsheetTags": "Tags",
+  "regionsheetLinked": "Linked regions",
+  "regionsheetState": "Status",
+  "regionsheetTransport": "Crossings",
+  "newslogTitle": "News log",
+  "newslogEmpty": "No events yet.",
+  "newslogDay": "Day {n}",
+  "@newslogDay": {
+    "description": "newslog.day",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "newsFinalPhaseRogue": "AI NETWORKS: Autonomy plan enters its final phase ({p}%)",
+  "@newsFinalPhaseRogue": {
+    "description": "news.final_phase_rogue",
     "placeholders": {
       "p": {
         "type": "Object"
       }
     }
   },
-  "matchCureLab": "CURE LAB",
-  "matchCureProgress": "Progress: {p}",
-  "@matchCureProgress": {
-    "description": "match.cure_progress",
+  "newsBreakthroughRogue": "NETWORK REPORTS: New independent copies are running beyond oversight",
+  "newsRedAlertRogue": "RED ALERT: Global containment measures are closing in on the network ({p}%)",
+  "@newsRedAlertRogue": {
+    "description": "news.red_alert_rogue",
     "placeholders": {
       "p": {
         "type": "Object"
       }
     }
   },
+  "newsIntelRogue": "INTEL REPORT: Countermeasures pass {p}% of compute centres",
+  "@newsIntelRogue": {
+    "description": "news.intel_rogue",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "worldSheetTitle": "World",
+  "worldTabProgress": "Progress",
+  "worldTabRegions": "Regions",
+  "worldLineAiAutonomy": "AI autonomy",
+  "worldLineHumanCountermeasures": "Human countermeasures",
+  "worldLimitLabel": "Loss threshold: {n}",
+  "@worldLimitLabel": {
+    "description": "world.limit_label",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "worldWaiting": "Waiting for the first days...",
+  "worldColRegionName": "Region",
+  "worldColPortsStatus": "Ports",
+  "worldUnknown": "Unknown",
+  "worldAxisDays": "Days",
   "matchAdvisorBtn": "ADVISOR",
   "matchAdBadge": "AD",
-  "topbarRoleRescuer": "RESCUER",
-  "topbarRoleRogue": "ROGUE AI",
   "topbarPts": "PTS",
   "topbarContainment": "CONTAINMENT",
   "topbarAutonomy": "AUTONOMY",
-  "topbarLossOfControl": "LOSS OF CONTROL",
   "topbarCountermeasures": "COUNTERMEASURES",
   "topbarResume": "Resume",
   "topbarSpeedX": "{n}×",
@@ -541,48 +834,6 @@
       }
     }
   },
-  "regionHeaderLine": "{continent} • Pop: {pop}M • Compute: {compute}",
-  "@regionHeaderLine": {
-    "description": "region.header_line",
-    "placeholders": {
-      "continent": {
-        "type": "Object"
-      },
-      "pop": {
-        "type": "Object"
-      },
-      "compute": {
-        "type": "Object"
-      }
-    }
-  },
-  "regionHealthy": "Healthy: {n}M",
-  "@regionHealthy": {
-    "description": "region.healthy",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "regionInfected": "Infected: {n}M",
-  "@regionInfected": {
-    "description": "region.infected",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "regionDead": "Dead: {n}M",
-  "@regionDead": {
-    "description": "region.dead",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
   "regionPortAir": "Air",
   "regionPortSea": "Sea",
   "regionPortLand": "Land",
@@ -604,16 +855,6 @@
       }
     }
   },
-  "abilitiesResearched": "Researched",
-  "abilitiesCostLine": "Cost: {n} PTS",
-  "@abilitiesCostLine": {
-    "description": "abilities.cost_line",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
   "abilitiesPts": "{n} PTS",
   "@abilitiesPts": {
     "description": "abilities.pts",
@@ -623,7 +864,6 @@
       }
     }
   },
-  "abilitiesAvailable": "AVAILABLE",
   "abilitiesTierHeader": "TIER {t} • {c}",
   "@abilitiesTierHeader": {
     "description": "abilities.tier_header",
@@ -646,60 +886,6 @@
     }
   },
   "abilitiesNoneSelected": "No ability selected",
-  "abilitiesBtnResearched": "RESEARCHED",
-  "abilitiesBtnLocked": "LOCKED (PREREQUISITES REQUIRED)",
-  "abilitiesBtnInsufficient": "INSUFFICIENT POINTS",
-  "abilitiesBtnResearch": "RESEARCH ABILITY",
-  "abilitiesGaugeInfectivity": "INFECTIVITY",
-  "abilitiesGaugeSeverity": "SEVERITY",
-  "abilitiesGaugeLethality": "LETHALITY",
-  "worldTitle": "WORLD DATA & SIR SIMULATION",
-  "worldTabGraph": "SIR Graph",
-  "worldTabLeaderboard": "Leaderboard",
-  "worldStatSusceptible": "Susceptible (S)",
-  "worldStatInfected": "Infected (I)",
-  "worldStatDead": "Dead / Disabled (D)",
-  "worldStatCure": "Cure Progress",
-  "worldAwaiting": "Awaiting simulation ticks...",
-  "worldColRegion": "Region",
-  "worldColPop": "Pop",
-  "worldColInfected": "Infected",
-  "worldColDead": "Dead / Cut",
-  "worldColPorts": "Ports",
-  "worldPopMillions": "{n}M",
-  "@worldPopMillions": {
-    "description": "world.pop_millions",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "cureTitle": "GLOBAL CURE & CONTAINMENT LAB",
-  "cureProgressLabel": "Cure & Patch Progress:",
-  "cureStatusComplete": "CURE COMPLETE!",
-  "cureStatusActive": "RESEARCH ACTIVE",
-  "cureBriefRescuer": "Global taskforce labs are developing unified security patches and cryptographic kill-switches to isolate the Rogue AI. Research accelerates with uncompromised compute hubs.",
-  "cureBriefRogue": "Warning to Rogue AI: International containment forces are advancing daily on the eradication patch. Subvert research clusters to throttle government medical funding!",
-  "cureHubsTitle": "Leading Research Clusters:",
-  "cureComputeValue": "Compute: {n}",
-  "@cureComputeValue": {
-    "description": "cure.compute_value",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "cureSecurePct": "{n} SECURE",
-  "@cureSecurePct": {
-    "description": "cure.secure_pct",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
   "eventPtsCost": "{n} PTS",
   "@eventPtsCost": {
     "description": "event.pts_cost",
@@ -876,6 +1062,5 @@
   "resultSecondChanceBtn": "SECOND CHANCE",
   "resultContinueBtn": "CONTINUE TO MENU",
   "resultAdTag": "AD",
-  "mapSector": "SECTOR",
   "adsTestBanner": "TEST ADS"
 }

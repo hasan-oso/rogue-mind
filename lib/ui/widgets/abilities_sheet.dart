@@ -4,6 +4,23 @@ import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'effect_summary.dart';
+
+/// The three visual states of an ability node.
+enum _NodeState { locked, available, active }
+
+/// Everything the UI needs to know about one ability, derived from the owned set.
+class _NodeInfo {
+  const _NodeInfo({
+    required this.state,
+    required this.missingPrereqs,
+    required this.conflictingOwned,
+  });
+
+  final _NodeState state;
+  final List<String> missingPrereqs;
+  final List<String> conflictingOwned;
+}
 
 class AbilitiesSheet extends StatefulWidget {
   const AbilitiesSheet({
@@ -13,19 +30,14 @@ class AbilitiesSheet extends StatefulWidget {
     required this.ownedAbilities,
     required this.points,
     required this.onBuyAbility,
-    this.infectivity = 0.0,
-    this.severity = 0.0,
-    this.lethality = 0.0,
   });
 
+  /// 'rescuer' or 'rogue_ai'.
   final String role;
   final List<Map<String, dynamic>> abilities;
   final Set<String> ownedAbilities;
   final double points;
   final ValueChanged<String> onBuyAbility;
-  final double infectivity;
-  final double severity;
-  final double lethality;
 
   @override
   State<AbilitiesSheet> createState() => _AbilitiesSheetState();
@@ -35,19 +47,22 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
   late String _selectedCategory;
   String? _selectedAbilityId;
 
+  static const double _wideBreakpoint = 640.0;
+  static const double _tabHeight = 44.0;
+  static const double _nodeMaxWidth = 168.0;
+  static const double _nodeHeight = 104.0;
+
   @override
   void initState() {
     super.initState();
-    final categories = _categoriesForRole(widget.role);
-    _selectedCategory = categories.first;
+    _selectedCategory = _categoriesForRole(widget.role).first;
   }
 
   List<String> _categoriesForRole(String role) {
     if (role == 'rescuer') {
       return ['research', 'governance', 'infrastructure', 'society', 'response'];
-    } else {
-      return ['replication', 'stealth', 'capability', 'influence', 'resilience'];
     }
+    return ['replication', 'stealth', 'capability', 'influence', 'resilience'];
   }
 
   String _categoryLabel(String cat, AppLocalizations l10n) {
@@ -92,413 +107,173 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
     return fallback;
   }
 
+  // ---------------------------------------------------------------- data helpers
+
+  Map<String, dynamic>? _byId(String id) {
+    for (final a in widget.abilities) {
+      if (a['id'] == id) return a;
+    }
+    return null;
+  }
+
+  List<String> _idList(dynamic raw) => ((raw as List?) ?? const []).cast<String>();
+
+  int _costOf(Map<String, dynamic> a) => ((a['baseCost'] ?? a['cost']) as num?)?.round() ?? 0;
+
+  _NodeInfo _infoOf(Map<String, dynamic> a) {
+    final id = a['id'] as String;
+    final owned = widget.ownedAbilities;
+    if (owned.contains(id)) {
+      return const _NodeInfo(state: _NodeState.active, missingPrereqs: [], conflictingOwned: []);
+    }
+    final missing = _idList(a['requires']).where((p) => !owned.contains(p)).toList();
+    final conflicts = <String>{
+      ..._idList(a['conflicts']).where(owned.contains),
+      for (final o in owned)
+        if (_idList(_byId(o)?['conflicts']).contains(id)) o,
+    }.toList();
+    final locked = missing.isNotEmpty || conflicts.isNotEmpty;
+    return _NodeInfo(
+      state: locked ? _NodeState.locked : _NodeState.available,
+      missingPrereqs: missing,
+      conflictingOwned: conflicts,
+    );
+  }
+
+  String _nameOf(String id, String langCode) {
+    final a = _byId(id);
+    return a == null ? id : _getLocalized(a['name'], langCode, id);
+  }
+
+  String _namesOf(List<String> ids, String langCode) => ids.map((i) => _nameOf(i, langCode)).join(', ');
+
+  /// Whole numbers print plainly; fractions print up to two decimals (Latin digits only).
+  String _fmt(NumFmt nf, num v) {
+    if (v == v.roundToDouble()) return nf.n(v);
+    return v.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '');
+  }
+
+  String? _rateLine(AppLocalizations l10n, NumFmt nf, String key, num value) {
+    final n = _fmt(nf, value.abs());
+    switch (key) {
+      case 'containment_progress':
+        return l10n.abilitiesRateContainmentProgress(n);
+      case 'reveal':
+        return l10n.abilitiesRateReveal(n);
+      case 'points_pct':
+        return l10n.abilitiesRatePointsPct(n);
+      case 'loc_reduce_pct':
+        return l10n.abilitiesRateLocReducePct(n);
+      case 'spread_cut_pct':
+        return l10n.abilitiesRateSpreadCutPct(n);
+      case 'trust_regen':
+        return l10n.abilitiesRateTrustRegen(n);
+      case 'oversight_regen':
+        return l10n.abilitiesRateOversightRegen(n);
+      case 'autonomy':
+        return l10n.abilitiesRateAutonomy(n);
+      case 'capability_pct':
+        return l10n.abilitiesRateCapabilityPct(n);
+      case 'stealth_pct':
+        return l10n.abilitiesRateStealthPct(n);
+      case 'cm_reduce_pct':
+        return l10n.abilitiesRateCmReducePct(n);
+      case 'growth_pct':
+        return l10n.abilitiesRateGrowthPct(n);
+      case 'attention_decay_pct':
+        return l10n.abilitiesRateAttentionDecayPct(n);
+    }
+    return null;
+  }
+
+  String _stateLabel(_NodeState s, AppLocalizations l10n) {
+    switch (s) {
+      case _NodeState.locked:
+        return l10n.abilitiesStateLocked;
+      case _NodeState.available:
+        return l10n.abilitiesStateAvailable;
+      case _NodeState.active:
+        return l10n.abilitiesStateActive;
+    }
+  }
+
+  Color _stateColor(_NodeState s, Color accent) {
+    switch (s) {
+      case _NodeState.locked:
+        return AppColors.textSecondary;
+      case _NodeState.available:
+        return accent;
+      case _NodeState.active:
+        return AppColors.success;
+    }
+  }
+
+  IconData _stateIcon(_NodeState s) {
+    switch (s) {
+      case _NodeState.locked:
+        return AppIcons.lock;
+      case _NodeState.available:
+        return Icons.radio_button_unchecked;
+      case _NodeState.active:
+        return AppIcons.check;
+    }
+  }
+
+  // ---------------------------------------------------------------- build
+
   @override
   Widget build(BuildContext context) {
-    final categories = _categoriesForRole(widget.role);
     final langCode = Localizations.localeOf(context).languageCode;
     final l10n = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
+    final accent = widget.role == 'rescuer' ? AppColors.primary : AppColors.secondary;
 
-    final categoryAbilities = widget.abilities
-        .where((a) => a['category'] == _selectedCategory)
-        .toList()
-      ..sort((a, b) => (a['tier'] as int).compareTo(b['tier'] as int));
+    final indexed = <MapEntry<int, Map<String, dynamic>>>[
+      for (var i = 0; i < widget.abilities.length; i++)
+        if (widget.abilities[i]['category'] == _selectedCategory) MapEntry(i, widget.abilities[i]),
+    ]..sort((x, y) {
+        final byTier = ((x.value['tier'] as num?) ?? 1).compareTo((y.value['tier'] as num?) ?? 1);
+        return byTier != 0 ? byTier : x.key.compareTo(y.key);
+      });
+    final shown = indexed.map((e) => e.value).toList();
 
-    // Default select first ability in category if none or invalid
-    if (_selectedAbilityId == null || !categoryAbilities.any((a) => a['id'] == _selectedAbilityId)) {
-      if (categoryAbilities.isNotEmpty) {
-        _selectedAbilityId = categoryAbilities.first['id'] as String;
-      }
+    if (shown.isNotEmpty && (_selectedAbilityId == null || !shown.any((a) => a['id'] == _selectedAbilityId))) {
+      _selectedAbilityId = shown.first['id'] as String;
     }
-
-    final activeAbility = categoryAbilities.firstWhere(
-      (a) => a['id'] == _selectedAbilityId,
-      orElse: () => categoryAbilities.isNotEmpty ? categoryAbilities.first : {},
-    );
-
-    final isRescuer = widget.role == 'rescuer';
-    final themeAccent = isRescuer ? AppColors.primary : AppColors.secondary;
+    final selected = shown.isEmpty ? null : shown.firstWhere((a) => a['id'] == _selectedAbilityId);
 
     return Material(
       color: AppColors.sea,
       child: SafeArea(
         child: Column(
           children: [
-            // Top Bar: Categories Tabs, Points, Close Button
-            Container(
-              color: AppColors.surface,
-              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16, vertical: AppSizes.space8),
-              child: Row(
-                children: [
-                  // Branch Selector Tabs
-                  Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: categories.map((cat) {
-                          final isSelected = cat == _selectedCategory;
-                          return Padding(
-                            padding: const EdgeInsetsDirectional.only(end: AppSizes.space8),
-                            child: ChoiceChip(
-                              label: Text(
-                                _upper(_categoryLabel(cat, l10n), langCode),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: isSelected ? AppColors.sea : AppColors.text,
-                                ),
-                              ),
-                              selected: isSelected,
-                              selectedColor: themeAccent,
-                              backgroundColor: AppColors.surfaceElevated,
-                              onSelected: (_) {
-                                setState(() {
-                                  _selectedCategory = cat;
-                                  _selectedAbilityId = null;
-                                });
-                              },
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ),
-                  ),
-
-                  // Points Pill
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: AppSizes.space4),
-                    decoration: BoxDecoration(
-                      color: AppColors.bubble.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-                      border: Border.all(color: AppColors.bubble),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.flash_on, size: AppSizes.iconSmall, color: AppColors.bubble),
-                        const SizedBox(width: 4),
-                        Text(
-                          nf.n(widget.points),
-                          style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(width: AppSizes.space12),
-
-                  // Close button
-                  IconButton(
-                    icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
-              ),
-            ),
-
-            // Main Body: Node Tree (Left 60%) + Inspector Card (Right 40%)
+            _buildHeader(l10n, nf),
+            _buildTabs(l10n, nf, langCode, accent),
+            _buildLegend(l10n, accent),
             Expanded(
-              child: Row(
-                children: [
-                  // Left Side: Interactive Tier Tree
-                  Expanded(
-                    flex: 6,
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSizes.space16),
-                      child: ListView.separated(
-                        itemCount: categoryAbilities.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: AppSizes.space12),
-                        itemBuilder: (context, idx) {
-                          final a = categoryAbilities[idx];
-                          final id = a['id'] as String;
-                          final tier = (a['tier'] as int?) ?? 1;
-                          final cost = (a['baseCost'] as int?) ?? (a['cost'] as int?) ?? 10;
-                          final name = _getLocalized(a['name'], langCode, id);
-                          final isOwned = widget.ownedAbilities.contains(id);
-                          final isSelected = id == _selectedAbilityId;
-                          final canAfford = widget.points >= cost;
-
-                          // Prerequisites check
-                          final prereqs = ((a['requires'] ?? a['prerequisites']) as List?)?.cast<String>() ?? [];
-                          final prereqsMet = prereqs.isEmpty || prereqs.every((p) => widget.ownedAbilities.contains(p));
-                          final isAvailable = !isOwned && prereqsMet;
-
-                          Color statusColor;
-                          if (isOwned) {
-                            statusColor = AppColors.success;
-                          } else if (isAvailable) {
-                            statusColor = canAfford ? themeAccent : AppColors.warning;
-                          } else {
-                            statusColor = AppColors.textSecondary.withValues(alpha: 0.4);
-                          }
-
-                          return InkWell(
-                            onTap: () {
-                              setState(() {
-                                _selectedAbilityId = id;
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                            child: Container(
-                              padding: const EdgeInsets.all(AppSizes.space12),
-                              decoration: BoxDecoration(
-                                color: isSelected ? AppColors.surfaceElevated : AppColors.card,
-                                borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                border: Border.all(
-                                  color: isSelected ? themeAccent : AppColors.cardBorder,
-                                  width: isSelected ? 2.0 : 1.0,
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  // Hexagon Badge / Icon
-                                  Container(
-                                    width: 42,
-                                    height: 42,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: statusColor.withValues(alpha: 0.2),
-                                      border: Border.all(color: statusColor, width: 2),
-                                    ),
-                                    child: Center(
-                                      child: isOwned
-                                          ? const Icon(Icons.check, size: 20, color: AppColors.success)
-                                          : (!prereqsMet
-                                              ? const Icon(Icons.lock, size: 18, color: AppColors.textSecondary)
-                                              : Text(
-                                                  l10n.abilitiesTierBadge(nf.n(tier)),
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 12,
-                                                    color: statusColor,
-                                                  ),
-                                                )),
-                                    ),
-                                  ),
-                                  const SizedBox(width: AppSizes.space12),
-
-                                  // Name & Cost
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          name,
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: AppSizes.fontBody,
-                                            color: isOwned ? AppColors.text : (isAvailable ? AppColors.text : AppColors.textSecondary),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          isOwned
-                                              ? l10n.abilitiesResearched
-                                              : l10n.abilitiesCostLine(nf.n(cost)),
-                                          style: TextStyle(
-                                            fontSize: AppSizes.fontCaption,
-                                            color: isOwned ? AppColors.success : (canAfford ? AppColors.bubble : AppColors.warning),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  // Status Indicator Chip
-                                  if (isOwned)
-                                    const Icon(Icons.check_circle, color: AppColors.success, size: 20)
-                                  else if (isAvailable && canAfford)
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                      decoration: BoxDecoration(
-                                        color: themeAccent.withValues(alpha: 0.2),
-                                        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                        border: Border.all(color: themeAccent),
-                                      ),
-                                      child: Text(
-                                        l10n.abilitiesAvailable,
-                                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: themeAccent),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-
-                  Container(width: 1, color: AppColors.surfaceElevated),
-
-                  // Right Side: Inspector Card (Right 40%)
-                  Expanded(
-                    flex: 4,
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSizes.space16),
-                      child: activeAbility.isEmpty
-                          ? Center(child: Text(l10n.abilitiesNoneSelected))
-                          : Builder(
-                              builder: (context) {
-                                final id = activeAbility['id'] as String;
-                                final tier = (activeAbility['tier'] as int?) ?? 1;
-                                final cost = (activeAbility['baseCost'] as int?) ?? (activeAbility['cost'] as int?) ?? 10;
-                                final name = _getLocalized(activeAbility['name'], langCode, id);
-                                final desc = _getLocalized(activeAbility['description'], langCode, '');
-                                final isOwned = widget.ownedAbilities.contains(id);
-                                final canAfford = widget.points >= cost;
-
-                                final prereqs = ((activeAbility['requires'] ?? activeAbility['prerequisites']) as List?)?.cast<String>() ?? [];
-                                final prereqsMet = prereqs.isEmpty || prereqs.every((p) => widget.ownedAbilities.contains(p));
-                                final isAvailable = !isOwned && prereqsMet;
-
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    // Header: Tier Badge & Category
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                            decoration: BoxDecoration(
-                                              color: themeAccent.withValues(alpha: 0.2),
-                                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                            ),
-                                            child: Text(
-                                              _upper(l10n.abilitiesTierHeader(nf.n(tier), _categoryLabel(_selectedCategory, l10n)), langCode),
-                                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: themeAccent),
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: AppSizes.space8),
-                                        Text(
-                                          l10n.abilitiesPts(nf.n(cost)),
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: AppSizes.fontTitle,
-                                            color: AppColors.bubble,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-
-                                    const SizedBox(height: AppSizes.space12),
-
-                                    Text(
-                                      name,
-                                      style: const TextStyle(
-                                        fontSize: AppSizes.fontTitle,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.text,
-                                      ),
-                                    ),
-
-                                    const SizedBox(height: AppSizes.space12),
-
-                                    // Description box
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.all(AppSizes.space12),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.surface,
-                                          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                          border: Border.all(color: AppColors.cardBorder),
-                                        ),
-                                        child: SingleChildScrollView(
-                                          child: Text(
-                                            desc,
-                                            style: const TextStyle(
-                                              fontSize: AppSizes.fontBody,
-                                              height: 1.45,
-                                              color: AppColors.textSecondary,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-
-                                    const SizedBox(height: AppSizes.space16),
-
-                                    // Action Button
-                                    SizedBox(
-                                      width: double.infinity,
-                                      height: 48,
-                                      child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: isOwned
-                                              ? AppColors.surfaceElevated
-                                              : (isAvailable && canAfford ? themeAccent : AppColors.surfaceElevated),
-                                          foregroundColor: isOwned
-                                              ? AppColors.success
-                                              : (isAvailable && canAfford ? AppColors.sea : AppColors.textSecondary),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                          ),
-                                        ),
-                                        onPressed: (isAvailable && canAfford)
-                                            ? () {
-                                                widget.onBuyAbility(id);
-                                              }
-                                            : null,
-                                        child: Text(
-                                          isOwned
-                                              ? l10n.abilitiesBtnResearched
-                                              : (!prereqsMet
-                                                  ? l10n.abilitiesBtnLocked
-                                                  : (!canAfford
-                                                      ? l10n.abilitiesBtnInsufficient
-                                                      : l10n.abilitiesBtnResearch)),
-                                          style: const TextStyle(fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Bottom 3 Master Gauges (Plague Inc. style: Infectivity, Severity, Lethality)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16, vertical: 8),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
-                border: Border(top: BorderSide(color: AppColors.surfaceElevated)),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _buildGauge(
-                      label: l10n.abilitiesGaugeInfectivity,
-                      value: widget.infectivity,
-                      color: AppColors.secondary,
-                      icon: Icons.wifi_tethering,
-                    ),
-                  ),
-                  const SizedBox(width: AppSizes.space16),
-                  Expanded(
-                    child: _buildGauge(
-                      label: l10n.abilitiesGaugeSeverity,
-                      value: widget.severity,
-                      color: AppColors.warning,
-                      icon: Icons.warning_amber_rounded,
-                    ),
-                  ),
-                  const SizedBox(width: AppSizes.space16),
-                  Expanded(
-                    child: _buildGauge(
-                      label: l10n.abilitiesGaugeLethality,
-                      value: widget.lethality,
-                      color: const Color(0xFFEF5350),
-                      icon: Icons.dangerous_outlined,
-                    ),
-                  ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final grid = _buildGrid(shown, l10n, nf, langCode, accent);
+                  final detail = selected == null
+                      ? Center(child: Text(l10n.abilitiesNoneSelected))
+                      : _buildDetail(selected, l10n, nf, langCode, accent);
+                  if (constraints.maxWidth >= _wideBreakpoint) {
+                    return Row(
+                      children: [
+                        Expanded(flex: 6, child: grid),
+                        Container(width: 1, color: AppColors.surfaceElevated),
+                        Expanded(flex: 4, child: detail),
+                      ],
+                    );
+                  }
+                  return Column(
+                    children: [
+                      Expanded(flex: 4, child: grid),
+                      Container(height: 1, color: AppColors.surfaceElevated),
+                      Expanded(flex: 5, child: detail),
+                    ],
+                  );
+                },
               ),
             ),
           ],
@@ -507,53 +282,490 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
     );
   }
 
-  Widget _buildGauge({
-    required String label,
-    required double value,
-    required Color color,
-    required IconData icon,
-  }) {
-    final pct = (value * 100).clamp(0, 100).toInt();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          children: [
-            Icon(icon, size: 13, color: color),
-            const SizedBox(width: 4),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: color,
-                ),
-                overflow: TextOverflow.ellipsis,
+  Widget _buildHeader(AppLocalizations l10n, NumFmt nf) {
+    return Container(
+      color: AppColors.surface,
+      padding: const EdgeInsetsDirectional.only(start: AppSizes.space16, end: AppSizes.space4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              l10n.abilityTitle,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: AppSizes.fontTitle,
+                fontWeight: FontWeight.bold,
+                color: AppColors.text,
               ),
             ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: AppSizes.space4),
+            decoration: BoxDecoration(
+              color: AppColors.bubble.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+              border: Border.all(color: AppColors.bubble),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.flash_on, size: AppSizes.iconSmall, color: AppColors.bubble),
+                const SizedBox(width: AppSizes.space4),
+                Text(
+                  nf.n(widget.points),
+                  style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSizes.space4),
+          IconButton(
+            icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
+            tooltip: AppLocalizations.of(context).commonCloseBtn,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTabs(AppLocalizations l10n, NumFmt nf, String langCode, Color accent) {
+    final categories = _categoriesForRole(widget.role);
+    return Container(
+      color: AppColors.surface,
+      height: _tabHeight,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsetsDirectional.symmetric(horizontal: AppSizes.space12),
+        itemCount: categories.length,
+        separatorBuilder: (_, _) => const SizedBox(width: AppSizes.space4),
+        itemBuilder: (context, i) {
+          final cat = categories[i];
+          final isSelected = cat == _selectedCategory;
+          final inCat = widget.abilities.where((a) => a['category'] == cat).toList();
+          final ownedCount = inCat.where((a) => widget.ownedAbilities.contains(a['id'])).length;
+          return InkWell(
+            onTap: () => setState(() {
+              _selectedCategory = cat;
+              _selectedAbilityId = null;
+            }),
+            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(color: isSelected ? accent : Colors.transparent, width: 3),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _upper(_categoryLabel(cat, l10n), langCode),
+                    style: TextStyle(
+                      fontSize: AppSizes.fontBodySmall,
+                      fontWeight: FontWeight.bold,
+                      color: isSelected ? AppColors.text : AppColors.textSecondary,
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.space8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space2),
+                    decoration: BoxDecoration(
+                      color: (ownedCount > 0 ? AppColors.success : AppColors.textSecondary).withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+                    ),
+                    child: Text(
+                      l10n.abilitiesTabCount(nf.n(ownedCount), nf.n(inCat.length)),
+                      style: TextStyle(
+                        fontSize: AppSizes.fontCaption,
+                        fontWeight: FontWeight.bold,
+                        color: ownedCount > 0 ? AppColors.success : AppColors.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildLegend(AppLocalizations l10n, Color accent) {
+    Widget item(_NodeState s) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_stateIcon(s), size: 14, color: _stateColor(s, accent)),
+            const SizedBox(width: AppSizes.space4),
             Text(
-              NumFmt.of(context).pct(pct),
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                color: color,
+              _stateLabel(s, l10n),
+              style: TextStyle(fontSize: AppSizes.fontCaption, color: _stateColor(s, accent)),
+            ),
+          ],
+        );
+    return Container(
+      color: AppColors.surface,
+      padding: const EdgeInsetsDirectional.fromSTEB(AppSizes.space16, AppSizes.space4, AppSizes.space16, AppSizes.space8),
+      width: double.infinity,
+      child: Wrap(
+        spacing: AppSizes.space16,
+        runSpacing: AppSizes.space4,
+        children: [item(_NodeState.locked), item(_NodeState.available), item(_NodeState.active)],
+      ),
+    );
+  }
+
+  Widget _buildGrid(
+    List<Map<String, dynamic>> shown,
+    AppLocalizations l10n,
+    NumFmt nf,
+    String langCode,
+    Color accent,
+  ) {
+    return GridView.builder(
+      padding: const EdgeInsets.all(AppSizes.space12),
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: _nodeMaxWidth,
+        mainAxisExtent: _nodeHeight,
+        mainAxisSpacing: AppSizes.space8,
+        crossAxisSpacing: AppSizes.space8,
+      ),
+      itemCount: shown.length,
+      itemBuilder: (context, i) => _buildNode(shown[i], l10n, nf, langCode, accent),
+    );
+  }
+
+  Widget _buildNode(Map<String, dynamic> a, AppLocalizations l10n, NumFmt nf, String langCode, Color accent) {
+    final id = a['id'] as String;
+    final info = _infoOf(a);
+    final color = _stateColor(info.state, accent);
+    final isSelected = id == _selectedAbilityId;
+    final isActive = info.state == _NodeState.active;
+    final isLocked = info.state == _NodeState.locked;
+    final tier = ((a['tier'] as num?) ?? 1).round();
+    final name = _getLocalized(a['name'], langCode, id);
+    final cost = _costOf(a);
+    final canAfford = widget.points >= cost;
+
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: '$name, ${_stateLabel(info.state, l10n)}',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: () => setState(() => _selectedAbilityId = id),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        child: Container(
+          padding: const EdgeInsets.all(AppSizes.space10),
+          decoration: BoxDecoration(
+            color: isActive
+                ? AppColors.success.withValues(alpha: 0.12)
+                : (isLocked ? AppColors.surface : AppColors.card),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+            border: Border.all(
+              color: isSelected ? AppColors.text : color.withValues(alpha: isLocked ? 0.35 : 0.9),
+              width: isSelected ? 2.5 : 1.5,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space2),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                    ),
+                    child: Text(
+                      l10n.abilitiesTierBadge(nf.n(tier)),
+                      style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: color),
+                    ),
+                  ),
+                  const Spacer(),
+                  Icon(_stateIcon(info.state), size: 18, color: color),
+                ],
+              ),
+              const SizedBox(height: AppSizes.space4),
+              Expanded(
+                child: Text(
+                  name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: AppSizes.fontBodySmall,
+                    fontWeight: FontWeight.bold,
+                    height: 1.2,
+                    color: isLocked ? AppColors.textSecondary : AppColors.text,
+                  ),
+                ),
+              ),
+              if (isActive)
+                Text(
+                  l10n.abilitiesStateActive,
+                  style: const TextStyle(
+                    fontSize: AppSizes.fontCaption,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.success,
+                  ),
+                )
+              else
+                Text(
+                  l10n.abilitiesPts(nf.n(cost)),
+                  style: TextStyle(
+                    fontSize: AppSizes.fontCaption,
+                    fontWeight: FontWeight.bold,
+                    color: isLocked
+                        ? AppColors.textSecondary
+                        : (canAfford ? AppColors.bubble : AppColors.warning),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------- detail panel
+
+  Widget _sectionTitle(String text) => Padding(
+        padding: const EdgeInsetsDirectional.only(top: AppSizes.space12, bottom: AppSizes.space4),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: AppSizes.fontCaption,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.6,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      );
+
+  Widget _bodyLine(String text, {IconData? icon, Color color = AppColors.text}) => Padding(
+        padding: const EdgeInsetsDirectional.only(bottom: AppSizes.space4),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (icon != null) ...[
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: 1),
+                child: Icon(icon, size: 16, color: color),
+              ),
+              const SizedBox(width: AppSizes.space8),
+            ],
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(fontSize: AppSizes.fontBody, height: 1.35, color: color),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(3),
-          child: LinearProgressIndicator(
-            value: value.clamp(0.0, 1.0),
-            minHeight: 5,
-            backgroundColor: AppColors.surfaceElevated,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
+      );
+
+  Widget _buildDetail(Map<String, dynamic> a, AppLocalizations l10n, NumFmt nf, String langCode, Color accent) {
+    final id = a['id'] as String;
+    final info = _infoOf(a);
+    final tier = ((a['tier'] as num?) ?? 1).round();
+    final cost = _costOf(a);
+    final name = _getLocalized(a['name'], langCode, id);
+    final desc = _getLocalized(a['description'], langCode, '');
+    final stateColor = _stateColor(info.state, accent);
+    final category = (a['category'] as String?) ?? _selectedCategory;
+
+    final prereqIds = _idList(a['requires']);
+    final conflictIds = _idList(a['conflicts']);
+    final effects = ((a['effects'] as List?) ?? const []);
+    final rates = ((a['rates'] as Map?) ?? const {}).cast<String, dynamic>();
+    final rateLines = <String>[
+      for (final e in rates.entries)
+        if (e.value is num && (e.value as num) != 0) ?_rateLine(l10n, nf, e.key, e.value as num),
+    ];
+    final action = a['action'] is Map ? (a['action'] as Map).cast<String, dynamic>() : null;
+
+    String? actionLine;
+    if (action != null) {
+      final value = (action['value'] as num?) ?? 0;
+      final label = effectVarLabel(l10n, (action['var'] as String?) ?? '', regional: true);
+      final x = '${nf.signed(value)} $label';
+      final c = nf.n((action['costPoints'] as num?) ?? 0);
+      final d = nf.n((action['cooldownDays'] as num?) ?? 0);
+      actionLine = action['adjacencyRequired'] == true
+          ? l10n.abilitiesActionLineAdjacent(x, c, d)
+          : l10n.abilitiesActionLine(x, c, d);
+    }
+
+    final nothingToShow = effects.isEmpty && rateLines.isEmpty && actionLine == null;
+
+    return Padding(
+      padding: const EdgeInsets.all(AppSizes.space16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                          ),
+                          child: Text(
+                            _upper(l10n.abilitiesTierHeader(nf.n(tier), _categoryLabel(category, l10n)), langCode),
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: AppSizes.fontCaption,
+                              fontWeight: FontWeight.bold,
+                              color: accent,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: AppSizes.space8),
+                      Icon(_stateIcon(info.state), size: 16, color: stateColor),
+                      const SizedBox(width: AppSizes.space4),
+                      Text(
+                        _stateLabel(info.state, l10n),
+                        style: TextStyle(
+                          fontSize: AppSizes.fontCaption,
+                          fontWeight: FontWeight.bold,
+                          color: stateColor,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        l10n.abilitiesPts(nf.n(cost)),
+                        style: const TextStyle(
+                          fontSize: AppSizes.fontTitle,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.bubble,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSizes.space12),
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: AppSizes.fontTitle,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: AppSizes.space8),
+                  Text(
+                    desc,
+                    style: const TextStyle(
+                      fontSize: AppSizes.fontBody,
+                      height: 1.45,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  _sectionTitle(_upper(l10n.abilitiesSectionPrereq, langCode)),
+                  if (prereqIds.isEmpty)
+                    _bodyLine(l10n.abilitiesNone, color: AppColors.textSecondary)
+                  else
+                    for (final p in prereqIds)
+                      _bodyLine(
+                        _nameOf(p, langCode),
+                        icon: widget.ownedAbilities.contains(p) ? Icons.check_circle : Icons.radio_button_unchecked,
+                        color: widget.ownedAbilities.contains(p) ? AppColors.success : AppColors.text,
+                      ),
+                  if (conflictIds.isNotEmpty) ...[
+                    _sectionTitle(_upper(l10n.abilitiesSectionConflicts, langCode)),
+                    for (final c in conflictIds)
+                      _bodyLine(
+                        _nameOf(c, langCode),
+                        icon: Icons.block,
+                        color: widget.ownedAbilities.contains(c) ? AppColors.warning : AppColors.textSecondary,
+                      ),
+                  ],
+                  if (effects.isNotEmpty) ...[
+                    _sectionTitle(_upper(l10n.abilitiesSectionEffects, langCode)),
+                    _bodyLine(summarizeEffects(l10n, effects)),
+                  ],
+                  if (rateLines.isNotEmpty) ...[
+                    _sectionTitle(_upper(l10n.abilitiesSectionRates, langCode)),
+                    for (final line in rateLines) _bodyLine(line),
+                  ],
+                  if (actionLine != null) ...[
+                    _sectionTitle(_upper(l10n.abilitiesSectionAction, langCode)),
+                    _bodyLine(actionLine, icon: Icons.touch_app_outlined, color: accent),
+                  ],
+                  if (nothingToShow) ...[
+                    _sectionTitle(_upper(l10n.abilitiesSectionEffects, langCode)),
+                    _bodyLine(l10n.eventEffectsNone, color: AppColors.textSecondary),
+                  ],
+                ],
+              ),
+            ),
           ),
+          const SizedBox(height: AppSizes.space12),
+          _buildActionButton(a, info, cost, l10n, nf, langCode, accent),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionButton(
+    Map<String, dynamic> a,
+    _NodeInfo info,
+    int cost,
+    AppLocalizations l10n,
+    NumFmt nf,
+    String langCode,
+    Color accent,
+  ) {
+    final id = a['id'] as String;
+    final String label;
+    var enabled = false;
+    switch (info.state) {
+      case _NodeState.active:
+        label = l10n.abilitiesBtnActive;
+        break;
+      case _NodeState.locked:
+        label = info.conflictingOwned.isNotEmpty
+            ? l10n.abilitiesBtnLockedConflict(_namesOf(info.conflictingOwned, langCode))
+            : l10n.abilitiesBtnLockedRequires(_namesOf(info.missingPrereqs, langCode));
+        break;
+      case _NodeState.available:
+        if (widget.points < cost) {
+          label = l10n.abilitiesBtnNeedMore(nf.n((cost - widget.points).ceil()));
+        } else {
+          label = l10n.abilitiesBtnActivate(nf.n(cost));
+          enabled = true;
+        }
+        break;
+    }
+    final isActive = info.state == _NodeState.active;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: accent,
+          foregroundColor: AppColors.sea,
+          disabledBackgroundColor: AppColors.surfaceElevated,
+          disabledForegroundColor: isActive ? AppColors.success : AppColors.textSecondary,
+          minimumSize: const Size.fromHeight(AppSizes.minTouch),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMedium)),
         ),
-      ],
+        onPressed: enabled ? () => widget.onBuyAbility(id) : null,
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
     );
   }
 }

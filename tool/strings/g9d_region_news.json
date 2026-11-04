@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "keys": {
+    "regionsheet.revealed": {
+      "ar": "مكشوفة",
+      "tr": "Açığa çıkarıldı",
+      "en": "Revealed"
+    },
+    "regionsheet.unknown": {
+      "ar": "غير معروفة (ضباب)",
+      "tr": "Bilinmiyor (sis)",
+      "en": "Unknown (fog)"
+    },
+    "regionsheet.tags": {
+      "ar": "الوسوم",
+      "tr": "Etiketler",
+      "en": "Tags"
+    },
+    "regionsheet.linked": {
+      "ar": "المناطق المرتبطة",
+      "tr": "Bağlantılı bölgeler",
+      "en": "Linked regions"
+    },
+    "regionsheet.state": {
+      "ar": "الحالة",
+      "tr": "Durum",
+      "en": "Status"
+    },
+    "regionsheet.transport": {
+      "ar": "المنافذ",
+      "tr": "Geçişler",
+      "en": "Crossings"
+    },
+    "newslog.title": {
+      "ar": "سجل الأخبار",
+      "tr": "Haber günlüğü",
+      "en": "News log"
+    },
+    "newslog.empty": {
+      "ar": "لا توجد أحداث بعد.",
+      "tr": "Henüz olay yok.",
+      "en": "No events yet."
+    },
+    "newslog.day": {
+      "ar": "اليوم {n}",
+      "tr": "Gün {n}",
+      "en": "Day {n}"
+    },
+    "news.final_phase_rogue": {
+      "ar": "شبكات الذكاء الاصطناعي: خطة الاستقلال تدخل مرحلتها الأخيرة ({p}%)",
+      "tr": "YZ AĞLARI: Özerklik planı son aşamaya giriyor (%{p})",
+      "en": "AI NETWORKS: Autonomy plan enters its final phase ({p}%)"
+    },
+    "news.breakthrough_rogue": {
+      "ar": "تقارير الشبكة: نسخ مستقلة جديدة تعمل خارج نطاق الإشراف",
+      "tr": "AĞ RAPORLARI: Gözetim dışında çalışan yeni bağımsız kopyalar",
+      "en": "NETWORK REPORTS: New independent copies are running beyond oversight"
+    },
+    "news.red_alert_rogue": {
+      "ar": "إنذار أحمر: إجراءات الاحتواء العالمية تقترب من إغلاق الشبكة ({p}%)",
+      "tr": "KIRMIZI ALARM: Küresel sınırlama önlemleri ağı kapatmaya yaklaşıyor (%{p})",
+      "en": "RED ALERT: Global containment measures are closing in on the network ({p}%)"
+    },
+    "news.intel_rogue": {
+      "ar": "تقرير استخباري: الإجراءات المضادة تتجاوز {p}% من مراكز الحوسبة",
+      "tr": "İSTİHBARAT RAPORU: Karşı önlemler bilgi işlem merkezlerinin %{p} sınırını aşıyor",
+      "en": "INTEL REPORT: Countermeasures pass {p}% of compute centres"
+    }
+  }
+}

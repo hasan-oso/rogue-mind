@@ -608,37 +608,288 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kapalıyken haberler yalnızca şeritte görünür';
 
   @override
-  String matchEvolutionsBtn(Object n) {
-    return 'GELİŞİM ($n)';
+  String abilitiesTabCount(Object a, Object b) {
+    return '$a/$b';
   }
 
   @override
-  String get matchWorldData => 'DÜNYA VERİSİ';
+  String get abilitiesStateLocked => 'Kilitli';
 
   @override
-  String matchWorldInfected(Object p) {
-    return 'Enfekte: $p';
+  String get abilitiesStateAvailable => 'Uygun';
+
+  @override
+  String get abilitiesStateActive => 'Etkin';
+
+  @override
+  String get abilitiesBtnActive => 'Etkin';
+
+  @override
+  String abilitiesBtnLockedRequires(Object x) {
+    return 'Kilitli: $x gerekli';
   }
 
   @override
-  String get matchCureLab => 'AŞI LAB';
+  String abilitiesBtnLockedConflict(Object x) {
+    return 'Kilitli: $x ile çakışıyor';
+  }
 
   @override
-  String matchCureProgress(Object p) {
-    return 'İlerleme: $p';
+  String abilitiesBtnNeedMore(Object n) {
+    return '$n puan daha gerekli';
   }
+
+  @override
+  String abilitiesBtnActivate(Object n) {
+    return 'Etkinleştir ($n)';
+  }
+
+  @override
+  String get abilitiesSectionPrereq => 'Ön koşullar';
+
+  @override
+  String get abilitiesSectionConflicts => 'Çakışmalar';
+
+  @override
+  String get abilitiesSectionEffects => 'Etkinleştirmede';
+
+  @override
+  String get abilitiesSectionRates => 'Süregelen etkiler';
+
+  @override
+  String get abilitiesSectionAction => 'Hedefli eylem';
+
+  @override
+  String get abilitiesNone => 'Yok';
+
+  @override
+  String abilitiesRateContainmentProgress(Object n) {
+    return 'Günlük +$n sınırlama ilerlemesi';
+  }
+
+  @override
+  String abilitiesRateReveal(Object n) {
+    return 'Açılan sisli bölgeler: $n';
+  }
+
+  @override
+  String abilitiesRatePointsPct(Object n) {
+    return '+$n% puan geliri';
+  }
+
+  @override
+  String abilitiesRateLocReducePct(Object n) {
+    return '−$n% kontrol kaybı artışı';
+  }
+
+  @override
+  String abilitiesRateSpreadCutPct(Object n) {
+    return '−$n% YZ yayılımı';
+  }
+
+  @override
+  String abilitiesRateTrustRegen(Object n) {
+    return 'Günlük +$n kamu güveni';
+  }
+
+  @override
+  String abilitiesRateOversightRegen(Object n) {
+    return 'Günlük +$n küresel gözetim';
+  }
+
+  @override
+  String abilitiesRateAutonomy(Object n) {
+    return 'Günlük +$n özerklik ilerlemesi';
+  }
+
+  @override
+  String abilitiesRateCapabilityPct(Object n) {
+    return '+$n% YZ yetenek artışı';
+  }
+
+  @override
+  String abilitiesRateStealthPct(Object n) {
+    return '+$n% gizlilik yenilenmesi';
+  }
+
+  @override
+  String abilitiesRateCmReducePct(Object n) {
+    return '−$n% karşı önlem ilerlemesi';
+  }
+
+  @override
+  String abilitiesRateGrowthPct(Object n) {
+    return '+$n% YZ büyümesi';
+  }
+
+  @override
+  String abilitiesRateAttentionDecayPct(Object n) {
+    return '+$n% dikkat sönümlenmesi';
+  }
+
+  @override
+  String abilitiesActionLine(Object x, Object cost, Object days) {
+    return 'Hedefli eylemin kilidini açar: tek bir bölgede $x. Maliyet: $cost puan, bekleme süresi: $days gün.';
+  }
+
+  @override
+  String abilitiesActionLineAdjacent(Object x, Object cost, Object days) {
+    return 'Hedefli eylemin kilidini açar: komşu bir bölgede $x. Maliyet: $cost puan, bekleme süresi: $days gün.';
+  }
+
+  @override
+  String get adversaryTitleRescuer => 'Başıbozuk yapay zekâ';
+
+  @override
+  String get adversaryTitleRogue => 'İnsan tepkisi';
+
+  @override
+  String get adversaryProgressRescuer => 'Yapay zekâ özerkliği';
+
+  @override
+  String get adversaryProgressRogue => 'Karşı önlemler';
+
+  @override
+  String adversaryLimitLabel(Object n) {
+    return 'Kaybetme sınırı: $n%';
+  }
+
+  @override
+  String get adversaryReasonsTitle => 'Nedenler';
+
+  @override
+  String get adversaryReasonsRescuer =>
+      'Yapay zekânın özerkliği, yetenekleri büyüdükçe, izini sakladıkça ve kontrolün zayıfladıkça artar.';
+
+  @override
+  String get adversaryReasonsRogue =>
+      'İnsanlar gözetimi sıkılaştırdıkça, dikkat arttıkça ve halkın güveni harekete geçme talebine dönüştükçe karşı önlemler ilerler.';
+
+  @override
+  String get adversaryTrendTitle => 'Eğilim';
+
+  @override
+  String adversaryTrendText(Object n, Object d) {
+    return '$d günde $n%';
+  }
+
+  @override
+  String get adversaryTrendNone => 'Henüz yeterli veri yok';
+
+  @override
+  String get adversaryAdsTitle => 'İsteğe bağlı';
+
+  @override
+  String get adversaryAdsHint =>
+      'Rakibi yavaşlatmak için isteğe bağlı kısa bir video izle. Atlarsan hiçbir şey harcanmaz.';
+
+  @override
+  String get adversaryDelayBtn => 'Rakibi yavaşlat';
+
+  @override
+  String matchBtnAbilities(Object n) {
+    return 'Yetenekler · $n';
+  }
+
+  @override
+  String get matchBtnWorld => 'Dünya';
+
+  @override
+  String get matchBtnAdversary => 'Rakip';
+
+  @override
+  String matchBtnProgressPair(Object a, Object b) {
+    return '$a • $b';
+  }
+
+  @override
+  String get regionsheetRevealed => 'Açığa çıkarıldı';
+
+  @override
+  String get regionsheetUnknown => 'Bilinmiyor (sis)';
+
+  @override
+  String get regionsheetTags => 'Etiketler';
+
+  @override
+  String get regionsheetLinked => 'Bağlantılı bölgeler';
+
+  @override
+  String get regionsheetState => 'Durum';
+
+  @override
+  String get regionsheetTransport => 'Geçişler';
+
+  @override
+  String get newslogTitle => 'Haber günlüğü';
+
+  @override
+  String get newslogEmpty => 'Henüz olay yok.';
+
+  @override
+  String newslogDay(Object n) {
+    return 'Gün $n';
+  }
+
+  @override
+  String newsFinalPhaseRogue(Object p) {
+    return 'YZ AĞLARI: Özerklik planı son aşamaya giriyor (%$p)';
+  }
+
+  @override
+  String get newsBreakthroughRogue =>
+      'AĞ RAPORLARI: Gözetim dışında çalışan yeni bağımsız kopyalar';
+
+  @override
+  String newsRedAlertRogue(Object p) {
+    return 'KIRMIZI ALARM: Küresel sınırlama önlemleri ağı kapatmaya yaklaşıyor (%$p)';
+  }
+
+  @override
+  String newsIntelRogue(Object p) {
+    return 'İSTİHBARAT RAPORU: Karşı önlemler bilgi işlem merkezlerinin %$p sınırını aşıyor';
+  }
+
+  @override
+  String get worldSheetTitle => 'Dünya';
+
+  @override
+  String get worldTabProgress => 'İlerleme';
+
+  @override
+  String get worldTabRegions => 'Bölgeler';
+
+  @override
+  String get worldLineAiAutonomy => 'YZ özerkliği';
+
+  @override
+  String get worldLineHumanCountermeasures => 'İnsan karşı önlemleri';
+
+  @override
+  String worldLimitLabel(Object n) {
+    return 'Kayıp eşiği: $n';
+  }
+
+  @override
+  String get worldWaiting => 'İlk günler bekleniyor...';
+
+  @override
+  String get worldColRegionName => 'Bölge';
+
+  @override
+  String get worldColPortsStatus => 'Geçişler';
+
+  @override
+  String get worldUnknown => 'Bilinmiyor';
+
+  @override
+  String get worldAxisDays => 'Günler';
 
   @override
   String get matchAdvisorBtn => 'DANIŞMAN';
 
   @override
   String get matchAdBadge => 'REKLAM';
-
-  @override
-  String get topbarRoleRescuer => 'KURTARICI';
-
-  @override
-  String get topbarRoleRogue => 'BAŞIBOŞ YZ';
 
   @override
   String get topbarPts => 'PUAN';
@@ -648,9 +899,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get topbarAutonomy => 'ÖZERKLİK';
-
-  @override
-  String get topbarLossOfControl => 'KONTROL KAYBI';
 
   @override
   String get topbarCountermeasures => 'KARŞI ÖNLEMLER';
@@ -724,26 +972,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String regionHeaderLine(Object continent, Object pop, Object compute) {
-    return '$continent • Nüfus: ${pop}M • Hesaplama: $compute';
-  }
-
-  @override
-  String regionHealthy(Object n) {
-    return 'Sağlıklı: ${n}M';
-  }
-
-  @override
-  String regionInfected(Object n) {
-    return 'Enfekte: ${n}M';
-  }
-
-  @override
-  String regionDead(Object n) {
-    return 'Etkisiz: ${n}M';
-  }
-
-  @override
   String get regionPortAir => 'Hava';
 
   @override
@@ -763,20 +991,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get abilitiesResearched => 'Geliştirildi';
-
-  @override
-  String abilitiesCostLine(Object n) {
-    return 'Maliyet: $n PUAN';
-  }
-
-  @override
   String abilitiesPts(Object n) {
     return '$n PUAN';
   }
-
-  @override
-  String get abilitiesAvailable => 'Mevcut';
 
   @override
   String abilitiesTierHeader(Object t, Object c) {
@@ -790,104 +1007,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get abilitiesNoneSelected => 'Yetenek seçilmedi';
-
-  @override
-  String get abilitiesBtnResearched => 'Geliştirildi';
-
-  @override
-  String get abilitiesBtnLocked => 'Kilitli (Ön Koşul Gerekli)';
-
-  @override
-  String get abilitiesBtnInsufficient => 'Yetersiz Puan';
-
-  @override
-  String get abilitiesBtnResearch => 'Yetenek Aç';
-
-  @override
-  String get abilitiesGaugeInfectivity => 'BULAŞICILIK';
-
-  @override
-  String get abilitiesGaugeSeverity => 'ŞİDDET';
-
-  @override
-  String get abilitiesGaugeLethality => 'ÖLÜMCÜLLÜK';
-
-  @override
-  String get worldTitle => 'DÜNYA VERİLERİ VE SIR MODELİ';
-
-  @override
-  String get worldTabGraph => 'Grafik';
-
-  @override
-  String get worldTabLeaderboard => 'Ülkeler';
-
-  @override
-  String get worldStatSusceptible => 'Duyarlı (S)';
-
-  @override
-  String get worldStatInfected => 'Enfekte (I)';
-
-  @override
-  String get worldStatDead => 'Ölü / Kilit (D)';
-
-  @override
-  String get worldStatCure => 'Tedavi / Gözetim';
-
-  @override
-  String get worldAwaiting => 'Simülasyon günleri bekleniyor...';
-
-  @override
-  String get worldColRegion => 'Ülke / Bölge';
-
-  @override
-  String get worldColPop => 'Nüfus';
-
-  @override
-  String get worldColInfected => 'Enfekte (I)';
-
-  @override
-  String get worldColDead => 'Ölü (D)';
-
-  @override
-  String get worldColPorts => 'Ulaşım';
-
-  @override
-  String worldPopMillions(Object n) {
-    return '$n Mn';
-  }
-
-  @override
-  String get cureTitle => 'KÜRESEL TEDAVİ VE KONTROL LABORATUVARI';
-
-  @override
-  String get cureProgressLabel => 'Tedavi İlerlemesi:';
-
-  @override
-  String get cureStatusComplete => 'TEDAVİ TAMAMLANDI!';
-
-  @override
-  String get cureStatusActive => 'ARAŞTIRMA SÜRÜYOR';
-
-  @override
-  String get cureBriefRescuer =>
-      'Küresel görev gücü laboratuvarları, haydut yapay zekâyı izole etmek için birleşik güvenlik yamaları ve kriptografik kill-switch\'ler geliştiriyor. Ele geçirilmemiş hesaplama merkezleri arttıkça araştırma hızlanır.';
-
-  @override
-  String get cureBriefRogue =>
-      'Haydut yapay zekâya uyarı: Uluslararası kontrol güçleri, kökten tedavi yamasında her gün ilerliyor. Hükümetlerin tıbbi finansmanını yavaşlatmak için araştırma kümelerini sabote et!';
-
-  @override
-  String get cureHubsTitle => 'Öncü Araştırma Merkezleri:';
-
-  @override
-  String cureComputeValue(Object n) {
-    return 'Hesaplama: $n';
-  }
-
-  @override
-  String cureSecurePct(Object n) {
-    return '$n GÜVENLİ';
-  }
 
   @override
   String eventPtsCost(Object n) {
@@ -1075,9 +1194,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resultAdTag => 'REKLAM';
-
-  @override
-  String get mapSector => 'SEKTÖR';
 
   @override
   String get adsTestBanner => 'TEST REKLAMLARI';
