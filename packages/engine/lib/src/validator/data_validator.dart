@@ -273,7 +273,8 @@ class DataValidator {
       'closeAirAttention', 'closeAirContainment', 'closeAirOversight', 'closeSeaAttention', 'closeSeaContainment',
       'closeSeaOversight', 'closeBorderOversight', 'closeBorderContainment', 'economyStart', 'economyRecover',
       'economyPointsWeight', 'harshTrustGate', 'breachPresence', 'breachBubbleValue', 'statusAlertOversight',
-      'maxLocalActions',
+      'maxLocalActions', 'decisionMinDay', 'decisionGapDays', 'startBaseOversight', 'startBaseTrust',
+      'undetectedBelowPct',
     ];
     final rules = act['rules'] as Map<String, dynamic>? ?? const {};
     for (final k in ruleKeys) {
@@ -282,9 +283,11 @@ class DataValidator {
 
     // news templates of adversary moves and first breaches (D75): campaign/spread/breach_* name a region
     final templates = act['templates'] as Map<String, dynamic>? ?? const {};
-    for (final k in const ['campaign', 'spread', 'stealth', 'capability', 'breach_rogue', 'breach_rescuer']) {
+    for (final k in const [
+      'campaign', 'spread', 'stealth', 'capability', 'breach_rogue', 'breach_rescuer', 'start_rescuer', 'start_rogue', 'base',
+    ]) {
       _checkText3(templates[k], maxLen: 110, field: 'actions.templates.$k', errors: errors);
-      final needsRegion = k == 'campaign' || k == 'spread' || k.startsWith('breach');
+      final needsRegion = k != 'stealth' && k != 'capability';
       final t = templates[k];
       if (t is Map) {
         for (final lang in const ['ar', 'tr', 'en']) {

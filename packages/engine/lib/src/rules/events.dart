@@ -8,7 +8,19 @@ class EventSimulator {
     required this.milestonesJson,
     required this.tutorialStepsJson,
     required this.constants,
+    required this.rules,
   });
+
+  /// data/actions.json `rules`: decisionMinDay / decisionGapDays.
+  final Map<String, dynamic> rules;
+
+  /// A decision (an event with choices opens a window) is allowed from day `decisionMinDay` on and at most once every
+  /// `decisionGapDays` days, never on a day that already had an event.
+  bool decisionAllowed(MatchState state) {
+    final minDay = (rules['decisionMinDay'] as num).toInt();
+    final gap = (rules['decisionGapDays'] as num).toInt();
+    return state.day >= minDay && state.day - state.lastDecisionDay >= gap && state.lastEventDay != state.day;
+  }
 
   final List<dynamic> eventsJson;
   final List<dynamic> milestonesJson;
@@ -43,7 +55,18 @@ class EventSimulator {
       final trig = evMap['trigger'] as Map<String, dynamic>;
       if (trig['type'] == 'scripted') {
         final day = trig['day'] as int;
-        if (state.day == day) {
+        final hasChoices = (evMap['choices'] as List<dynamic>?)?.isNotEmpty ?? false;
+        if (hasChoices) {
+          // a scripted decision whose day is closed by the gate waits for the first day it allows (never dropped)
+          if (state.day == day || state.deferredEventIds.contains(id)) {
+            if (decisionAllowed(state)) {
+              state.deferredEventIds.remove(id);
+              emitted.addAll(_fireEvent(state, evMap));
+            } else {
+              state.deferredEventIds.add(id);
+            }
+          }
+        } else if (state.day == day) {
           emitted.addAll(_fireEvent(state, evMap));
         }
       }
@@ -106,6 +129,7 @@ class EventSimulator {
         final hasChoices = (evMap['choices'] as List<dynamic>?)?.isNotEmpty ?? false;
         final once = (trig['once'] as bool? ?? false) || hasChoices;
         if (once && state.firedEventIds.contains(id)) continue;
+        if (hasChoices && !decisionAllowed(state)) continue;
 
         final cd = state.cooldowns['event_$id'] ?? 0;
         if (cd > 0) continue;
@@ -167,6 +191,7 @@ class EventSimulator {
 
     state.firedEventIds.add(id);
     state.lastEventDay = state.day;
+    if ((evMap['choices'] as List<dynamic>?)?.isNotEmpty ?? false) state.lastDecisionDay = state.day;
 
     final cdDays = trig['cooldownDays'] as int? ?? 0;
     if (cdDays > 0) {

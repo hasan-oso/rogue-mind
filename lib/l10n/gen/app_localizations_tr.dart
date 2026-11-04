@@ -711,6 +711,24 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get topbarUndetected => 'Henüz keşfedilmedi: dikkat';
+
+  @override
+  String get startChooseTitle => 'Başlangıç bölgeni seç';
+
+  @override
+  String get startChooseHint =>
+      'İlk üssün olacak bir bölgeye dokun: açılır, orada gözetim ve güven artar.';
+
+  @override
+  String startChooseConfirm(Object name) {
+    return 'Onayla: $name';
+  }
+
+  @override
+  String get newslogKindStart => 'Başlangıç';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -847,7 +865,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adversaryTitleRogue => 'İnsan tepkisi';
 
   @override
-  String get adversaryProgressRescuer => 'Yapay zekâ özerkliği';
+  String get adversaryProgressRescuer =>
+      'Kontrol kaybı (yapay zekânın hâkimiyeti)';
 
   @override
   String get adversaryProgressRogue => 'Karşı önlemler';
@@ -963,7 +982,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldTabRegions => 'Bölgeler';
 
   @override
-  String get worldLineAiAutonomy => 'YZ özerkliği';
+  String get worldLineAiAutonomy => 'Kontrol kaybı';
 
   @override
   String get worldLineHumanCountermeasures => 'İnsan karşı önlemleri';

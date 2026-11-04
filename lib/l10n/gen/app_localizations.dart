@@ -1360,6 +1360,36 @@ abstract class AppLocalizations {
   /// **'{n} of {total}'**
   String tourProgress(Object n, Object total);
 
+  /// No description provided for @topbarUndetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not detected yet: attention'**
+  String get topbarUndetected;
+
+  /// No description provided for @startChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your starting region'**
+  String get startChooseTitle;
+
+  /// No description provided for @startChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a region to be your first base: it is revealed and gains oversight and trust.'**
+  String get startChooseHint;
+
+  /// start.choose.confirm
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm: {name}'**
+  String startChooseConfirm(Object name);
+
+  /// No description provided for @newslogKindStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get newslogKindStart;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:
@@ -1555,7 +1585,7 @@ abstract class AppLocalizations {
   /// No description provided for @adversaryProgressRescuer.
   ///
   /// In en, this message translates to:
-  /// **'AI autonomy'**
+  /// **'Loss of control (the AI\'s grip)'**
   String get adversaryProgressRescuer;
 
   /// No description provided for @adversaryProgressRogue.
@@ -1747,7 +1777,7 @@ abstract class AppLocalizations {
   /// No description provided for @worldLineAiAutonomy.
   ///
   /// In en, this message translates to:
-  /// **'AI autonomy'**
+  /// **'Loss of control'**
   String get worldLineAiAutonomy;
 
   /// No description provided for @worldLineHumanCountermeasures.

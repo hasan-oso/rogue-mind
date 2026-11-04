@@ -129,6 +129,7 @@ class Engine {
       milestonesJson: scenarioJson['milestones'] as List? ?? const [],
       tutorialStepsJson: scenarioJson['tutorialSteps'] as List? ?? const [],
       constants: balanceConstants,
+      rules: rules,
     );
     _endingEvaluator = EndingEvaluator(balanceConstants);
 
@@ -257,6 +258,7 @@ class Engine {
     }
 
     // 4. Start regions
+    final startIds = <String>[];
     final startRegionsList = startCond['startRegions'] as List;
     for (final sr in startRegionsList) {
       final tag = sr['tag'] as String;
@@ -273,6 +275,7 @@ class Engine {
       }
       for (var i = 0; i < math.min(count, matching.length); i++) {
         matching[i].aiPresence = pres;
+        startIds.add(matching[i].id);
       }
     }
 
@@ -286,9 +289,13 @@ class Engine {
       regions: regionsMap,
       labEffects: labEffects,
       day: 0,
+      startRegionIds: startIds,
     );
 
     _initRules();
+
+    // the player always knows where the AI began: its first region is shown from day 0 (fogged maps included)
+    if (startIds.isNotEmpty) state.regions[startIds.first]!.isRevealed = true;
 
     // regions where the AI already stands at the start are not "first breaches"
     final breachAt = (rules['breachPresence'] as num).toDouble();
@@ -330,6 +337,9 @@ class Engine {
 
       case PerformAction(actionId: final aId, regionId: final regId):
         return _applyPerformAction(aId, regId);
+
+      case ChooseStartRegion(regionId: final regId):
+        return _applyChooseStartRegion(regId);
 
       case ApplyAdReward(hookId: final hId, payload: final p):
         return _applyAdReward(hId, p);
@@ -697,6 +707,20 @@ class Engine {
     }
 
     return [];
+  }
+
+  /// Rescuer only, day 0, once: the first base. The region is revealed and gets a little oversight and trust.
+  List<EngineEvent> _applyChooseStartRegion(String regionId) {
+    if (state.role != 'rescuer') return [const CommandRejected('Only the rescuer chooses a start region')];
+    if (state.day != 0 || state.baseRegionId != null) return [const CommandRejected('The start region is already chosen')];
+    final r = state.regions[regionId];
+    if (r == null) return [const CommandRejected('Region not found')];
+    state.baseRegionId = regionId;
+    r.isRevealed = true;
+    r.oversight += (rules['startBaseOversight'] as num).toDouble();
+    r.trust += (rules['startBaseTrust'] as num).toDouble();
+    r.clampAll();
+    return [StartRegionChosen(regionId)];
   }
 
   List<EngineEvent> _scanBreaches() {

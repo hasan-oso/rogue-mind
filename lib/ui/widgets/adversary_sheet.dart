@@ -158,7 +158,8 @@ class _ProgressCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final nf = NumFmt.of(context);
     final rescuer = controller.isRescuer;
-    final pct = controller.opponentProgress.clamp(0.0, 100.0);
+    final undetected = controller.adversaryUndetected;
+    final pct = (undetected ? controller.attention : controller.opponentProgress).clamp(0.0, 100.0);
     final limit = controller.opponentLimit.clamp(0.0, 100.0);
     final danger = pct >= limit * 0.85;
     final color = danger ? AppColors.warning : AppColors.presence;
@@ -171,7 +172,7 @@ class _ProgressCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              rescuer ? l10n.adversaryProgressRescuer : l10n.adversaryProgressRogue,
+              undetected ? l10n.topbarUndetected : (rescuer ? l10n.adversaryProgressRescuer : l10n.adversaryProgressRogue),
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: AppSizes.fontBodySmall,

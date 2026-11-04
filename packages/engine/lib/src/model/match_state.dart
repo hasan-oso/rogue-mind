@@ -24,6 +24,10 @@ class MatchState {
     Map<String, int>? cooldowns,
     Set<String>? firedEventIds,
     Set<String>? breachedRegionIds,
+    List<String>? startRegionIds,
+    Set<String>? deferredEventIds,
+    this.baseRegionId,
+    this.lastDecisionDay = -1000,
     this.pendingEvent,
     this.ended = false,
     this.endResult,
@@ -38,7 +42,9 @@ class MatchState {
         rates = rates ?? {},
         cooldowns = cooldowns ?? {},
         firedEventIds = firedEventIds ?? {},
-        breachedRegionIds = breachedRegionIds ?? {};
+        breachedRegionIds = breachedRegionIds ?? {},
+        startRegionIds = startRegionIds ?? [],
+        deferredEventIds = deferredEventIds ?? {};
 
   final String scenarioId;
   final String difficulty;
@@ -59,6 +65,18 @@ class MatchState {
 
   /// Regions where the AI has already got a foothold (a first-breach bubble was offered once for each, D75).
   final Set<String> breachedRegionIds;
+
+  /// Where the AI began, in the order the scenario assigned it (the first is the main one): shown at the start of the match.
+  final List<String> startRegionIds;
+
+  /// Scripted decisions whose day passed while the decision gate was closed (they fire at the first allowed day).
+  final Set<String> deferredEventIds;
+
+  /// Rescuer: the base the player chose at day 0 (null until chosen).
+  String? baseRegionId;
+
+  /// Day of the last decision window (event with choices): decisions keep a minimum gap (D75/G10).
+  int lastDecisionDay;
   Map<String, dynamic>? pendingEvent;
   bool ended;
   String? endResult;
@@ -89,6 +107,10 @@ class MatchState {
         'cooldowns': cooldowns,
         'fired_event_ids': firedEventIds.toList(),
         'breached_region_ids': breachedRegionIds.toList(),
+        'start_region_ids': startRegionIds,
+        'deferred_event_ids': deferredEventIds.toList(),
+        if (baseRegionId != null) 'base_region_id': baseRegionId,
+        'last_decision_day': lastDecisionDay,
         if (pendingEvent != null) 'pending_event': pendingEvent,
         'ended': ended,
         if (endResult != null) 'end_result': endResult,
@@ -124,6 +146,10 @@ class MatchState {
             .map((k, v) => MapEntry(k, v as int)),
         firedEventIds: (json['fired_event_ids'] as List).map((e) => e as String).toSet(),
         breachedRegionIds: ((json['breached_region_ids'] as List?) ?? const []).map((e) => e as String).toSet(),
+        startRegionIds: ((json['start_region_ids'] as List?) ?? const []).map((e) => e as String).toList(),
+        deferredEventIds: ((json['deferred_event_ids'] as List?) ?? const []).map((e) => e as String).toSet(),
+        baseRegionId: json['base_region_id'] as String?,
+        lastDecisionDay: json['last_decision_day'] as int? ?? -1000,
         pendingEvent: json['pending_event'] as Map<String, dynamic>?,
         ended: json['ended'] as bool,
         endResult: json['end_result'] as String?,

@@ -29,7 +29,17 @@ class MatchScreen extends StatefulWidget {
     this.seed,
     this.controller,
     this.showTutorial,
+    this.askStartRegion,
+    this.introZoom,
   });
+
+  /// The short zoom on the AI's first region when the match opens; null: on in a real match, off with an injected
+  /// controller.
+  final bool? introZoom;
+
+  /// Forces the rescuer's "choose your starting region" step on or off; null: asked in a real match of the rescuer (never
+  /// with an injected controller, unless a test forces it).
+  final bool? askStartRegion;
 
   /// Forces the guided first match on or off; null: shown on the first match of the player (never in injected-controller
   /// tests).
@@ -53,6 +63,10 @@ class _MatchScreenState extends State<MatchScreen> {
   bool _resultShown = false;
   bool _lossRewardPaid = false;
   GuidedTourController? _tour;
+  bool _choosingStart = false;
+  bool _tourAfterStart = false;
+  String? _pendingBase;
+  int _startPrevSpeed = 1;
   OverlayEntry? _tourEntry;
   int _tourPrevSpeed = 1;
 
@@ -70,8 +84,40 @@ class _MatchScreenState extends State<MatchScreen> {
     _controller.addListener(_onControllerUpdate);
     if (_ownsController) _controller.init();
 
+    // the rescuer chooses a first base before anything else happens; the guided tour waits for that choice
+    _choosingStart = (widget.askStartRegion ?? _ownsController) && _controller.canChooseBase;
+    if (_choosingStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _startPrevSpeed = _controller.speed == 0 ? 1 : _controller.speed;
+        _controller.setSpeed(0);
+      });
+    }
     final wantTour = widget.showTutorial ?? (_ownsController && !ProgressService.instance.tutorialDone);
-    if (wantTour) WidgetsBinding.instance.addPostFrameCallback((_) => _startTour());
+    if (wantTour) {
+      if (_choosingStart) {
+        _tourAfterStart = true;
+      } else {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _startTour());
+      }
+    }
+  }
+
+  void _confirmBase() {
+    final id = _pendingBase;
+    if (id == null) return;
+    if (!_controller.chooseStartRegion(id)) return;
+    setState(() {
+      _choosingStart = false;
+      _pendingBase = null;
+    });
+    _controller.selectRegion(null);
+    if (_tourAfterStart) {
+      _tourAfterStart = false;
+      _startTour(); // the tour pauses the match itself and restores the speed it finds
+    } else {
+      _controller.setSpeed(_startPrevSpeed);
+    }
   }
 
   /// G10c: the guided first match. The match is paused while it runs; skipping or finishing marks it done for good.
@@ -210,6 +256,12 @@ class _MatchScreenState extends State<MatchScreen> {
 
   /// Region bottom sheet (A13 item 4): opens on tap, follows the controller's selection, clears it on close.
   void _openRegionSheet(String regionId) {
+    if (_choosingStart) {
+      // choosing the first base: the tap marks the region, the card asks to confirm (no region sheet yet)
+      _controller.selectRegion(regionId);
+      setState(() => _pendingBase = regionId);
+      return;
+    }
     _controller.selectRegion(regionId);
     _tour?.regionTapped();
     showModalBottomSheet<void>(
@@ -326,6 +378,8 @@ class _MatchScreenState extends State<MatchScreen> {
                     selectedRegionId: _controller.selectedRegionId,
                     onRegionSelected: (reg) => _openRegionSheet(reg.id),
                     onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
+                    focusRegionId: (widget.introZoom ?? _ownsController) ? _controller.focus?.regionId : null,
+                    focusToken: (widget.introZoom ?? _ownsController) ? (_controller.focus?.token ?? 0) : 0,
                     statuses: _controller.regionStatusIndex,
                     rings: [
                       for (final f in _controller.activeFlashes) MapRing(f.regionId, f.kind, state.day - f.day),
@@ -342,6 +396,7 @@ class _MatchScreenState extends State<MatchScreen> {
                     bottom: false,
                     child: MatchTopBar(
                       key: const Key('match_top_bar'),
+                      undetected: _controller.adversaryUndetected,
                       state: state,
                       speed: _controller.speed,
                       ownProgress: _controller.ownProgress,
@@ -351,6 +406,30 @@ class _MatchScreenState extends State<MatchScreen> {
                     ),
                   ),
                 ),
+
+                // Choosing the first base (rescuer, day 0): a card under the top bar asks for a region and a confirmation
+                if (_choosingStart)
+                  Positioned(
+                    top: inset.top + 52,
+                    left: inset.left + AppSizes.space16,
+                    right: inset.right + AppSizes.space16,
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: _StartChoiceCard(
+                        title: l.startChooseTitle,
+                        hint: l.startChooseHint,
+                        pending: _pendingBase == null
+                            ? null
+                            : RegionSheet.regionName(state.regions[_pendingBase!]!, Localizations.localeOf(context).languageCode),
+                        confirmLabel: _pendingBase == null
+                            ? null
+                            : l.startChooseConfirm(
+                                RegionSheet.regionName(state.regions[_pendingBase!]!, Localizations.localeOf(context).languageCode),
+                              ),
+                        onConfirm: _confirmBase,
+                      ),
+                    ),
+                  ),
 
                 // Layer 3: news ticker under the map; a tap opens the news log
                 PositionedDirectional(
@@ -437,6 +516,64 @@ class _MatchScreenState extends State<MatchScreen> {
             );
           },
         ),
+    );
+  }
+}
+
+/// "Choose your starting region" card of the rescuer (day 0): the hint, then the tapped region and a confirm button.
+class _StartChoiceCard extends StatelessWidget {
+  const _StartChoiceCard({
+    required this.title,
+    required this.hint,
+    required this.pending,
+    required this.confirmLabel,
+    required this.onConfirm,
+  });
+
+  final String title;
+  final String hint;
+  final String? pending;
+  final String? confirmLabel;
+  final VoidCallback onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      key: const Key('start_choice_card'),
+      color: AppColors.surfaceElevated,
+      elevation: 8,
+      borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 460),
+        padding: const EdgeInsets.all(AppSizes.space12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+          border: Border.all(color: AppColors.primary.withValues(alpha: 0.7)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(fontSize: AppSizes.fontBodyLarge, fontWeight: FontWeight.bold, color: AppColors.text),
+            ),
+            const SizedBox(height: AppSizes.space4),
+            Text(hint, style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.4)),
+            if (confirmLabel != null) ...[
+              const SizedBox(height: AppSizes.space8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FilledButton(
+                  key: const Key('start_choice_confirm'),
+                  onPressed: onConfirm,
+                  child: Text(confirmLabel!),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }

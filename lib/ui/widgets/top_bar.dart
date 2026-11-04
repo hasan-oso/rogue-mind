@@ -16,6 +16,7 @@ class MatchTopBar extends StatelessWidget {
     this.ownProgress,
     this.opponentProgress,
     this.totalDays = 240,
+    this.undetected = false,
   });
 
   final MatchState state;
@@ -30,6 +31,9 @@ class MatchTopBar extends StatelessWidget {
   final double? opponentProgress;
   final int totalDays;
 
+  /// The adversary has not started to move: its bar shows the world's attention ("not detected yet") instead of 0%.
+  final bool undetected;
+
   static const double _height = 44;
 
   @override
@@ -40,7 +44,8 @@ class MatchTopBar extends StatelessWidget {
     final nf = NumFmt.of(context);
 
     final own = (ownProgress ?? (isRescuer ? vars.containmentProgress : vars.autonomyProgress)).clamp(0.0, 100.0);
-    final opp = (opponentProgress ?? (isRescuer ? vars.autonomyProgress : vars.countermeasureProgress)).clamp(0.0, 100.0);
+    final opp = (opponentProgress ?? (isRescuer ? vars.lossOfControl : vars.countermeasureProgress)).clamp(0.0, 100.0);
+    final attention = vars.attention.clamp(0.0, 100.0);
 
     return Container(
       height: _height,
@@ -81,10 +86,10 @@ class MatchTopBar extends StatelessWidget {
             child: _ProgressBar(
               key: const Key('topbar_adversary'),
               icon: Icons.warning_amber_rounded,
-              label: isRescuer ? l.topbarAutonomy : l.topbarCountermeasures,
-              value: opp,
-              color: AppColors.presence,
-              valueText: '${nf.d1(opp)}%',
+              label: undetected ? l.topbarUndetected : (isRescuer ? l.statLossOfControl : l.topbarCountermeasures),
+              value: undetected ? attention : opp,
+              color: undetected ? AppColors.warning : AppColors.presence,
+              valueText: undetected ? '${nf.n(attention)}%' : '${nf.d1(opp)}%',
             ),
           ),
           const SizedBox(width: AppSizes.space8),

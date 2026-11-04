@@ -19,11 +19,11 @@ void main() {
     return c;
   }
 
-  test('rescuer: own progress is containment, adversary is AI autonomy, both 0..100', () {
+  test('rescuer: own progress is containment, adversary is the AI loss of control, both 0..100', () {
     final c = make('s1_first_signal');
     expect(c.isRescuer, isTrue);
     c.state.globalVars.containmentProgress = 42.0;
-    c.state.globalVars.autonomyProgress = 17.0;
+    c.state.globalVars.lossOfControl = 17.0;
     expect(c.ownProgress, 42.0);
     expect(c.opponentProgress, 17.0);
     expect(c.opponentLimit, 80.0); // loss_of_control_max from the scenario

@@ -12,9 +12,9 @@
       "en": "Human response"
     },
     "adversary.progress_rescuer": {
-      "ar": "استقلالية الذكاء الاصطناعي",
-      "tr": "Yapay zekâ özerkliği",
-      "en": "AI autonomy"
+      "ar": "فقدان السيطرة (قبضة الذكاء)",
+      "tr": "Kontrol kaybı (yapay zekânın hâkimiyeti)",
+      "en": "Loss of control (the AI's grip)"
     },
     "adversary.progress_rogue": {
       "ar": "الإجراءات المضادة",

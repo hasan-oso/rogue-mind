@@ -43,7 +43,7 @@ void main() {
         locale: Locale(lang),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const MatchScreen(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 7),
+        home: const MatchScreen(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 7, askStartRegion: false, introZoom: false),
       ),
     );
     await tester.pump(const Duration(milliseconds: 100));
@@ -151,7 +151,7 @@ void matchScreenshot() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: RepaintBoundary(
           key: key,
-          child: const MatchScreen(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 7),
+          child: const MatchScreen(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 7, askStartRegion: false, introZoom: false),
         ),
       ),
     );

@@ -16,7 +16,12 @@
         "breachPresence": 5,
         "breachBubbleValue": 1,
         "statusAlertOversight": 40,
-        "maxLocalActions": 5
+        "maxLocalActions": 5,
+        "decisionMinDay": 10,
+        "decisionGapDays": 12,
+        "startBaseOversight": 15,
+        "startBaseTrust": 10,
+        "undetectedBelowPct": 2
     },
     "actions": [
         {
@@ -996,6 +1001,21 @@
             "ar": "رُصد أول أثر للذكاء في {region}. التقط البلاغ",
             "tr": "{region} bölgesinde yapay zekânın ilk izi görüldü. Raporu topla",
             "en": "First sign of the AI spotted in {region}. Grab the report"
+        },
+        "start_rescuer": {
+            "ar": "بدأ الذكاء من {region}",
+            "tr": "Yapay zekâ {region} bölgesinden başladı",
+            "en": "The AI started from {region}"
+        },
+        "start_rogue": {
+            "ar": "انطلقتَ من {region}",
+            "tr": "{region} bölgesinden yola çıktın",
+            "en": "You started from {region}"
+        },
+        "base": {
+            "ar": "قاعدتك الأولى: {region}",
+            "tr": "İlk üssün: {region}",
+            "en": "Your first base: {region}"
         }
     }
 }

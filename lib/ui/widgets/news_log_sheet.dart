@@ -26,6 +26,8 @@ class NewsLogSheet extends StatelessWidget {
         return l.newslogKindOpponent;
       case 'breach': // l10n-ok: data id
         return l.newslogKindBreach;
+      case 'start': // l10n-ok: data id
+        return l.newslogKindStart;
       default:
         return l.eventKindNews;
     }
@@ -45,6 +47,8 @@ class NewsLogSheet extends StatelessWidget {
         return AppColors.presence;
       case 'breach': // l10n-ok: data id
         return AppColors.bubble;
+      case 'start': // l10n-ok: data id
+        return AppColors.primary;
       default:
         return AppColors.primary;
     }

@@ -713,6 +713,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get topbarUndetected => 'Not detected yet: attention';
+
+  @override
+  String get startChooseTitle => 'Choose your starting region';
+
+  @override
+  String get startChooseHint =>
+      'Tap a region to be your first base: it is revealed and gains oversight and trust.';
+
+  @override
+  String startChooseConfirm(Object name) {
+    return 'Confirm: $name';
+  }
+
+  @override
+  String get newslogKindStart => 'Start';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -849,7 +867,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adversaryTitleRogue => 'Human response';
 
   @override
-  String get adversaryProgressRescuer => 'AI autonomy';
+  String get adversaryProgressRescuer => 'Loss of control (the AI\'s grip)';
 
   @override
   String get adversaryProgressRogue => 'Countermeasures';
@@ -965,7 +983,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldTabRegions => 'Regions';
 
   @override
-  String get worldLineAiAutonomy => 'AI autonomy';
+  String get worldLineAiAutonomy => 'Loss of control';
 
   @override
   String get worldLineHumanCountermeasures => 'Human countermeasures';

@@ -23,7 +23,14 @@ class WorldMapWidget extends StatefulWidget {
     this.labelFontFamily,
     this.statuses = const {},
     this.rings = const [],
+    this.focusRegionId,
+    this.focusToken = 0,
   });
+
+  /// Brief zoom on a region (the start of the match): when [focusToken] changes the view zooms on [focusRegionId], holds
+  /// a moment and returns to the whole world. A touch on the map cancels it.
+  final String? focusRegionId;
+  final int focusToken;
 
   final List<RegionState> regions;
 
@@ -61,8 +68,11 @@ class WorldMapWidget extends StatefulWidget {
   State<WorldMapWidget> createState() => _WorldMapWidgetState();
 }
 
-class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProviderStateMixin {
+class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStateMixin {
   late final AnimationController _pulse;
+  late final AnimationController _focusCtl;
+  int _focusDone = 0;
+  Size _viewport = Size.zero;
   final TransformationController _transform = TransformationController();
   late final WorldLabelCache _labels = WorldLabelCache(fontFamily: widget.labelFontFamily ?? WorldMapWidget.defaultLabelFontFamily);
   Size? _fittedFor;
@@ -80,13 +90,16 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
   void initState() {
     super.initState();
     _pulse = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
+    _focusCtl = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))..addListener(_onFocusTick);
     _transform.addListener(_onTransform);
   }
 
   /// Full names and full-detail outlines appear once the player zooms in past 1.7x of the fitted view.
   void _onTransform() {
     if (_fitting) return;
-    final zoomed = _transform.value.getMaxScaleOnAxis() > _fit0 * 1.7;
+    // entry(0,0) is the x scale; getMaxScaleOnAxis also counts the z axis (always 1.0), which made every phone (fitted
+    // scale 0.39) count as zoomed in: full names and full-detail outlines all the time
+    final zoomed = _transform.value.entry(0, 0) > _fit0 * 1.7;
     if (zoomed != _zoomedIn) setState(() => _zoomedIn = zoomed);
   }
 
@@ -103,6 +116,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
   }
 
   void _onInteractionStart(ScaleStartDetails _) {
+    if (_focusCtl.isAnimating) _focusCtl.stop(); // the player took the map: the intro zoom gives way
     if (_interacting) return;
     _pulse.stop();
     setState(() => _interacting = true);
@@ -117,6 +131,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
   @override
   void dispose() {
     _pulse.dispose();
+    _focusCtl.dispose();
     _transform.removeListener(_onTransform);
     _transform.dispose();
     _backdrop?.dispose();
@@ -144,6 +159,52 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
       ..translateByDouble(dx, dy, 0, 1)
       ..scaleByDouble(s, s, 1, 1);
     _fitting = false;
+  }
+
+  /// Zoom in on the focus region (ease in), hold, and come back to the fitted world (ease out).
+  void _startFocus(WorldGeometry geo) {
+    final id = widget.focusRegionId;
+    if (id == null || geo.regions[id] == null || _viewport == Size.zero) return;
+    _focusDone = widget.focusToken;
+    _interacting = true; // the cached terrain bitmap is shown while the camera moves by itself
+    _focusCtl.forward(from: 0);
+    setState(() {});
+  }
+
+  void _onFocusTick() {
+    final id = widget.focusRegionId;
+    if (id == null || _viewport == Size.zero) return;
+    final geo = WorldGeometry.fromJson(widget.worldData);
+    final region = geo.regions[id];
+    if (region == null) return;
+    final map = WorldGeometry.size;
+    final fit = _fitScale(_viewport);
+    final zoom = fit * 2.6;
+    var tx = _viewport.width / 2 - region.centroid.dx * zoom;
+    var ty = _viewport.height / 2 - region.centroid.dy * zoom;
+    tx = tx.clamp(_viewport.width - map.width * zoom, 0.0);
+    ty = ty.clamp(_viewport.height - map.height * zoom, 0.0);
+    final fx = (_viewport.width - map.width * fit) / 2;
+    final fy = (_viewport.height - map.height * fit) / 2;
+
+    final t = _focusCtl.value;
+    double k; // 0 = whole world, 1 = zoomed on the region
+    if (t < 0.25) {
+      k = Curves.easeInOut.transform((t / 0.25).clamp(0.0, 1.0));
+    } else if (t < 0.7) {
+      k = 1.0;
+    } else {
+      k = 1.0 - Curves.easeInOut.transform(((t - 0.7) / 0.3).clamp(0.0, 1.0));
+    }
+    final s = ui.lerpDouble(fit, zoom, k)!;
+    final x = ui.lerpDouble(fx, tx, k)!;
+    final y = ui.lerpDouble(fy, ty, k)!;
+    _fitting = true;
+    _transform.value = Matrix4.identity()
+      ..translateByDouble(x, y, 0, 1)
+      ..scaleByDouble(s, s, 1, 1);
+    _fitting = false;
+    if (_focusCtl.isCompleted && mounted && _interacting) setState(() => _interacting = false);
   }
 
   /// Renders the coarse terrain once per simulation state into a bitmap (async, off the gesture path).
@@ -210,9 +271,15 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with SingleTickerProvid
     return LayoutBuilder(
       builder: (context, constraints) {
         final viewport = Size(constraints.maxWidth, constraints.maxHeight);
+        _viewport = viewport;
         _fit(viewport);
         _prebakeLabels(geo, lang, dir);
         final fit = _fitScale(viewport);
+        if (widget.focusRegionId != null && widget.focusToken != _focusDone && !_focusCtl.isAnimating) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted && widget.focusToken != _focusDone) _startFocus(geo);
+          });
+        }
 
         final detail = (_zoomedIn && !_interacting) ? MapDetail.fine : MapDetail.coarse;
         final terrain = WorldTerrainPainter(

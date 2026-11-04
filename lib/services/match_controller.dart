@@ -105,6 +105,13 @@ class MapFlash {
   final int day;
 }
 
+/// A request to zoom briefly on [regionId]; a new [token] means a new request.
+class MapFocus {
+  const MapFocus(this.regionId, this.token);
+  final String regionId;
+  final int token;
+}
+
 class MatchController extends ChangeNotifier {
   MatchController({
     required this.scenarioId,
@@ -164,9 +171,18 @@ class MatchController extends ChangeNotifier {
   /// The player's goal progress: containment (rescuer) or autonomy (rogue AI), 0..100.
   double get ownProgress => (isRescuer ? state.globalVars.containmentProgress : state.globalVars.autonomyProgress).clamp(0.0, 100.0);
 
-  /// The adversary's progress: the AI's autonomy (rescuer) or the human countermeasures (rogue AI), 0..100.
+  /// The adversary's progress, 0..100: the AI's grip on the world, i.e. loss of control, for the rescuer (autonomy progress
+  /// only exists in the rogue AI's simulation, so the bar used to stay at 0% all match) or the human countermeasures for
+  /// the rogue AI.
   double get opponentProgress =>
-      (isRescuer ? state.globalVars.autonomyProgress : state.globalVars.countermeasureProgress).clamp(0.0, 100.0);
+      (isRescuer ? state.globalVars.lossOfControl : state.globalVars.countermeasureProgress).clamp(0.0, 100.0);
+
+  /// The adversary has not started to move yet (its bar is under `undetectedBelowPct`): the bar then shows the attention
+  /// of the world, which keeps moving, instead of a silent 0%.
+  bool get adversaryUndetected => opponentProgress < (_engine.rules['undetectedBelowPct'] as num).toDouble();
+
+  /// World attention 0..100.
+  double get attention => state.globalVars.attention.clamp(0.0, 100.0);
 
   /// Loss threshold the adversary is racing towards (loss_of_control 80 for the rescuer, 100 countermeasures for the rogue AI).
   double get opponentLimit => isRescuer
@@ -222,6 +238,40 @@ class MatchController extends ChangeNotifier {
       };
 
   final List<MapFlash> _flashes = [];
+
+  /// Where the AI began (its first start region): marked, zoomed on and named when the match opens.
+  String? get startRegionId => state.startRegionIds.isEmpty ? null : state.startRegionIds.first;
+
+  /// The rescuer's first base (null until the player chose it).
+  String? get baseRegionId => state.baseRegionId;
+
+  /// The rescuer still has to choose a base: only on day 0.
+  bool get canChooseBase => isRescuer && state.day == 0 && state.baseRegionId == null;
+
+  MapFocus? _focus;
+
+  /// A request for the map to zoom briefly on a region (changes token each time).
+  MapFocus? get focus => _focus;
+
+  void _requestFocus(String regionId) {
+    _focus = MapFocus(regionId, (_focus?.token ?? 0) + 1);
+  }
+
+  /// The rescuer's choice of the first base (D75/G10): engine command, a headline and a ring on the region.
+  bool chooseStartRegion(String regionId) {
+    final events = _engine.apply(ChooseStartRegion(regionId));
+    final ok = events.every((e) => e is! CommandRejected);
+    if (ok) {
+      final templates = (GameRepository.instance.actionsRaw['templates'] as Map?)?.cast<String, dynamic>() ?? const {};
+      final t = templates['base'];
+      if (t is Map) _addNews('start', _localizedNews(t.cast<String, dynamic>(), regionId), id: 'base_$regionId');
+      _flashes.add(MapFlash(regionId, 'start', state.day));
+      _requestFocus(regionId);
+      AudioService.instance.playBuy();
+    }
+    notifyListeners();
+    return ok;
+  }
 
   /// Rings still shown on the map (adversary moves and first breaches of the last two days).
   List<MapFlash> get activeFlashes => [for (final f in _flashes) if (state.day - f.day <= 2) f];
@@ -390,7 +440,18 @@ class MatchController extends ChangeNotifier {
     _progressHistory.clear();
     _newsHistory.clear();
     _flashes.clear();
+    _focus = null;
     _recordProgress();
+
+    // the player always knows where the AI began: a headline, a ring and a short zoom on its first region
+    final start = startRegionId;
+    if (start != null) {
+      final templates = (repo.actionsRaw['templates'] as Map?)?.cast<String, dynamic>() ?? const {};
+      final t = templates[isRescuer ? 'start_rescuer' : 'start_rogue']; // l10n-ok: data key
+      if (t is Map) _addNews('start', _localizedNews(t.cast<String, dynamic>(), start), id: 'start_$start');
+      _flashes.add(MapFlash(start, 'start', 0));
+      _requestFocus(start);
+    }
 
     _startTicker();
   }

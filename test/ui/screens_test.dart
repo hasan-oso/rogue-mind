@@ -73,11 +73,11 @@ void main() {
     final l = AppLocalizations.of(tester.element(find.byType(MatchTopBar)));
     expect(find.text(l.matchDayof(12, 240)), findsOneWidget);
     expect(find.text('88'), findsOneWidget);
-    // rescuer: own goal = containment, adversary = AI autonomy (A13 item 3)
+    // rescuer: own goal = containment, adversary = the AI's loss of control (autonomy only exists in the rogue simulation)
     expect(find.text(l.topbarContainment), findsOneWidget);
     expect(find.text('45.0%'), findsOneWidget);
-    expect(find.text(l.topbarAutonomy), findsOneWidget);
-    expect(find.text('30.0%'), findsOneWidget);
+    expect(find.text(l.statLossOfControl), findsOneWidget);
+    expect(find.text('20.0%'), findsOneWidget);
     expect(find.byKey(const Key('topbar_adversary')), findsOneWidget);
   });
 

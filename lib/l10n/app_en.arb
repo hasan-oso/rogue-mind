@@ -465,6 +465,19 @@
       }
     }
   },
+  "topbarUndetected": "Not detected yet: attention",
+  "startChooseTitle": "Choose your starting region",
+  "startChooseHint": "Tap a region to be your first base: it is revealed and gains oversight and trust.",
+  "startChooseConfirm": "Confirm: {name}",
+  "@startChooseConfirm": {
+    "description": "start.choose.confirm",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "newslogKindStart": "Start",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",
@@ -672,7 +685,7 @@
   },
   "adversaryTitleRescuer": "The rogue AI",
   "adversaryTitleRogue": "Human response",
-  "adversaryProgressRescuer": "AI autonomy",
+  "adversaryProgressRescuer": "Loss of control (the AI's grip)",
   "adversaryProgressRogue": "Countermeasures",
   "adversaryLimitLabel": "Loss threshold: {n}%",
   "@adversaryLimitLabel": {
@@ -774,7 +787,7 @@
   "worldSheetTitle": "World",
   "worldTabProgress": "Progress",
   "worldTabRegions": "Regions",
-  "worldLineAiAutonomy": "AI autonomy",
+  "worldLineAiAutonomy": "Loss of control",
   "worldLineHumanCountermeasures": "Human countermeasures",
   "worldLimitLabel": "Loss threshold: {n}",
   "@worldLimitLabel": {

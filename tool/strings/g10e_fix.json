@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "note": "Fixes of version 20: the adversary bar before discovery, the start of the match (the rescuer's first base).",
+  "keys": {
+    "topbar.undetected": { "ar": "لم يُكتشف بعد: الانتباه", "tr": "Henüz keşfedilmedi: dikkat", "en": "Not detected yet: attention" },
+    "start.choose.title": { "ar": "اختر منطقة البداية", "tr": "Başlangıç bölgeni seç", "en": "Choose your starting region" },
+    "start.choose.hint": { "ar": "انقر على منطقة لتكون قاعدتك الأولى: تنكشف ويزيد فيها الإشراف والثقة.", "tr": "İlk üssün olacak bir bölgeye dokun: açılır, orada gözetim ve güven artar.", "en": "Tap a region to be your first base: it is revealed and gains oversight and trust." },
+    "start.choose.confirm": { "ar": "تأكيد: {name}", "tr": "Onayla: {name}", "en": "Confirm: {name}" },
+    "newslog.kind.start": { "ar": "البداية", "tr": "Başlangıç", "en": "Start" }
+  }
+}

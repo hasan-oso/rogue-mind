@@ -34,6 +34,13 @@ class PerformAction extends Command {
   final String? regionId;
 }
 
+/// Rescuer only, at day 0: the player's first base (D75/G10 start): the region is revealed and gets a little oversight and
+/// trust.
+class ChooseStartRegion extends Command {
+  const ChooseStartRegion(this.regionId);
+  final String regionId;
+}
+
 class ApplyAdReward extends Command {
   const ApplyAdReward(this.hookId, [this.payload]);
   final String hookId;
@@ -109,6 +116,11 @@ class OpponentMoved extends EngineEvent {
   const OpponentMoved(this.kind, [this.regionId]);
   final String kind;
   final String? regionId;
+}
+
+class StartRegionChosen extends EngineEvent {
+  const StartRegionChosen(this.regionId);
+  final String regionId;
 }
 
 class MatchEnded extends EngineEvent {

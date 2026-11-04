@@ -174,6 +174,16 @@ SimResult runSimulation({
     var maxThreat = 0.0;
     var guard = 0;
 
+    // rescuer: the first base is chosen at day 0 (a random region for the ordinary player, the AI's start region for the
+    // smart bot and the greedy reference; the idle bot plays nothing)
+    if (role == 'rescuer' && bot != 'bot_idle') {
+      final regionIds = engine.state.regions.keys.toList();
+      final base = (bot == 'bot_none' || bot == 'bot_none20')
+          ? regionIds[rnd.nextInt(regionIds.length)]
+          : engine.state.startRegionIds.first;
+      engine.apply(ChooseStartRegion(base));
+    }
+
     while (!engine.state.ended && engine.state.day < 240 && guard++ < 1000) {
       // bubbles
       if (bot != 'bot_idle') {

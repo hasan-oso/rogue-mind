@@ -709,6 +709,24 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get topbarUndetected => 'لم يُكتشف بعد: الانتباه';
+
+  @override
+  String get startChooseTitle => 'اختر منطقة البداية';
+
+  @override
+  String get startChooseHint =>
+      'انقر على منطقة لتكون قاعدتك الأولى: تنكشف ويزيد فيها الإشراف والثقة.';
+
+  @override
+  String startChooseConfirm(Object name) {
+    return 'تأكيد: $name';
+  }
+
+  @override
+  String get newslogKindStart => 'البداية';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -845,7 +863,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adversaryTitleRogue => 'الاستجابة البشرية';
 
   @override
-  String get adversaryProgressRescuer => 'استقلالية الذكاء الاصطناعي';
+  String get adversaryProgressRescuer => 'فقدان السيطرة (قبضة الذكاء)';
 
   @override
   String get adversaryProgressRogue => 'الإجراءات المضادة';
@@ -961,7 +979,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worldTabRegions => 'المناطق';
 
   @override
-  String get worldLineAiAutonomy => 'استقلال الذكاء الاصطناعي';
+  String get worldLineAiAutonomy => 'فقدان السيطرة';
 
   @override
   String get worldLineHumanCountermeasures => 'الإجراءات المضادة البشرية';
