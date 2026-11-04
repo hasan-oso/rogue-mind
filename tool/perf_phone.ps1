@@ -1,15 +1,16 @@
 # G10e: frame timings of the world map on a real phone: PROFILE build (never release), scripted pinch/pan session of real
 # pointer events through the gesture binding, several variants in one run (selected at launch by the route, no rebuild).
-# Needs the owner's word «الهاتف موصول» first (CLAUDE.md rule 7): pass -PhoneConnected to confirm it.
+# A17: the phone is personal. This script INSTALLS a profile build, so it runs only after the owner has written
+# «فحصتُ وأذنت بالتثبيت»; pass -InstallAuthorized to confirm that. It takes no screenshots.
 # The phone must be UNLOCKED (the script waits up to 3 minutes). While it runs it sets "stay awake while on USB" and
 # restores the previous value at the end; it installs the profile build (an installed release build with another
 # signature must be removed first) and force-stops it afterwards.
 # Output: build\perf_phone_<variant>.jsonl per variant (one json line per section) and the engine line (Impeller/Skia).
-param([switch]$PhoneConnected, [string]$Device = '', [switch]$SkipBuild, [string]$VariantList = '',
+param([switch]$InstallAuthorized, [string]$Device = '', [switch]$SkipBuild, [string]$VariantList = '',
       [string[]]$Variants = @('sim=0&layers=tmd', 'sim=0&layers=md', 'sim=0&layers=td', 'sim=0&layers=tm', 'sim=0&shadow=0',
                               'sim=0&backdrop=0', 'sim=1&layers=tmd', 'sim=0&full=1', 'sim=1&full=1'))
 if ($VariantList) { $Variants = $VariantList -split ';' }
-if (-not $PhoneConnected) { Write-Host 'Refusing to touch a real device: pass -PhoneConnected after the owner says the phone is connected.'; exit 2 }
+if (-not $InstallAuthorized) { Write-Host 'Refusing to touch the phone (A17): pass -InstallAuthorized only after the owner wrote: فحصتُ وأذنت بالتثبيت'; exit 2 }
 $devs = & adb devices | Select-String -Pattern '\tdevice$'
 if (-not $devs) { Write-Host 'No device in adb devices.'; exit 3 }
 if (-not $Device) { $Device = ($devs[0].ToString() -split '\s+')[0] }

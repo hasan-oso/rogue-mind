@@ -15,7 +15,7 @@
 4. كل رقم توازن/سعر/حد إعلانات في data/*.json؛ لا ثوابت في الكود (المحرك يرفض مفتاحاً ناقصاً).
 5. الحزم المسموحة فقط: flame، google_mobile_ads، flutter_localizations/intl، shared_preferences، path_provider، audioplayers، share_plus، crypto. لا شبكة: لا http ولا HttpClient (D34).
 6. بناء release دائماً: `tool\build_release.ps1 -Mode test`. versionCode في tool/version.txt يتصاعد.
-7. لا تحذير بلا إجراء. لا هاتف المالك إلا بعد «الهاتف موصول». لا طباعة كلمة مرور المفتاح.
+7. لا تحذير بلا إجراء. الهاتف شخصي (A17): لا تثبيت ولا حذف لأي APK عليه إلا بعد أن يكتب المالك «فحصتُ وأذنت بالتثبيت»، ولا لقطات شاشة له إلا بطلبه. لا طباعة كلمة مرور المفتاح.
 8. الميزانية 90% ← docs/resume-from-here.md + تقرير ≤ 8 أسطر.
 9. بعد كل مرحلة: اختبارات خضراء ← بناء test ← verify ← `git tag gN-...` ← تقرير ≤ 8 أسطر ← تابع.
 10. game-classic وgame قراءة فقط؛ لا نسخ android/ ولا مفاتيح ولا .git ولا سجلات.
