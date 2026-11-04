@@ -151,7 +151,7 @@ void main() {
 
   Widget banner() => Container(
         height: 30,
-        margin: const EdgeInsets.symmetric(horizontal: 90, vertical: 4),
+        margin: const EdgeInsets.symmetric(horizontal: 90, vertical: 8), // reserved strip: >= 8 dp from every tappable element (D90)
         alignment: Alignment.center,
         decoration: BoxDecoration(color: const Color(0xFF263238), borderRadius: BorderRadius.circular(4), border: Border.all(color: const Color(0xFF546E7A))),
         child: label('بانر إعلاني (تجريبي)', size: 11, color: AppColors.textMuted),
