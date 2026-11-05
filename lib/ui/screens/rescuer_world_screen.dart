@@ -1,12 +1,15 @@
 import 'dart:math' as math;
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
+import '../widgets/glass_panel.dart';
 import '../widgets/hook_ad_button.dart';
+import '../widgets/world_tabs_kit.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
-import '../../core/svg_icon.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/containment_eta.dart';
+import '../../services/containment_notes.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../map/world_geometry.dart';
@@ -15,9 +18,13 @@ import '../map/world_network.dart';
 /// The five filters of the intelligence map (docs/G11_SPEC.md 4.2).
 enum IntelFilter { presence, oversight, trust, cables, teams }
 
-/// The rescuer's World screen (docs/G11_SPEC.md 4.2), four tabs: World (the healthy share of the known world and the main
-/// numbers), Authority (the number, why it fell last, what it loses each day by cause), Intelligence (a map with five
-/// filters: presence, oversight, trust, cables, teams - grey means no information) and Data (a table of the known countries).
+/// The rescuer's World screen (docs/G11_SPEC.md 4.2, G11m), three tabs:
+///  1. World: the ring of the healthy share of the known world, the main numbers and the authority (the number, why it fell
+///     last, what it loses each day by cause);
+///  2. AI: what has been revealed about the AI - a map with the five filters (presence, oversight, trust, cables, teams; grey
+///     means no information), the countries investigated, the expected time to containment, what speeds it up and what slows
+///     it down, and the "delay the opponent" ad;
+///  3. Data: the countries by known presence (the unknown ones last) and a chart of the known presence over the days.
 class RescuerWorldScreen extends StatefulWidget {
   const RescuerWorldScreen({super.key, required this.controller, this.initialTab = 0, this.initialFilter = IntelFilter.presence, this.onClose});
   final MatchController controller;
@@ -38,12 +45,6 @@ class _RescuerWorldScreenState extends State<RescuerWorldScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tabs = [
-      ('globe', l.rworldTabWorld),
-      ('authority', l.rworldTabAuthority),
-      ('intel', l.rworldTabIntel),
-      ('research', l.rworldTabData),
-    ];
     return Material(
       key: const Key('rworld_screen'),
       color: AppColors.sea.withValues(alpha: 0.95),
@@ -52,72 +53,24 @@ class _RescuerWorldScreenState extends State<RescuerWorldScreen> {
           padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space8, AppSizes.space12, AppSizes.space8),
           child: Column(
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    key: const Key('rworld_close'),
-                    tooltip: l.aiClose,
-                    onPressed: widget.onClose ?? () => Navigator.of(context).maybePop(),
-                    icon: const Icon(Icons.close, color: AppColors.text),
-                  ),
-                  const SizedBox(width: AppSizes.space4),
-                  Expanded(
-                    child: Row(
-                      children: [
-                        for (var i = 0; i < tabs.length; i++) ...[
-                          Expanded(child: _Tab(key: Key('rworld_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, selected: i == _tab, onTap: () => setState(() => _tab = i))),
-                          if (i < tabs.length - 1) const SizedBox(width: AppSizes.space4),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
+              WorldTabBar(
+                prefix: 'rworld', // l10n-ok: key prefix
+                closeKey: const Key('rworld_close'),
+                tabs: [('globe', l.worldtabsTabWorld), ('tab_ai', l.worldtabsTabAi), ('research', l.worldtabsTabData)], // l10n-ok: icon ids
+                selected: _tab,
+                onSelect: (i) => setState(() => _tab = i),
+                onClose: widget.onClose ?? () => Navigator.of(context).maybePop(),
               ),
               const SizedBox(height: AppSizes.space8),
               Expanded(
                 child: switch (_tab) {
                   0 => WorldTab(controller: c),
-                  1 => AuthorityTab(controller: c),
-                  2 => IntelTab(controller: c, filter: _filter, onFilter: (f) => setState(() => _filter = f)),
+                  1 => AiTab(controller: c, filter: _filter, onFilter: (f) => setState(() => _filter = f)),
                   _ => DataTab(controller: c),
                 },
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Tab extends StatelessWidget {
-  const _Tab({super.key, required this.iconId, required this.label, required this.selected, required this.onTap});
-  final String iconId;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? AppColors.sea : AppColors.textSecondary;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-      child: Container(
-        height: 40,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primary : AppColors.surface,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-          border: Border.all(color: selected ? AppColors.primary : AppColors.cardBorder),
-        ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            SvgIcon(iconId, size: 20, color: color),
-            const SizedBox(width: 6),
-            Text(label, style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: color)),
-          ]),
         ),
       ),
     );
@@ -135,7 +88,7 @@ double healthyShare(Iterable<RegionState> regions) {
   return (1.0 - infected / pop).clamp(0.0, 1.0);
 }
 
-/// World tab: the ring of the healthy share and the main numbers.
+/// World tab: the ring of the healthy share, the main numbers, and the authority (G11m: the old Authority tab).
 class WorldTab extends StatelessWidget {
   const WorldTab({super.key, required this.controller});
   final MatchController controller;
@@ -163,6 +116,7 @@ class WorldTab extends StatelessWidget {
 
     return Row(
       key: const Key('rworld_world'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
           flex: 4,
@@ -181,7 +135,7 @@ class WorldTab extends StatelessWidget {
                         children: [
                           Text(nf.pct(healthy * 100), key: const Key('rworld_healthy'), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.text)),
                           Text(l.rworldHealthy, style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.success, fontWeight: FontWeight.bold)),
-                          Text(l.rworldHealthyNote, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+                          Text(l.rworldHealthyNote, textAlign: TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
                         ],
                       ),
                     ),
@@ -193,7 +147,7 @@ class WorldTab extends StatelessWidget {
         ),
         const SizedBox(width: AppSizes.space12),
         Expanded(
-          flex: 5,
+          flex: 4,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -206,6 +160,8 @@ class WorldTab extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(flex: 4, child: AuthorityPanel(controller: c)),
       ],
     );
   }
@@ -234,9 +190,9 @@ class _RingPainter extends CustomPainter {
   bool shouldRepaint(covariant _RingPainter old) => old.healthy != healthy;
 }
 
-/// Authority tab: the number with its bar, why it fell last, and what it loses each day by cause.
-class AuthorityTab extends StatelessWidget {
-  const AuthorityTab({super.key, required this.controller});
+/// The authority panel of the World tab: the number with its bar, why it fell last, and what it loses each day by cause.
+class AuthorityPanel extends StatelessWidget {
+  const AuthorityPanel({super.key, required this.controller});
   final MatchController controller;
 
   @override
@@ -258,70 +214,50 @@ class AuthorityTab extends StatelessWidget {
     Widget drain(Key k, String label, double v, Color color) => Row(
           key: k,
           children: [
-            Expanded(flex: 3, child: Text(label, style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary))),
+            Expanded(flex: 3, child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary))),
             Expanded(
-              flex: 3,
+              flex: 2,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(value: (v / 0.5).clamp(0.0, 1.0), minHeight: 8, backgroundColor: AppColors.card, valueColor: AlwaysStoppedAnimation<Color>(color)),
               ),
             ),
             const SizedBox(width: AppSizes.space8),
-            SizedBox(width: 48, child: Text(v == 0 ? '0' : '−${nf.d1(v)}', textAlign: TextAlign.end, style: TextStyle(fontWeight: FontWeight.bold, color: v == 0 ? AppColors.textMuted : color))), // l10n-ok: sign and number
+            SizedBox(width: 40, child: Text(v == 0 ? '0' : '−${nf.d1(v)}', textAlign: TextAlign.end, style: TextStyle(fontWeight: FontWeight.bold, color: v == 0 ? AppColors.textMuted : color))), // l10n-ok: sign and number
           ],
         );
+    final low = c.authority < 30;
 
-    return Row(
+    return Container(
       key: const Key('rworld_authority'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          flex: 4,
-          child: Container(
-            padding: const EdgeInsets.all(AppSizes.space16),
-            decoration: _card(),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l.rworldAuthorityNow, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary)),
-                const SizedBox(height: AppSizes.space4),
-                Text(nf.n(c.authority), key: const Key('rworld_authority_value'), textAlign: TextAlign.center, style: TextStyle(fontSize: 56, fontWeight: FontWeight.bold, color: c.authority < 30 ? AppColors.warning : AppColors.primary)),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(value: (c.authority / c.authorityMax).clamp(0.0, 1.0), minHeight: 10, backgroundColor: AppColors.card, valueColor: AlwaysStoppedAnimation<Color>(c.authority < 30 ? AppColors.warning : AppColors.primary)),
-                ),
-                const SizedBox(height: AppSizes.space12),
-                Text(l.controlLastLoss, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
-                Text(lossText, key: const Key('rworld_loss'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.warning)),
-              ],
+      padding: const EdgeInsets.all(AppSizes.space12),
+      decoration: _card(),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.rworldAuthorityNow, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary)),
+            Text(nf.n(c.authority), key: const Key('rworld_authority_value'), textAlign: TextAlign.center, style: TextStyle(fontSize: 44, fontWeight: FontWeight.bold, color: low ? AppColors.warning : AppColors.primary)),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(value: (c.authority / c.authorityMax).clamp(0.0, 1.0), minHeight: 10, backgroundColor: AppColors.card, valueColor: AlwaysStoppedAnimation<Color>(low ? AppColors.warning : AppColors.primary)),
             ),
-          ),
+            const SizedBox(height: AppSizes.space8),
+            Text(l.controlLastLoss, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+            Text(lossText, key: const Key('rworld_loss'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.warning)),
+            const Divider(height: AppSizes.space16),
+            Text(b == null || b.total == 0 ? l.rworldDrainNone : l.rworldAuthorityDaily, key: const Key('rworld_drain_title'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold)),
+            const SizedBox(height: AppSizes.space8),
+            drain(const Key('drain_attention'), l.rworldDrainAttention, b?.attention ?? 0, AppColors.warning),
+            const SizedBox(height: AppSizes.space4),
+            drain(const Key('drain_spread'), l.rworldDrainSpread, b?.spread ?? 0, AppColors.presence),
+            const SizedBox(height: AppSizes.space4),
+            drain(const Key('drain_isolation'), l.rworldDrainIsolation, b?.isolation ?? 0, AppColors.secondary),
+            const SizedBox(height: AppSizes.space8),
+            Text(l.rworldAuthorityHint, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
+          ],
         ),
-        const SizedBox(width: AppSizes.space12),
-        Expanded(
-          flex: 5,
-          child: Container(
-            padding: const EdgeInsets.all(AppSizes.space16),
-            decoration: _card(),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(b == null || b.total == 0 ? l.rworldDrainNone : l.rworldAuthorityDaily, key: const Key('rworld_drain_title'), style: const TextStyle(fontWeight: FontWeight.bold)),
-                const SizedBox(height: AppSizes.space12),
-                drain(const Key('drain_attention'), l.rworldDrainAttention, b?.attention ?? 0, AppColors.warning),
-                const SizedBox(height: AppSizes.space8),
-                drain(const Key('drain_spread'), l.rworldDrainSpread, b?.spread ?? 0, AppColors.presence),
-                const SizedBox(height: AppSizes.space8),
-                drain(const Key('drain_isolation'), l.rworldDrainIsolation, b?.isolation ?? 0, AppColors.secondary),
-                const SizedBox(height: AppSizes.space16),
-                Text(l.rworldAuthorityHint, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.4)),
-              ],
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -342,9 +278,11 @@ Color? intelColor(RegionState r, IntelFilter filter) {
   }
 }
 
-/// Intelligence tab: the map coloured by the chosen filter, with five filter chips and a legend. Grey = no information.
-class IntelTab extends StatelessWidget {
-  const IntelTab({super.key, required this.controller, required this.filter, required this.onFilter});
+/// AI tab: what has been revealed about the AI. Left: the map coloured by the chosen filter with five filter chips and a legend
+/// (grey = no information). Right: the countries investigated (with the intelligence-report ad), the expected time to
+/// containment (the rescuer's own progress and its rate), what speeds it up / slows it down, and the "delay the opponent" ad.
+class AiTab extends StatelessWidget {
+  const AiTab({super.key, required this.controller, required this.filter, required this.onFilter});
   final MatchController controller;
   final IntelFilter filter;
   final ValueChanged<IntelFilter> onFilter;
@@ -352,6 +290,7 @@ class IntelTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
     final labels = {
       IntelFilter.presence: l.rworldFilterPresence,
       IntelFilter.oversight: l.rworldFilterOversight,
@@ -360,43 +299,135 @@ class IntelTab extends StatelessWidget {
       IntelFilter.teams: l.rworldFilterTeams,
     };
     final repo = GameRepository.instance;
-    final geo = WorldGeometry.fromJson(repo.regionsRaw);
+    final geo = MiniWorldMap.geometry;
     final net = WorldNetwork.fromJson(repo.networkRaw, geo);
-    return Column(
+    final c = controller;
+    final s = c.state;
+    final regions = s.regions.values;
+    final known = regions.where((r) => r.isRevealed).length;
+
+    final ws = (repo.balanceConstants['worldScreen'] as Map).cast<String, dynamic>();
+    final view = containmentView(
+      discovered: true,
+      progress: c.ownProgress,
+      history: c.progressHistory,
+      rateWindowDays: (ws['rateWindowDays'] as num).toInt(),
+      preparingBelowRate: (ws['preparingBelowRate'] as num).toDouble(),
+      farHorizonDays: (ws['farHorizonDays'] as num).toInt(),
+      own: true,
+    );
+    final (etaText, etaColor) = switch (view.state) {
+      ContainmentState.notDiscovered => (l.aiworldContainNone, AppColors.success),
+      ContainmentState.preparing => (l.aiworldContainPreparing, AppColors.bubble),
+      ContainmentState.far => (l.aiworldContainFar, AppColors.bubble),
+      ContainmentState.eta => (l.aiworldContainEta(nf.n(view.days)), AppColors.success),
+    };
+    final notes = rescuerNotes(
+      oversightGlobal: s.globalVars.oversightGlobal,
+      stealth: s.globalVars.aiStealth,
+      knownShare: regions.isEmpty ? 1.0 : known / regions.length,
+      measureRate: s.rates['containment_progress'] ?? 0.0,
+      delayDays: s.cooldowns['opponent_paused_days'] ?? 0,
+      th: (repo.freePlayRaw['worldTabs'] as Map).cast<String, dynamic>(),
+    );
+    final texts = noteTexts(l, notes, rescuer: true);
+
+    return Row(
       key: const Key('rworld_intel'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            for (final f in IntelFilter.values) ...[
-              ChoiceChip(key: Key('filter_${f.name}'), label: Text(labels[f]!), selected: filter == f, onSelected: (_) => onFilter(f)),
-              const SizedBox(width: AppSizes.space8),
-            ],
-            const Spacer(),
-            HookAdButton(controller: controller, hookId: 'intel_report', label: l.adIntel, enabled: controller.state.regions.values.any((r) => !r.isRevealed)),
-            const SizedBox(width: AppSizes.space8),
-            Flexible(child: Text(l.rworldGrayNote, key: const Key('intel_gray_note'), overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted))),
-          ],
-        ),
-        const SizedBox(height: AppSizes.space8),
         Expanded(
-          child: Container(
-            decoration: BoxDecoration(color: AppColors.sea, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
-            clipBehavior: Clip.antiAlias,
-            child: FittedBox(
-              fit: BoxFit.contain,
-              child: SizedBox(
-                width: WorldGeometry.size.width,
-                height: WorldGeometry.size.height,
-                child: CustomPaint(
-                  key: Key('intel_map_${filter.name}'),
+          flex: 6,
+          child: Column(
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Wrap(
+                  spacing: AppSizes.space4,
+                  children: [
+                    for (final f in IntelFilter.values)
+                      ChoiceChip(
+                        key: Key('filter_${f.name}'),
+                        label: Text(labels[f]!, style: const TextStyle(fontSize: AppSizes.fontCaption)),
+                        visualDensity: VisualDensity.compact,
+                        padding: EdgeInsets.zero,
+                        selected: filter == f,
+                        onSelected: (_) => onFilter(f),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSizes.space8),
+              Expanded(
+                child: MiniWorldMap(
+                  mapKey: Key('intel_map_${filter.name}'),
                   painter: IntelMapPainter(geometry: geo, network: net, controller: controller, filter: filter),
                 ),
               ),
+              const SizedBox(height: AppSizes.space4),
+              _Legend(filter: filter),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(
+          flex: 5,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                GlassPanel(
+                  key: const Key('rworld_investigated'),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: AppSizes.space8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(children: [
+                        Expanded(child: Text(l.rworldKnown, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text))),
+                        Text('${nf.n(known)}/${nf.n(regions.length)}', key: const Key('rworld_known_count'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge, color: AppColors.primary)), // l10n-ok: numbers
+                      ]),
+                      const SizedBox(height: AppSizes.space4),
+                      Row(children: [
+                        HookAdButton(controller: controller, hookId: 'intel_report', label: l.adIntel, enabled: regions.any((r) => !r.isRevealed)), // l10n-ok: ad hook id
+                        const SizedBox(width: AppSizes.space8),
+                        Flexible(child: Text(l.rworldGrayNote, key: const Key('intel_gray_note'), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted))),
+                      ]),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSizes.space8),
+                GlassPanel(
+                  key: const Key('rworld_ai_eta'),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: AppSizes.space8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(children: [
+                        Expanded(child: Text(l.worldtabsAiEtaTitle, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text))),
+                        Flexible(child: Text(etaText, key: const Key('rworld_ai_eta_status'), textAlign: TextAlign.end, style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge, color: etaColor))),
+                      ]),
+                      const SizedBox(height: AppSizes.space8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+                        child: LinearProgressIndicator(value: c.ownProgress / 100.0, minHeight: 10, backgroundColor: Colors.white12, valueColor: AlwaysStoppedAnimation(etaColor)),
+                      ),
+                      const SizedBox(height: AppSizes.space4),
+                      Row(children: [
+                        Text('${l.rworldContainment} ${nf.pct(c.ownProgress)}', key: const Key('rworld_ai_progress'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)), // l10n-ok: ARB text + number
+                        const Spacer(),
+                        Text(l.worldtabsAiRate(nf.d1(view.ratePerDay)), key: const Key('rworld_ai_rate'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
+                      ]),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSizes.space8),
+                NotesCard(upTitle: l.worldtabsSpeedsTitleRescuer, upText: texts.up, downTitle: l.worldtabsSlowsTitleRescuer, downText: texts.down, upGood: true),
+                const SizedBox(height: AppSizes.space8),
+                DelayOpponentSection(controller: controller),
+              ],
             ),
           ),
         ),
-        const SizedBox(height: AppSizes.space4),
-        _Legend(filter: filter),
       ],
     );
   }
@@ -420,6 +451,7 @@ class _Legend extends StatelessWidget {
       _ => [
           swatch(intelColor(_sample(0), filter) ?? Colors.grey, l.rworldLegendLow),
           swatch(intelColor(_sample(100), filter) ?? Colors.grey, l.rworldLegendHigh),
+          swatch(IntelMapPainter.unknown, l.worldtabsLegendUnknown),
         ],
     };
     return Row(key: const Key('intel_legend'), mainAxisAlignment: MainAxisAlignment.center, children: [for (final w in items) Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: w)]);
@@ -497,7 +529,8 @@ class IntelMapPainter extends CustomPainter {
   bool shouldRepaint(covariant IntelMapPainter old) => true;
 }
 
-/// Data tab: the known countries as a table (the unknown ones are only counted).
+/// Data tab: the countries by known AI presence (the unknown ones, shown as ???, come last) and the chart of the known presence
+/// over the days (what the rescuer could see on each day).
 class DataTab extends StatelessWidget {
   const DataTab({super.key, required this.controller});
   final MatchController controller;
@@ -508,51 +541,81 @@ class DataTab extends StatelessWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final nf = NumFmt.of(context);
     final c = controller;
-    final known = c.state.regions.values.where((r) => r.isRevealed).toList()..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
-    final unknownCount = c.state.regions.length - known.length;
-    const hs = TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary);
-    Widget cell(String t, {int flex = 1, TextStyle? style, TextAlign align = TextAlign.center}) =>
-        Expanded(flex: flex, child: Text(t, textAlign: align, maxLines: 1, overflow: TextOverflow.ellipsis, style: style ?? const TextStyle(fontSize: AppSizes.fontBodySmall)));
-    return Container(
+    final known = byPresence(c.state.regions.values.where((r) => r.isRevealed));
+    final unknown = (c.state.regions.values.where((r) => !r.isRevealed).toList()..sort((a, b) => a.id.compareTo(b.id)));
+    final duration = (GameRepository.instance.getScenario(c.scenarioId)?['durationDays'] as num? ?? 240).toInt();
+    Widget cell(String t, {int flex = 1, TextStyle? style, TextAlign align = TextAlign.center}) => tableCell(t, flex: flex, style: style, align: align);
+    return Row(
       key: const Key('rworld_data'),
-      padding: const EdgeInsets.all(AppSizes.space8),
-      decoration: _card(),
-      child: Column(
-        children: [
-          Row(children: [
-            cell(l.rworldColRegion, flex: 3, style: hs, align: TextAlign.start),
-            cell(l.rworldColPresence, style: hs),
-            cell(l.rworldColOversight, style: hs),
-            cell(l.rworldColTrust, style: hs),
-            cell(l.rworldColEconomy, style: hs),
-          ]),
-          const Divider(height: 8),
-          Expanded(
-            child: ListView.builder(
-              itemCount: known.length,
-              itemBuilder: (context, i) {
-                final r = known[i];
-                return Padding(
-                  key: Key('data_${r.id}'),
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(children: [
-                    cell(MatchController.regionNameFor(r.id, lang), flex: 3, align: TextAlign.start, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold)),
-                    cell(nf.n(r.aiPresence), style: TextStyle(fontSize: AppSizes.fontBodySmall, color: r.aiPresence > 0 ? AppColors.presence : AppColors.textMuted, fontWeight: FontWeight.bold)),
-                    cell(nf.n(r.oversight)),
-                    cell(nf.n(r.trust)),
-                    cell(nf.n(r.economy)),
-                  ]),
-                );
-              },
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 6,
+          child: Container(
+            padding: const EdgeInsets.all(AppSizes.space8),
+            decoration: _card(),
+            child: Column(
+              children: [
+                Row(children: [
+                  cell(l.rworldColRegion, flex: 3, style: tableHeaderStyle, align: TextAlign.start),
+                  cell(l.rworldColPresence, style: tableHeaderStyle),
+                  cell(l.rworldColOversight, style: tableHeaderStyle),
+                  cell(l.rworldColTrust, style: tableHeaderStyle),
+                  cell(l.rworldColEconomy, style: tableHeaderStyle),
+                ]),
+                const Divider(height: 8),
+                Expanded(
+                  child: ListView.builder(
+                    key: const Key('rworld_table'),
+                    itemCount: known.length + unknown.length,
+                    itemBuilder: (context, i) {
+                      if (i >= known.length) {
+                        final r = unknown[i - known.length];
+                        return Padding(
+                          key: Key('data_hidden_${r.id}'),
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          child: Row(children: [
+                            cell('???', flex: 3, align: TextAlign.start, style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textMuted)),
+                            for (var k = 0; k < 4; k++) cell('–', style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textMuted)), // l10n-ok: unknown mark
+                          ]),
+                        );
+                      }
+                      final r = known[i];
+                      return Padding(
+                        key: Key('data_${r.id}'),
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(children: [
+                          cell(MatchController.regionNameFor(r.id, lang), flex: 3, align: TextAlign.start, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold)),
+                          cell(nf.n(r.aiPresence), style: TextStyle(fontSize: AppSizes.fontBodySmall, color: r.aiPresence > 0 ? AppColors.presence : AppColors.textMuted, fontWeight: FontWeight.bold)),
+                          cell(nf.n(r.oversight)),
+                          cell(nf.n(r.trust)),
+                          cell(nf.n(r.economy)),
+                        ]),
+                      );
+                    },
+                  ),
+                ),
+                if (unknown.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(l.rworldDataUnknown(nf.n(unknown.length)), key: const Key('data_unknown'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+                  ),
+              ],
             ),
           ),
-          if (unknownCount > 0)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(l.rworldDataUnknown(nf.n(unknownCount)), key: const Key('data_unknown'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
-            ),
-        ],
-      ),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(
+          flex: 5,
+          child: ChartPanel(
+            chartKey: const Key('rworld_chart'),
+            title: l.worldtabsChartKnownTitle,
+            points: [for (final p in c.presenceHistory) (p.day, p.visible)],
+            totalDays: duration,
+            color: AppColors.presence,
+          ),
+        ),
+      ],
     );
   }
 }

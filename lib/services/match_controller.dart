@@ -53,6 +53,19 @@ class ProgressPoint {
   final double opponent; // the adversary's progress
 }
 
+/// G11m: one day of the AI's presence in the world, for the "Data" tab of the World screens. [presence] is the share of the whole
+/// world taken by the AI (population-weighted, 0..100); [visible] is the part of it that stands in countries already investigated
+/// (the rescuer only sees this); [breached] and [knownBreached] count the countries at or over the breach threshold.
+class PresencePoint {
+  const PresencePoint({required this.day, required this.presence, required this.visible, required this.breached, required this.knownBreached});
+
+  final int day;
+  final double presence;
+  final double visible;
+  final int breached;
+  final int knownBreached;
+}
+
 /// One driver of the adversary's progress shown on the adversary screen (A13 item 7): a global stat and its value.
 class AdversaryDriver {
   const AdversaryDriver(this.statKey, this.value);
@@ -187,6 +200,11 @@ class MatchController extends ChangeNotifier {
 
   final List<ProgressPoint> _progressHistory = [];
   List<ProgressPoint> get progressHistory => List.unmodifiable(_progressHistory);
+
+  /// G11m: the AI's presence day by day (one point per simulated day, at most data/free_play.json worldTabs.historyMaxPoints).
+  /// Not saved: a resumed match starts a new list at the day it resumes (the progress history behaves the same way).
+  final List<PresencePoint> _presenceHistory = [];
+  List<PresencePoint> get presenceHistory => List.unmodifiable(_presenceHistory);
 
   final List<NewsItem> _newsHistory = [];
   List<NewsItem> get newsHistory => List.unmodifiable(_newsHistory);
@@ -718,6 +736,7 @@ class MatchController extends ChangeNotifier {
         now: adClock,
       );
       _progressHistory.clear();
+      _presenceHistory.clear();
       _newsHistory
         ..clear()
         ..addAll([
@@ -750,6 +769,7 @@ class MatchController extends ChangeNotifier {
       now: adClock,
     );
     _progressHistory.clear();
+    _presenceHistory.clear();
     _newsHistory.clear();
     _flashes.clear();
     _focus = null;
@@ -773,6 +793,28 @@ class MatchController extends ChangeNotifier {
     _spreadRate = now - _lastSpreadPct;
     _lastSpreadPct = now;
     _progressHistory.add(ProgressPoint(day: state.day, own: ownProgress, opponent: opponentProgress));
+    _recordPresence();
+  }
+
+  /// One [PresencePoint] per day (a second call on the same day replaces it), kept to worldTabs.historyMaxPoints.
+  void _recordPresence() {
+    final regions = state.regions.values;
+    final pop = regions.fold<double>(0, (a, r) => a + r.pop);
+    double share(Iterable<RegionState> rs) => pop == 0 ? 0 : 100.0 * rs.fold<double>(0, (a, r) => a + r.pop * (r.aiPresence / 100.0).clamp(0.0, 1.0)) / pop;
+    final t = (_engine.rules['breachPresence'] as num).toDouble();
+    final point = PresencePoint(
+      day: state.day,
+      presence: share(regions),
+      visible: share(regions.where((r) => r.isRevealed)),
+      breached: regions.where((r) => r.aiPresence >= t).length,
+      knownBreached: regions.where((r) => r.isRevealed && r.aiPresence >= t).length,
+    );
+    if (_presenceHistory.isNotEmpty && _presenceHistory.last.day == point.day) _presenceHistory.removeLast();
+    _presenceHistory.add(point);
+    final max = ((GameRepository.instance.freePlayRaw['worldTabs'] as Map)['historyMaxPoints'] as num).toInt();
+    while (_presenceHistory.length > max) {
+      _presenceHistory.removeAt(0);
+    }
   }
 
   /// x1 and the pause are free; x2 and x4 are unlocked by an ad each for this match only (x4 only after x2).

@@ -1095,6 +1095,67 @@
   "setupRoleRescuerL1": "Win: contain the AI before it becomes independent",
   "setupRoleRescuerL2": "Lose: public trust collapses or the AI goes free",
   "setupRoleRescuerL3": "Your style: investigate, monitor, isolate",
+  "worldtabsTabWorld": "World",
+  "worldtabsTabContain": "Containment",
+  "worldtabsTabData": "Data",
+  "worldtabsTabAi": "AI",
+  "worldtabsContainMapTitle": "Countries working to contain you",
+  "worldtabsLegendCampaign": "Human campaign",
+  "worldtabsLegendOversight": "High oversight",
+  "worldtabsLegendQuiet": "Quiet",
+  "worldtabsEtaTitle": "Expected time until you are contained",
+  "worldtabsSpeedsTitle": "What speeds it up",
+  "worldtabsSlowsTitle": "What slows it down",
+  "worldtabsUpAttention": "The world's attention is high",
+  "worldtabsUpBreaches": "Your spread across many countries alarms people",
+  "worldtabsUpOversight": "Global oversight is high",
+  "worldtabsUpMeasures": "Your measures are working",
+  "worldtabsUpNothing": "Nothing in particular speeds it up now",
+  "worldtabsDownDelay": "A delay is active: {n} days left",
+  "@worldtabsDownDelay": {
+    "description": "worldtabs.down_delay",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "worldtabsDownStealthAi": "Your high stealth hides you from them",
+  "worldtabsDownStealthRescuer": "The AI's stealth hides it from you",
+  "worldtabsDownCalm": "The world is calm and not looking at you",
+  "worldtabsDownUnknown": "Many countries are not investigated yet",
+  "worldtabsDownOversightLow": "Global oversight is low",
+  "worldtabsDownNothing": "Nothing in particular slows it down now",
+  "worldtabsDelayNotOffered": "Available once the opponent is halfway",
+  "worldtabsDelayTooEarly": "Too early in the match",
+  "worldtabsDelayLimit": "Limit reached",
+  "worldtabsDelayWait": "Wait a moment, then try",
+  "worldtabsDelayNoAd": "No ad is available right now",
+  "worldtabsDelayHint": "Watch an ad and the opponent stops for some days",
+  "worldtabsColCountry": "Country",
+  "worldtabsColContinent": "Continent",
+  "worldtabsColPresence": "Presence",
+  "worldtabsColStatus": "Status",
+  "worldtabsStatusBreached": "Breached",
+  "worldtabsStatusContained": "Contained",
+  "worldtabsTableTitle": "Countries by AI presence",
+  "worldtabsChartTitle": "AI presence over the days",
+  "worldtabsChartKnownTitle": "Known presence over the days",
+  "worldtabsChartEmpty": "No data yet",
+  "worldtabsAiMapTitle": "What has been revealed about the AI",
+  "worldtabsAiEtaTitle": "Expected time to contain the AI",
+  "worldtabsAiRate": "Rate: {n} points a day",
+  "@worldtabsAiRate": {
+    "description": "worldtabs.ai_rate",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "worldtabsSpeedsTitleRescuer": "What speeds up your containment",
+  "worldtabsSlowsTitleRescuer": "What slows it down",
+  "worldtabsLegendUnknown": "Unknown",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

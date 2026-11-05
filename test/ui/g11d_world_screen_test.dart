@@ -108,13 +108,13 @@ void main() {
     expect(textOf(tester, const Key('rworld_healthy')), isNot('${(healthy * 100).round()}%'));
   });
 
-  testWidgets('Authority tab: the number, why it fell, and what it loses each day by cause', (tester) async {
+  testWidgets('World tab, authority part: the number, why it fell, and what it loses each day by cause', (tester) async {
     phone(tester);
     final c = rescuer();
     addTearDown(c.dispose);
     await icons(tester);
     c.state.globalVars.attention = 70;
-    await tester.pumpWidget(host(screen(c, tab: 1)));
+    await tester.pumpWidget(host(screen(c, tab: 0)));
     await tester.pump();
     expect(textOf(tester, const Key('rworld_authority_value')), '110');
     expect(textOf(tester, const Key('rworld_loss')), 'لم تخسر سلطة بعد');
@@ -141,12 +141,12 @@ void main() {
     expect(textOf(tester, const Key('rworld_drain_title')), 'لا تخسر سلطة اليوم');
   });
 
-  testWidgets('Intelligence tab: five filters, the legend changes with them, grey means no information', (tester) async {
+  testWidgets('AI tab: five filters, the legend changes with them, grey means no information', (tester) async {
     phone(tester);
     final c = rescuer();
     addTearDown(c.dispose);
     await icons(tester);
-    await tester.pumpWidget(host(screen(c, tab: 2)));
+    await tester.pumpWidget(host(screen(c, tab: 1)));
     await tester.pump();
     expect(find.byKey(const Key('rworld_intel')), findsOneWidget);
     expect(find.text('الرمادي = لا معلومات'), findsOneWidget);
@@ -169,12 +169,12 @@ void main() {
     expect(find.text('فريق في الطريق أو يحقق'), findsOneWidget);
   });
 
-  testWidgets('Data tab: the known countries as a table, the unknown ones only counted', (tester) async {
+  testWidgets('Data tab: the known countries as a table, the unknown ones last as ???', (tester) async {
     phone(tester);
     final c = rescuer();
     addTearDown(c.dispose);
     await icons(tester);
-    await tester.pumpWidget(host(screen(c, tab: 3)));
+    await tester.pumpWidget(host(screen(c, tab: 2)));
     await tester.pump();
     final known = c.state.regions.values.where((r) => r.isRevealed).toList();
     final unknown = c.state.regions.length - known.length;
@@ -182,17 +182,19 @@ void main() {
     expect(find.byKey(Key('data_${known.first.id}')), findsOneWidget);
     expect(find.byKey(const Key('data_unknown')), findsOneWidget);
     expect(textOf(tester, const Key('data_unknown')), contains('$unknown'));
-    final hidden = c.state.regions.values.firstWhere((r) => !r.isRevealed);
-    expect(find.byKey(Key('data_${hidden.id}')), findsNothing, reason: 'an unknown country has no row');
+    final hidden = (c.state.regions.values.where((r) => !r.isRevealed).toList()..sort((a, b) => a.id.compareTo(b.id))).first;
+    expect(find.byKey(Key('data_${hidden.id}')), findsNothing, reason: 'an unknown country has no known row');
+    await tester.scrollUntilVisible(find.byKey(Key('data_hidden_${hidden.id}')), 100, scrollable: find.descendant(of: find.byKey(const Key('rworld_table')), matching: find.byType(Scrollable)));
+    expect(find.byKey(Key('data_hidden_${hidden.id}')), findsOneWidget, reason: 'G11m: the unknown ones come last as ???');
   });
 
-  testWidgets('English and Turkish render all four tabs', (tester) async {
+  testWidgets('English and Turkish render all three tabs', (tester) async {
     phone(tester);
     final c = rescuer();
     addTearDown(c.dispose);
     await icons(tester);
     for (final lang in ['en', 'tr']) {
-      for (final tab in [0, 1, 2, 3]) {
+      for (final tab in [0, 1, 2]) {
         await tester.pumpWidget(host(screen(c, tab: tab), lang: lang));
         await tester.pump();
         expect(find.byKey(const Key('rworld_screen')), findsOneWidget, reason: '$lang $tab');
@@ -318,7 +320,7 @@ void main() {
       expect(File(file).lengthSync(), greaterThan(20000), reason: file);
     }
 
-    await shoot(2, IntelFilter.cables, 'docs/ref/g11_world_intel_ar.png');
-    await shoot(1, IntelFilter.presence, 'docs/ref/g11_world_authority_ar.png');
+    await shoot(1, IntelFilter.cables, 'docs/ref/g11_world_intel_ar.png');
+    await shoot(0, IntelFilter.presence, 'docs/ref/g11_world_authority_ar.png');
   });
 }

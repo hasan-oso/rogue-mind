@@ -9,16 +9,22 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/containment_eta.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
+import '../../services/containment_notes.dart';
 import 'glass_panel.dart';
+import 'world_tabs_kit.dart';
 
-/// The "World" screen of the AI role (docs/G11_SPEC.md 4.1, G11i): a big ring with the healthy share of the world (what is not
-/// breached, weighted by population), three numbers (regions breached, regions contained, days left) and the strip of the human
-/// containment: "not discovered yet" / "being prepared" / "> 10 years" / the expected time. The old line chart is gone.
-/// A scenario match of the rescuer opens the same screen with its own opponent strip.
-class WorldSheet extends StatelessWidget {
-  const WorldSheet({super.key, required this.controller});
+/// The "World" screen of the AI role (docs/G11_SPEC.md 4.1, G11i, G11m): three tabs.
+///  1. World: a big ring with the healthy share of the world (what is not breached, weighted by population) and three numbers
+///     (regions breached, regions contained, days left).
+///  2. Containment: who works against the AI - a mini map with the contributing countries, the expected time (not discovered yet /
+///     being prepared / > 10 years / N days), what speeds it up and what slows it down, and the "delay the opponent" ad.
+///  3. Data: the countries by AI presence and a chart of the presence over the days.
+/// A scenario match of the rescuer opens the same widget as one page with its own opponent strip (no tabs).
+class WorldSheet extends StatefulWidget {
+  const WorldSheet({super.key, required this.controller, this.initialTab = 0});
 
   final MatchController controller;
+  final int initialTab;
 
   /// Share of the world that is healthy, by population: every country counts (the AI sees them all).
   static double healthyShareOf(Iterable<RegionState> regions) {
@@ -29,38 +35,66 @@ class WorldSheet extends StatelessWidget {
   }
 
   @override
+  State<WorldSheet> createState() => _WorldSheetState();
+}
+
+class _WorldSheetState extends State<WorldSheet> {
+  late int _tab = widget.initialTab;
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final controller = widget.controller;
+    final tabbed = !controller.isRescuer;
     return Material(
       key: const Key('aiworld_screen'),
       color: AppColors.sea,
       child: SafeArea(
         child: Column(
           children: [
-            Container(
-              color: AppColors.surface,
-              padding: const EdgeInsetsDirectional.symmetric(horizontal: AppSizes.space16, vertical: AppSizes.space8),
-              child: Row(
-                children: [
-                  const Icon(Icons.public, color: AppColors.primary, size: AppSizes.iconSmall),
-                  const SizedBox(width: AppSizes.space8),
-                  Text(l.worldSheetTitle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody, color: AppColors.text)),
-                  const Spacer(),
-                  IconButton(
-                    key: const Key('aiworld_close'),
-                    tooltip: l.commonCloseBtn,
-                    icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ],
+            if (tabbed)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space8, AppSizes.space12, 0),
+                child: WorldTabBar(
+                  prefix: 'aiworld', // l10n-ok: key prefix
+                  closeKey: const Key('aiworld_close'),
+                  tabs: [('globe', l.worldtabsTabWorld), ('tab_isolate', l.worldtabsTabContain), ('research', l.worldtabsTabData)], // l10n-ok: icon ids
+                  selected: _tab,
+                  onSelect: (i) => setState(() => _tab = i),
+                  onClose: () => Navigator.of(context).pop(),
+                ),
+              )
+            else
+              Container(
+                color: AppColors.surface,
+                padding: const EdgeInsetsDirectional.symmetric(horizontal: AppSizes.space16, vertical: AppSizes.space8),
+                child: Row(
+                  children: [
+                    const Icon(Icons.public, color: AppColors.primary, size: AppSizes.iconSmall),
+                    const SizedBox(width: AppSizes.space8),
+                    Text(l.worldSheetTitle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody, color: AppColors.text)),
+                    const Spacer(),
+                    IconButton(
+                      key: const Key('aiworld_close'),
+                      tooltip: l.commonCloseBtn,
+                      icon: const Icon(AppIcons.close, color: AppColors.textSecondary),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ],
+                ),
               ),
-            ),
             Expanded(
               child: ListenableBuilder(
                 listenable: controller,
                 builder: (context, _) => Padding(
                   padding: const EdgeInsets.all(AppSizes.space12),
-                  child: _Body(controller: controller),
+                  child: !tabbed
+                      ? _Body(controller: controller)
+                      : switch (_tab) {
+                          0 => _Body(controller: controller),
+                          1 => _ContainPage(controller: controller),
+                          _ => _DataPage(controller: controller),
+                        },
                 ),
               ),
             ),
@@ -105,6 +139,7 @@ class _Body extends StatelessWidget {
         );
 
     return Column(
+      key: const Key('aiworld_world'),
       children: [
         Expanded(
           child: Row(
@@ -151,8 +186,10 @@ class _Body extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSizes.space12),
-        _OpponentStrip(controller: c),
+        if (c.isRescuer) ...[
+          const SizedBox(height: AppSizes.space12),
+          _OpponentStrip(controller: c),
+        ],
       ],
     );
   }
@@ -241,4 +278,158 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _RingPainter old) => old.healthy != healthy;
+}
+
+/// Tab 2 (AI role): who works on the containment of the AI. The map lights the countries that carry the humans' work (the rule
+/// is [contributionOf]); the right side has the expected time (the four states of [containmentView]), the two lines of
+/// [rogueNotes] and the "delay the opponent" ad.
+class _ContainPage extends StatelessWidget {
+  const _ContainPage({required this.controller});
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final repo = GameRepository.instance;
+    final c = controller;
+    final s = c.state;
+    final exposed = (repo.balanceConstants['exposedPresenceThreshold'] as num).toDouble();
+    final alert = (repo.actionsRaw['rules']['statusAlertOversight'] as num).toDouble();
+    final stealth = s.globalVars.aiStealth;
+    final contributions = {
+      for (final r in s.regions.values) r.id: contributionOf(r, stealth: stealth, exposedThreshold: exposed, alertOversight: alert),
+    };
+    final notes = rogueNotes(
+      attention: s.globalVars.attention,
+      breached: c.breachedCount,
+      oversightGlobal: s.globalVars.oversightGlobal,
+      stealth: stealth,
+      delayDays: s.cooldowns['opponent_paused_days'] ?? 0,
+      th: (repo.freePlayRaw['worldTabs'] as Map).cast<String, dynamic>(),
+    );
+    final texts = noteTexts(l, notes, rescuer: false);
+    return Row(
+      key: const Key('aiworld_contain'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 6,
+          child: GlassPanel(
+            padding: const EdgeInsets.all(AppSizes.space12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.worldtabsContainMapTitle, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+                const SizedBox(height: AppSizes.space8),
+                Expanded(child: MiniWorldMap(mapKey: const Key('aiworld_contain_map'), painter: ContributionMapPainter(geometry: MiniWorldMap.geometry, contributions: contributions))),
+                const SizedBox(height: AppSizes.space8),
+                Row(
+                  key: const Key('aiworld_contain_legend'),
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Flexible(child: LegendSwatch(color: ContributionMapPainter.campaign, text: l.worldtabsLegendCampaign)),
+                    Flexible(child: LegendSwatch(color: ContributionMapPainter.oversight, text: l.worldtabsLegendOversight)),
+                    Flexible(child: LegendSwatch(color: ContributionMapPainter.quiet, text: l.worldtabsLegendQuiet)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(
+          flex: 5,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _OpponentStrip(controller: c),
+                const SizedBox(height: AppSizes.space8),
+                NotesCard(upTitle: l.worldtabsSpeedsTitle, upText: texts.up, downTitle: l.worldtabsSlowsTitle, downText: texts.down, upGood: false),
+                const SizedBox(height: AppSizes.space8),
+                DelayOpponentSection(controller: c),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Tab 3 (AI role): the countries by AI presence (strongest first) and the chart of the presence over the days.
+class _DataPage extends StatelessWidget {
+  const _DataPage({required this.controller});
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final nf = NumFmt.of(context);
+    final repo = GameRepository.instance;
+    final c = controller;
+    final t = (repo.actionsRaw['rules']['breachPresence'] as num).toDouble();
+    final rows = byPresence(c.state.regions.values);
+    final duration = (repo.getScenario(c.scenarioId)?['durationDays'] as num? ?? 240).toInt();
+    return Row(
+      key: const Key('aiworld_data'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 6,
+          child: GlassPanel(
+            padding: const EdgeInsets.all(AppSizes.space8),
+            child: Column(
+              children: [
+                Row(children: [
+                  tableCell(l.worldtabsColCountry, flex: 4, style: tableHeaderStyle, align: TextAlign.start),
+                  tableCell(l.worldtabsColContinent, flex: 3, style: tableHeaderStyle, align: TextAlign.start),
+                  tableCell(l.worldtabsColPresence, flex: 2, style: tableHeaderStyle),
+                  tableCell(l.worldtabsColStatus, flex: 3, style: tableHeaderStyle),
+                ]),
+                const Divider(height: 8),
+                Expanded(
+                  child: ListView.builder(
+                    key: const Key('aiworld_table'),
+                    itemCount: rows.length,
+                    itemBuilder: (context, i) {
+                      final r = rows[i];
+                      final breached = r.aiPresence >= t;
+                      final contained = !breached && c.state.breachedRegionIds.contains(r.id);
+                      return Padding(
+                        key: Key('aiworld_row_${r.id}'),
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(children: [
+                          tableCell(MatchController.regionNameFor(r.id, lang), flex: 4, align: TextAlign.start, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold)),
+                          tableCell(continentNameFor(r.continent, lang), flex: 3, align: TextAlign.start, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
+                          tableCell(nf.pct(r.aiPresence), flex: 2, style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: r.aiPresence > 0 ? AppColors.presence : AppColors.textMuted)),
+                          tableCell(
+                            breached ? l.worldtabsStatusBreached : (contained ? l.worldtabsStatusContained : '–'), // l10n-ok: empty mark
+                            flex: 3,
+                            style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: breached ? AppColors.presence : (contained ? AppColors.success : AppColors.textMuted)),
+                          ),
+                        ]),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(
+          flex: 5,
+          child: ChartPanel(
+            chartKey: const Key('aiworld_chart'),
+            title: l.worldtabsChartTitle,
+            points: [for (final p in c.presenceHistory) (p.day, p.presence)],
+            totalDays: duration,
+            color: AppColors.presence,
+          ),
+        ),
+      ],
+    );
+  }
 }

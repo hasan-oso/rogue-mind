@@ -3202,6 +3202,276 @@ abstract class AppLocalizations {
   /// **'Your style: investigate, monitor, isolate'**
   String get setupRoleRescuerL3;
 
+  /// No description provided for @worldtabsTabWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get worldtabsTabWorld;
+
+  /// No description provided for @worldtabsTabContain.
+  ///
+  /// In en, this message translates to:
+  /// **'Containment'**
+  String get worldtabsTabContain;
+
+  /// No description provided for @worldtabsTabData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get worldtabsTabData;
+
+  /// No description provided for @worldtabsTabAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get worldtabsTabAi;
+
+  /// No description provided for @worldtabsContainMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries working to contain you'**
+  String get worldtabsContainMapTitle;
+
+  /// No description provided for @worldtabsLegendCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Human campaign'**
+  String get worldtabsLegendCampaign;
+
+  /// No description provided for @worldtabsLegendOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'High oversight'**
+  String get worldtabsLegendOversight;
+
+  /// No description provided for @worldtabsLegendQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet'**
+  String get worldtabsLegendQuiet;
+
+  /// No description provided for @worldtabsEtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected time until you are contained'**
+  String get worldtabsEtaTitle;
+
+  /// No description provided for @worldtabsSpeedsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What speeds it up'**
+  String get worldtabsSpeedsTitle;
+
+  /// No description provided for @worldtabsSlowsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What slows it down'**
+  String get worldtabsSlowsTitle;
+
+  /// No description provided for @worldtabsUpAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'The world\'s attention is high'**
+  String get worldtabsUpAttention;
+
+  /// No description provided for @worldtabsUpBreaches.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spread across many countries alarms people'**
+  String get worldtabsUpBreaches;
+
+  /// No description provided for @worldtabsUpOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'Global oversight is high'**
+  String get worldtabsUpOversight;
+
+  /// No description provided for @worldtabsUpMeasures.
+  ///
+  /// In en, this message translates to:
+  /// **'Your measures are working'**
+  String get worldtabsUpMeasures;
+
+  /// No description provided for @worldtabsUpNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in particular speeds it up now'**
+  String get worldtabsUpNothing;
+
+  /// worldtabs.down_delay
+  ///
+  /// In en, this message translates to:
+  /// **'A delay is active: {n} days left'**
+  String worldtabsDownDelay(Object n);
+
+  /// No description provided for @worldtabsDownStealthAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Your high stealth hides you from them'**
+  String get worldtabsDownStealthAi;
+
+  /// No description provided for @worldtabsDownStealthRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI\'s stealth hides it from you'**
+  String get worldtabsDownStealthRescuer;
+
+  /// No description provided for @worldtabsDownCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'The world is calm and not looking at you'**
+  String get worldtabsDownCalm;
+
+  /// No description provided for @worldtabsDownUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Many countries are not investigated yet'**
+  String get worldtabsDownUnknown;
+
+  /// No description provided for @worldtabsDownOversightLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Global oversight is low'**
+  String get worldtabsDownOversightLow;
+
+  /// No description provided for @worldtabsDownNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in particular slows it down now'**
+  String get worldtabsDownNothing;
+
+  /// No description provided for @worldtabsDelayNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Available once the opponent is halfway'**
+  String get worldtabsDelayNotOffered;
+
+  /// No description provided for @worldtabsDelayTooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Too early in the match'**
+  String get worldtabsDelayTooEarly;
+
+  /// No description provided for @worldtabsDelayLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached'**
+  String get worldtabsDelayLimit;
+
+  /// No description provided for @worldtabsDelayWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a moment, then try'**
+  String get worldtabsDelayWait;
+
+  /// No description provided for @worldtabsDelayNoAd.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad is available right now'**
+  String get worldtabsDelayNoAd;
+
+  /// No description provided for @worldtabsDelayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad and the opponent stops for some days'**
+  String get worldtabsDelayHint;
+
+  /// No description provided for @worldtabsColCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get worldtabsColCountry;
+
+  /// No description provided for @worldtabsColContinent.
+  ///
+  /// In en, this message translates to:
+  /// **'Continent'**
+  String get worldtabsColContinent;
+
+  /// No description provided for @worldtabsColPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Presence'**
+  String get worldtabsColPresence;
+
+  /// No description provided for @worldtabsColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get worldtabsColStatus;
+
+  /// No description provided for @worldtabsStatusBreached.
+  ///
+  /// In en, this message translates to:
+  /// **'Breached'**
+  String get worldtabsStatusBreached;
+
+  /// No description provided for @worldtabsStatusContained.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained'**
+  String get worldtabsStatusContained;
+
+  /// No description provided for @worldtabsTableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries by AI presence'**
+  String get worldtabsTableTitle;
+
+  /// No description provided for @worldtabsChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI presence over the days'**
+  String get worldtabsChartTitle;
+
+  /// No description provided for @worldtabsChartKnownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Known presence over the days'**
+  String get worldtabsChartKnownTitle;
+
+  /// No description provided for @worldtabsChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get worldtabsChartEmpty;
+
+  /// No description provided for @worldtabsAiMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What has been revealed about the AI'**
+  String get worldtabsAiMapTitle;
+
+  /// No description provided for @worldtabsAiEtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected time to contain the AI'**
+  String get worldtabsAiEtaTitle;
+
+  /// worldtabs.ai_rate
+  ///
+  /// In en, this message translates to:
+  /// **'Rate: {n} points a day'**
+  String worldtabsAiRate(Object n);
+
+  /// No description provided for @worldtabsSpeedsTitleRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'What speeds up your containment'**
+  String get worldtabsSpeedsTitleRescuer;
+
+  /// No description provided for @worldtabsSlowsTitleRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'What slows it down'**
+  String get worldtabsSlowsTitleRescuer;
+
+  /// No description provided for @worldtabsLegendUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get worldtabsLegendUnknown;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

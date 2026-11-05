@@ -55,20 +55,30 @@ void main() {
     return tester.widget<Text>(find.descendant(of: find.byKey(key), matching: find.byType(Text)).first).data!;
   }
 
-  testWidgets('the ring, the three numbers and the strip are there, and the old chart is not', (tester) async {
+  testWidgets('the ring and the three numbers are the World tab; the containment strip moved to the Containment tab', (tester) async {
     phone(tester);
     final c = rogue();
     await tester.pumpWidget(app(WorldSheet(controller: c)));
     await tester.pump();
     expect(find.byKey(const Key('aiworld_screen')), findsOneWidget);
     expect(find.byKey(const Key('aiworld_healthy')), findsOneWidget);
-    for (final k in ['aiworld_breached', 'aiworld_contained', 'aiworld_days', 'aiworld_containment']) {
+    for (final k in ['aiworld_breached', 'aiworld_contained', 'aiworld_days']) {
       expect(find.byKey(Key(k)), findsOneWidget, reason: k);
     }
+    expect(find.byKey(const Key('aiworld_containment')), findsNothing, reason: 'G11m: the strip lives in the Containment tab');
+    await tester.tap(find.byKey(const Key('aiworld_tab_1')));
+    await tester.pump();
+    expect(find.byKey(const Key('aiworld_containment')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('aiworld_tab_0')));
+    await tester.pump();
     expect(find.byType(SegmentedButton<int>), findsNothing, reason: 'the chart / table switch is gone');
     expect(find.byType(DataTable), findsNothing);
     final l = AppLocalizations.of(tester.element(find.byType(WorldSheet)));
+    await tester.tap(find.byKey(const Key('aiworld_tab_1')));
+    await tester.pump();
     expect(find.text(l.aiworldContainNone), findsOneWidget, reason: 'nothing discovered at the start');
+    await tester.tap(find.byKey(const Key('aiworld_tab_0')));
+    await tester.pump();
     // the ring is the population-weighted healthy share of the whole world
     final share = WorldSheet.healthyShareOf(c.state.regions.values);
     expect(textOf(tester, const Key('aiworld_healthy')), '${(share * 100).round()}%');
@@ -123,7 +133,7 @@ void main() {
         c.stepDay();
       }
       for (final lang in ['ar', 'tr', 'en']) {
-        await tester.pumpWidget(app(WorldSheet(controller: c), lang: lang));
+        await tester.pumpWidget(app(WorldSheet(controller: c, initialTab: 1), lang: lang));
         await tester.pump();
         final l = AppLocalizations.of(tester.element(find.byType(WorldSheet)));
         final status = textOf(tester, const Key('aiworld_containment_status'));
