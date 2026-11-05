@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
@@ -12,7 +13,9 @@ import '../widgets/energy_bar.dart';
 import '../widgets/glass_panel.dart';
 import '../widgets/lab_board.dart';
 import '../widgets/setup_widgets.dart';
+import '../widgets/guided_tour.dart';
 import '../widgets/unlock_row.dart';
+import 'learn_chooser.dart';
 import 'match_screen.dart';
 
 /// The start sequence before a free-play match (docs/G11_SPEC.md section 2): role, type (AI role only), difficulty, the AI's
@@ -42,8 +45,37 @@ class _NewGameScreenState extends State<NewGameScreen> {
   bool _borrowArmed = false; // the borrow ad was watched: the next tap on a feature the player does not own borrows it
   bool _adBusy = false;
 
+  bool _introOpen = false; // the "The rescuer is open" window is on screen
+
   GameRepository get repo => GameRepository.instance;
   ProgressService get progress => ProgressService.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    progress.addListener(_checkRescuerIntro);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkRescuerIntro());
+  }
+
+  /// G11n: the first time the rescuer is open and the role card is on screen, one window advises the short lesson. It is marked as
+  /// shown (and saved) the moment it opens, so it never comes back, even after a restart.
+  void _checkRescuerIntro() {
+    if (!mounted || _introOpen || _step != _Step.role || !progress.rescuerIntroDue) return;
+    _introOpen = true;
+    unawaited(progress.markRescuerIntroShown());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => const _RescuerIntroCard(),
+      ).then((learn) {
+        _introOpen = false;
+        if (learn == true && mounted) Navigator.of(context).pushReplacement(learnLessonRoute(context, LearnLesson.rescuer));
+      });
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
 
   List<_Step> get _steps => [
         _Step.role,
@@ -55,6 +87,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
 
   @override
   void dispose() {
+    progress.removeListener(_checkRescuerIntro);
     _name.dispose();
     super.dispose();
   }
@@ -455,5 +488,47 @@ class _NewGameScreenState extends State<NewGameScreen> {
       _adBusy = false;
       if (r == MenuAdResult.granted) _borrowArmed = true;
     });
+  }
+}
+
+/// "The rescuer is open" (G11n): shown once; Learn starts the rescuer's lesson, Play directly closes the window.
+class _RescuerIntroCard extends StatelessWidget {
+  const _RescuerIntroCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Center(
+      child: Material(
+        key: const Key('rescuer_intro'),
+        color: AppColors.surfaceElevated,
+        elevation: 10,
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: AppSizes.eventDialogMaxWidth),
+          padding: const EdgeInsets.all(AppSizes.space16),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.primary.withValues(alpha: 0.7))),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.learnOpenTitle, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+              const SizedBox(height: AppSizes.space8),
+              Text(l.learnOpenBody, style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary, height: 1.45)),
+              const SizedBox(height: AppSizes.space12),
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: AppSizes.space8,
+                runSpacing: AppSizes.space8,
+                children: [
+                  OutlinedButton(key: const Key('rescuer_intro_play'), onPressed: () => Navigator.of(context).pop(false), child: Text(l.learnOpenPlay)),
+                  FilledButton(key: const Key('rescuer_intro_learn'), onPressed: () => Navigator.of(context).pop(true), child: Text(l.learnOpenLearn)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

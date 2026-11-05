@@ -26,9 +26,12 @@ enum IntelFilter { presence, oversight, trust, cables, teams }
 ///     it down, and the "delay the opponent" ad;
 ///  3. Data: the countries by known presence (the unknown ones last) and a chart of the known presence over the days.
 class RescuerWorldScreen extends StatefulWidget {
-  const RescuerWorldScreen({super.key, required this.controller, this.initialTab = 0, this.initialFilter = IntelFilter.presence, this.onClose});
+  const RescuerWorldScreen({super.key, required this.controller, this.initialTab = 0, this.initialFilter = IntelFilter.presence, this.onClose, this.tabNotifier});
   final MatchController controller;
   final int initialTab;
+
+  /// G11n: the open tab shared with the rescuer's lesson (its value replaces [initialTab]).
+  final ValueNotifier<int>? tabNotifier;
   final IntelFilter initialFilter;
   final VoidCallback? onClose;
 
@@ -37,8 +40,25 @@ class RescuerWorldScreen extends StatefulWidget {
 }
 
 class _RescuerWorldScreenState extends State<RescuerWorldScreen> {
-  late int _tab = widget.initialTab;
+  late int _tab = widget.tabNotifier?.value ?? widget.initialTab;
   late IntelFilter _filter = widget.initialFilter;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.tabNotifier?.addListener(_followNotifier);
+  }
+
+  @override
+  void dispose() {
+    widget.tabNotifier?.removeListener(_followNotifier);
+    super.dispose();
+  }
+
+  void _followNotifier() {
+    final t = widget.tabNotifier!.value;
+    if (mounted && t != _tab) setState(() => _tab = t);
+  }
 
   MatchController get c => widget.controller;
 
@@ -58,7 +78,10 @@ class _RescuerWorldScreenState extends State<RescuerWorldScreen> {
                 closeKey: const Key('rworld_close'),
                 tabs: [('globe', l.worldtabsTabWorld), ('tab_ai', l.worldtabsTabAi), ('research', l.worldtabsTabData)], // l10n-ok: icon ids
                 selected: _tab,
-                onSelect: (i) => setState(() => _tab = i),
+                onSelect: (i) {
+                  setState(() => _tab = i);
+                  widget.tabNotifier?.value = i;
+                },
                 onClose: widget.onClose ?? () => Navigator.of(context).maybePop(),
               ),
               const SizedBox(height: AppSizes.space8),

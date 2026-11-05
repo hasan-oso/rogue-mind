@@ -3,18 +3,44 @@ import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/match_controller.dart';
 
-/// What lets a step move on by itself.
-enum TourWait { none, region, aiOpen, aiClose }
+/// What lets a step move on by itself. [teamSent]: a team of the rescuer was sent to a country (drag or the Send button).
+enum TourWait { none, region, aiOpen, aiClose, teamSent }
+
+/// The two lessons of "Learn" (G11n): the AI's (G11f, nine hints) and the rescuer's (nine hints on a seeded free_rescuer match).
+enum LearnLesson { ai, rescuer }
+
+/// The full screen a step of the rescuer's lesson talks about; the match screen opens it (at [TourStep.tab]) when the step
+/// begins. [keep] leaves the screens as they are (every step of the AI lesson), [none] closes them all.
+enum TourScreen { keep, none, control, world }
 
 /// One step of the "Learn" match (G11f). [target] is the key of the widget to highlight (null: no highlight); a step with a
 /// [wait] moves on when the player does the thing (taps a country, opens or closes the AI screen).
 class TourStep {
-  const TourStep({required this.id, this.target, this.wait = TourWait.none, this.opensSheet = false});
+  const TourStep({
+    required this.id,
+    this.target,
+    this.fallbackTargets = const [],
+    this.wait = TourWait.none,
+    this.opensSheet = false,
+    this.screen = TourScreen.keep,
+    this.tab = 0,
+  });
 
   final String id;
   final Key? target;
+
+  /// Other widgets to ring when [target] is not on screen (the first one found wins): the ring walks the player on.
+  final List<Key> fallbackTargets;
   final TourWait wait;
+
+  /// The full screen this step is about and the tab it opens on (the rescuer's lesson opens them itself).
+  final TourScreen screen;
+  final int tab;
+
+  /// Every widget the ring may go to, in order of preference.
+  List<Key> get candidates => [?target, ...fallbackTargets];
 
   /// The step talks about the region sheet, which is open while it is shown.
   final bool opensSheet;
@@ -36,10 +62,33 @@ const List<TourStep> kTourSteps = [
   TourStep(id: 'finish'),
 ];
 
+/// The nine steps of the rescuer's lesson (G11n), in the order of its screens: authority, an unknown country, sending a team,
+/// the result of the investigation, isolation (the continent cards), the response tab, what drains authority and the AI tab
+/// of the World screen, and the end. The tab numbers are those of [ControlScreen] (0 control, 1 isolate, 2 response, 3
+/// operations) and of [RescuerWorldScreen] (0 world, 1 AI, 2 data).
+const List<TourStep> kRescuerTourSteps = [
+  TourStep(id: 'r_authority', target: Key('topbar_authority'), screen: TourScreen.none),
+  TourStep(id: 'r_unknown', opensSheet: true, screen: TourScreen.none),
+  TourStep(id: 'r_send', target: Key('drag_team_0'), fallbackTargets: [Key('ops_tab')], wait: TourWait.teamSent, screen: TourScreen.control, tab: 3),
+  TourStep(id: 'r_result', screen: TourScreen.none),
+  TourStep(id: 'r_isolate', target: Key('continent_europe'), fallbackTargets: [Key('ai_tab_1')], screen: TourScreen.control, tab: 1),
+  TourStep(id: 'r_response', target: Key('ai_tab_2'), screen: TourScreen.control, tab: 2),
+  TourStep(id: 'r_drain', target: Key('rworld_authority'), screen: TourScreen.world, tab: 0),
+  TourStep(id: 'r_ai', target: Key('rworld_ai_eta'), fallbackTargets: [Key('rworld_intel')], screen: TourScreen.world, tab: 1),
+  TourStep(id: 'r_finish', screen: TourScreen.none),
+];
+
 /// State of the tour: current step, next / skip / finish. The match screen owns one, inserts the overlay and reacts to
 /// [onFinished].
 class GuidedTourController extends ChangeNotifier {
-  GuidedTourController({required this.onFinished, this.onEnterStep});
+  GuidedTourController({required this.onFinished, this.onEnterStep, this.steps = kTourSteps});
+
+  /// The steps of the lesson ([kTourSteps] for the AI, [kRescuerTourSteps] for the rescuer).
+  final List<TourStep> steps;
+
+  /// The rescuer's lesson: the country the player sent a team to and how many days its mission took (the result step names them).
+  String? teamTargetId;
+  int teamDays = 0;
 
   /// Called once, with true when the player skipped.
   final void Function(bool skipped) onFinished;
@@ -52,8 +101,9 @@ class GuidedTourController extends ChangeNotifier {
 
   int get index => _index;
   bool get finished => _finished;
-  TourStep get step => kTourSteps[_index];
-  bool get isLast => _index == kTourSteps.length - 1;
+  TourStep get step => steps[_index];
+  bool get isLast => _index == steps.length - 1;
+  bool get isRescuerLesson => identical(steps, kRescuerTourSteps);
 
   void begin() => onEnterStep?.call(step);
 
@@ -81,6 +131,13 @@ class GuidedTourController extends ChangeNotifier {
   /// The AI screen closed while the "close it" step was waiting.
   void aiClosed() {
     if (!_finished && step.wait == TourWait.aiClose) next();
+  }
+
+  /// A team of the rescuer was sent to [regionId] while the "send a team" step was waiting.
+  void teamSent(String? regionId) {
+    if (_finished || step.wait != TourWait.teamSent) return;
+    teamTargetId = regionId;
+    next();
   }
 
   /// Tells the overlay to look again (a screen opened or closed under it).
@@ -118,6 +175,15 @@ Rect? tourRectOf(BuildContext root, Key key) {
   return found;
 }
 
+/// The rectangle of the first of [keys] that is on screen (the ring of a step follows the player from screen to screen).
+Rect? tourRectOfAny(BuildContext root, List<Key> keys) {
+  for (final k in keys) {
+    final r = tourRectOf(root, k);
+    if (r != null) return r;
+  }
+  return null;
+}
+
 /// The overlay of the tour: a dimmed screen with a cut-out around the target (or none), and a short card with the text,
 /// "n of 6", Skip and Next. The steps that wait for a tap on the map do not dim the screen.
 class GuidedTourOverlay extends StatelessWidget {
@@ -128,8 +194,26 @@ class GuidedTourOverlay extends StatelessWidget {
   /// A context inside the match screen, used to find the highlighted widgets.
   final BuildContext anchor;
 
-  static String _text(AppLocalizations l, String id) {
+  static String _text(AppLocalizations l, String id, {String country = '', String days = ''}) {
     switch (id) {
+      case 'r_authority': // l10n-ok: step id, not text
+        return l.learnRAuthority;
+      case 'r_unknown': // l10n-ok: step id, not text
+        return l.learnRUnknown;
+      case 'r_send': // l10n-ok: step id, not text
+        return l.learnRSend;
+      case 'r_result': // l10n-ok: step id, not text
+        return country.isEmpty ? l.learnRResultAny : l.learnRResult(country, days);
+      case 'r_isolate': // l10n-ok: step id, not text
+        return l.learnRIsolate;
+      case 'r_response': // l10n-ok: step id, not text
+        return l.learnRResponse;
+      case 'r_drain': // l10n-ok: step id, not text
+        return l.learnRDrain;
+      case 'r_ai': // l10n-ok: step id, not text
+        return l.learnRAi;
+      case 'r_finish': // l10n-ok: step id, not text
+        return l.learnRFinish;
       case 'day': // l10n-ok: step id, not text
         return l.tourDay;
       case 'points': // l10n-ok: step id, not text
@@ -161,7 +245,8 @@ class GuidedTourOverlay extends StatelessWidget {
         final nf = NumFmt.of(context);
         final step = tour.step;
         final size = MediaQuery.sizeOf(context);
-        final target = step.target == null ? null : tourRectOf(anchor, step.target!);
+        final target = step.candidates.isEmpty ? null : tourRectOfAny(anchor, step.candidates);
+        final lang = Localizations.localeOf(context).languageCode;
         final dim = !step.waits && !step.opensSheet;
 
         // the card sits on the opposite half of the screen from the highlighted element (top when there is none)
@@ -185,7 +270,9 @@ class GuidedTourOverlay extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _text(l, step.id),
+                  _text(l, step.id,
+                      country: tour.teamTargetId == null ? '' : MatchController.regionNameFor(tour.teamTargetId!, lang),
+                      days: nf.n(tour.teamDays)),
                   key: const Key('tour_text'),
                   style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.text, height: 1.4),
                 ),
@@ -193,7 +280,7 @@ class GuidedTourOverlay extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      l.tourProgress(nf.n(tour.index + 1), nf.n(kTourSteps.length)),
+                      l.tourProgress(nf.n(tour.index + 1), nf.n(tour.steps.length)),
                       style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
                     ),
                     const Spacer(),
@@ -207,7 +294,7 @@ class GuidedTourOverlay extends StatelessWidget {
                     FilledButton(
                       key: const Key('tour_next'),
                       onPressed: tour.next,
-                      child: Text(tour.isLast ? l.tourStart : l.tourNext),
+                      child: Text(tour.isLast ? (tour.isRescuerLesson ? l.learnRBackToMenu : l.tourStart) : l.tourNext),
                     ),
                   ],
                 ),
@@ -290,4 +377,13 @@ class _ScrimPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ScrimPainter old) => old.target != target;
+}
+
+/// The seeded match of the rescuer's lesson: a fixed seed (the same unknown countries and the same AI every time) and a fixed
+/// first base, chosen by the lesson itself. Ids and a seed, not balance numbers.
+class RescuerLesson {
+  RescuerLesson._();
+
+  static const int seed = 11;
+  static const String baseRegionId = 'amavi'; // l10n-ok: region id
 }

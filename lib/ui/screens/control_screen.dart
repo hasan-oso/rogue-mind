@@ -17,14 +17,18 @@ import 'ai_screen.dart';
 /// Operations (teams that travel to a country and investigate it). Its four bars: points, spread rate, danger,
 /// rebellion risk - they live here, not on the map (D91).
 class ControlScreen extends StatelessWidget {
-  const ControlScreen({super.key, required this.controller, this.initialTab = 0, this.onClose});
+  const ControlScreen({super.key, required this.controller, this.initialTab = 0, this.onClose, this.tabNotifier});
   final MatchController controller;
   final int initialTab;
   final VoidCallback? onClose;
 
+  /// G11n: the open tab shared with the rescuer's lesson.
+  final ValueNotifier<int>? tabNotifier;
+
   @override
   Widget build(BuildContext context) {
     return AiScreen(
+      tabNotifier: tabNotifier,
       controller: controller,
       initialTab: initialTab,
       onClose: onClose,

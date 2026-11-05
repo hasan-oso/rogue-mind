@@ -61,6 +61,7 @@ class ProgressService extends ChangeNotifier {
   final Set<String> _unlockedScenarios = {'s1_first_signal'};
   final Set<String> _unlockedAiTypes = {'chat'};
   bool _rescuerUnlocked = false;
+  bool _rescuerIntroShown = false;
   final Set<String> _ownedLabOptions = {};
   final Map<String, Set<String>> _wins = {};
   int _totalWins = 0;
@@ -96,6 +97,20 @@ class ProgressService extends ChangeNotifier {
 
   Set<String> get unlockedAiTypes => Set.unmodifiable(_unlockedAiTypes);
   bool get rescuerUnlocked => _rescuerUnlocked;
+
+  /// G11n: the "The rescuer is open" window (Learn / Play directly) was shown once; it never comes back.
+  bool get rescuerIntroShown => _rescuerIntroShown;
+
+  /// The window is due: the rescuer is open and the player has not seen it yet.
+  bool get rescuerIntroDue => _rescuerUnlocked && !_rescuerIntroShown;
+
+  /// Remembers that the window was shown (saved at once, so a restart does not show it again).
+  Future<void> markRescuerIntroShown() async {
+    if (_rescuerIntroShown) return;
+    _rescuerIntroShown = true;
+    notifyListeners();
+    await save();
+  }
   int get totalWins => _totalWins;
 
   bool isAiTypeUnlocked(String id) => _unlockedAiTypes.contains(id);
@@ -317,6 +332,7 @@ class ProgressService extends ChangeNotifier {
   Future<void> unlockEverythingForTests(Iterable<String> aiTypeIds, Iterable<String> labOptionIds) async {
     _unlockedAiTypes.addAll(aiTypeIds);
     _rescuerUnlocked = true;
+    _rescuerIntroShown = true; // a tester who opens everything does not get the first-open window
     _ownedLabOptions.addAll(labOptionIds);
     _unlockedScenarios.addAll([for (final s in GameRepository.instance.scenarios) s['id'] as String]);
     await save();
@@ -336,6 +352,7 @@ class ProgressService extends ChangeNotifier {
       ..clear()
       ..add('chat');
     _rescuerUnlocked = false;
+    _rescuerIntroShown = false;
     _ownedLabOptions.clear();
     _wins.clear();
     _totalWins = 0;
@@ -372,6 +389,7 @@ class ProgressService extends ChangeNotifier {
         _unlockedScenarios.addAll((map['unlockedScenarios'] as List? ?? []).cast<String>());
         _unlockedAiTypes.addAll((map['unlockedAiTypes'] as List? ?? const []).cast<String>());
         _rescuerUnlocked = (map['rescuerUnlocked'] as bool?) ?? false;
+        _rescuerIntroShown = (map['rescuerIntroShown'] as bool?) ?? false; // old saves: not shown yet
         _ownedLabOptions.addAll((map['ownedLabOptions'] as List? ?? const []).cast<String>());
         _languageCode = map['languageCode'] as String?;
         _rewardedDay = (map['rewardedDay'] as String?) ?? '';
@@ -419,6 +437,7 @@ class ProgressService extends ChangeNotifier {
         'unlockedScenarios': _unlockedScenarios.toList(),
         'unlockedAiTypes': _unlockedAiTypes.toList(),
         'rescuerUnlocked': _rescuerUnlocked,
+        'rescuerIntroShown': _rescuerIntroShown,
         'ownedLabOptions': _ownedLabOptions.toList(),
         'languageCode': _languageCode,
         'rewardedDay': _rewardedDay,

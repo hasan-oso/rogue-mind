@@ -10,12 +10,12 @@ import '../../core/icons.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_save.dart';
-import '../../services/new_game_config.dart';
 import '../../services/progress_service.dart';
 import '../map/world_image.dart';
 import '../../services/menu_ads.dart';
 import '../widgets/energy_bar.dart';
 import 'lab_screen.dart';
+import 'learn_chooser.dart';
 import 'match_screen.dart';
 import 'new_game_screen.dart';
 import 'progress_screen.dart';
@@ -27,14 +27,10 @@ const kVersionLabel = 'v0.5.0';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  /// "Learn": a guided free-play match (the AI role, the first type, Normal); no energy, never saved, pays nothing.
+  /// "Learn" (G11n): the chooser of the two lessons (the AI and the rescuer); both are guided matches that cost no energy, are
+  /// never saved and pay nothing.
   void _startLearn(BuildContext context) {
-    final seed = DateTime.now().millisecondsSinceEpoch;
-    final parts = (GameRepository.instance.aiTypesRaw['nameParts'] as Map).cast<String, dynamic>();
-    final config = NewGameConfig(role: 'rogue_ai', aiTypeId: 'chat', difficulty: 'normal', aiName: AiNames.random(parts, seed));
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => MatchScreen(scenarioId: config.scenarioId, difficulty: 'normal', seed: seed, setup: config, learn: true)),
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LearnChooserScreen()));
   }
 
   @override

@@ -31,6 +31,8 @@ void main() {
     offenders.removeWhere((o) => o.contains('settings_screen.dart'));
     // the menu's pre-screen of the rewarded interstitial (D33, G11f) is shown on the menu after a match, never inside one
     offenders.removeWhere((o) => o.contains('home_screen.dart'));
+    // G11n: the "The rescuer is open" window of the setup wizard (a menu screen, never inside a match)
+    offenders.removeWhere((o) => o.contains('new_game_screen.dart'));
     expect(offenders, isEmpty);
   });
 }

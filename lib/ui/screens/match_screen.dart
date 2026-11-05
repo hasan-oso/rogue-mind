@@ -39,6 +39,7 @@ class MatchScreen extends StatefulWidget {
     this.seed,
     this.controller,
     this.learn = false,
+    this.learnLesson = LearnLesson.ai,
     this.askStartRegion,
     this.introZoom,
     this.setup,
@@ -68,6 +69,10 @@ class MatchScreen extends StatefulWidget {
   /// result gives no research or unlocks.
   final bool learn;
 
+  /// Which lesson a [learn] match teaches (G11n): the AI's (nine hints, the player does everything) or the rescuer's (nine hints
+  /// that open the screens themselves on a seeded free_rescuer match, see [RescuerLesson]).
+  final LearnLesson learnLesson;
+
   final String scenarioId;
   final String difficulty;
   final int? seed;
@@ -94,6 +99,11 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   int _startPrevSpeed = 1;
   OverlayEntry? _tourEntry;
   int _tourPrevSpeed = 1;
+  // the rescuer's lesson (G11n): the tab shared with the screen it opened, which screen it opened, and whether it is running days
+  final ValueNotifier<int> _lessonTab = ValueNotifier<int>(0);
+  String? _lessonScreen;
+  int _lessonScreenToken = 0;
+  bool _fastForwarding = false;
   bool _sequence = false; // the free-play start sequence is still running (empty map, welcome, country)
   List<RegionState>? _hiddenRegions;
 
@@ -120,6 +130,10 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     });
     AudioService.instance.startMusic(); // the danger follows once the controller notifies (it may not be initialised yet)
     if (_ownsController) _controller.init();
+    // the rescuer's lesson starts from a fixed base: nothing to choose, so every step finds what it points at
+    if (widget.learn && widget.learnLesson == LearnLesson.rescuer && _controller.canChooseBase) {
+      _controller.chooseStartRegion(RescuerLesson.baseRegionId);
+    }
 
     // free play (G11c): empty map -> welcome window -> choose the country -> start; the guided tour is gone from free play
     _sequence = (widget.startSequence ?? (_ownsController && _controller.isFree)) && _controller.canChooseBase;
@@ -280,18 +294,41 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     }
   }
 
-  /// "Learn": the guided match. The match is paused while a step is showing; skipping or finishing resumes it.
+  /// "Learn": the guided match. The match is paused while a step is showing; skipping or finishing resumes it (the rescuer's
+  /// lesson leaves to the menu when it is finished).
   void _startTour() {
     if (!mounted || _tour != null) return;
     _tourPrevSpeed = _controller.speed == 0 ? 1 : _controller.speed;
     _controller.setSpeed(0);
+    final rescuerLesson = widget.learnLesson == LearnLesson.rescuer;
     final tour = GuidedTourController(
+      steps: rescuerLesson ? kRescuerTourSteps : kTourSteps,
       onFinished: (skipped) {
         _tourEntry?.remove();
         _tourEntry = null;
+        _lessonTab.removeListener(_lessonTabChanged);
+        if (rescuerLesson) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            // the end of the lesson leaves to the menu; skipping lands on the map of the same match
+            if (skipped) {
+              Navigator.of(context).popUntil((r) => r is PageRoute);
+            } else {
+              Navigator.of(context).popUntil((r) => r.isFirst);
+            }
+          });
+          WidgetsBinding.instance.ensureVisualUpdate();
+          if (!skipped) return;
+        }
         if (mounted && !_controller.isFinished) _controller.setSpeed(_tourPrevSpeed);
       },
       onEnterStep: (step) {
+        if (rescuerLesson) {
+          // after the frame: a step can begin from inside a drop or a tap, with a screen to close or to open
+          WidgetsBinding.instance.addPostFrameCallback((_) => _enterRescuerStep(step));
+          WidgetsBinding.instance.ensureVisualUpdate();
+          return;
+        }
         // the AI button step needs the bottom bar: close the region sheet that the previous steps opened
         if (step.id == 'ai_button' && Navigator.of(context).canPop()) Navigator.of(context).pop();
         // the "state of the country" step talks about the region sheet: open one if the player skipped the tap
@@ -301,8 +338,76 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
       },
     );
     _tour = tour;
+    if (rescuerLesson) _lessonTab.addListener(_lessonTabChanged);
     _insertTour();
     tour.begin();
+  }
+
+  void _lessonTabChanged() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _tour?.refresh());
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  bool get _lessonRunning => _tour != null && !_tour!.finished && _tour!.isRescuerLesson;
+
+  /// A step of the rescuer's lesson begins: the screen it talks about opens (or everything closes), and the steps that need
+  /// something to have happened make it happen.
+  void _enterRescuerStep(TourStep step) {
+    if (!mounted || _tour == null || _tour!.finished || _tour!.step.id != step.id) return;
+    _showLessonScreen(step);
+    switch (step.id) {
+      case 'r_unknown': // l10n-ok: step id
+        final unknown = _controller.state.regions.values.where((r) => !r.isRevealed).firstOrNull;
+        if (unknown != null) _openRegionSheet(unknown.id);
+      case 'r_result': // l10n-ok: step id
+        _resolveInvestigation(_tour!);
+    }
+  }
+
+  /// Opens the control or the world screen of the step on its tab (or switches the tab when it is already open), or closes every
+  /// screen and sheet over the map.
+  void _showLessonScreen(TourStep step) {
+    if (step.screen == TourScreen.keep) return;
+    final want = switch (step.screen) { TourScreen.control => 'control', TourScreen.world => 'world', _ => null }; // l10n-ok: screen ids
+    if (want != null && _lessonScreen == want) {
+      _lessonTab.value = step.tab;
+      return;
+    }
+    Navigator.of(context).popUntil((r) => r is PageRoute);
+    _lessonScreen = null;
+    if (want == null) return;
+    _lessonTab.value = step.tab;
+    final token = ++_lessonScreenToken;
+    _lessonScreen = want;
+    void closed() {
+      if (_lessonScreenToken == token) _lessonScreen = null;
+    }
+
+    if (want == 'control') {
+      _openFullScreen(() => ControlScreen(controller: _controller, tabNotifier: _lessonTab, onClose: () => Navigator.of(context).pop()), onClosed: closed);
+    } else {
+      _openFullScreen(() => RescuerWorldScreen(controller: _controller, tabNotifier: _lessonTab, onClose: () => Navigator.of(context).pop()), onClosed: closed);
+    }
+  }
+
+  /// "The result of an investigation": the days of the mission pass (a team is sent by the lesson when the player skipped the
+  /// step), then the map zooms on the country that is now known.
+  void _resolveInvestigation(GuidedTourController tour) {
+    final c = _controller;
+    _fastForwarding = true;
+    try {
+      if (c.teams.every((t) => t.isIdle)) {
+        final unknown = c.state.regions.values.where((r) => !r.isRevealed).toList()..sort((a, b) => (c.teamDays(a.id) ?? 0).compareTo(c.teamDays(b.id) ?? 0));
+        if (unknown.isNotEmpty) c.sendTeam(c.teams.first.id, unknown.first.id);
+      }
+      tour.teamTargetId ??= c.teams.where((t) => !t.isIdle).firstOrNull?.targetId;
+      tour.teamDays = c.runUntilTeamsIdle();
+    } finally {
+      _fastForwarding = false;
+    }
+    final target = tour.teamTargetId;
+    if (target != null) c.focusOn([target]);
+    tour.refresh();
   }
 
   /// (Re)inserts the tour overlay on top of everything: a screen opened after it (the AI screen) would otherwise cover it.
@@ -340,6 +445,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     _tourEntry?.remove();
     _tourEntry = null;
     _tour?.dispose();
+    _lessonTab.dispose();
     _controller.removeListener(_onControllerUpdate);
     ResultLeaveAds.matchClosed();
     AudioService.instance.stopMusic();
@@ -350,6 +456,14 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   void _onControllerUpdate() {
     if (!mounted) return;
     AudioService.instance.setDangerFromProgress(_controller.opponentProgress);
+    if (_fastForwarding) return; // the rescuer's lesson is running days: no window opens for them
+
+    // the rescuer's lesson: a team was sent (dragged onto a country or Send) while the step waited for it
+    final lesson = _tour;
+    if (lesson != null && !lesson.finished && lesson.step.wait == TourWait.teamSent) {
+      final busy = _controller.teams.where((t) => !t.isIdle).firstOrNull;
+      if (busy != null) lesson.teamSent(busy.targetId);
+    }
 
     // G10f: windows only for decisions (events with choices) and for the end of the match; news is in the news bar.
     final ev = _controller.pendingEvent;
@@ -378,7 +492,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
     // G11i: the info windows of free play (first breach, discovery): one at a time, the clock waits for the answer
     final info = _controller.pendingInfo;
-    if (info != null && !_infoOpen && !_dialogOpen && !_controller.isFinished && !_sequence && !_choosingStart) {
+    if (info != null && !_infoOpen && !_dialogOpen && !_controller.isFinished && !_sequence && !_choosingStart && !_lessonRunning) {
       _infoOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -528,14 +642,14 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     );
   }
 
-  void _openControlScreen() => _openFullScreen(() => ControlScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
+  void _openControlScreen() => _openFullScreen(() => ControlScreen(controller: _controller, tabNotifier: _lessonRunning ? _lessonTab : null, onClose: () => Navigator.of(context).pop()));
 
   void _openAiScreen() {
     _openFullScreen(() => AiScreen(controller: _controller, onClose: () => Navigator.of(context).pop()), onClosed: () => _tour?.aiClosed());
     _tour?.aiOpened();
   }
 
-  void _openWorldSheet() => _controller.isFreeRescuer ? _openFullScreen(() => RescuerWorldScreen(controller: _controller, onClose: () => Navigator.of(context).pop())) : _openWorldSheetDefault();
+  void _openWorldSheet() => _controller.isFreeRescuer ? _openFullScreen(() => RescuerWorldScreen(controller: _controller, tabNotifier: _lessonRunning ? _lessonTab : null, onClose: () => Navigator.of(context).pop())) : _openWorldSheetDefault();
 
   void _openWorldSheetDefault() => _openFullScreen(() => WorldSheet(controller: _controller));
 

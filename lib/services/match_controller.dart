@@ -223,6 +223,7 @@ class MatchController extends ChangeNotifier {
 
   /// Why the ad button of [hookId] cannot be used now, or null when it can (drives the disabled state of the buttons).
   MatchAdBlock? adBlock(String hookId) {
+    if (learn) return MatchAdBlock.disabled; // a lesson shows no ads
     final status = AdsHub.service.rewardedStatusFor(RewardedKind.matchHook);
     return _gate.blockFor(
       hookId,
@@ -302,6 +303,28 @@ class MatchController extends ChangeNotifier {
     if (ok) AudioService.instance.playBuy();
     notifyListeners();
     return ok;
+  }
+
+  /// The rescuer's lesson: runs days until no team is on a mission, so the "result of an investigation" step finds one (a decision
+  /// that comes up is answered with its first choice, the windows of free play are dropped). Never more than twice the longest
+  /// mission, which comes from data/free_play.json. Returns the days that passed.
+  int runUntilTeamsIdle() {
+    final longest = (_rescuerRules['teamTravelDaysMax'] as num).toInt() + (_rescuerRules['investigateDays'] as num).toInt();
+    var days = 0;
+    while (teams.any((t) => !t.isIdle) && !isFinished && days < longest * 2) {
+      final ev = _pendingEvent;
+      if (ev != null) chooseEventChoice(ev['id'] as String, 0);
+      if (_pendingEvent != null) break; // a decision that cannot be answered: stop here rather than loop
+      stepDay();
+      days++;
+    }
+    while (pendingInfo != null) {
+      dismissInfo();
+    }
+    while (pendingReport != null) {
+      dismissReport();
+    }
+    return days;
   }
 
   /// Why authority last fell: the reason code and the country (for a rebellion); null before the first loss.

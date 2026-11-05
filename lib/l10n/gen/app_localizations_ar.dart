@@ -1871,6 +1871,79 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worldtabsLegendUnknown => 'غير معروفة';
 
   @override
+  String get learnChooserHint => 'اختر درساً';
+
+  @override
+  String get learnCardAiTitle => 'الذكاء الاصطناعي';
+
+  @override
+  String get learnCardAiBody =>
+      'انتشر في العالم دون أن يُكشف أمرك. تعلّم الساعة والقدرات وشاشة الذكاء.';
+
+  @override
+  String get learnCardRescuerTitle => 'المنقذ';
+
+  @override
+  String get learnCardRescuerBody =>
+      'حقّق وعزل واحتوِ الذكاء. تعلّم السلطة والفرق وقطع الاتصال.';
+
+  @override
+  String get learnRAuthority =>
+      'السلطة هي قدرتك على التصرف. كل خطوة قاسية تستهلك جزءاً منها، وإن بلغت الصفر خسرت. تجدها في الشريط العلوي، ويتحول لونها إلى لون التحذير حين تقترب من الصفر.';
+
+  @override
+  String get learnRUnknown =>
+      'البلد الرمادي المكتوب عليه ؟؟؟ مجهول: لا تعرف إن كان الذكاء فيه، فأرقامه مخفية. لا يكشفه إلا التحقيق.';
+
+  @override
+  String get learnRSend =>
+      'هذه تبويبة العمليات في شاشة التحكم. اسحب فريقاً وأفلته على بلد من القائمة، أو اضغط «أرسل» بجانبه. الرحلة تستغرق أياماً.';
+
+  @override
+  String learnRResult(Object days, Object country) {
+    return 'بعد $days من الأيام عاد الفريق من $country: صار البلد معروفاً وملوّناً على الخريطة، وتظهر فيه نسبة وجود الذكاء وثقة الناس.';
+  }
+
+  @override
+  String get learnRResultAny =>
+      'حين ينهي الفريق تحقيقه يصبح البلد معروفاً: يتلوّن على الخريطة وتظهر فيه نسبة وجود الذكاء وثقة الناس.';
+
+  @override
+  String get learnRIsolate =>
+      'تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح سعره كل يوم. العزل يُبطئ الذكاء لكنه يكلّف نقاطاً يومياً ويضرّ بالاقتصاد ويزيد الذعر.';
+
+  @override
+  String get learnRResponse =>
+      'تبويب الاستجابة: قدرات البنية التحتية والمجتمع والاستجابة. اشترِها بنقاطك لاحتواء الذكاء وطمأنة الناس.';
+
+  @override
+  String get learnRDrain =>
+      'تنخفض سلطتك كل يوم لثلاثة أسباب: ذعر من انتباه العالم، وذعر من الانتشار المرئي للذكاء، وذعر من العزل الذي فرضتَه. والخطوة القاسية في بلد قليل الثقة تكلّفك سلطة فوراً. تراها هنا في شاشة العالم.';
+
+  @override
+  String get learnRAi =>
+      'تبويب الذكاء يعرض ما تعرفه عنه: خريطة البلدان التي حققتَ فيها (الرمادي = لا معلومات)، وعدد البلدان المعروفة، والوقت المتوقع لاحتوائه. كلما حققتَ أكثر صارت الصورة أوضح.';
+
+  @override
+  String get learnRFinish =>
+      'أنت جاهز. يمكنك إعادة هذا الدرس من «تعلّم» في أي وقت.';
+
+  @override
+  String get learnRBackToMenu => 'العودة إلى القائمة';
+
+  @override
+  String get learnOpenTitle => 'المنقذ مفتوح الآن';
+
+  @override
+  String get learnOpenBody => 'تنصحك الوكالة بدرس قصير أولاً.';
+
+  @override
+  String get learnOpenLearn => 'تعلّم';
+
+  @override
+  String get learnOpenPlay => 'العب مباشرة';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

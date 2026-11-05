@@ -218,7 +218,7 @@ void main() {
     await leave(tester);
   });
 
-  testWidgets('the menu Learn button opens a Learn match without touching the energy', (tester) async {
+  testWidgets('the menu Learn button opens the chooser, and its AI card a Learn match without touching the energy', (tester) async {
     tester.view.physicalSize = const Size(1280, 720);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
@@ -236,6 +236,8 @@ void main() {
     ));
     await frames(tester);
     await tester.tap(find.byKey(const Key('menu_learn')));
+    await frames(tester);
+    await tester.tap(find.byKey(const Key('learn_card_ai'))); // G11n: Learn first asks which lesson; the first card is this one
     await frames(tester);
     final screen = tester.widget<MatchScreen>(find.byType(MatchScreen));
     expect(screen.learn, isTrue);
