@@ -1,5 +1,6 @@
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
+import '../widgets/hook_ad_button.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
@@ -310,6 +311,7 @@ class OperationsTab extends StatelessWidget {
             Text(l.opsDragHint, key: const Key('ops_drag_hint'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted, height: 1.3)),
             const SizedBox(height: AppSizes.space4),
             for (final t in c.teams) ...[teamCard(t), const SizedBox(height: AppSizes.space8)],
+            if (c.canBuyExtraTeam) HookAdButton(controller: c, hookId: 'extra_team', label: l.adExtraTeam),
           ]),
         ),
         const SizedBox(width: AppSizes.space12),

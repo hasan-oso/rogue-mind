@@ -122,11 +122,6 @@
       "tr": "3 reklamla aç",
       "en": "Unlock with 3 ads"
     },
-    "setup.unlock_ads_soon": {
-      "ar": "الإعلانات تُفعَّل في مرحلة لاحقة",
-      "tr": "Reklamlar sonraki aşamada açılır",
-      "en": "Ad unlocks arrive in a later stage"
-    },
     "setup.diff_normal": {
       "ar": "عادي",
       "tr": "Normal",
@@ -202,11 +197,6 @@
       "tr": "Reklamla özellik ödünç al",
       "en": "Borrow a feature with an ad"
     },
-    "setup.lab_borrow_soon": {
-      "ar": "تُفعَّل مع الإعلانات في مرحلة لاحقة",
-      "tr": "Reklamlarla birlikte sonraki aşamada açılır",
-      "en": "Arrives with the ads in a later stage"
-    },
     "setup.lab_picked": {
       "ar": "{n} من 5",
       "tr": "5 içinden {n}",
@@ -246,11 +236,6 @@
       "ar": "ابدأ هنا",
       "tr": "Burada başla",
       "en": "Start here"
-    },
-    "setup.base_here": {
-      "ar": "مقر الهيئة هنا",
-      "tr": "Kurum merkezi burada",
-      "en": "Agency HQ here"
     },
     "setup.edge_line": {
       "ar": "{pro}، لكن {con}",
@@ -301,21 +286,6 @@
       "ar": "حوسبة قليلة",
       "tr": "hesaplama az",
       "en": "compute is thin"
-    },
-    "setup.started_title": {
-      "ar": "بدأت المهمة",
-      "tr": "Görev başladı",
-      "en": "The mission begins"
-    },
-    "setup.started_in": {
-      "ar": "{name} يبدأ في {region}",
-      "tr": "{name}, {region} bölgesinde başlıyor",
-      "en": "{name} begins in {region}"
-    },
-    "setup.started_extra": {
-      "ar": "ويظهر أيضاً في {a} و{b}.",
-      "tr": "Ayrıca {a} ve {b} bölgelerinde de ortaya çıkıyor.",
-      "en": "It also appears in {a} and {b}."
     },
     "match.bar_breached": {
       "ar": "مخترَق",
@@ -381,11 +351,6 @@
       "ar": "إغلاق",
       "tr": "Kapat",
       "en": "Close"
-    },
-    "ai.points": {
-      "ar": "النقاط",
-      "tr": "Puan",
-      "en": "Points"
     },
     "ai.type_label": {
       "ar": "النوع",
@@ -561,6 +526,11 @@
       "ar": "تُحفظ المباراة تلقائياً ويمكنك متابعتها من القائمة.",
       "tr": "Maç otomatik kaydedilir; menüden devam edebilirsin.",
       "en": "The match is saved automatically; continue it from the menu."
+    },
+    "result.research_value": {
+      "ar": "{n} أبحاث",
+      "tr": "{n} araştırma",
+      "en": "{n} research"
     }
   }
 }

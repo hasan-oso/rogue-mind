@@ -35,6 +35,7 @@ class MatchState {
     this.authorityLossRegion,
     this.authorityLossDay = -1,
     this.investigations = 0,
+    Set<int>? unlockedSpeeds,
     this.lastDecisionDay = -1000,
     this.pendingEvent,
     this.ended = false,
@@ -54,7 +55,8 @@ class MatchState {
         startRegionIds = startRegionIds ?? [],
         deferredEventIds = deferredEventIds ?? {},
         isolations = isolations ?? {},
-        teams = teams ?? [];
+        teams = teams ?? [],
+        unlockedSpeeds = unlockedSpeeds ?? {1};
 
   final String scenarioId;
   final String difficulty;
@@ -99,6 +101,10 @@ class MatchState {
   String? authorityLossKind;
   String? authorityLossRegion;
   int authorityLossDay;
+
+  /// Speeds the player may use in this match: x1 is free, x2 and x4 are unlocked by an ad each (x4 only after x2) and
+  /// fall with the match (docs/G11_SPEC.md 3.1).
+  final Set<int> unlockedSpeeds;
 
   /// Countries a team has finished investigating (the enemy type is revealed after a few, G11d).
   int investigations;
@@ -145,6 +151,7 @@ class MatchState {
         if (authorityLossRegion != null) 'authority_loss_region': authorityLossRegion,
         'authority_loss_day': authorityLossDay,
         'investigations': investigations,
+        'unlocked_speeds': unlockedSpeeds.toList(),
         'last_decision_day': lastDecisionDay,
         if (pendingEvent != null) 'pending_event': pendingEvent,
         'ended': ended,
@@ -191,6 +198,7 @@ class MatchState {
         authorityLossRegion: json['authority_loss_region'] as String?,
         authorityLossDay: json['authority_loss_day'] as int? ?? -1,
         investigations: json['investigations'] as int? ?? 0,
+        unlockedSpeeds: ((json['unlocked_speeds'] as List?) ?? const [1]).map((e) => (e as num).toInt()).toSet(),
         lastDecisionDay: json['last_decision_day'] as int? ?? -1000,
         pendingEvent: json['pending_event'] as Map<String, dynamic>?,
         ended: json['ended'] as bool,

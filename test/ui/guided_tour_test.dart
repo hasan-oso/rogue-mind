@@ -101,6 +101,7 @@ void main() {
 
   testWidgets('Skip ends the tour at once and it does not come back', (tester) async {
     final c = controller();
+    c.state.unlockedSpeeds.add(2);
     c.setSpeed(2);
     await pumpMatch(tester, c, tour: true);
     expect(c.speed, 0);

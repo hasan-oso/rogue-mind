@@ -5,12 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
+import 'package:zerooversight/services/game_repository.dart';
 import 'package:engine/engine.dart';
 import 'package:zerooversight/ui/widgets/abilities_sheet.dart';
 import 'package:zerooversight/ui/widgets/region_sheet.dart';
 import 'package:zerooversight/ui/screens/match_result_screen.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async => GameRepository.instance.loadAll());
+
   testWidgets('Render all key screens to PNG', (tester) async {
     final abilitiesJson = jsonDecode(File('data/abilities_rescuer.json').readAsStringSync()) as Map<String, dynamic>;
     final abilitiesList = (abilitiesJson['abilities'] as List).cast<Map<String, dynamic>>();

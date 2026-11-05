@@ -6,11 +6,6 @@
       "tr": "Language / اللغة / Dil",
       "en": "Language / اللغة / Dil"
     },
-    "settings.sound_sub": {
-      "ar": "أصوات الواجهة من Kenney",
-      "tr": "Kenney arayüz sesleri",
-      "en": "Kenney interface audio"
-    },
     "settings.economy_audit": {
       "ar": "سجل تدقيق الاقتصاد",
       "tr": "Ekonomi Denetim Günlüğü",
@@ -95,11 +90,6 @@
       "ar": "الغنائم والمكافآت",
       "tr": "Kazanılan Ödüller",
       "en": "Rewards Earned"
-    },
-    "result.rewards_value": {
-      "ar": "{files} ملفات  •  {research} أبحاث",
-      "tr": "{files} Dosya  •  {research} Araş.",
-      "en": "{files} Files  •  {research} Res"
     },
     "result.double_btn": {
       "ar": "ضاعف الجائزة",

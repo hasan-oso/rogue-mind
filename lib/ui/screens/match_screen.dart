@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
+import '../widgets/hook_ad_button.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
-import '../../core/icons.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
@@ -323,6 +323,13 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// A locked speed was tapped: x2 by an ad, x4 by a second ad once x2 is open (placements 1 and 2).
+  Future<void> _unlockSpeed(int speed) async {
+    final target = speed == 4 && !_controller.isSpeedUnlocked(2) ? 2 : speed;
+    final outcome = await _controller.watchAdFor('speed_x$target');
+    if (outcome == AdWatchOutcome.granted && mounted) _controller.setSpeed(target);
+  }
+
   /// The pause menu (docs/G11_SPEC.md 3.2): continue / restart the match / home. Opened by the back button; the clock
   /// stands still while it is open and the match is saved.
   void _openPauseMenu() {
@@ -375,7 +382,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   void _openAdversarySheet() => _openFullScreen(
         () => AdversarySheet(
           controller: _controller,
-          adEnabled: _controller.adBlock('delay_opponent') == null,
+          adEnabled: _controller.opponentDelayOffered && _controller.adBlock('delay_opponent') == null,
           onWatchAd: () => _controller.watchAdFor('delay_opponent'),
         ),
       );
@@ -421,6 +428,9 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
             onPerform: (o) => _controller.performOption(o, regionId: region.id),
             onSelectNeighbor: (r) => _controller.selectRegion(r.id),
             isolation: _controller.isFreeRescuer ? CountryCuts(controller: _controller, regionId: region.id) : null,
+            revealAd: _controller.isFreeRescuer && !region.isRevealed
+                ? HookAdButton(controller: _controller, hookId: 'reveal_region', label: AppLocalizations.of(ctx).adReveal, payload: {'regionId': region.id})
+                : null,
           );
         },
       ),
@@ -645,6 +655,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                       opponentProgress: _controller.opponentProgress,
                       authority: _controller.isFreeRescuer ? _controller.authority : null,
                       authorityMax: _controller.isFreeRescuer ? _controller.authorityMax : 150,
+                      lockedSpeeds: {for (final s in const [2, 4]) if (!_controller.isSpeedUnlocked(s)) s},
+                      onLockedSpeed: _unlockSpeed,
                       onSpeedChanged: (s) => _controller.setSpeed(s),
                       onTogglePause: () => _controller.togglePause(),
                     ),
@@ -736,28 +748,6 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                           onTap: _openAdversarySheet,
                         ),
 
-                        // Optional advisor ad (from day 30), >= 16 dp from the navigation buttons, clearly marked AD
-                        if (state.day >= 30) ...[
-                          const SizedBox(width: AppSizes.adButtonSeparation),
-                          OutlinedButton.icon(
-                            key: const Key('btn_advisor'),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.bubble,
-                              side: const BorderSide(color: AppColors.bubble),
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                              minimumSize: const Size(0, AppSizes.minTouch),
-                            ),
-                            icon: const Icon(AppIcons.ads, size: 14),
-                            label: Row(
-                              children: [
-                                Text(l.matchAdvisorBtn, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
-                                const SizedBox(width: 4),
-                                Text(l.matchAdBadge, style: const TextStyle(fontSize: 9, color: AppColors.bubble)),
-                              ],
-                            ),
-                            onPressed: _controller.adBlock('advisor') == null ? () => _controller.watchAdFor('advisor') : null,
-                          ),
-                        ],
                       ],
                     ),
                   ),

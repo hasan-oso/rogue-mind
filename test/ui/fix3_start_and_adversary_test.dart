@@ -162,6 +162,7 @@ void main() {
 
     testWidgets('rescuer: the match waits on a card; a tap marks a region, Confirm starts the match', (tester) async {
       final c = make('s1_first_signal');
+      c.state.unlockedSpeeds.add(2);
       c.setSpeed(2);
       await pump(tester, c, ask: true);
       expect(find.byKey(const Key('start_choice_card')), findsOneWidget);

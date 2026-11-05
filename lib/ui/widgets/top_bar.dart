@@ -20,7 +20,15 @@ class MatchTopBar extends StatelessWidget {
     this.undetected = false,
     this.authority,
     this.authorityMax = 150,
+    this.lockedSpeeds = const {},
+    this.onLockedSpeed,
   });
+
+  /// Speeds that are still locked in this match (x2 / x4 until an ad unlocks them); they show a lock.
+  final Set<int> lockedSpeeds;
+
+  /// A locked speed was tapped: the screen offers the ad.
+  final ValueChanged<int>? onLockedSpeed;
 
   /// The rescuer's authority (free play, G11d). When given, it replaces the two progress bars: the rescuer's map shows
   /// authority and points only (its four bars live on the control screen).
@@ -181,8 +189,8 @@ class MatchTopBar extends StatelessWidget {
             onPressed: onTogglePause,
           ),
           _SpeedButton(label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
-          _SpeedButton(label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, onSelected: onSpeedChanged),
-          _SpeedButton(label: l.topbarSpeedX(nf.n(4)), targetSpeed: 4, currentSpeed: speed, onSelected: onSpeedChanged),
+          _SpeedButton(key: const Key('speed_2'), label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, locked: lockedSpeeds.contains(2), onSelected: lockedSpeeds.contains(2) ? (s) => onLockedSpeed?.call(s) : onSpeedChanged),
+          _SpeedButton(key: const Key('speed_4'), label: l.topbarSpeedX(nf.n(4)), targetSpeed: 4, currentSpeed: speed, locked: lockedSpeeds.contains(4), onSelected: lockedSpeeds.contains(4) ? (s) => onLockedSpeed?.call(s) : onSpeedChanged),
         ],
       ),
     );
@@ -255,6 +263,8 @@ class _ProgressBar extends StatelessWidget {
 
 class _SpeedButton extends StatelessWidget {
   const _SpeedButton({
+    super.key,
+    this.locked = false,
     required this.label,
     required this.targetSpeed,
     required this.currentSpeed,
@@ -262,6 +272,7 @@ class _SpeedButton extends StatelessWidget {
   });
 
   final String label;
+  final bool locked;
   final int targetSpeed;
   final int currentSpeed;
   final ValueChanged<int> onSelected;
@@ -278,13 +289,19 @@ class _SpeedButton extends StatelessWidget {
           color: isSelected ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.bold,
-            color: isSelected ? AppColors.sea : AppColors.textSecondary,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (locked) const Padding(padding: EdgeInsets.only(right: 2), child: Icon(Icons.lock, size: 9, color: AppColors.bubble)),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: isSelected ? AppColors.sea : (locked ? AppColors.bubble : AppColors.textSecondary),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -433,7 +433,6 @@
   },
   "actionHarsh": "Harsh",
   "actionBlockPoints": "Not enough points",
-  "actionBlockCooldown": "Still cooling down",
   "actionBlockTrust": "Trust too low for a harsh action",
   "actionBlockRequires": "Conditions not met",
   "actionBlockOnce": "Already used this match",
@@ -516,7 +515,6 @@
   "setupLockedRole": "Unlocks with a first win or 3 ads",
   "setupLockedType": "Unlocks by beating the previous type on Normal, or 3 ads",
   "setupUnlockAds": "Unlock with 3 ads",
-  "setupUnlockAdsSoon": "Ad unlocks arrive in a later stage",
   "setupDiffNormal": "Normal",
   "setupDiffNormalDesc": "To learn and win. The opponent moves calmly.",
   "setupDiffHard": "Hard",
@@ -540,7 +538,6 @@
   },
   "setupLabLocked": "Not owned",
   "setupLabBorrow": "Borrow a feature with an ad",
-  "setupLabBorrowSoon": "Arrives with the ads in a later stage",
   "setupLabPicked": "{n} of 5",
   "@setupLabPicked": {
     "description": "setup.lab_picked",
@@ -576,7 +573,6 @@
   "setupPickCountry": "Pick the start country",
   "setupPickCountryHint": "Tap a country on the map",
   "setupStartHere": "Start here",
-  "setupBaseHere": "Agency HQ here",
   "setupEdgeLine": "{pro}, but {con}",
   "@setupEdgeLine": {
     "description": "setup.edge_line",
@@ -598,31 +594,6 @@
   "setupConWeakNet": "connectivity is weak",
   "setupConDistrust": "trust is low",
   "setupConThin": "compute is thin",
-  "setupStartedTitle": "The mission begins",
-  "setupStartedIn": "{name} begins in {region}",
-  "@setupStartedIn": {
-    "description": "setup.started_in",
-    "placeholders": {
-      "name": {
-        "type": "Object"
-      },
-      "region": {
-        "type": "Object"
-      }
-    }
-  },
-  "setupStartedExtra": "It also appears in {a} and {b}.",
-  "@setupStartedExtra": {
-    "description": "setup.started_extra",
-    "placeholders": {
-      "a": {
-        "type": "Object"
-      },
-      "b": {
-        "type": "Object"
-      }
-    }
-  },
   "matchBarBreached": "Breached",
   "matchBarContained": "Contained",
   "matchBarSelected": "Selected region",
@@ -652,7 +623,6 @@
   "aiTabAbilities": "Abilities",
   "aiTabResist": "Resilience",
   "aiClose": "Close",
-  "aiPoints": "Points",
   "aiTypeLabel": "Type",
   "aiRuleLabel": "Its special rule",
   "aiStatCapability": "Capability",
@@ -720,7 +690,15 @@
   "pauseRestart": "Restart the match",
   "pauseHome": "Home",
   "pauseSaved": "The match is saved automatically; continue it from the menu.",
-  "controlTitle": "Control",
+  "resultResearchValue": "{n} research",
+  "@resultResearchValue": {
+    "description": "result.research_value",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
   "controlTabControl": "Control",
   "controlTabIsolate": "Isolate",
   "controlTabResponse": "Response",
@@ -734,8 +712,6 @@
   "controlBarSpread": "Spread rate",
   "controlBarDanger": "Danger",
   "controlBarRebel": "Rebellion risk",
-  "controlAuthority": "Authority",
-  "controlInfoTitle": "What you have found out about the AI",
   "controlTypeUnknown": "Type: unknown until revealed",
   "controlTypeHint": "Investigate at least {n} countries to reveal its type and rule.",
   "@controlTypeHint": {
@@ -795,7 +771,6 @@
   "isolateFibre": "Cut the internet",
   "isolateCable": "Cut the cables",
   "isolateSat": "Jam the satellites",
-  "isolateContinentAll": "Whole continent",
   "isolateCostDay": "{n}/day",
   "@isolateCostDay": {
     "description": "isolate.cost_day",
@@ -858,7 +833,6 @@
   "matchUnknownRegion": "??? — needs an investigation",
   "matchBtnControl": "Control",
   "topbarAuthority": "Authority",
-  "rworldTitle": "World",
   "rworldTabWorld": "World",
   "rworldTabAuthority": "Authority",
   "rworldTabIntel": "Intelligence",
@@ -903,6 +877,105 @@
   },
   "opsDragHint": "Drag a team onto a country, or tap Send.",
   "rworldKnown": "Countries investigated",
+  "energyFreeDay": "The first day is free",
+  "energyNext": "Next in {time}",
+  "@energyNext": {
+    "description": "energy.next",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "energyRefill": "Refill with an ad",
+  "energyRefillLimit": "You reached today's refill limit",
+  "energyFull": "Full",
+  "menuGift": "Gift of the day (+{n} research)",
+  "@menuGift": {
+    "description": "menu.gift",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "menuGiftClaimed": "Today's gift is claimed",
+  "menuGiftLimit": "No ads left today",
+  "labIntro": "Each research takes two real hours (it runs while the app is closed). It costs 6, 10 or 14 research by the option's order.",
+  "labOwned": "Owned",
+  "labResearching": "Researching: {time}",
+  "@labResearching": {
+    "description": "lab.researching",
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "labFinishAd": "Finish now with an ad",
+  "labStart": "Research ({n})",
+  "@labStart": {
+    "description": "lab.start",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "labBusy": "Another research is running",
+  "labPoor": "Not enough research",
+  "progressTitle": "Progress",
+  "progressCatType": "AI types",
+  "progressCatRole": "Role",
+  "progressCatScenario": "Scenarios",
+  "progressCatLab": "Lab features",
+  "progressOpen": "Open",
+  "progressHowScenario": "Opens by winning the previous scenario, or 3 ads",
+  "progressAdsProgress": "Ads {n} of {total}",
+  "@progressAdsProgress": {
+    "description": "progress.ads_progress",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "progressWins": "Wins: {n}",
+  "@progressWins": {
+    "description": "progress.wins",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "scenTitle": "Scenarios",
+  "scenIntro": "An extra mode with its own rules, win and loss. They open in order.",
+  "scenPlay": "Play",
+  "scenRoleRescuer": "Rescuer",
+  "scenRoleRogue": "AI",
+  "setupTrial": "Try once with an ad",
+  "setupTrialOn": "One-match trial",
+  "setupEnergyNeeded": "No energy to start the match",
+  "setupBorrowPick": "Pick a feature you do not own to borrow for this match only",
+  "setupBorrowUsed": "You borrowed a feature for this match",
+  "adPlus10": "+10 points",
+  "adReveal": "Reveal the country now",
+  "adIntel": "Intelligence report",
+  "adExtraTeam": "Extra team",
+  "adUndo": "Undo at half price",
+  "resultUnlocked": "Unlocked: {name}",
+  "@resultUnlocked": {
+    "description": "result.unlocked",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",
@@ -1228,7 +1301,6 @@
   "worldColPortsStatus": "Ports",
   "worldUnknown": "Unknown",
   "worldAxisDays": "Days",
-  "matchAdvisorBtn": "ADVISOR",
   "matchAdBadge": "AD",
   "topbarPts": "PTS",
   "topbarContainment": "CONTAINMENT",
@@ -1302,33 +1374,6 @@
   },
   "newsCyberObservatory": "CYBER OBSERVATORY: Self-replicating neural packets detected in key nodes",
   "newsAmbient": "Satellite arrays and undersea fiber trunks log abnormal packet traffic",
-  "regionActionDeploy": "DEPLOY FIELD OPS (−{cost} PTS)",
-  "@regionActionDeploy": {
-    "description": "region.action_deploy",
-    "placeholders": {
-      "cost": {
-        "type": "Object"
-      }
-    }
-  },
-  "regionActionSeed": "SEED CLUSTER (−{cost} PTS)",
-  "@regionActionSeed": {
-    "description": "region.action_seed",
-    "placeholders": {
-      "cost": {
-        "type": "Object"
-      }
-    }
-  },
-  "regionCooldownBtn": "COOLDOWN ({n}s)",
-  "@regionCooldownBtn": {
-    "description": "region.cooldown_btn",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
   "regionPortAir": "Air",
   "regionPortSea": "Sea",
   "regionPortLand": "Land",
@@ -1403,77 +1448,6 @@
   "homeTitle": "ZERO OVERSIGHT",
   "homeSubtitle": "Tactical AI Strategy • Global Containment",
   "homeTagline": "Offline tactical simulation",
-  "homePlayCampaign": "PLAY CAMPAIGN",
-  "homeResearchLab": "RESEARCH LAB",
-  "homeSettingsLanguages": "Settings & Languages",
-  "scenarioBadge": "Scenario #{n} • {role}",
-  "@scenarioBadge": {
-    "description": "scenario.badge",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      },
-      "role": {
-        "type": "Object"
-      }
-    }
-  },
-  "scenarioCostFiles": "Cost: {n} files",
-  "@scenarioCostFiles": {
-    "description": "scenario.cost_files",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "scenarioDifficultyLabel": "Difficulty:",
-  "scenarioCommence": "COMMENCE OPERATION",
-  "scenarioUnlockScenario": "UNLOCK SCENARIO ({n} FILES)",
-  "@scenarioUnlockScenario": {
-    "description": "scenario.unlock_scenario",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "dailyCompletedToday": "Completed for today!",
-  "dailyEngageHint": "Engage today to extend your streak!",
-  "dailyProtocolTitle": "DAILY PROTOCOL",
-  "dailyRuleFree": "Free entry for all players daily without energy bars.",
-  "dailyRuleRotation": "Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days.",
-  "dailyRuleVictory": "Victory grants bonus files, research, and preserves streak multipliers.",
-  "dailyRotationEven": "EVEN DAY ROTATION (S1)",
-  "dailyRotationOdd": "ODD DAY ROTATION (S2)",
-  "dailyRewardFiles": "{n} files",
-  "@dailyRewardFiles": {
-    "description": "daily.reward_files",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "dailyRewardResearch": "{n} research",
-  "@dailyRewardResearch": {
-    "description": "daily.reward_research",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "dailyEngageBtn": "ENGAGE DAILY CHALLENGE",
-  "labTierShort": "T{n}",
-  "@labTierShort": {
-    "description": "lab.tier_short",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
   "labOwnedCount": "{a}/{b}",
   "@labOwnedCount": {
     "description": "lab.owned_count",
@@ -1487,7 +1461,6 @@
     }
   },
   "settingsLanguageHeader": "Language / اللغة / Dil",
-  "settingsSoundSub": "Kenney interface audio",
   "settingsEconomyAudit": "Economy Audit Log",
   "settingsEconomyAuditSub": "Diagnostics for rewards, spend, and ad doubles",
   "settingsFooterTest": "Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active",
@@ -1541,18 +1514,6 @@
   "resultFinalContainment": "Final Containment",
   "resultFinalAutonomy": "Final Autonomy",
   "resultRewardsEarned": "Rewards Earned",
-  "resultRewardsValue": "{files} Files  •  {research} Res",
-  "@resultRewardsValue": {
-    "description": "result.rewards_value",
-    "placeholders": {
-      "files": {
-        "type": "Object"
-      },
-      "research": {
-        "type": "Object"
-      }
-    }
-  },
   "resultDoubleBtn": "DOUBLE REWARDS",
   "resultSecondChanceBtn": "SECOND CHANCE",
   "resultContinueBtn": "CONTINUE TO MENU",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/hook_ad_button.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
@@ -178,6 +179,8 @@ class _AiScreenState extends State<AiScreen> {
                   const SvgIcon('points', size: 18, color: AppColors.bubble),
                   const SizedBox(width: 4),
                   Text(nf.n(c.state.globalVars.points), key: const Key('ai_points'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble, fontSize: AppSizes.fontBodyLarge)),
+                  const SizedBox(width: AppSizes.space8),
+                  HookAdButton(controller: c, hookId: 'research_boost', label: l.adPlus10),
                 ],
               ),
               const SizedBox(height: AppSizes.space8),
@@ -340,6 +343,7 @@ class _AiScreenState extends State<AiScreen> {
           if (missing.isNotEmpty) Text(l.aiRequires(missing.map(nameOf).join('، ')), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning)),
           if (clash.isNotEmpty) Text(l.aiConflicts(clash.map(nameOf).join('، ')), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning)),
           const SizedBox(height: AppSizes.space8),
+          if (st == NodeState.owned) HookAdButton(controller: c, hookId: 'undo_half', label: l.adUndo, payload: {'abilityId': id}),
           if (st == NodeState.available) ...[
             SizedBox(
               width: double.infinity,

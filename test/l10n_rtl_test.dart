@@ -3,11 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zerooversight/core/num_format.dart';
 import 'package:zerooversight/core/theme.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
+import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/ui/screens/home_screen.dart';
 import 'package:zerooversight/ui/widgets/effect_summary.dart';
 
 /// A16 / D68: Arabic is fully RTL (direction, digits) and every language resolves the same keys.
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async => GameRepository.instance.loadAll());
+
   Widget app(String lang, Widget child) => MaterialApp(
         theme: AppTheme.darkTheme,
         locale: Locale(lang),

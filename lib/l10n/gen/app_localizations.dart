@@ -1234,12 +1234,6 @@ abstract class AppLocalizations {
   /// **'Not enough points'**
   String get actionBlockPoints;
 
-  /// No description provided for @actionBlockCooldown.
-  ///
-  /// In en, this message translates to:
-  /// **'Still cooling down'**
-  String get actionBlockCooldown;
-
   /// No description provided for @actionBlockTrust.
   ///
   /// In en, this message translates to:
@@ -1618,12 +1612,6 @@ abstract class AppLocalizations {
   /// **'Unlock with 3 ads'**
   String get setupUnlockAds;
 
-  /// No description provided for @setupUnlockAdsSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Ad unlocks arrive in a later stage'**
-  String get setupUnlockAdsSoon;
-
   /// No description provided for @setupDiffNormal.
   ///
   /// In en, this message translates to:
@@ -1714,12 +1702,6 @@ abstract class AppLocalizations {
   /// **'Borrow a feature with an ad'**
   String get setupLabBorrow;
 
-  /// No description provided for @setupLabBorrowSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Arrives with the ads in a later stage'**
-  String get setupLabBorrowSoon;
-
   /// setup.lab_picked
   ///
   /// In en, this message translates to:
@@ -1767,12 +1749,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start here'**
   String get setupStartHere;
-
-  /// No description provided for @setupBaseHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Agency HQ here'**
-  String get setupBaseHere;
 
   /// setup.edge_line
   ///
@@ -1833,24 +1809,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'compute is thin'**
   String get setupConThin;
-
-  /// No description provided for @setupStartedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The mission begins'**
-  String get setupStartedTitle;
-
-  /// setup.started_in
-  ///
-  /// In en, this message translates to:
-  /// **'{name} begins in {region}'**
-  String setupStartedIn(Object name, Object region);
-
-  /// setup.started_extra
-  ///
-  /// In en, this message translates to:
-  /// **'It also appears in {a} and {b}.'**
-  String setupStartedExtra(Object a, Object b);
 
   /// No description provided for @matchBarBreached.
   ///
@@ -1929,12 +1887,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get aiClose;
-
-  /// No description provided for @aiPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Points'**
-  String get aiPoints;
 
   /// No description provided for @aiTypeLabel.
   ///
@@ -2146,11 +2098,11 @@ abstract class AppLocalizations {
   /// **'The match is saved automatically; continue it from the menu.'**
   String get pauseSaved;
 
-  /// No description provided for @controlTitle.
+  /// result.research_value
   ///
   /// In en, this message translates to:
-  /// **'Control'**
-  String get controlTitle;
+  /// **'{n} research'**
+  String resultResearchValue(Object n);
 
   /// No description provided for @controlTabControl.
   ///
@@ -2229,18 +2181,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rebellion risk'**
   String get controlBarRebel;
-
-  /// No description provided for @controlAuthority.
-  ///
-  /// In en, this message translates to:
-  /// **'Authority'**
-  String get controlAuthority;
-
-  /// No description provided for @controlInfoTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What you have found out about the AI'**
-  String get controlInfoTitle;
 
   /// No description provided for @controlTypeUnknown.
   ///
@@ -2338,12 +2278,6 @@ abstract class AppLocalizations {
   /// **'Jam the satellites'**
   String get isolateSat;
 
-  /// No description provided for @isolateContinentAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Whole continent'**
-  String get isolateContinentAll;
-
   /// isolate.cost_day
   ///
   /// In en, this message translates to:
@@ -2439,12 +2373,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authority'**
   String get topbarAuthority;
-
-  /// No description provided for @rworldTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'World'**
-  String get rworldTitle;
 
   /// No description provided for @rworldTabWorld.
   ///
@@ -2661,6 +2589,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Countries investigated'**
   String get rworldKnown;
+
+  /// No description provided for @energyFreeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The first day is free'**
+  String get energyFreeDay;
+
+  /// energy.next
+  ///
+  /// In en, this message translates to:
+  /// **'Next in {time}'**
+  String energyNext(Object time);
+
+  /// No description provided for @energyRefill.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill with an ad'**
+  String get energyRefill;
+
+  /// No description provided for @energyRefillLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached today\'s refill limit'**
+  String get energyRefillLimit;
+
+  /// No description provided for @energyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get energyFull;
+
+  /// menu.gift
+  ///
+  /// In en, this message translates to:
+  /// **'Gift of the day (+{n} research)'**
+  String menuGift(Object n);
+
+  /// No description provided for @menuGiftClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s gift is claimed'**
+  String get menuGiftClaimed;
+
+  /// No description provided for @menuGiftLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads left today'**
+  String get menuGiftLimit;
+
+  /// No description provided for @labIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each research takes two real hours (it runs while the app is closed). It costs 6, 10 or 14 research by the option\'s order.'**
+  String get labIntro;
+
+  /// No description provided for @labOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get labOwned;
+
+  /// lab.researching
+  ///
+  /// In en, this message translates to:
+  /// **'Researching: {time}'**
+  String labResearching(Object time);
+
+  /// No description provided for @labFinishAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish now with an ad'**
+  String get labFinishAd;
+
+  /// lab.start
+  ///
+  /// In en, this message translates to:
+  /// **'Research ({n})'**
+  String labStart(Object n);
+
+  /// No description provided for @labBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another research is running'**
+  String get labBusy;
+
+  /// No description provided for @labPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough research'**
+  String get labPoor;
+
+  /// No description provided for @progressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// No description provided for @progressCatType.
+  ///
+  /// In en, this message translates to:
+  /// **'AI types'**
+  String get progressCatType;
+
+  /// No description provided for @progressCatRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get progressCatRole;
+
+  /// No description provided for @progressCatScenario.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios'**
+  String get progressCatScenario;
+
+  /// No description provided for @progressCatLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab features'**
+  String get progressCatLab;
+
+  /// No description provided for @progressOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get progressOpen;
+
+  /// No description provided for @progressHowScenario.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens by winning the previous scenario, or 3 ads'**
+  String get progressHowScenario;
+
+  /// progress.ads_progress
+  ///
+  /// In en, this message translates to:
+  /// **'Ads {n} of {total}'**
+  String progressAdsProgress(Object n, Object total);
+
+  /// progress.wins
+  ///
+  /// In en, this message translates to:
+  /// **'Wins: {n}'**
+  String progressWins(Object n);
+
+  /// No description provided for @scenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios'**
+  String get scenTitle;
+
+  /// No description provided for @scenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'An extra mode with its own rules, win and loss. They open in order.'**
+  String get scenIntro;
+
+  /// No description provided for @scenPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get scenPlay;
+
+  /// No description provided for @scenRoleRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescuer'**
+  String get scenRoleRescuer;
+
+  /// No description provided for @scenRoleRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get scenRoleRogue;
+
+  /// No description provided for @setupTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Try once with an ad'**
+  String get setupTrial;
+
+  /// No description provided for @setupTrialOn.
+  ///
+  /// In en, this message translates to:
+  /// **'One-match trial'**
+  String get setupTrialOn;
+
+  /// No description provided for @setupEnergyNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No energy to start the match'**
+  String get setupEnergyNeeded;
+
+  /// No description provided for @setupBorrowPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a feature you do not own to borrow for this match only'**
+  String get setupBorrowPick;
+
+  /// No description provided for @setupBorrowUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You borrowed a feature for this match'**
+  String get setupBorrowUsed;
+
+  /// No description provided for @adPlus10.
+  ///
+  /// In en, this message translates to:
+  /// **'+10 points'**
+  String get adPlus10;
+
+  /// No description provided for @adReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal the country now'**
+  String get adReveal;
+
+  /// No description provided for @adIntel.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence report'**
+  String get adIntel;
+
+  /// No description provided for @adExtraTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra team'**
+  String get adExtraTeam;
+
+  /// No description provided for @adUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo at half price'**
+  String get adUndo;
+
+  /// result.unlocked
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked: {name}'**
+  String resultUnlocked(Object name);
 
   /// abilities.tab_count
   ///
@@ -3094,12 +3262,6 @@ abstract class AppLocalizations {
   /// **'Days'**
   String get worldAxisDays;
 
-  /// No description provided for @matchAdvisorBtn.
-  ///
-  /// In en, this message translates to:
-  /// **'ADVISOR'**
-  String get matchAdvisorBtn;
-
   /// No description provided for @matchAdBadge.
   ///
   /// In en, this message translates to:
@@ -3202,24 +3364,6 @@ abstract class AppLocalizations {
   /// **'Satellite arrays and undersea fiber trunks log abnormal packet traffic'**
   String get newsAmbient;
 
-  /// region.action_deploy
-  ///
-  /// In en, this message translates to:
-  /// **'DEPLOY FIELD OPS (−{cost} PTS)'**
-  String regionActionDeploy(Object cost);
-
-  /// region.action_seed
-  ///
-  /// In en, this message translates to:
-  /// **'SEED CLUSTER (−{cost} PTS)'**
-  String regionActionSeed(Object cost);
-
-  /// region.cooldown_btn
-  ///
-  /// In en, this message translates to:
-  /// **'COOLDOWN ({n}s)'**
-  String regionCooldownBtn(Object n);
-
   /// No description provided for @regionPortAir.
   ///
   /// In en, this message translates to:
@@ -3310,126 +3454,6 @@ abstract class AppLocalizations {
   /// **'Offline tactical simulation'**
   String get homeTagline;
 
-  /// No description provided for @homePlayCampaign.
-  ///
-  /// In en, this message translates to:
-  /// **'PLAY CAMPAIGN'**
-  String get homePlayCampaign;
-
-  /// No description provided for @homeResearchLab.
-  ///
-  /// In en, this message translates to:
-  /// **'RESEARCH LAB'**
-  String get homeResearchLab;
-
-  /// No description provided for @homeSettingsLanguages.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings & Languages'**
-  String get homeSettingsLanguages;
-
-  /// scenario.badge
-  ///
-  /// In en, this message translates to:
-  /// **'Scenario #{n} • {role}'**
-  String scenarioBadge(Object n, Object role);
-
-  /// scenario.cost_files
-  ///
-  /// In en, this message translates to:
-  /// **'Cost: {n} files'**
-  String scenarioCostFiles(Object n);
-
-  /// No description provided for @scenarioDifficultyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Difficulty:'**
-  String get scenarioDifficultyLabel;
-
-  /// No description provided for @scenarioCommence.
-  ///
-  /// In en, this message translates to:
-  /// **'COMMENCE OPERATION'**
-  String get scenarioCommence;
-
-  /// scenario.unlock_scenario
-  ///
-  /// In en, this message translates to:
-  /// **'UNLOCK SCENARIO ({n} FILES)'**
-  String scenarioUnlockScenario(Object n);
-
-  /// No description provided for @dailyCompletedToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed for today!'**
-  String get dailyCompletedToday;
-
-  /// No description provided for @dailyEngageHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Engage today to extend your streak!'**
-  String get dailyEngageHint;
-
-  /// No description provided for @dailyProtocolTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'DAILY PROTOCOL'**
-  String get dailyProtocolTitle;
-
-  /// No description provided for @dailyRuleFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Free entry for all players daily without energy bars.'**
-  String get dailyRuleFree;
-
-  /// No description provided for @dailyRuleRotation.
-  ///
-  /// In en, this message translates to:
-  /// **'Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days.'**
-  String get dailyRuleRotation;
-
-  /// No description provided for @dailyRuleVictory.
-  ///
-  /// In en, this message translates to:
-  /// **'Victory grants bonus files, research, and preserves streak multipliers.'**
-  String get dailyRuleVictory;
-
-  /// No description provided for @dailyRotationEven.
-  ///
-  /// In en, this message translates to:
-  /// **'EVEN DAY ROTATION (S1)'**
-  String get dailyRotationEven;
-
-  /// No description provided for @dailyRotationOdd.
-  ///
-  /// In en, this message translates to:
-  /// **'ODD DAY ROTATION (S2)'**
-  String get dailyRotationOdd;
-
-  /// daily.reward_files
-  ///
-  /// In en, this message translates to:
-  /// **'{n} files'**
-  String dailyRewardFiles(Object n);
-
-  /// daily.reward_research
-  ///
-  /// In en, this message translates to:
-  /// **'{n} research'**
-  String dailyRewardResearch(Object n);
-
-  /// No description provided for @dailyEngageBtn.
-  ///
-  /// In en, this message translates to:
-  /// **'ENGAGE DAILY CHALLENGE'**
-  String get dailyEngageBtn;
-
-  /// lab.tier_short
-  ///
-  /// In en, this message translates to:
-  /// **'T{n}'**
-  String labTierShort(Object n);
-
   /// lab.owned_count
   ///
   /// In en, this message translates to:
@@ -3441,12 +3465,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language / اللغة / Dil'**
   String get settingsLanguageHeader;
-
-  /// No description provided for @settingsSoundSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Kenney interface audio'**
-  String get settingsSoundSub;
 
   /// No description provided for @settingsEconomyAudit.
   ///
@@ -3549,12 +3567,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rewards Earned'**
   String get resultRewardsEarned;
-
-  /// result.rewards_value
-  ///
-  /// In en, this message translates to:
-  /// **'{files} Files  •  {research} Res'**
-  String resultRewardsValue(Object files, Object research);
 
   /// No description provided for @resultDoubleBtn.
   ///

@@ -62,40 +62,7 @@ void main() {
 
   Future<void> leave(WidgetTester tester) => tester.pumpWidget(const SizedBox());
 
-  group('advisor button (bottom bar, from day 30)', () {
-    testWidgets('a dismissed ad grants nothing', (tester) async {
-      AdsHub.service = FakeAdService(grantsReward: false);
-      final c = controllerAt();
-      await pumpMatch(tester, c);
-
-      await tester.tap(find.byKey(const Key('btn_advisor')));
-      await frames(tester);
-
-      expect(c.state.rates['points_pct'] ?? 0, 0);
-      expect(c.state.activeEffects.where((e) => e.id == 'advisor_boost'), isEmpty);
-      await leave(tester);
-    });
-
-    testWidgets('a completed ad grants +30% points and the button waits for the cooldown', (tester) async {
-      AdsHub.service = FakeAdService(grantsReward: true);
-      final c = controllerAt();
-      await pumpMatch(tester, c);
-
-      await tester.tap(find.byKey(const Key('btn_advisor')));
-      await frames(tester);
-
-      expect(c.state.rates['points_pct'], 30);
-      expect(tester.widget<OutlinedButton>(find.byKey(const Key('btn_advisor'))).onPressed, isNull);
-      await leave(tester);
-    });
-
-    testWidgets('hidden before day 30', (tester) async {
-      final c = controllerAt(day: 10);
-      await pumpMatch(tester, c);
-      expect(find.byKey(const Key('btn_advisor')), findsNothing);
-      await leave(tester);
-    });
-  });
+  // G11e: the advisor hook is switched off in data/ads_config.json (no button); its tests were removed with it.
 
   group('delay-the-adversary button (adversary sheet)', () {
     Future<void> openSheet(WidgetTester tester) async {
@@ -120,6 +87,7 @@ void main() {
     testWidgets('a completed ad pauses the adversary for 7 days and disables the button', (tester) async {
       AdsHub.service = FakeAdService(grantsReward: true);
       final c = controllerAt();
+      c.state.globalVars.lossOfControl = 60; // G11e: the button is offered from 50% of the opponent's progress
       await pumpMatch(tester, c);
       await openSheet(tester);
 
@@ -270,12 +238,12 @@ void main() {
       AdsHub.service = FakeAdService(grantsReward: false);
       final c = controllerAt();
       await pumpResult(tester, c, ending: 'win')();
-      final files = ProgressService.instance.files;
+      final research = ProgressService.instance.research;
 
       await tester.tap(find.text(AppLocalizations.of(tester.element(find.byType(MatchResultScreen))).resultDoubleBtn));
       await frames(tester);
 
-      expect(ProgressService.instance.files, files);
+      expect(ProgressService.instance.research, research);
       await leave(tester);
     });
 
@@ -283,13 +251,13 @@ void main() {
       AdsHub.service = FakeAdService(grantsReward: true);
       final c = controllerAt();
       await pumpResult(tester, c, ending: 'win')();
-      final files = ProgressService.instance.files;
+      final research = ProgressService.instance.research;
       final label = AppLocalizations.of(tester.element(find.byType(MatchResultScreen))).resultDoubleBtn;
 
       await tester.tap(find.text(label));
       await frames(tester);
 
-      expect(ProgressService.instance.files, greaterThan(files));
+      expect(ProgressService.instance.research, greaterThan(research));
       expect(find.text(label), findsNothing); // the button is gone: once per match
       await leave(tester);
     });
@@ -341,7 +309,7 @@ void main() {
     final fake = FakeAdService(grantsReward: true);
     AdsHub.service = fake;
     final c = controllerAt();
-    await c.watchAdFor('quick_response');
+    await c.watchAdFor('research_boost');
     expect(fake.rewardedShown, 1);
     expect(fake.rewardedKinds, [RewardedKind.matchHook]);
   });

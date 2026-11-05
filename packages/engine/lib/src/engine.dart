@@ -7,6 +7,7 @@ import 'model/global_vars.dart';
 import 'model/lab_effects.dart';
 import 'model/match_state.dart';
 import 'model/region_state.dart';
+import 'model/team_state.dart';
 import 'rng.dart';
 import 'rules/ai_types.dart';
 import 'rules/effects.dart';
@@ -739,6 +740,10 @@ class Engine {
       return [const CommandRejected('Ad hook is disabled')];
     }
 
+    // G11e: validate the new rewards before they are counted (a refused request must not use up an ad)
+    final pre = _preCheckAdReward(hook['effect'] as Map<String, dynamic>, payload);
+    if (pre != null) return [CommandRejected(pre)];
+
     state.adsUsedThisMatch++;
     final eff = hook['effect'] as Map<String, dynamic>;
     final kind = eff['kind'] as String;
@@ -772,6 +777,18 @@ class Engine {
           highest.first.aiPresence += val;
         }
         break;
+      case 'speed_unlock':
+        state.unlockedSpeeds.add(val.toInt());
+        break;
+      case 'reveal_region':
+        state.regions[payload!['regionId'] as String]!.isRevealed = true;
+        break;
+      case 'extra_team':
+        state.teams.add(TeamState(id: state.teams.length));
+        break;
+      case 'undo_half':
+        _undoAbility(payload!['abilityId'] as String, val / 100.0);
+        break;
       case 'points_pct':
         // Advisor
         final durationSec = eff['durationSec'] as int? ?? 180;
@@ -791,6 +808,44 @@ class Engine {
     }
 
     return [];
+  }
+
+  /// Why a G11e ad reward cannot be given now (null when it can).
+  String? _preCheckAdReward(Map<String, dynamic> eff, Map<String, dynamic>? payload) {
+    final v = (eff['value'] as num).toInt();
+    switch (eff['kind']) {
+      case 'speed_unlock':
+        if (state.unlockedSpeeds.contains(v)) return 'This speed is already unlocked';
+        if (v == 4 && !state.unlockedSpeeds.contains(2)) return 'Speed x4 needs x2 first';
+        return null;
+      case 'reveal_region':
+        final r = state.regions[payload?['regionId']];
+        if (r == null) return 'Name a country';
+        if (r.isRevealed) return 'This country is already known';
+        return null;
+      case 'extra_team':
+        final rescuer = _rescuer;
+        if (rescuer == null) return 'Teams belong to the free-play rescuer';
+        if (state.teams.length >= rescuer.teamsMax) return 'No more teams';
+        if (state.teams.any((t) => t.isIdle)) return 'A team is free';
+        return null;
+      case 'undo_half':
+        if (!state.ownedAbilityIds.contains(payload?['abilityId'])) return 'You do not own this ability';
+        return null;
+    }
+    return null;
+  }
+
+  /// "Undo at half price" (placement 10): the ability is taken back, its rates removed, [refund] of its price returned.
+  /// One-off immediate effects it already applied stay (they cannot be unwound).
+  void _undoAbility(String abilityId, double refund) {
+    final list = (state.role == 'rescuer' ? data['abilities_rescuer']['abilities'] : data['abilities_rogue']['abilities']) as List;
+    final ab = list.cast<Map<String, dynamic>>().firstWhere((a) => a['id'] == abilityId);
+    state.ownedAbilityIds.remove(abilityId);
+    for (final e in ((ab['rates'] as Map?) ?? const {}).entries) {
+      state.rates[e.key as String] = (state.rates[e.key] ?? 0.0) - (e.value as num).toDouble();
+    }
+    state.globalVars.points += (_costOf(ab) * refund).round();
   }
 
   /// Rescuer only, day 0, once: the first base. The region is revealed and gets a little oversight and trust.
@@ -892,6 +947,9 @@ class Engine {
   }
 
   /// Today's authority loss by cause (null outside the free-play rescuer).
+  /// The most teams the free-play rescuer may have (0 outside it).
+  int get teamsMax => _rescuer?.teamsMax ?? 0;
+
   ({double attention, double spread, double isolation, double total})? get authorityBreakdown => _rescuer?.authorityBreakdown(state);
 
   /// Days a team needs to reach [regionId] (null outside the free-play rescuer).

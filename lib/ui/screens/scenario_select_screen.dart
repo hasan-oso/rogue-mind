@@ -1,377 +1,118 @@
 import 'package:flutter/material.dart';
-import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
-import '../../core/icons.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/progress_service.dart';
+import '../widgets/energy_bar.dart';
+import '../widgets/unlock_row.dart';
 import 'match_screen.dart';
 
+/// The six scenarios as an extra mode (docs/G11_SPEC.md 1.2): their own rules, win and loss from scenarios.json. They open in
+/// order - by winning the previous one or by 3 ads (progress saved) - the first is always open. Starting one costs one energy.
 class ScenarioSelectScreen extends StatefulWidget {
-  const ScenarioSelectScreen({super.key});
+  const ScenarioSelectScreen({super.key, this.openMatch});
+
+  /// Tests replace the navigation to the match with a callback receiving (scenario id, difficulty).
+  final void Function(String scenarioId, String difficulty)? openMatch;
 
   @override
   State<ScenarioSelectScreen> createState() => _ScenarioSelectScreenState();
 }
 
 class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
-  int _selectedScenarioIndex = 0;
-  final Map<String, String> _selectedDifficulty = {};
+  final Map<String, String> _difficulty = {};
 
-  String _getLocalized(dynamic textObj, String langCode, String fallback) {
-    if (textObj is Map) {
-      return (textObj[langCode] ?? textObj['en'] ?? fallback) as String;
+  static const _roleIcons = {'rescuer': 'tab_control', 'rogue_ai': 'tab_ai'};
+  String _roleIcon(String role) => _roleIcons[role] ?? 'tab_ai';
+
+  String _t(dynamic m, String lang) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
+
+  void _play(String id) {
+    final diff = _difficulty[id] ?? 'normal';
+    if (!ProgressService.instance.consumeEnergy()) return;
+    final cb = widget.openMatch;
+    if (cb != null) {
+      cb(id, diff);
+      return;
     }
-    return fallback;
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MatchScreen(scenarioId: id, difficulty: diff)));
   }
 
   @override
   Widget build(BuildContext context) {
-    final repo = GameRepository.instance;
-    final progress = ProgressService.instance;
-    final scenarios = repo.scenarios;
-    final langCode = Localizations.localeOf(context).languageCode;
     final l = AppLocalizations.of(context);
-    final nf = NumFmt.of(context);
-
-    if (_selectedScenarioIndex >= scenarios.length) {
-      _selectedScenarioIndex = 0;
-    }
-
-    final activeScenario = scenarios[_selectedScenarioIndex];
-    final activeId = activeScenario['id'] as String;
-    final activeOrder = activeScenario['order'] as int;
-    final activeRole = activeScenario['role'] as String;
-    final activeIsFree = activeScenario['free'] as bool? ?? false;
-    final activeUnlockCost = activeScenario['unlockCostFiles'] as int? ?? 0;
-    final activeName = _getLocalized(activeScenario['name'], langCode, activeId);
-    final activeTagline = _getLocalized(activeScenario['tagline'], langCode, '');
-    final activeDesc = _getLocalized(activeScenario['description'], langCode, activeTagline);
-    final activeIsUnlocked = activeIsFree || progress.isScenarioUnlocked(activeId);
-    final activeDiff = _selectedDifficulty[activeId] ?? 'normal';
-
+    final lang = Localizations.localeOf(context).languageCode;
+    final repo = GameRepository.instance;
+    final p = ProgressService.instance;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.scenarioTitle),
-        leading: IconButton(
-          icon: const Icon(AppIcons.back),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: AppSizes.space16),
-            child: Row(
-              children: [
-                const Icon(AppIcons.currencyFiles, size: AppSizes.iconSmall, color: AppColors.primary),
-                const SizedBox(width: 4),
-                Text(
-                  nf.n(progress.files),
-                  style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
-                ),
-              ],
-            ),
-          ),
-        ],
+        title: Text(l.scenTitle),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
+        actions: const [Center(child: Padding(padding: EdgeInsetsDirectional.only(end: AppSizes.space12), child: EnergyBar(compact: true)))],
       ),
       body: SafeArea(
-        child: Row(
-          children: [
-            // Left Pane: Scenarios List (38% width)
-            Expanded(
-              flex: 4,
-              child: ListView.separated(
-                padding: const EdgeInsets.all(AppSizes.space12),
-                itemCount: scenarios.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AppSizes.space8),
-                itemBuilder: (context, index) {
-                  final sc = scenarios[index];
-                  final id = sc['id'] as String;
-                  final order = sc['order'] as int;
-                  final role = sc['role'] as String;
-                  final isFree = sc['free'] as bool? ?? false;
-                  final isUnlocked = isFree || progress.isScenarioUnlocked(id);
-                  final name = _getLocalized(sc['name'], langCode, id);
-                  final isSelected = index == _selectedScenarioIndex;
-                  final roleColor = role == 'rescuer' ? AppColors.primary : AppColors.secondary;
-
-                  return InkWell(
-                    onTap: () {
-                      setState(() {
-                        _selectedScenarioIndex = index;
-                      });
-                    },
-                    borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                    child: Container(
-                      padding: const EdgeInsets.all(AppSizes.space12),
-                      decoration: BoxDecoration(
-                        color: isSelected ? AppColors.surfaceElevated : AppColors.card,
-                        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                        border: Border.all(
-                          color: isSelected ? AppColors.primary : AppColors.cardBorder,
-                          width: isSelected ? 2.0 : 1.0,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 14,
-                            backgroundColor: isSelected ? roleColor : AppColors.surface,
-                            child: Text(
-                              nf.n(order),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                                color: isSelected ? AppColors.sea : AppColors.text,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: AppSizes.space12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  name,
-                                  style: TextStyle(
-                                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                                    fontSize: AppSizes.fontBody,
-                                    color: AppColors.text,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                const SizedBox(height: 2),
-                                Row(
-                                  children: [
-                                    Icon(AppIcons.forRole(role), size: 12, color: roleColor),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      role == 'rescuer' ? l.roleRescuer : l.roleRogueAi,
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
-                                        color: roleColor,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (!isUnlocked)
-                            const Icon(AppIcons.lock, size: 16, color: AppColors.warning)
-                          else
-                            const Icon(Icons.chevron_right, size: 16, color: AppColors.textSecondary),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            Container(width: 1, color: AppColors.surfaceElevated),
-
-            // Right Pane: Active Scenario Briefing Dossier (62% width)
-            Expanded(
-              flex: 6,
-              child: Padding(
-                padding: const EdgeInsets.all(AppSizes.space16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppSizes.maxContentWidth + 160),
+            child: ListenableBuilder(
+              listenable: p,
+              builder: (context, _) {
+                final canStart = p.energy.canStart(DateTime.now());
+                return ListView(
+                  key: const Key('scenario_list'),
+                  padding: const EdgeInsets.all(AppSizes.space12),
                   children: [
-                    // Dossier Header: Badge, Title & Role
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: activeRole == 'rescuer' ? AppColors.primary.withValues(alpha: 0.2) : AppColors.secondary.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            border: Border.all(color: activeRole == 'rescuer' ? AppColors.primary : AppColors.secondary),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                AppIcons.forRole(activeRole),
-                                size: 14,
-                                color: activeRole == 'rescuer' ? AppColors.primary : AppColors.secondary,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                l.scenarioBadge(nf.n(activeOrder), activeRole == 'rescuer' ? l.roleRescuer : l.roleRogueAi),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: activeRole == 'rescuer' ? AppColors.primary : AppColors.secondary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const Spacer(),
-                        if (!activeIsUnlocked)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: AppColors.warning.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                            ),
-                            child: Text(
-                              l.scenarioCostFiles(nf.n(activeUnlockCost)),
-                              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warning),
-                            ),
-                          ),
-                      ],
-                    ),
-
-                    const SizedBox(height: AppSizes.space12),
-
-                    Text(
-                      activeName,
-                      style: const TextStyle(
-                        fontSize: AppSizes.fontHeadline,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.text,
+                    Text(l.scenIntro, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
+                    if (!canStart)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSizes.space4),
+                        child: Text(l.setupEnergyNeeded, key: const Key('scenario_no_energy'), style: const TextStyle(color: AppColors.warning, fontWeight: FontWeight.bold)),
                       ),
-                    ),
-                    const SizedBox(height: AppSizes.space4),
-                    Text(
-                      activeTagline,
-                      style: const TextStyle(
-                        fontSize: AppSizes.fontBody,
-                        color: AppColors.primary,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-
-                    const SizedBox(height: AppSizes.space12),
-
-                    // Lore Narrative Box
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.all(AppSizes.space12),
-                        decoration: BoxDecoration(
-                          color: AppColors.card,
-                          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                          border: Border.all(color: AppColors.cardBorder),
-                        ),
-                        child: SingleChildScrollView(
-                          child: Text(
-                            activeDesc,
-                            style: const TextStyle(
-                              fontSize: AppSizes.fontBody,
-                              height: 1.5,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: AppSizes.space12),
-
-                    // Difficulty Selector Row
-                    Row(
-                      children: [
-                        Text(
-                          l.scenarioDifficultyLabel,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody),
-                        ),
-                        const SizedBox(width: AppSizes.space12),
-                        _buildDifficultyChip('normal', l.scenarioDifficultyNormal, activeDiff, activeId),
-                        const SizedBox(width: AppSizes.space8),
-                        _buildDifficultyChip('hard', l.scenarioDifficultyHard, activeDiff, activeId),
-                        const SizedBox(width: AppSizes.space8),
-                        _buildDifficultyChip('expert', l.scenarioDifficultyExpert, activeDiff, activeId),
-                      ],
-                    ),
-
-                    const SizedBox(height: AppSizes.space12),
-
-                    // Action Button (Play / Unlock)
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: activeIsUnlocked
-                          ? ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primary,
-                                foregroundColor: AppColors.sea,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                ),
-                              ),
-                              icon: const Icon(AppIcons.play, size: AppSizes.iconMedium),
-                              label: Text(
-                                l.scenarioCommence,
-                                style: const TextStyle(fontSize: AppSizes.fontBodyLarge, fontWeight: FontWeight.bold),
-                              ),
-                              onPressed: () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => MatchScreen(
-                                      scenarioId: activeId,
-                                      difficulty: activeDiff,
-                                    ),
-                                  ),
-                                );
-                              },
-                            )
-                          : ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.warning,
-                                foregroundColor: AppColors.sea,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                ),
-                              ),
-                              icon: const Icon(AppIcons.lock, size: AppSizes.iconSmall),
-                              label: Text(
-                                l.scenarioUnlockScenario(nf.n(activeUnlockCost)),
-                                style: const TextStyle(fontSize: AppSizes.fontBodyLarge, fontWeight: FontWeight.bold),
-                              ),
-                              onPressed: progress.files >= activeUnlockCost
-                                  ? () async {
-                                      progress.unlockScenario(activeId, activeUnlockCost);
-                                      setState(() {});
-                                    }
-                                  : null,
-                            ),
-                    ),
+                    const SizedBox(height: AppSizes.space8),
+                    for (final s in repo.scenarios) ...[
+                      _row(context, l, lang, s, p, canStart),
+                      const SizedBox(height: AppSizes.space8),
+                    ],
                   ],
-                ),
-              ),
+                );
+              },
             ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildDifficultyChip(String diff, String label, String currentDiff, String scenarioId) {
-    final isSelected = diff == currentDiff;
-    final col = diff == 'normal'
-        ? AppColors.primary
-        : (diff == 'hard' ? AppColors.warning : AppColors.danger);
-
-    return ChoiceChip(
-      label: Text(label),
-      labelStyle: TextStyle(
-        fontSize: 11,
-        fontWeight: FontWeight.bold,
-        color: isSelected ? AppColors.sea : col,
+  Widget _row(BuildContext context, AppLocalizations l, String lang, Map<String, dynamic> s, ProgressService p, bool canStart) {
+    final id = s['id'] as String;
+    final open = p.isScenarioUnlocked(id);
+    final diff = _difficulty[id] ?? 'normal';
+    final roleText = s['role'] == 'rescuer' ? l.scenRoleRescuer : l.scenRoleRogue;
+    return UnlockRow(
+      key: Key('scenario_$id'),
+      iconId: _roleIcon(s['role'] as String), // l10n-ok: icon ids
+      title: '${_t(s['name'], lang)} · $roleText', // l10n-ok: data name + ARB text
+      subtitle: _t(s['tagline'], lang),
+      unlockKey: 'scenario:$id',
+      unlocked: open,
+      howText: l.progressHowScenario,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final d in const ['normal', 'hard', 'expert'])
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: ChoiceChip(
+                key: Key('scenario_${id}_$d'),
+                label: Text(switch (d) { 'normal' => l.setupDiffNormal, 'hard' => l.setupDiffHard, _ => l.setupDiffExpert }, style: const TextStyle(fontSize: AppSizes.fontCaption)), // l10n-ok: difficulty ids
+                selected: diff == d,
+                onSelected: (_) => setState(() => _difficulty[id] = d),
+              ),
+            ),
+          FilledButton(key: Key('play_$id'), onPressed: canStart ? () => _play(id) : null, child: Text(l.scenPlay)),
+        ],
       ),
-      selected: isSelected,
-      selectedColor: col,
-      backgroundColor: AppColors.surfaceElevated,
-      onSelected: (_) {
-        setState(() {
-          _selectedDifficulty[scenarioId] = diff;
-        });
-      },
     );
   }
 }

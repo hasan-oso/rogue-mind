@@ -14,12 +14,9 @@ import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    // Populate GameRepository from local files for widget tests
-    final repo = GameRepository.instance;
-    if (!repo.isLoaded) {
-      // Mock loading via local files if needed, or instantiate base data
-    }
+    await GameRepository.instance.loadAll();
   });
 
   Widget wrapWithTheme(Widget child) {

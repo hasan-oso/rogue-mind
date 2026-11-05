@@ -638,9 +638,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionBlockPoints => 'Puanın yetmiyor';
 
   @override
-  String get actionBlockCooldown => 'Bekleme süresinde';
-
-  @override
   String get actionBlockTrust => 'Sert eylem için güven çok düşük';
 
   @override
@@ -856,9 +853,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setupUnlockAds => '3 reklamla aç';
 
   @override
-  String get setupUnlockAdsSoon => 'Reklamlar sonraki aşamada açılır';
-
-  @override
   String get setupDiffNormal => 'Normal';
 
   @override
@@ -908,10 +902,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setupLabBorrow => 'Reklamla özellik ödünç al';
 
   @override
-  String get setupLabBorrowSoon =>
-      'Reklamlarla birlikte sonraki aşamada açılır';
-
-  @override
   String setupLabPicked(Object n) {
     return '5 içinden $n';
   }
@@ -940,9 +930,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setupStartHere => 'Burada başla';
-
-  @override
-  String get setupBaseHere => 'Kurum merkezi burada';
 
   @override
   String setupEdgeLine(Object pro, Object con) {
@@ -976,19 +963,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setupConThin => 'hesaplama az';
-
-  @override
-  String get setupStartedTitle => 'Görev başladı';
-
-  @override
-  String setupStartedIn(Object name, Object region) {
-    return '$name, $region bölgesinde başlıyor';
-  }
-
-  @override
-  String setupStartedExtra(Object a, Object b) {
-    return 'Ayrıca $a ve $b bölgelerinde de ortaya çıkıyor.';
-  }
 
   @override
   String get matchBarBreached => 'Ele geçirilen';
@@ -1032,9 +1006,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiClose => 'Kapat';
-
-  @override
-  String get aiPoints => 'Puan';
 
   @override
   String get aiTypeLabel => 'Tür';
@@ -1153,7 +1124,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Maç otomatik kaydedilir; menüden devam edebilirsin.';
 
   @override
-  String get controlTitle => 'Kontrol';
+  String resultResearchValue(Object n) {
+    return '$n araştırma';
+  }
 
   @override
   String get controlTabControl => 'Kontrol';
@@ -1193,12 +1166,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get controlBarRebel => 'İsyan riski';
-
-  @override
-  String get controlAuthority => 'Otorite';
-
-  @override
-  String get controlInfoTitle => 'Yapay zekâ hakkında öğrendiklerin';
 
   @override
   String get controlTypeUnknown => 'Tür: bulunana dek bilinmiyor';
@@ -1260,9 +1227,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get isolateSat => 'Uyduları boz';
 
   @override
-  String get isolateContinentAll => 'Tüm kıta';
-
-  @override
   String isolateCostDay(Object n) {
     return '$n/gün';
   }
@@ -1319,9 +1283,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get topbarAuthority => 'Otorite';
-
-  @override
-  String get rworldTitle => 'Dünya';
 
   @override
   String get rworldTabWorld => 'Dünya';
@@ -1435,6 +1396,144 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rworldKnown => 'Araştırılan ülkeler';
+
+  @override
+  String get energyFreeDay => 'İlk gün bedava';
+
+  @override
+  String energyNext(Object time) {
+    return 'Sonraki $time sonra';
+  }
+
+  @override
+  String get energyRefill => 'Enerjiyi reklamla doldur';
+
+  @override
+  String get energyRefillLimit => 'Bugünkü doldurma sınırına ulaştın';
+
+  @override
+  String get energyFull => 'Dolu';
+
+  @override
+  String menuGift(Object n) {
+    return 'Günün hediyesi (+$n araştırma)';
+  }
+
+  @override
+  String get menuGiftClaimed => 'Günün hediyesini aldın';
+
+  @override
+  String get menuGiftLimit => 'Bugün reklam hakkı kalmadı';
+
+  @override
+  String get labIntro =>
+      'Her araştırma gerçek iki saat sürer (uygulama kapalıyken de çalışır). Maliyet seçeneğin sırasına göre 6, 10 ve 14 araştırma.';
+
+  @override
+  String get labOwned => 'Sahip';
+
+  @override
+  String labResearching(Object time) {
+    return 'Araştırılıyor: $time';
+  }
+
+  @override
+  String get labFinishAd => 'Reklamla şimdi bitir';
+
+  @override
+  String labStart(Object n) {
+    return 'Araştır ($n)';
+  }
+
+  @override
+  String get labBusy => 'Başka bir araştırma sürüyor';
+
+  @override
+  String get labPoor => 'Araştırman yetmiyor';
+
+  @override
+  String get progressTitle => 'İlerleme';
+
+  @override
+  String get progressCatType => 'Yapay zekâ türleri';
+
+  @override
+  String get progressCatRole => 'Rol';
+
+  @override
+  String get progressCatScenario => 'Senaryolar';
+
+  @override
+  String get progressCatLab => 'Laboratuvar özellikleri';
+
+  @override
+  String get progressOpen => 'Açık';
+
+  @override
+  String get progressHowScenario =>
+      'Önceki senaryoyu kazanınca ya da 3 reklamla açılır';
+
+  @override
+  String progressAdsProgress(Object n, Object total) {
+    return 'Reklam $n / $total';
+  }
+
+  @override
+  String progressWins(Object n) {
+    return 'Zaferler: $n';
+  }
+
+  @override
+  String get scenTitle => 'Senaryolar';
+
+  @override
+  String get scenIntro =>
+      'Kendi kuralları, zaferi ve yenilgisiyle ek mod. Sırayla açılır.';
+
+  @override
+  String get scenPlay => 'Oyna';
+
+  @override
+  String get scenRoleRescuer => 'Kurtarıcı';
+
+  @override
+  String get scenRoleRogue => 'Yapay zekâ';
+
+  @override
+  String get setupTrial => 'Reklamla bir kez dene';
+
+  @override
+  String get setupTrialOn => 'Tek maçlık deneme';
+
+  @override
+  String get setupEnergyNeeded => 'Maçı başlatacak enerji yok';
+
+  @override
+  String get setupBorrowPick =>
+      'Sadece bu maç için ödünç alacağın, sahip olmadığın bir özellik seç';
+
+  @override
+  String get setupBorrowUsed => 'Bu maç için bir özellik ödünç aldın';
+
+  @override
+  String get adPlus10 => '+10 puan';
+
+  @override
+  String get adReveal => 'Ülkeyi hemen aç';
+
+  @override
+  String get adIntel => 'İstihbarat raporu';
+
+  @override
+  String get adExtraTeam => 'Ek ekip';
+
+  @override
+  String get adUndo => 'Yarı fiyata geri al';
+
+  @override
+  String resultUnlocked(Object name) {
+    return 'Açıldı: $name';
+  }
 
   @override
   String abilitiesTabCount(Object a, Object b) {
@@ -1716,9 +1815,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldAxisDays => 'Günler';
 
   @override
-  String get matchAdvisorBtn => 'DANIŞMAN';
-
-  @override
   String get matchAdBadge => 'REKLAM';
 
   @override
@@ -1787,21 +1883,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Uydular ve denizaltı kabloları kıtalararası şüpheli veri akışı kaydediyor';
 
   @override
-  String regionActionDeploy(Object cost) {
-    return 'Saha Operasyonu Düzenle (−$cost PUAN)';
-  }
-
-  @override
-  String regionActionSeed(Object cost) {
-    return 'Gizli Düğüm Yerleştir (−$cost PUAN)';
-  }
-
-  @override
-  String regionCooldownBtn(Object n) {
-    return 'BEKLE ($n sn)';
-  }
-
-  @override
   String get regionPortAir => 'Hava';
 
   @override
@@ -1862,90 +1943,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeTagline => 'Çevrimdışı taktik simülasyon';
 
   @override
-  String get homePlayCampaign => 'HAREKÂTI BAŞLAT';
-
-  @override
-  String get homeResearchLab => 'ARAŞTIRMA LABORATUVARI';
-
-  @override
-  String get homeSettingsLanguages => 'Ayarlar ve Diller';
-
-  @override
-  String scenarioBadge(Object n, Object role) {
-    return 'Senaryo #$n • $role';
-  }
-
-  @override
-  String scenarioCostFiles(Object n) {
-    return 'Maliyet: $n Dosya';
-  }
-
-  @override
-  String get scenarioDifficultyLabel => 'Zorluk:';
-
-  @override
-  String get scenarioCommence => 'GÖREVİ BAŞLAT';
-
-  @override
-  String scenarioUnlockScenario(Object n) {
-    return 'Kilidi Aç ($n Dosya)';
-  }
-
-  @override
-  String get dailyCompletedToday => 'Bugünün görevi tamamlandı!';
-
-  @override
-  String get dailyEngageHint => 'Serini uzatmak için bugün oyna!';
-
-  @override
-  String get dailyProtocolTitle => 'Meydan Okuma Protokolü';
-
-  @override
-  String get dailyRuleFree =>
-      'Tüm oyuncular için her gün enerji sınırı olmadan ücretsiz giriş.';
-
-  @override
-  String get dailyRuleRotation =>
-      'Sabit dönüşüm: Çift günlerde Senaryo 1, tek günlerde Senaryo 2.';
-
-  @override
-  String get dailyRuleVictory =>
-      'Zafer; bonus dosya, araştırma ve seri çarpanlarının korunmasını sağlar.';
-
-  @override
-  String get dailyRotationEven => 'ÇİFT GÜN ROTASYONU (S1)';
-
-  @override
-  String get dailyRotationOdd => 'TEK GÜN ROTASYONU (S2)';
-
-  @override
-  String dailyRewardFiles(Object n) {
-    return '$n dosya';
-  }
-
-  @override
-  String dailyRewardResearch(Object n) {
-    return '$n araştırma';
-  }
-
-  @override
-  String get dailyEngageBtn => 'MEYDAN OKUMAYA BAŞLA';
-
-  @override
-  String labTierShort(Object n) {
-    return 'S$n';
-  }
-
-  @override
   String labOwnedCount(Object a, Object b) {
     return '$a/$b';
   }
 
   @override
   String get settingsLanguageHeader => 'Language / اللغة / Dil';
-
-  @override
-  String get settingsSoundSub => 'Kenney arayüz sesleri';
 
   @override
   String get settingsEconomyAudit => 'Ekonomi Denetim Günlüğü';
@@ -2007,11 +2010,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resultRewardsEarned => 'Kazanılan Ödüller';
-
-  @override
-  String resultRewardsValue(Object files, Object research) {
-    return '$files Dosya  •  $research Araş.';
-  }
 
   @override
   String get resultDoubleBtn => 'ÖDÜLLERİ İKİYE KATLA';

@@ -26,10 +26,14 @@ class RegionSheet extends StatelessWidget {
     required this.onPerform,
     required this.onSelectNeighbor,
     this.isolation,
+    this.revealAd,
   });
 
   /// The country's cut controls (free-play rescuer, G11d), shown under the header.
   final Widget? isolation;
+
+  /// The "reveal the country now" ad button (placement 7) shown for an unknown country of the free-play rescuer.
+  final Widget? revealAd;
 
   final RegionState region;
   final String role;
@@ -183,6 +187,10 @@ class RegionSheet extends StatelessWidget {
                   ),
                 ],
               ),
+              if (revealAd != null) ...[
+                const SizedBox(height: AppSizes.space8),
+                Align(alignment: AlignmentDirectional.centerStart, child: revealAd!),
+              ],
               if (isolation != null) ...[
                 const SizedBox(height: AppSizes.space8),
                 isolation!,

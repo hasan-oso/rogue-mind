@@ -23,11 +23,14 @@ void main() {
   });
 
   test('a fresh gate allows an enabled hook after its minimum day and blocks it before', () {
+    // G11e: the live hooks open from day 0; the check is exercised on a copy where the advisor is switched on (minDay 30).
     final g = gate();
-    expect(g.blockFor('research_boost', day: 29), MatchAdBlock.tooEarly); // null minDay -> scenario adHooksStartDay (30)
-    expect(g.blockFor('research_boost', day: 30), isNull);
-    expect(g.blockFor('advisor', day: 29), MatchAdBlock.tooEarly); // advisor minDay 30
-    expect(g.blockFor('advisor', day: 30), isNull);
+    expect(g.blockFor('research_boost', day: 0), isNull);
+    final on = jsonDecode(jsonEncode(config)) as Map<String, dynamic>;
+    ((on['rewarded'] as Map)['advisor'] as Map)['enabled'] = true;
+    final g2 = MatchAdGate(adsConfig: on, adHooksStartDay: 30, now: () => clock, rewardedToday: () => today);
+    expect(g2.blockFor('advisor', day: 29), MatchAdBlock.tooEarly);
+    expect(g2.blockFor('advisor', day: 30), isNull);
   });
 
   test('a disabled hook (event_reroll) and an unknown hook are blocked', () {
@@ -49,15 +52,15 @@ void main() {
   test('a hook has its own cooldown and maximum per match', () {
     final g = gate();
     g.recordShown();
-    g.recordEarned('delay_opponent'); // cooldownSec 180, maxPerMatch 2
+    g.recordEarned('intel_report'); // cooldownSec 180, maxPerMatch 2
     clock = clock.add(const Duration(seconds: 60));
-    expect(g.blockFor('delay_opponent', day: 40), MatchAdBlock.hookCooldown);
-    expect(g.cooldownLeft('delay_opponent'), const Duration(seconds: 120));
+    expect(g.blockFor('intel_report', day: 40), MatchAdBlock.hookCooldown);
+    expect(g.cooldownLeft('intel_report'), const Duration(seconds: 120));
     clock = clock.add(const Duration(seconds: 121));
-    expect(g.blockFor('delay_opponent', day: 40), isNull);
-    g.recordEarned('delay_opponent');
+    expect(g.blockFor('intel_report', day: 40), isNull);
+    g.recordEarned('intel_report');
     clock = clock.add(const Duration(seconds: 400));
-    expect(g.blockFor('delay_opponent', day: 40), MatchAdBlock.hookCap);
+    expect(g.blockFor('intel_report', day: 40), MatchAdBlock.hookCap);
   });
 
   test('per-match cap (8) and per-day cap (16)', () {
@@ -67,7 +70,7 @@ void main() {
     }
     clock = clock.add(const Duration(hours: 1));
     expect(g.usedThisMatch, 8);
-    expect(g.blockFor('advisor', day: 40), MatchAdBlock.matchCap);
+    expect(g.blockFor('research_boost', day: 40), MatchAdBlock.matchCap);
 
     final fresh = gate();
     today = 16;

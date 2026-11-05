@@ -31,10 +31,10 @@
         "research_boost": {
             "enabled": true,
             "label": "ad.hook.research_boost",
-            "minDay": null,
+            "minDay": 0,
             "cooldownSec": 120,
             "oncePerMatch": false,
-            "maxPerMatch": 2,
+            "maxPerMatch": 3,
             "effect": {
                 "kind": "points_add",
                 "value": 10
@@ -43,8 +43,8 @@
         "delay_opponent": {
             "enabled": true,
             "label": "ad.hook.delay_opponent",
-            "minDay": null,
-            "cooldownSec": 180,
+            "minDay": 0,
+            "cooldownSec": 0,
             "oncePerMatch": false,
             "maxPerMatch": 2,
             "effect": {
@@ -55,7 +55,7 @@
         "intel_report": {
             "enabled": true,
             "label": "ad.hook.intel_report",
-            "minDay": null,
+            "minDay": 0,
             "cooldownSec": 180,
             "oncePerMatch": false,
             "maxPerMatch": 2,
@@ -65,7 +65,7 @@
             }
         },
         "quick_response": {
-            "enabled": true,
+            "enabled": false,
             "label": "ad.hook.quick_response",
             "minDay": null,
             "cooldownSec": 150,
@@ -89,7 +89,7 @@
             }
         },
         "advisor": {
-            "enabled": true,
+            "enabled": false,
             "label": "ad.advisor",
             "minDay": 30,
             "cooldownSec": 240,
@@ -99,6 +99,66 @@
                 "kind": "points_pct",
                 "value": 30,
                 "durationSec": 180
+            }
+        },
+        "speed_x2": {
+            "enabled": true,
+            "label": "ad.hook.speed_x2",
+            "minDay": 0,
+            "cooldownSec": 0,
+            "oncePerMatch": false,
+            "maxPerMatch": 1,
+            "effect": {
+                "kind": "speed_unlock",
+                "value": 2
+            }
+        },
+        "speed_x4": {
+            "enabled": true,
+            "label": "ad.hook.speed_x4",
+            "minDay": 0,
+            "cooldownSec": 0,
+            "oncePerMatch": false,
+            "maxPerMatch": 1,
+            "effect": {
+                "kind": "speed_unlock",
+                "value": 4
+            }
+        },
+        "reveal_region": {
+            "enabled": true,
+            "label": "ad.hook.reveal_region",
+            "minDay": 0,
+            "cooldownSec": 0,
+            "oncePerMatch": false,
+            "maxPerMatch": 3,
+            "effect": {
+                "kind": "reveal_region",
+                "value": 1
+            }
+        },
+        "extra_team": {
+            "enabled": true,
+            "label": "ad.hook.extra_team",
+            "minDay": 0,
+            "cooldownSec": 0,
+            "oncePerMatch": false,
+            "maxPerMatch": 2,
+            "effect": {
+                "kind": "extra_team",
+                "value": 1
+            }
+        },
+        "undo_half": {
+            "enabled": true,
+            "label": "ad.hook.undo_half",
+            "minDay": 0,
+            "cooldownSec": 0,
+            "oncePerMatch": false,
+            "maxPerMatch": 3,
+            "effect": {
+                "kind": "undo_half",
+                "value": 50
             }
         }
     },
@@ -157,5 +217,12 @@
         "privacyOptionsButton": true,
         "testDeviceFromOwner": true
     },
-    "valueLimitsNote": "Each rewarded effect ≈ 10–15% of the resource at that moment: +10 points ≈ 12% of a typical 80-point bank; 7-day pause ≈ 3% of match time; 12 presence ≈ one response action; advisor +30% for 3 min ≈ +12 points."
+    "valueLimitsNote": "Each rewarded effect ≈ 10–15% of the resource at that moment: +10 points ≈ 12% of a typical 80-point bank; 7-day pause ≈ 3% of match time; 12 presence ≈ one response action; advisor +30% for 3 min ≈ +12 points.",
+    "energy": {
+        "enabled": true,
+        "max": 3,
+        "regenMinutes": 30,
+        "firstDayFree": true,
+        "refillAdsPerDay": 3
+    }
 }

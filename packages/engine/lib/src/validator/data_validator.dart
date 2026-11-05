@@ -1076,42 +1076,30 @@ class DataValidator {
       errors.add('Missing economy.json data');
       return;
     }
-
-    final currencies = eco['currencies'] as Map<String, dynamic>? ?? {};
-    final filesMax = currencies['files']?['max'] as int?;
-    final researchMax = currencies['research']?['max'] as int?;
-    if (filesMax != 999) errors.add('currencies.files.max must be 999, got $filesMax');
-    if (researchMax != 9999) errors.add('currencies.research.max must be 9999, got $researchMax');
-
-    final scenarioUnlock = eco['scenarioUnlock'] as Map<String, dynamic>? ?? {};
-    final scenarios = (data['scenarios']['scenarios'] as List).cast<Map<String, dynamic>>();
-
-    var unlockSum = 0;
-    for (final s in scenarios) {
-      final id = s['id'] as String;
-      final free = s['free'] as bool? ?? false;
-      if (!free) {
-        final expectedCost = s['unlockCostFiles'] as int;
-        final ecoCost = scenarioUnlock[id] as int?;
-        if (ecoCost != expectedCost) {
-          errors.add('Economy unlock cost mismatch for $id: expected $expectedCost, got $ecoCost');
-        }
-        if (ecoCost != null) {
-          unlockSum += ecoCost;
-          if (ecoCost <= 4) {
-            errors.add('Scenario unlock cost for $id must be > 4 (double win reward), got $ecoCost');
-          }
-        }
+    num? n(dynamic v) => v is num ? v : null;
+    final research = (eco['currencies'] as Map?)?['research'] as Map?;
+    if (n(research?['max']) != 9999) errors.add('currencies.research.max must be 9999');
+    if ((n(research?['start']) ?? -1) < 0) errors.add('currencies.research.start must be a number >= 0');
+    if ((eco['currencies'] as Map?)?.containsKey('files') ?? false) errors.add('economy.json must not carry the old files currency');
+    final rewards = eco['matchRewards'] as Map?;
+    if (n(rewards?['win']) != 3) errors.add('matchRewards.win must be 3 research (G11 spec 5.1)');
+    if (n(rewards?['lose']) != 1) errors.add('matchRewards.lose must be 1 research (G11 spec 5.1)');
+    if (n(rewards?['quit']) != 0 || n(rewards?['quitBeforeDay']) == null) errors.add('matchRewards.quit must be 0 and quitBeforeDay a number');
+    if (n((eco['dailyGift'] as Map?)?['research']) != 3) errors.add('dailyGift.research must be 3');
+    if (n((eco['lab'] as Map?)?['researchHours']) != 2) errors.add('lab.researchHours must be 2');
+    if (n((eco['adUnlock'] as Map?)?['required']) != 3) errors.add('adUnlock.required must be 3');
+    final order = (eco['unlockRules'] as Map?)?['aiTypeOrder'] as List?;
+    if (order?.join(',') != 'chat,finance,swarm,military,research,network') errors.add('unlockRules.aiTypeOrder must list the six types in order');
+    for (final gone in ['scenarioUnlock', 'dailyChallenge', 'labUnlock']) {
+      if (eco.containsKey(gone)) errors.add('economy.json still carries the removed section $gone');
+    }
+    final energy = (data['ads_config'] as Map?)?['energy'] as Map?;
+    if (energy == null) {
+      errors.add('ads_config.json is missing the energy block');
+    } else {
+      if (n(energy['max']) != 3 || n(energy['regenMinutes']) != 30 || n(energy['refillAdsPerDay']) != 3 || energy['firstDayFree'] != true) {
+        errors.add('ads_config.json energy must be max 3, regenMinutes 30, firstDayFree true, refillAdsPerDay 3');
       }
-    }
-    if (unlockSum != 80) {
-      errors.add('Total scenario unlock cost must equal 80, got $unlockSum');
-    }
-
-    final daily = eco['dailyChallenge'] as Map<String, dynamic>? ?? {};
-    final parity = daily['scenarioByDayParity'] as Map<String, dynamic>? ?? {};
-    if (parity['even'] != 's1_first_signal' || parity['odd'] != 's2_open_weights') {
-      errors.add('dailyChallenge.scenarioByDayParity must map even->s1_first_signal and odd->s2_open_weights (D36)');
     }
   }
 

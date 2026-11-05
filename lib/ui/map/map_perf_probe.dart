@@ -98,6 +98,7 @@ class _MapPerfProbeState extends State<MapPerfProbe> with SingleTickerProviderSt
           ..chooseStartRegion('amavi'))
         : (MatchController(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 1)..init());
     // the simulation runs during the probe (x4), so the terrain/markers repaint like in a match; PERF_PAUSE_SIM stops it
+    _controller.state.unlockedSpeeds.addAll([2, 4]); // the probe measures x4: the ad locks are not part of it
     _controller.setSpeed(widget.options.sim ? 4 : 0);
     _controller.addListener(_answerDecisions);
     SchedulerBinding.instance.addTimingsCallback(_onTimings);

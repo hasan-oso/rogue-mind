@@ -27,7 +27,7 @@ class EconomyLogScreen extends StatelessWidget {
             icon: const Icon(Icons.add_circle, color: AppColors.primary),
             tooltip: l10n.economyGrantTooltip,
             onPressed: () {
-              progress.grantCurrencies(files: 10, research: 25, reason: 'Debug test grant');
+              progress.grantResearch(25, reason: 'Debug test grant'); // l10n-ok: log text
             },
           ),
         ],
@@ -55,7 +55,7 @@ class EconomyLogScreen extends StatelessWidget {
                     final isGrant = item.type == 'grant';
                     String two(int v) => v < 10 ? '${nf.n(0)}${nf.n(v)}' : nf.n(v);
                     final timeStr = '${two(item.timestamp.hour)}:${two(item.timestamp.minute)}:${two(item.timestamp.second)}';
-                    final currencyLabel = item.currency == 'files' ? l10n.commonFiles : l10n.commonResearch;
+                    final currencyLabel = l10n.commonResearch;
 
                     return Card(
                       color: AppColors.surfaceElevated,

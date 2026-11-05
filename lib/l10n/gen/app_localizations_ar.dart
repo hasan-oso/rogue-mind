@@ -638,9 +638,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionBlockPoints => 'نقاطك لا تكفي';
 
   @override
-  String get actionBlockCooldown => 'ما زال في فترة الانتظار';
-
-  @override
   String get actionBlockTrust => 'الثقة منخفضة جداً لفعل قاسٍ';
 
   @override
@@ -849,9 +846,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setupUnlockAds => 'افتح بـ3 إعلانات';
 
   @override
-  String get setupUnlockAdsSoon => 'الإعلانات تُفعَّل في مرحلة لاحقة';
-
-  @override
   String get setupDiffNormal => 'عادي';
 
   @override
@@ -900,9 +894,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setupLabBorrow => 'استعر ميزة بإعلان';
 
   @override
-  String get setupLabBorrowSoon => 'تُفعَّل مع الإعلانات في مرحلة لاحقة';
-
-  @override
   String setupLabPicked(Object n) {
     return '$n من 5';
   }
@@ -931,9 +922,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setupStartHere => 'ابدأ هنا';
-
-  @override
-  String get setupBaseHere => 'مقر الهيئة هنا';
 
   @override
   String setupEdgeLine(Object pro, Object con) {
@@ -966,19 +954,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setupConThin => 'حوسبة قليلة';
-
-  @override
-  String get setupStartedTitle => 'بدأت المهمة';
-
-  @override
-  String setupStartedIn(Object name, Object region) {
-    return '$name يبدأ في $region';
-  }
-
-  @override
-  String setupStartedExtra(Object a, Object b) {
-    return 'ويظهر أيضاً في $a و$b.';
-  }
 
   @override
   String get matchBarBreached => 'مخترَق';
@@ -1022,9 +997,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiClose => 'إغلاق';
-
-  @override
-  String get aiPoints => 'النقاط';
 
   @override
   String get aiTypeLabel => 'النوع';
@@ -1142,7 +1114,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُحفظ المباراة تلقائياً ويمكنك متابعتها من القائمة.';
 
   @override
-  String get controlTitle => 'التحكم';
+  String resultResearchValue(Object n) {
+    return '$n أبحاث';
+  }
 
   @override
   String get controlTabControl => 'التحكم';
@@ -1182,12 +1156,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get controlBarRebel => 'خطر العصيان';
-
-  @override
-  String get controlAuthority => 'السلطة';
-
-  @override
-  String get controlInfoTitle => 'ما اكتشفتَه عن الذكاء';
 
   @override
   String get controlTypeUnknown => 'النوع: مجهول حتى يُكشف';
@@ -1249,9 +1217,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get isolateSat => 'تشويش الأقمار';
 
   @override
-  String get isolateContinentAll => 'القارة كلها';
-
-  @override
   String isolateCostDay(Object n) {
     return '$n/يوم';
   }
@@ -1308,9 +1273,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get topbarAuthority => 'السلطة';
-
-  @override
-  String get rworldTitle => 'العالم';
 
   @override
   String get rworldTabWorld => 'العالم';
@@ -1422,6 +1384,144 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rworldKnown => 'بلدان محقَّق فيها';
+
+  @override
+  String get energyFreeDay => 'اليوم الأول مجاني';
+
+  @override
+  String energyNext(Object time) {
+    return 'التالية بعد $time';
+  }
+
+  @override
+  String get energyRefill => 'املأ الطاقة بإعلان';
+
+  @override
+  String get energyRefillLimit => 'بلغتَ حد الملء اليوم';
+
+  @override
+  String get energyFull => 'ممتلئة';
+
+  @override
+  String menuGift(Object n) {
+    return 'هدية اليوم (+$n أبحاث)';
+  }
+
+  @override
+  String get menuGiftClaimed => 'استلمتَ هدية اليوم';
+
+  @override
+  String get menuGiftLimit => 'لا إعلانات متبقية اليوم';
+
+  @override
+  String get labIntro =>
+      'كل بحث يستغرق ساعتين حقيقيتين (يعمل والتطبيق مغلق). التكلفة 6 و10 و14 بحثاً بحسب ترتيب الخيار.';
+
+  @override
+  String get labOwned => 'مملوك';
+
+  @override
+  String labResearching(Object time) {
+    return 'قيد البحث: $time';
+  }
+
+  @override
+  String get labFinishAd => 'أنهِ الآن بإعلان';
+
+  @override
+  String labStart(Object n) {
+    return 'ابحث ($n)';
+  }
+
+  @override
+  String get labBusy => 'بحث آخر قيد التنفيذ';
+
+  @override
+  String get labPoor => 'أبحاثك لا تكفي';
+
+  @override
+  String get progressTitle => 'التقدم';
+
+  @override
+  String get progressCatType => 'أنواع الذكاء';
+
+  @override
+  String get progressCatRole => 'الدور';
+
+  @override
+  String get progressCatScenario => 'السيناريوهات';
+
+  @override
+  String get progressCatLab => 'ميزات المختبر';
+
+  @override
+  String get progressOpen => 'مفتوح';
+
+  @override
+  String get progressHowScenario =>
+      'يُفتح بالفوز بالسيناريو السابق أو 3 إعلانات';
+
+  @override
+  String progressAdsProgress(Object n, Object total) {
+    return 'الإعلانات $n من $total';
+  }
+
+  @override
+  String progressWins(Object n) {
+    return 'انتصارات: $n';
+  }
+
+  @override
+  String get scenTitle => 'السيناريوهات';
+
+  @override
+  String get scenIntro =>
+      'وضع إضافي بقواعده وفوزه وخسارته الأصلية. تُفتح بالترتيب.';
+
+  @override
+  String get scenPlay => 'العب';
+
+  @override
+  String get scenRoleRescuer => 'منقذ';
+
+  @override
+  String get scenRoleRogue => 'ذكاء';
+
+  @override
+  String get setupTrial => 'جرّب مرة بإعلان';
+
+  @override
+  String get setupTrialOn => 'تجربة لمباراة واحدة';
+
+  @override
+  String get setupEnergyNeeded => 'لا طاقة لبدء المباراة';
+
+  @override
+  String get setupBorrowPick =>
+      'اختر ميزة غير مملوكة لتستعيرها لهذه المباراة فقط';
+
+  @override
+  String get setupBorrowUsed => 'استعرتَ ميزة لهذه المباراة';
+
+  @override
+  String get adPlus10 => '+10 نقاط';
+
+  @override
+  String get adReveal => 'اكشف البلد فوراً';
+
+  @override
+  String get adIntel => 'تقرير استخباراتي';
+
+  @override
+  String get adExtraTeam => 'فريق إضافي';
+
+  @override
+  String get adUndo => 'تراجع بنصف الثمن';
+
+  @override
+  String resultUnlocked(Object name) {
+    return 'فُتح لك: $name';
+  }
 
   @override
   String abilitiesTabCount(Object a, Object b) {
@@ -1702,9 +1802,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worldAxisDays => 'الأيام';
 
   @override
-  String get matchAdvisorBtn => 'المستشار';
-
-  @override
   String get matchAdBadge => 'إعلان';
 
   @override
@@ -1773,21 +1870,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'الأقمار الصناعية وكابلات الأعماق تسجل حركة بيانات مشبوهة عبر القارات';
 
   @override
-  String regionActionDeploy(Object cost) {
-    return 'نشر فرق الدعم والاحتواء (−$cost نقطة)';
-  }
-
-  @override
-  String regionActionSeed(Object cost) {
-    return 'زرع عقدة خفية متقدمة (−$cost نقطة)';
-  }
-
-  @override
-  String regionCooldownBtn(Object n) {
-    return 'انتظار ($n ث)';
-  }
-
-  @override
   String get regionPortAir => 'المطار';
 
   @override
@@ -1848,90 +1930,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeTagline => 'محاكاة تكتيكية دون اتصال';
 
   @override
-  String get homePlayCampaign => 'بدء العمليات';
-
-  @override
-  String get homeResearchLab => 'مختبر الأبحاث';
-
-  @override
-  String get homeSettingsLanguages => 'الإعدادات واللغات';
-
-  @override
-  String scenarioBadge(Object n, Object role) {
-    return 'السيناريو #$n • $role';
-  }
-
-  @override
-  String scenarioCostFiles(Object n) {
-    return 'التكلفة: $n ملفات';
-  }
-
-  @override
-  String get scenarioDifficultyLabel => 'الصعوبة:';
-
-  @override
-  String get scenarioCommence => 'بدء العملية';
-
-  @override
-  String scenarioUnlockScenario(Object n) {
-    return 'فتح السيناريو ($n ملفات)';
-  }
-
-  @override
-  String get dailyCompletedToday => 'اكتمل تحدي اليوم بنجاح!';
-
-  @override
-  String get dailyEngageHint => 'العب اليوم لتمديد سلسلتك ومضاعفة جوائزك!';
-
-  @override
-  String get dailyProtocolTitle => 'بروتوكول التحدي اليومي';
-
-  @override
-  String get dailyRuleFree =>
-      'دخول مجاني بالكامل لجميع اللاعبين يومياً دون طاقة أو قفل.';
-
-  @override
-  String get dailyRuleRotation =>
-      'تناوب منتظم: السيناريو 1 في الأيام الزوجية، والسيناريو 2 في الأيام الفردية.';
-
-  @override
-  String get dailyRuleVictory =>
-      'الفوز يمنحك ملفات وأبحاث مضاعفة ومكافأة سلسلة تراكمية.';
-
-  @override
-  String get dailyRotationEven => 'دورة الأيام الزوجية (س1)';
-
-  @override
-  String get dailyRotationOdd => 'دورة الأيام الفردية (س2)';
-
-  @override
-  String dailyRewardFiles(Object n) {
-    return '$n ملفات';
-  }
-
-  @override
-  String dailyRewardResearch(Object n) {
-    return '$n أبحاث';
-  }
-
-  @override
-  String get dailyEngageBtn => 'بدء التحدي اليومي';
-
-  @override
-  String labTierShort(Object n) {
-    return 'م$n';
-  }
-
-  @override
   String labOwnedCount(Object a, Object b) {
     return '$a/$b';
   }
 
   @override
   String get settingsLanguageHeader => 'Language / اللغة / Dil';
-
-  @override
-  String get settingsSoundSub => 'أصوات الواجهة من Kenney';
 
   @override
   String get settingsEconomyAudit => 'سجل تدقيق الاقتصاد';
@@ -1993,11 +1997,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resultRewardsEarned => 'الغنائم والمكافآت';
-
-  @override
-  String resultRewardsValue(Object files, Object research) {
-    return '$files ملفات  •  $research أبحاث';
-  }
 
   @override
   String get resultDoubleBtn => 'ضاعف الجائزة';

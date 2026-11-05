@@ -2,11 +2,6 @@
   "schemaVersion": 1,
   "note": "G11d: the rescuer's World screen (world, authority, intelligence with five filters, data) and the team drag hint.",
   "keys": {
-    "rworld.title": {
-      "ar": "العالم",
-      "tr": "Dünya",
-      "en": "World"
-    },
     "rworld.tab_world": {
       "ar": "العالم",
       "tr": "Dünya",

@@ -27,6 +27,12 @@ class NewGameConfig {
   /// slot id -> chosen option id (at most one per slot).
   final Map<String, String> labPicks;
 
+  /// A lab option the player does not own, borrowed for this match only by an ad (placement 13); one per match.
+  String? borrowedOptionId;
+
+  /// A locked AI type played once by an ad (placement 14); one trial per match.
+  String? trialTypeId;
+
   bool get isRescuer => role == 'rescuer';
 
   /// The free-play pseudo scenario (data/free_play.json) of the role.

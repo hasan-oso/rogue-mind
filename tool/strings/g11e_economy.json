@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "note": "G11e: energy, daily gift, the new lab, the progress screen, the scenario list, and the rewarded buttons inside the match.",
+  "keys": {
+    "energy.free_day": {
+      "ar": "اليوم الأول مجاني",
+      "tr": "İlk gün bedava",
+      "en": "The first day is free"
+    },
+    "energy.next": {
+      "ar": "التالية بعد {time}",
+      "tr": "Sonraki {time} sonra",
+      "en": "Next in {time}"
+    },
+    "energy.refill": {
+      "ar": "املأ الطاقة بإعلان",
+      "tr": "Enerjiyi reklamla doldur",
+      "en": "Refill with an ad"
+    },
+    "energy.refill_limit": {
+      "ar": "بلغتَ حد الملء اليوم",
+      "tr": "Bugünkü doldurma sınırına ulaştın",
+      "en": "You reached today's refill limit"
+    },
+    "energy.full": {
+      "ar": "ممتلئة",
+      "tr": "Dolu",
+      "en": "Full"
+    },
+    "menu.gift": {
+      "ar": "هدية اليوم (+{n} أبحاث)",
+      "tr": "Günün hediyesi (+{n} araştırma)",
+      "en": "Gift of the day (+{n} research)"
+    },
+    "menu.gift_claimed": {
+      "ar": "استلمتَ هدية اليوم",
+      "tr": "Günün hediyesini aldın",
+      "en": "Today's gift is claimed"
+    },
+    "menu.gift_limit": {
+      "ar": "لا إعلانات متبقية اليوم",
+      "tr": "Bugün reklam hakkı kalmadı",
+      "en": "No ads left today"
+    },
+    "lab.intro": {
+      "ar": "كل بحث يستغرق ساعتين حقيقيتين (يعمل والتطبيق مغلق). التكلفة 6 و10 و14 بحثاً بحسب ترتيب الخيار.",
+      "tr": "Her araştırma gerçek iki saat sürer (uygulama kapalıyken de çalışır). Maliyet seçeneğin sırasına göre 6, 10 ve 14 araştırma.",
+      "en": "Each research takes two real hours (it runs while the app is closed). It costs 6, 10 or 14 research by the option's order."
+    },
+    "lab.owned": {
+      "ar": "مملوك",
+      "tr": "Sahip",
+      "en": "Owned"
+    },
+    "lab.researching": {
+      "ar": "قيد البحث: {time}",
+      "tr": "Araştırılıyor: {time}",
+      "en": "Researching: {time}"
+    },
+    "lab.finish_ad": {
+      "ar": "أنهِ الآن بإعلان",
+      "tr": "Reklamla şimdi bitir",
+      "en": "Finish now with an ad"
+    },
+    "lab.start": {
+      "ar": "ابحث ({n})",
+      "tr": "Araştır ({n})",
+      "en": "Research ({n})"
+    },
+    "lab.busy": {
+      "ar": "بحث آخر قيد التنفيذ",
+      "tr": "Başka bir araştırma sürüyor",
+      "en": "Another research is running"
+    },
+    "lab.poor": {
+      "ar": "أبحاثك لا تكفي",
+      "tr": "Araştırman yetmiyor",
+      "en": "Not enough research"
+    },
+    "progress.title": {
+      "ar": "التقدم",
+      "tr": "İlerleme",
+      "en": "Progress"
+    },
+    "progress.cat_type": {
+      "ar": "أنواع الذكاء",
+      "tr": "Yapay zekâ türleri",
+      "en": "AI types"
+    },
+    "progress.cat_role": {
+      "ar": "الدور",
+      "tr": "Rol",
+      "en": "Role"
+    },
+    "progress.cat_scenario": {
+      "ar": "السيناريوهات",
+      "tr": "Senaryolar",
+      "en": "Scenarios"
+    },
+    "progress.cat_lab": {
+      "ar": "ميزات المختبر",
+      "tr": "Laboratuvar özellikleri",
+      "en": "Lab features"
+    },
+    "progress.open": {
+      "ar": "مفتوح",
+      "tr": "Açık",
+      "en": "Open"
+    },
+    "progress.how_scenario": {
+      "ar": "يُفتح بالفوز بالسيناريو السابق أو 3 إعلانات",
+      "tr": "Önceki senaryoyu kazanınca ya da 3 reklamla açılır",
+      "en": "Opens by winning the previous scenario, or 3 ads"
+    },
+    "progress.ads_progress": {
+      "ar": "الإعلانات {n} من {total}",
+      "tr": "Reklam {n} / {total}",
+      "en": "Ads {n} of {total}"
+    },
+    "progress.wins": {
+      "ar": "انتصارات: {n}",
+      "tr": "Zaferler: {n}",
+      "en": "Wins: {n}"
+    },
+    "scen.title": {
+      "ar": "السيناريوهات",
+      "tr": "Senaryolar",
+      "en": "Scenarios"
+    },
+    "scen.intro": {
+      "ar": "وضع إضافي بقواعده وفوزه وخسارته الأصلية. تُفتح بالترتيب.",
+      "tr": "Kendi kuralları, zaferi ve yenilgisiyle ek mod. Sırayla açılır.",
+      "en": "An extra mode with its own rules, win and loss. They open in order."
+    },
+    "scen.play": {
+      "ar": "العب",
+      "tr": "Oyna",
+      "en": "Play"
+    },
+    "scen.role_rescuer": {
+      "ar": "منقذ",
+      "tr": "Kurtarıcı",
+      "en": "Rescuer"
+    },
+    "scen.role_rogue": {
+      "ar": "ذكاء",
+      "tr": "Yapay zekâ",
+      "en": "AI"
+    },
+    "setup.trial": {
+      "ar": "جرّب مرة بإعلان",
+      "tr": "Reklamla bir kez dene",
+      "en": "Try once with an ad"
+    },
+    "setup.trial_on": {
+      "ar": "تجربة لمباراة واحدة",
+      "tr": "Tek maçlık deneme",
+      "en": "One-match trial"
+    },
+    "setup.energy_needed": {
+      "ar": "لا طاقة لبدء المباراة",
+      "tr": "Maçı başlatacak enerji yok",
+      "en": "No energy to start the match"
+    },
+    "setup.borrow_pick": {
+      "ar": "اختر ميزة غير مملوكة لتستعيرها لهذه المباراة فقط",
+      "tr": "Sadece bu maç için ödünç alacağın, sahip olmadığın bir özellik seç",
+      "en": "Pick a feature you do not own to borrow for this match only"
+    },
+    "setup.borrow_used": {
+      "ar": "استعرتَ ميزة لهذه المباراة",
+      "tr": "Bu maç için bir özellik ödünç aldın",
+      "en": "You borrowed a feature for this match"
+    },
+    "ad.plus10": {
+      "ar": "+10 نقاط",
+      "tr": "+10 puan",
+      "en": "+10 points"
+    },
+    "ad.reveal": {
+      "ar": "اكشف البلد فوراً",
+      "tr": "Ülkeyi hemen aç",
+      "en": "Reveal the country now"
+    },
+    "ad.intel": {
+      "ar": "تقرير استخباراتي",
+      "tr": "İstihbarat raporu",
+      "en": "Intelligence report"
+    },
+    "ad.extra_team": {
+      "ar": "فريق إضافي",
+      "tr": "Ek ekip",
+      "en": "Extra team"
+    },
+    "ad.undo": {
+      "ar": "تراجع بنصف الثمن",
+      "tr": "Yarı fiyata geri al",
+      "en": "Undo at half price"
+    },
+    "result.unlocked": {
+      "ar": "فُتح لك: {name}",
+      "tr": "Açıldı: {name}",
+      "en": "Unlocked: {name}"
+    }
+  }
+}

@@ -24,7 +24,7 @@
       "sat": 0.02
     },
     "teamsStart": 2,
-    "teamsMax": 3,
+    "teamsMax": 4,
     "teamTravelDaysMin": 3,
     "teamTravelDaysMax": 9,
     "teamTravelFullDistanceDeg": 180,

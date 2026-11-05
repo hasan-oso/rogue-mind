@@ -1,11 +1,6 @@
 {
   "schemaVersion": 1,
   "keys": {
-    "match.advisor_btn": {
-      "ar": "المستشار",
-      "tr": "DANIŞMAN",
-      "en": "ADVISOR"
-    },
     "match.ad_badge": {
       "ar": "إعلان",
       "tr": "REKLAM",
@@ -90,21 +85,6 @@
       "ar": "الأقمار الصناعية وكابلات الأعماق تسجل حركة بيانات مشبوهة عبر القارات",
       "tr": "Uydular ve denizaltı kabloları kıtalararası şüpheli veri akışı kaydediyor",
       "en": "Satellite arrays and undersea fiber trunks log abnormal packet traffic"
-    },
-    "region.action_deploy": {
-      "ar": "نشر فرق الدعم والاحتواء (−{cost} نقطة)",
-      "tr": "Saha Operasyonu Düzenle (−{cost} PUAN)",
-      "en": "DEPLOY FIELD OPS (−{cost} PTS)"
-    },
-    "region.action_seed": {
-      "ar": "زرع عقدة خفية متقدمة (−{cost} نقطة)",
-      "tr": "Gizli Düğüm Yerleştir (−{cost} PUAN)",
-      "en": "SEED CLUSTER (−{cost} PTS)"
-    },
-    "region.cooldown_btn": {
-      "ar": "انتظار ({n} ث)",
-      "tr": "BEKLE ({n} sn)",
-      "en": "COOLDOWN ({n}s)"
     },
     "region.port_air": {
       "ar": "المطار",

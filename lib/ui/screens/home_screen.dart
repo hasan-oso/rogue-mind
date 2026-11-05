@@ -8,9 +8,12 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_save.dart';
 import '../../services/progress_service.dart';
 import '../map/world_image.dart';
+import '../../services/menu_ads.dart';
+import '../widgets/energy_bar.dart';
 import 'lab_screen.dart';
 import 'match_screen.dart';
 import 'new_game_screen.dart';
+import 'progress_screen.dart';
 import 'scenario_select_screen.dart';
 import 'settings_screen.dart';
 
@@ -52,20 +55,17 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             _CurrencyPill(
-                              icon: AppIcons.currencyFiles,
-                              amount: progress.files,
-                              label: l.commonFiles,
-                              color: AppColors.primary,
-                            ),
-                            _CurrencyPill(
                               icon: AppIcons.currencyResearch,
                               amount: progress.research,
                               label: l.commonResearch,
                               color: AppColors.secondary,
                             ),
+                            const EnergyBar(),
                             _QuickLangSwitcher(progress: progress),
                           ],
                         ),
+                        const SizedBox(height: AppSizes.space8),
+                        const _GiftButton(),
 
                         const Spacer(),
 
@@ -227,8 +227,7 @@ class HomeScreen extends StatelessWidget {
                                   key: const Key('menu_progress'),
                                   icon: Icons.emoji_events,
                                   label: l.menuProgress,
-                                  soon: l.menuSoon,
-                                  onTap: null,
+                                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProgressScreen())),
                                 ),
                                 _MenuButton(
                                   key: const Key('menu_settings'),
@@ -430,6 +429,49 @@ class _EarthBackdropState extends State<_EarthBackdrop> with SingleTickerProvide
           ),
         ColoredBox(color: AppColors.sea.withValues(alpha: image == null ? 0 : 0.72)),
       ],
+    );
+  }
+}
+
+/// The daily gift (placement 12): research once a day after a rewarded ad, counted in the 16 daily ads.
+class _GiftButton extends StatefulWidget {
+  const _GiftButton();
+
+  @override
+  State<_GiftButton> createState() => _GiftButtonState();
+}
+
+class _GiftButtonState extends State<_GiftButton> {
+  bool _busy = false;
+
+  Future<void> _claim() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final r = await MenuAds.run();
+    if (r == MenuAdResult.granted) ProgressService.instance.claimGift();
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = ProgressService.instance;
+    final nf = NumFmt.of(context);
+    final avail = p.giftAvailable();
+    final noAds = p.dailyAdsLeft() <= 0;
+    final text = !avail ? l.menuGiftClaimed : (noAds ? l.menuGiftLimit : l.menuGift(nf.n(p.giftResearch)));
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: SizedBox(
+        height: 34,
+        child: OutlinedButton.icon(
+          key: const Key('menu_gift'),
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: BorderSide(color: AppColors.bubble.withValues(alpha: avail ? 0.8 : 0.25))),
+          icon: const Icon(Icons.card_giftcard, size: AppSizes.iconSmall),
+          label: Text(text, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
+          onPressed: avail && !noAds && !_busy && MenuAds.available ? _claim : null,
+        ),
+      ),
     );
   }
 }

@@ -187,6 +187,7 @@ void main() {
     final c = fresh();
     addTearDown(c.dispose);
     advance(c, 3);
+    c.state.unlockedSpeeds.add(2);
     c.setSpeed(2);
     await tester.pumpWidget(app(MatchScreen(scenarioId: 'free_rogue', difficulty: 'normal', controller: c, startSequence: false, introZoom: false)));
     await tester.pump();

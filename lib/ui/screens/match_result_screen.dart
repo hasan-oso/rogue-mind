@@ -37,52 +37,47 @@ class MatchResultScreen extends StatefulWidget {
 
 class _MatchResultScreenState extends State<MatchResultScreen> {
   bool _rewardDoubled = false;
-  late int _filesReward;
-  late int _researchReward;
+  int _researchReward = 0;
+  List<String> unlocked = const [];
 
   @override
   void initState() {
     super.initState();
-    _calculateRewards();
     _recordOutcome();
   }
 
-  void _calculateRewards() {
-    final eco = GameRepository.instance.economy;
-    final matchRewards = eco['matchRewards'] as Map<String, dynamic>? ?? {};
-
+  /// Research of the match (win 3 / loss 1, data/economy.json) and what the result unlocks (G11e).
+  void _recordOutcome() {
+    final matchRewards = GameRepository.instance.economy['matchRewards'] as Map<String, dynamic>;
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
-    final baseReward = (isWin ? matchRewards['win'] : matchRewards['lose']) as Map<String, dynamic>? ?? {};
-
-    var files = (baseReward['files'] as int?) ?? 1;
-    var research = (baseReward['research'] as int?) ?? 1;
-
-    // Difficulty bonus
-    final diffBonus = matchRewards['difficultyBonus'] as Map<String, dynamic>? ?? {};
-    final curBonus = diffBonus[widget.difficulty] as Map<String, dynamic>? ?? {};
-    files += (curBonus['files'] as int?) ?? 0;
-    research += (curBonus['research'] as int?) ?? 0;
-
-    _filesReward = files;
-    _researchReward = research;
+    if (widget.rewardsAlreadyGranted) {
+      _researchReward = (isWin ? matchRewards['win'] : matchRewards['lose']) as int;
+      return;
+    }
+    final r = ProgressService.instance.recordMatchResult(
+      role: widget.finalState.role,
+      aiTypeId: widget.finalState.aiTypeId,
+      scenarioId: widget.scenarioId,
+      difficulty: widget.difficulty,
+      won: isWin,
+    );
+    _researchReward = r.research;
+    unlocked = r.unlocked;
   }
 
-  void _recordOutcome() {
-    if (widget.rewardsAlreadyGranted) return;
-    final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
-    if (isWin) {
-      ProgressService.instance.recordMatchWin(
-        scenarioId: widget.scenarioId,
-        difficulty: widget.difficulty,
-        filesReward: _filesReward,
-        researchReward: _researchReward,
-      );
-    } else {
-      ProgressService.instance.grantCurrencies(
-        files: _filesReward,
-        research: _researchReward,
-        reason: 'Match loss reward (${widget.scenarioId})',
-      );
+  /// The name of something the result unlocked (`role:rescuer`, `type:<id>`, `scenario:<id>`).
+  String _unlockName(String key, AppLocalizations l) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final parts = key.split(':');
+    String t(dynamic m) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
+    final repo = GameRepository.instance;
+    switch (parts.first) {
+      case 'type':
+        return t(repo.aiTypes.firstWhere((x) => x['id'] == parts[1], orElse: () => const {})['name']);
+      case 'scenario':
+        return t(repo.getScenario(parts[1])?['name']);
+      default:
+        return l.setupRoleRescuer;
     }
   }
 
@@ -94,11 +89,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     if (!mounted || outcome != AdWatchOutcome.granted) return;
     setState(() {
       _rewardDoubled = true;
-      ProgressService.instance.grantCurrencies(
-        files: _filesReward,
-        research: _researchReward,
-        reason: 'Double match rewards AD (${widget.scenarioId})',
-      );
+      ProgressService.instance.grantResearch(_researchReward, reason: 'Double match reward AD (${widget.scenarioId})'); // l10n-ok: log text
     });
   }
 
@@ -128,7 +119,6 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
 
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
     final outcomeTitle = isWin ? l10n.resultTitleWin : l10n.resultTitleLose;
-    final shownFiles = _rewardDoubled ? _filesReward * 2 : _filesReward;
     final shownResearch = _rewardDoubled ? _researchReward * 2 : _researchReward;
     final isRescuer = widget.finalState.role == 'rescuer';
     final finalPct = isRescuer
@@ -228,7 +218,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 const Divider(color: AppColors.card),
                                 _StatRow(
                                   label: l10n.resultRewardsEarned,
-                                  value: l10n.resultRewardsValue(nf.signed(shownFiles), nf.signed(shownResearch)),
+                                  value: l10n.resultResearchValue(nf.signed(shownResearch)),
                                 ),
                               ],
                             ),
@@ -236,6 +226,12 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                         ),
 
                         const SizedBox(height: AppSizes.space12),
+
+                        for (final key in unlocked)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: AppSizes.space4),
+                            child: Text(l10n.resultUnlocked(_unlockName(key, l10n)), key: Key('result_unlocked_$key'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.success)),
+                          ),
 
                         // Double Reward AD button (separated >= 16dp from nav buttons per D33)
                         if (!_rewardDoubled && widget.controller != null) ...[

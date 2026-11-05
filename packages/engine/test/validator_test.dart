@@ -179,12 +179,20 @@ void main() {
       expect(result.errors.any((e) => e.contains('minimum 3 required')), isTrue);
     });
 
-    test('fails when total scenario unlock cost != 80', () {
-      validBaseData['economy']['scenarioUnlock']['s2_open_weights'] = 99;
-      final validator = DataValidator(validBaseData);
-      final result = validator.validateAll();
-      expect(result.isValid, isFalse);
-      expect(result.errors.any((e) => e.contains('Total scenario unlock cost must equal 80')), isTrue);
+    test('G11e economy: win/lose rewards, the old files currency, the removed sections and the energy block are checked', () {
+      validBaseData['economy']['matchRewards']['win'] = 5;
+      var result = DataValidator(validBaseData).validateAll();
+      expect(result.errors.any((e) => e.contains('matchRewards.win must be 3')), isTrue);
+      validBaseData['economy']['matchRewards']['win'] = 3;
+
+      validBaseData['economy']['scenarioUnlock'] = {'s2_open_weights': 8};
+      result = DataValidator(validBaseData).validateAll();
+      expect(result.errors.any((e) => e.contains('removed section scenarioUnlock')), isTrue);
+      validBaseData['economy'].remove('scenarioUnlock');
+
+      validBaseData['ads_config']['energy']['max'] = 5;
+      result = DataValidator(validBaseData).validateAll();
+      expect(result.errors.any((e) => e.contains('energy must be max 3')), isTrue);
     });
 
     test('fails when forbidden live ad unit exists', () {

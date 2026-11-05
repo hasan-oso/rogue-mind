@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
+import '../widgets/hook_ad_button.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
@@ -371,7 +372,9 @@ class IntelTab extends StatelessWidget {
               const SizedBox(width: AppSizes.space8),
             ],
             const Spacer(),
-            Text(l.rworldGrayNote, key: const Key('intel_gray_note'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+            HookAdButton(controller: controller, hookId: 'intel_report', label: l.adIntel, enabled: controller.state.regions.values.any((r) => !r.isRevealed)),
+            const SizedBox(width: AppSizes.space8),
+            Flexible(child: Text(l.rworldGrayNote, key: const Key('intel_gray_note'), overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted))),
           ],
         ),
         const SizedBox(height: AppSizes.space8),

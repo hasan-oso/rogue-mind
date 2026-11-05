@@ -4,8 +4,11 @@ import '../../core/svg_icon.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
+import '../../services/menu_ads.dart';
 import '../../services/new_game_config.dart';
 import '../../services/progress_service.dart';
+import '../widgets/energy_bar.dart';
+import '../widgets/unlock_row.dart';
 import 'match_screen.dart';
 
 /// The start sequence before a free-play match (docs/G11_SPEC.md section 2): role, type (AI role only), difficulty, the AI's
@@ -31,6 +34,8 @@ class _NewGameScreenState extends State<NewGameScreen> {
   _Step _step = _Step.role;
   late final int _seed = widget.seed ?? DateTime.now().millisecondsSinceEpoch;
   int _nameDraws = 0;
+  bool _borrowArmed = false; // the borrow ad was watched: the next tap on a feature the player does not own borrows it
+  bool _adBusy = false;
 
   GameRepository get repo => GameRepository.instance;
   ProgressService get progress => ProgressService.instance;
@@ -71,6 +76,10 @@ class _NewGameScreenState extends State<NewGameScreen> {
   }
 
   void _finish() {
+    if (!progress.consumeEnergy()) {
+      setState(() {}); // the message and the energy bar show why
+      return;
+    }
     final parts = (repo.aiTypesRaw['nameParts'] as Map).cast<String, dynamic>();
     var name = AiNames.sanitize(_name.text);
     if (name.isEmpty) name = AiNames.random(parts, _seed);
@@ -133,11 +142,20 @@ class _NewGameScreenState extends State<NewGameScreen> {
                 const SizedBox(height: AppSizes.space12),
                 Expanded(child: SingleChildScrollView(child: Center(child: _content(context, l)))),
                 const SizedBox(height: AppSizes.space8),
+                if (last && !progress.energy.canStart(DateTime.now()))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSizes.space4),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text(l.setupEnergyNeeded, key: const Key('setup_no_energy'), style: const TextStyle(color: AppColors.warning, fontWeight: FontWeight.bold)),
+                      const SizedBox(width: AppSizes.space8),
+                      const EnergyBar(compact: true),
+                    ]),
+                  ),
                 Row(
                   children: [
                     OutlinedButton(key: const Key('setup_back'), onPressed: () => _go(-1), child: Text(l.setupBack)),
                     const Spacer(),
-                    FilledButton(key: Key(last ? 'setup_start' : 'setup_next'), onPressed: () => _go(1), child: Text(last ? l.setupStart : l.setupNext)), // l10n-ok: test keys
+                    FilledButton(key: Key(last ? 'setup_start' : 'setup_next'), onPressed: last && !progress.energy.canStart(DateTime.now()) ? null : () => _go(1), child: Text(last ? l.setupStart : l.setupNext)), // l10n-ok: test keys
                   ],
                 ),
               ],
@@ -172,6 +190,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
               body: l.setupRoleRescuerDesc,
               selected: _config.isRescuer,
               lockText: progress.rescuerUnlocked ? null : l.setupLockedRole,
+              unlockKey: 'role:rescuer',
               onTap: () => setState(() => _config.role = 'rescuer'),
             ),
           ],
@@ -190,7 +209,10 @@ class _NewGameScreenState extends State<NewGameScreen> {
                 title: _t(t['name'], lang),
                 body: '${_t(t['tagline'], lang)}\n${_t((t['rule'] as Map)['name'], lang)}: ${_t((t['rule'] as Map)['description'], lang)}', // l10n-ok: data text
                 selected: _config.aiTypeId == t['id'],
-                lockText: progress.isAiTypeUnlocked(t['id'] as String) ? null : l.setupLockedType,
+                lockText: progress.isAiTypeUnlocked(t['id'] as String) || _config.trialTypeId == t['id'] ? null : l.setupLockedType,
+                info: _config.trialTypeId == t['id'] && !progress.isAiTypeUnlocked(t['id'] as String) ? l.setupTrialOn : null,
+                unlockKey: 'type:${t['id']}',
+                trialTypeId: t['id'] as String,
                 onTap: () => setState(() => _config.aiTypeId = t['id'] as String),
               ),
           ],
@@ -282,16 +304,25 @@ class _NewGameScreenState extends State<NewGameScreen> {
               ],
             ),
           ),
-        Opacity(
-          opacity: 0.55,
-          child: Row(children: [
-            const SvgIcon('bubble', size: 18, color: AppColors.bubble),
-            const SizedBox(width: 6),
-            Text(l.setupLabBorrow, key: const Key('lab_borrow'), style: const TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(width: 8),
-            Expanded(child: Text(l.setupLabBorrowSoon, style: const TextStyle(fontSize: AppSizes.fontCaption))),
-          ]),
-        ),
+        Row(key: const Key('lab_borrow'), children: [
+          const SvgIcon('bubble', size: 18, color: AppColors.bubble),
+          const SizedBox(width: 6),
+          if (_config.borrowedOptionId == null && !_borrowArmed)
+            OutlinedButton(
+              key: const Key('lab_borrow_ad'),
+              style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
+              onPressed: _adBusy || !MenuAds.available ? null : _borrowAd,
+              child: Text(l.setupLabBorrow, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
+            )
+          else
+            Expanded(
+              child: Text(
+                _config.borrowedOptionId != null ? l.setupBorrowUsed : l.setupBorrowPick,
+                key: const Key('lab_borrow_state'),
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: AppColors.bubble),
+              ),
+            ),
+        ]),
       ],
     );
   }
@@ -303,13 +334,21 @@ class _NewGameScreenState extends State<NewGameScreen> {
     return InkWell(
       key: Key('lab_opt_$id'),
       borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-      onTap: !owned
+      onTap: (!owned && !_borrowArmed && !picked)
           ? null
           : () => setState(() {
                 if (picked) {
                   _config.labPicks.remove(slotId);
+                  if (_config.borrowedOptionId == id) {
+                    _config.borrowedOptionId = null; // giving the borrowed feature back keeps the watched ad usable
+                    _borrowArmed = true;
+                  }
                 } else {
                   _config.labPicks[slotId] = id;
+                  if (!owned) {
+                    _config.borrowedOptionId = id;
+                    _borrowArmed = false;
+                  }
                 }
               }),
       child: Container(
@@ -320,7 +359,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
           border: Border.all(color: picked ? AppColors.primary : AppColors.cardBorder, width: picked ? 2 : 1),
         ),
         child: Opacity(
-          opacity: owned ? 1 : 0.5,
+          opacity: owned || _borrowArmed || picked ? 1 : 0.5,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -336,6 +375,31 @@ class _NewGameScreenState extends State<NewGameScreen> {
     );
   }
 
+  Future<void> _trialAd(String typeId) async {
+    if (_adBusy) return;
+    setState(() => _adBusy = true);
+    final r = await MenuAds.run();
+    if (!mounted) return;
+    setState(() {
+      _adBusy = false;
+      if (r == MenuAdResult.granted) {
+        _config.trialTypeId = typeId; // one trial per match: a new one replaces the previous
+        _config.aiTypeId = typeId;
+      }
+    });
+  }
+
+  Future<void> _borrowAd() async {
+    if (_adBusy) return;
+    setState(() => _adBusy = true);
+    final r = await MenuAds.run();
+    if (!mounted) return;
+    setState(() {
+      _adBusy = false;
+      if (r == MenuAdResult.granted) _borrowArmed = true;
+    });
+  }
+
   Widget _card({
     required Key key,
     required String iconId,
@@ -344,41 +408,68 @@ class _NewGameScreenState extends State<NewGameScreen> {
     required bool selected,
     required VoidCallback onTap,
     String? lockText,
+    String? info,
+    String? unlockKey,
+    String? trialTypeId,
   }) {
+    final l = AppLocalizations.of(context);
     final locked = lockText != null;
     return SizedBox(
       width: AppSizes.setupCardWidth,
-      child: InkWell(
-        key: key,
-        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-        onTap: locked ? null : onTap,
-        child: Container(
-          padding: const EdgeInsets.all(AppSizes.space12),
-          decoration: BoxDecoration(
-            color: selected ? AppColors.primary.withValues(alpha: 0.18) : AppColors.surface,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-            border: Border.all(color: selected ? AppColors.primary : AppColors.cardBorder, width: selected ? 2 : 1),
-          ),
-          child: Opacity(
-            opacity: locked ? 0.6 : 1,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [
-                  SvgIcon(iconId, size: 30, color: selected ? AppColors.primary : AppColors.text),
-                  const SizedBox(width: AppSizes.space8),
-                  Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody))),
-                  if (locked) const SvgIcon('lock', size: 18, color: AppColors.textMuted),
-                ]),
-                const SizedBox(height: AppSizes.space8),
-                Text(body, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.35)),
-                if (locked) ...[
-                  const SizedBox(height: AppSizes.space8),
-                  Text(lockText, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning, fontWeight: FontWeight.bold)),
-                ],
-              ],
+      child: Container(
+        padding: const EdgeInsets.all(AppSizes.space12),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primary.withValues(alpha: 0.18) : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+          border: Border.all(color: selected ? AppColors.primary : AppColors.cardBorder, width: selected ? 2 : 1),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              key: key,
+              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+              onTap: locked ? null : onTap,
+              child: Opacity(
+                opacity: locked ? 0.6 : 1,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      SvgIcon(iconId, size: 30, color: selected ? AppColors.primary : AppColors.text),
+                      const SizedBox(width: AppSizes.space8),
+                      Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody))),
+                      if (locked) const SvgIcon('lock', size: 18, color: AppColors.textMuted),
+                    ]),
+                    const SizedBox(height: AppSizes.space8),
+                    Text(body, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.35)),
+                    if (locked) ...[
+                      const SizedBox(height: AppSizes.space8),
+                      Text(lockText, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning, fontWeight: FontWeight.bold)),
+                    ],
+                    if (info != null) ...[
+                      const SizedBox(height: AppSizes.space8),
+                      Text(info, key: const Key('trial_on'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.bubble, fontWeight: FontWeight.bold)),
+                    ],
+                  ],
+                ),
+              ),
             ),
-          ),
+            if (locked && unlockKey != null) ...[
+              const SizedBox(height: AppSizes.space8),
+              AdUnlockStrip(unlockKey: unlockKey),
+              if (trialTypeId != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSizes.space4),
+                  child: OutlinedButton(
+                    key: Key('trial_$trialTypeId'),
+                    style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
+                    onPressed: _adBusy || !MenuAds.available ? null : () => _trialAd(trialTypeId),
+                    child: Text(l.setupTrial, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
+                  ),
+                ),
+            ],
+          ],
         ),
       ),
     );

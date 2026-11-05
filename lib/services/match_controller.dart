@@ -124,7 +124,11 @@ class MatchController extends ChangeNotifier {
     this.ownedLabFeatures = const {},
     this.config,
     this.resumeFrom,
+    this.adClock,
   });
+
+  /// Tests: the clock of the ad pacing (the 45 s global cooldown and the hook cooldowns); null = the real clock.
+  final DateTime Function()? adClock;
 
   /// A saved match to continue instead of starting a new one (docs/G11_SPEC.md 3.2).
   final MatchSave? resumeFrom;
@@ -218,6 +222,12 @@ class MatchController extends ChangeNotifier {
   }
 
   List<TeamState> get teams => state.teams;
+
+  /// The "extra team" ad (placement 8) makes sense: every team is busy and the maximum is not reached.
+  bool get canBuyExtraTeam => isFreeRescuer && state.teams.length < _engine.teamsMax && state.teams.every((t) => !t.isIdle);
+
+  /// The "delay the opponent" ad (placement 5) is offered once the opponent is at 50% of its progress.
+  bool get opponentDelayOffered => opponentProgress >= 50;
 
   /// What authority loses per day right now, by cause (null outside the free-play rescuer).
   ({double attention, double spread, double isolation, double total})? get authorityBreakdown => _engine.authorityBreakdown;
@@ -555,6 +565,7 @@ class MatchController extends ChangeNotifier {
         adsConfig: repo.adsConfig,
         adHooksStartDay: (scJson['adHooksStartDay'] as num?)?.toInt() ?? 30,
         rewardedToday: () => ProgressService.instance.rewardedToday,
+        now: adClock,
       );
       _progressHistory.clear();
       _newsHistory
@@ -585,6 +596,7 @@ class MatchController extends ChangeNotifier {
       adsConfig: repo.adsConfig,
       adHooksStartDay: (scJson['adHooksStartDay'] as num?)?.toInt() ?? 30,
       rewardedToday: () => ProgressService.instance.rewardedToday,
+      now: adClock,
     );
     _progressHistory.clear();
     _newsHistory.clear();
@@ -612,8 +624,11 @@ class MatchController extends ChangeNotifier {
     _progressHistory.add(ProgressPoint(day: state.day, own: ownProgress, opponent: opponentProgress));
   }
 
+  /// x1 and the pause are free; x2 and x4 are unlocked by an ad each for this match only (x4 only after x2).
+  bool isSpeedUnlocked(int s) => s == 0 || state.unlockedSpeeds.contains(s);
+
   void setSpeed(int newSpeed) {
-    if (_speed == newSpeed) return;
+    if (_speed == newSpeed || !isSpeedUnlocked(newSpeed)) return;
     _speed = newSpeed;
     _ticker?.cancel();
     if (_speed > 0 && !isFinished && !_eventOpen) {
@@ -686,7 +701,7 @@ class MatchController extends ChangeNotifier {
 
   /// Starts the rewarded ad for [hookId] through the shared ad service (AdFlow). The match clock is stopped while the
   /// ad runs. The reward is applied only when the ad was watched to the end; a dismissed or failed ad consumes nothing.
-  Future<AdWatchOutcome> watchAdFor(String hookId) async {
+  Future<AdWatchOutcome> watchAdFor(String hookId, {Map<String, dynamic>? payload}) async {
     if (_adBusy || adBlock(hookId) != null) return AdWatchOutcome.blocked;
     _adBusy = true;
     notifyListeners();
@@ -707,7 +722,7 @@ class MatchController extends ChangeNotifier {
     }
 
     if (!_gate.isEndOfMatch(hookId) || hookId == 'second_chance') {
-      final res = _engine.apply(ApplyAdReward(hookId));
+      final res = _engine.apply(ApplyAdReward(hookId, payload));
       if (res.any((e) => e is CommandRejected)) {
         notifyListeners();
         return AdWatchOutcome.rejected;

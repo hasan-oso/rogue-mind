@@ -24,3 +24,11 @@ class NumFmt {
   /// Signed amount with a real minus sign, e.g. +5 / −3.
   String signed(num v) => v < 0 ? '−${_int.format(v.abs().round())}' : '+${_int.format(v.round())}';
 }
+
+/// A countdown as h:mm:ss (or m:ss under an hour) in Latin digits.
+String clockText(Duration d) {
+  final total = d.inSeconds < 0 ? 0 : d.inSeconds;
+  final h = total ~/ 3600, m = (total % 3600) ~/ 60, sec = total % 60;
+  String two(int v) => v < 10 ? '0$v' : '$v';
+  return h > 0 ? '$h:${two(m)}:${two(sec)}' : '$m:${two(sec)}';
+}

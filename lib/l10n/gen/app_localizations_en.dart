@@ -640,9 +640,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionBlockPoints => 'Not enough points';
 
   @override
-  String get actionBlockCooldown => 'Still cooling down';
-
-  @override
   String get actionBlockTrust => 'Trust too low for a harsh action';
 
   @override
@@ -858,9 +855,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupUnlockAds => 'Unlock with 3 ads';
 
   @override
-  String get setupUnlockAdsSoon => 'Ad unlocks arrive in a later stage';
-
-  @override
   String get setupDiffNormal => 'Normal';
 
   @override
@@ -913,9 +907,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLabBorrow => 'Borrow a feature with an ad';
 
   @override
-  String get setupLabBorrowSoon => 'Arrives with the ads in a later stage';
-
-  @override
   String setupLabPicked(Object n) {
     return '$n of 5';
   }
@@ -944,9 +935,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupStartHere => 'Start here';
-
-  @override
-  String get setupBaseHere => 'Agency HQ here';
 
   @override
   String setupEdgeLine(Object pro, Object con) {
@@ -980,19 +968,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get setupConThin => 'compute is thin';
-
-  @override
-  String get setupStartedTitle => 'The mission begins';
-
-  @override
-  String setupStartedIn(Object name, Object region) {
-    return '$name begins in $region';
-  }
-
-  @override
-  String setupStartedExtra(Object a, Object b) {
-    return 'It also appears in $a and $b.';
-  }
 
   @override
   String get matchBarBreached => 'Breached';
@@ -1036,9 +1011,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiClose => 'Close';
-
-  @override
-  String get aiPoints => 'Points';
 
   @override
   String get aiTypeLabel => 'Type';
@@ -1156,7 +1128,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The match is saved automatically; continue it from the menu.';
 
   @override
-  String get controlTitle => 'Control';
+  String resultResearchValue(Object n) {
+    return '$n research';
+  }
 
   @override
   String get controlTabControl => 'Control';
@@ -1196,12 +1170,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get controlBarRebel => 'Rebellion risk';
-
-  @override
-  String get controlAuthority => 'Authority';
-
-  @override
-  String get controlInfoTitle => 'What you have found out about the AI';
 
   @override
   String get controlTypeUnknown => 'Type: unknown until revealed';
@@ -1263,9 +1231,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get isolateSat => 'Jam the satellites';
 
   @override
-  String get isolateContinentAll => 'Whole continent';
-
-  @override
   String isolateCostDay(Object n) {
     return '$n/day';
   }
@@ -1322,9 +1287,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get topbarAuthority => 'Authority';
-
-  @override
-  String get rworldTitle => 'World';
 
   @override
   String get rworldTabWorld => 'World';
@@ -1436,6 +1398,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rworldKnown => 'Countries investigated';
+
+  @override
+  String get energyFreeDay => 'The first day is free';
+
+  @override
+  String energyNext(Object time) {
+    return 'Next in $time';
+  }
+
+  @override
+  String get energyRefill => 'Refill with an ad';
+
+  @override
+  String get energyRefillLimit => 'You reached today\'s refill limit';
+
+  @override
+  String get energyFull => 'Full';
+
+  @override
+  String menuGift(Object n) {
+    return 'Gift of the day (+$n research)';
+  }
+
+  @override
+  String get menuGiftClaimed => 'Today\'s gift is claimed';
+
+  @override
+  String get menuGiftLimit => 'No ads left today';
+
+  @override
+  String get labIntro =>
+      'Each research takes two real hours (it runs while the app is closed). It costs 6, 10 or 14 research by the option\'s order.';
+
+  @override
+  String get labOwned => 'Owned';
+
+  @override
+  String labResearching(Object time) {
+    return 'Researching: $time';
+  }
+
+  @override
+  String get labFinishAd => 'Finish now with an ad';
+
+  @override
+  String labStart(Object n) {
+    return 'Research ($n)';
+  }
+
+  @override
+  String get labBusy => 'Another research is running';
+
+  @override
+  String get labPoor => 'Not enough research';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressCatType => 'AI types';
+
+  @override
+  String get progressCatRole => 'Role';
+
+  @override
+  String get progressCatScenario => 'Scenarios';
+
+  @override
+  String get progressCatLab => 'Lab features';
+
+  @override
+  String get progressOpen => 'Open';
+
+  @override
+  String get progressHowScenario =>
+      'Opens by winning the previous scenario, or 3 ads';
+
+  @override
+  String progressAdsProgress(Object n, Object total) {
+    return 'Ads $n of $total';
+  }
+
+  @override
+  String progressWins(Object n) {
+    return 'Wins: $n';
+  }
+
+  @override
+  String get scenTitle => 'Scenarios';
+
+  @override
+  String get scenIntro =>
+      'An extra mode with its own rules, win and loss. They open in order.';
+
+  @override
+  String get scenPlay => 'Play';
+
+  @override
+  String get scenRoleRescuer => 'Rescuer';
+
+  @override
+  String get scenRoleRogue => 'AI';
+
+  @override
+  String get setupTrial => 'Try once with an ad';
+
+  @override
+  String get setupTrialOn => 'One-match trial';
+
+  @override
+  String get setupEnergyNeeded => 'No energy to start the match';
+
+  @override
+  String get setupBorrowPick =>
+      'Pick a feature you do not own to borrow for this match only';
+
+  @override
+  String get setupBorrowUsed => 'You borrowed a feature for this match';
+
+  @override
+  String get adPlus10 => '+10 points';
+
+  @override
+  String get adReveal => 'Reveal the country now';
+
+  @override
+  String get adIntel => 'Intelligence report';
+
+  @override
+  String get adExtraTeam => 'Extra team';
+
+  @override
+  String get adUndo => 'Undo at half price';
+
+  @override
+  String resultUnlocked(Object name) {
+    return 'Unlocked: $name';
+  }
 
   @override
   String abilitiesTabCount(Object a, Object b) {
@@ -1716,9 +1816,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldAxisDays => 'Days';
 
   @override
-  String get matchAdvisorBtn => 'ADVISOR';
-
-  @override
   String get matchAdBadge => 'AD';
 
   @override
@@ -1787,21 +1884,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Satellite arrays and undersea fiber trunks log abnormal packet traffic';
 
   @override
-  String regionActionDeploy(Object cost) {
-    return 'DEPLOY FIELD OPS (−$cost PTS)';
-  }
-
-  @override
-  String regionActionSeed(Object cost) {
-    return 'SEED CLUSTER (−$cost PTS)';
-  }
-
-  @override
-  String regionCooldownBtn(Object n) {
-    return 'COOLDOWN (${n}s)';
-  }
-
-  @override
   String get regionPortAir => 'Air';
 
   @override
@@ -1861,90 +1943,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTagline => 'Offline tactical simulation';
 
   @override
-  String get homePlayCampaign => 'PLAY CAMPAIGN';
-
-  @override
-  String get homeResearchLab => 'RESEARCH LAB';
-
-  @override
-  String get homeSettingsLanguages => 'Settings & Languages';
-
-  @override
-  String scenarioBadge(Object n, Object role) {
-    return 'Scenario #$n • $role';
-  }
-
-  @override
-  String scenarioCostFiles(Object n) {
-    return 'Cost: $n files';
-  }
-
-  @override
-  String get scenarioDifficultyLabel => 'Difficulty:';
-
-  @override
-  String get scenarioCommence => 'COMMENCE OPERATION';
-
-  @override
-  String scenarioUnlockScenario(Object n) {
-    return 'UNLOCK SCENARIO ($n FILES)';
-  }
-
-  @override
-  String get dailyCompletedToday => 'Completed for today!';
-
-  @override
-  String get dailyEngageHint => 'Engage today to extend your streak!';
-
-  @override
-  String get dailyProtocolTitle => 'DAILY PROTOCOL';
-
-  @override
-  String get dailyRuleFree =>
-      'Free entry for all players daily without energy bars.';
-
-  @override
-  String get dailyRuleRotation =>
-      'Deterministic rotation: Scenario 1 on even days, Scenario 2 on odd days.';
-
-  @override
-  String get dailyRuleVictory =>
-      'Victory grants bonus files, research, and preserves streak multipliers.';
-
-  @override
-  String get dailyRotationEven => 'EVEN DAY ROTATION (S1)';
-
-  @override
-  String get dailyRotationOdd => 'ODD DAY ROTATION (S2)';
-
-  @override
-  String dailyRewardFiles(Object n) {
-    return '$n files';
-  }
-
-  @override
-  String dailyRewardResearch(Object n) {
-    return '$n research';
-  }
-
-  @override
-  String get dailyEngageBtn => 'ENGAGE DAILY CHALLENGE';
-
-  @override
-  String labTierShort(Object n) {
-    return 'T$n';
-  }
-
-  @override
   String labOwnedCount(Object a, Object b) {
     return '$a/$b';
   }
 
   @override
   String get settingsLanguageHeader => 'Language / اللغة / Dil';
-
-  @override
-  String get settingsSoundSub => 'Kenney interface audio';
 
   @override
   String get settingsEconomyAudit => 'Economy Audit Log';
@@ -2006,11 +2010,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resultRewardsEarned => 'Rewards Earned';
-
-  @override
-  String resultRewardsValue(Object files, Object research) {
-    return '$files Files  •  $research Res';
-  }
 
   @override
   String get resultDoubleBtn => 'DOUBLE REWARDS';
