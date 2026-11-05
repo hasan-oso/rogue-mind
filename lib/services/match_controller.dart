@@ -186,6 +186,67 @@ class MatchController extends ChangeNotifier {
   /// The AI player of a free-play match (the rogue AI role).
   bool get isFreeRogue => isFree && !isRescuer;
 
+  /// The rescuer of a free-play match (G11d): authority, isolation, teams.
+  bool get isFreeRescuer => isFree && isRescuer;
+
+  Map<String, dynamic> get _rescuerRules => (GameRepository.instance.freePlayRaw['rescuerRules'] as Map).cast<String, dynamic>();
+
+  /// Authority 0..150 and the share of the way it has fallen.
+  double get authority => state.globalVars.authority;
+  double get authorityMax => (_rescuerRules['authorityMax'] as num).toDouble();
+
+  /// Countries a team has finished investigating, and whether that is enough to reveal the enemy type and its rule.
+  int get investigatedCount => state.investigations;
+  int get typeRevealAt => (_rescuerRules['typeRevealInvestigations'] as num).toInt();
+  bool get typeRevealed => state.investigations >= typeRevealAt;
+
+  /// Channels cut in a country ('fibre', 'cable', 'sat').
+  Set<String> isolationsOf(String regionId) => state.isolations[regionId] ?? const {};
+
+  /// Number of (country, channel) cuts that are on, and what they cost per day.
+  int get activeIsolationCount => state.isolations.values.fold(0, (n, s) => n + s.length);
+  double get isolationUpkeep => state.isolations.values.fold(0.0, (n, s) => n + s.fold(0.0, (m, ch) => m + (_engine.isolationCostPerDay(ch) ?? 0)));
+
+  double isolationCostPerDay(String channel) => _engine.isolationCostPerDay(channel) ?? 0;
+
+  bool setIsolation({String? regionId, String? continent, required String channel, required bool on}) {
+    final ev = _engine.apply(SetIsolation(regionId: regionId, continent: continent, channel: channel, on: on));
+    final ok = ev.every((e) => e is! CommandRejected);
+    if (ok) AudioService.instance.playBuy();
+    notifyListeners();
+    return ok;
+  }
+
+  List<TeamState> get teams => state.teams;
+
+  int? teamDays(String regionId) => _engine.teamTravelDays(regionId);
+
+  bool sendTeam(int teamId, String regionId) {
+    final ev = _engine.apply(SendTeam(teamId, regionId));
+    final ok = ev.every((e) => e is! CommandRejected);
+    if (ok) AudioService.instance.playBuy();
+    notifyListeners();
+    return ok;
+  }
+
+  /// Why authority last fell: the reason code and the country (for a rebellion); null before the first loss.
+  ({String kind, String? regionId})? get authorityLoss =>
+      state.authorityLossKind == null ? null : (kind: state.authorityLossKind!, regionId: state.authorityLossRegion);
+
+  /// Share (0..100) of the countries we know whose trust is under the rebellion line: a harsh action or a cut there
+  /// would cost authority at once.
+  double get rebellionRisk {
+    final line = (_rescuerRules['rebellionTrustBelow'] as num).toDouble();
+    final known = state.regions.values.where((r) => r.isRevealed).toList();
+    if (known.isEmpty) return 0;
+    return 100.0 * known.where((r) => r.trust < line).length / known.length;
+  }
+
+  /// How fast the AI spreads, as points of mean presence gained over the last simulated day (the bar scales it by 10).
+  double get spreadRate => _spreadRate;
+  double _spreadRate = 0;
+  double _lastSpreadPct = 0;
+
   /// The AI's name as the player chose it ('' without a start sequence).
   String get aiName => config?.aiName ?? '';
 
@@ -542,6 +603,9 @@ class MatchController extends ChangeNotifier {
   }
 
   void _recordProgress() {
+    final now = spreadPct;
+    _spreadRate = now - _lastSpreadPct;
+    _lastSpreadPct = now;
     _progressHistory.add(ProgressPoint(day: state.day, own: ownProgress, opponent: opponentProgress));
   }
 

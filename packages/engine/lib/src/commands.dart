@@ -47,6 +47,23 @@ class UseLiquidity extends Command {
   final String abilityId;
 }
 
+/// Rescuer (G11d): cut or release one channel ('fibre', 'cable', 'sat' = jam) of a country ([regionId]) or of a whole
+/// continent ([continent]). Cancellable; paid every day it stays on.
+class SetIsolation extends Command {
+  const SetIsolation({this.regionId, this.continent, required this.channel, required this.on});
+  final String? regionId;
+  final String? continent;
+  final String channel;
+  final bool on;
+}
+
+/// Rescuer (G11d): send an idle team to a country to investigate it.
+class SendTeam extends Command {
+  const SendTeam(this.teamId, this.regionId);
+  final int teamId;
+  final String regionId;
+}
+
 class ApplyAdReward extends Command {
   const ApplyAdReward(this.hookId, [this.payload]);
   final String hookId;
@@ -139,6 +156,42 @@ class StartRegionsExtended extends EngineEvent {
 class FreeUpgradeGranted extends EngineEvent {
   const FreeUpgradeGranted(this.abilityId);
   final String abilityId;
+}
+
+/// A channel of a country was cut / released ([auto]: the engine released it because the points did not cover the day).
+class IsolationChanged extends EngineEvent {
+  const IsolationChanged(this.regionId, this.channel, this.on, {this.auto = false});
+  final String regionId;
+  final String channel;
+  final bool on;
+  final bool auto;
+}
+
+class TeamSent extends EngineEvent {
+  const TeamSent(this.teamId, this.regionId, this.days);
+  final int teamId;
+  final String regionId;
+  final int days;
+}
+
+class TeamArrived extends EngineEvent {
+  const TeamArrived(this.teamId, this.regionId);
+  final int teamId;
+  final String regionId;
+}
+
+class RegionInvestigated extends EngineEvent {
+  const RegionInvestigated(this.regionId, this.teamId);
+  final String regionId;
+  final int teamId;
+}
+
+/// A sudden drop of authority (rebellion in [regionId]); the slow daily drops are only visible in the number.
+class AuthorityLost extends EngineEvent {
+  const AuthorityLost(this.kind, this.regionId, this.amount);
+  final String kind;
+  final String regionId;
+  final double amount;
 }
 
 class MatchEnded extends EngineEvent {

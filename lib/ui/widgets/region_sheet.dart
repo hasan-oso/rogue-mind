@@ -25,7 +25,11 @@ class RegionSheet extends StatelessWidget {
     required this.onClose,
     required this.onPerform,
     required this.onSelectNeighbor,
+    this.isolation,
   });
+
+  /// The country's cut controls (free-play rescuer, G11d), shown under the header.
+  final Widget? isolation;
 
   final RegionState region;
   final String role;
@@ -179,6 +183,10 @@ class RegionSheet extends StatelessWidget {
                   ),
                 ],
               ),
+              if (isolation != null) ...[
+                const SizedBox(height: AppSizes.space8),
+                isolation!,
+              ],
               const Divider(height: AppSizes.space8, color: AppColors.cardBorder),
               const SizedBox(height: AppSizes.space4),
               Flexible(

@@ -54,6 +54,7 @@ void main() {
       var guard = 0;
       while (!r.state.ended && guard++ < 300) {
         r.state.globalVars.lossOfControl = 0;
+        r.state.globalVars.authority = 150; // an idle rescuer would otherwise lose its authority first (G11d)
         r.step();
         final p = r.state.pendingEvent;
         if (p != null) r.apply(ChooseEvent(p['id'] as String, 0));
@@ -122,19 +123,23 @@ void main() {
       expect(e.type.growthMult(r), 1.0);
     });
 
-    test('the AI spreads further in a trusting world than in a distrustful one', () {
-      double run(double trust) {
-        final e = started('chat');
+    test('in a trusting world a chat AI outgrows a neutral type, in a distrustful one it falls behind (same world)', () {
+      double run(String type, double trust) {
+        final e = started(type);
         for (final r in e.state.regions.values) {
           r.trust = trust;
         }
         e.state.globalVars.publicTrust = trust;
-        for (var i = 0; i < 25; i++) {
+        e.state.regions['amavi']!.aiPresence = 40; // growth, not the first foothold, decides
+        for (var i = 0; i < 12; i++) {
           e.step();
+          final p = e.state.pendingEvent;
+          if (p != null) e.apply(ChooseEvent(p['id'] as String, 0));
         }
         return totalPresence(e);
       }
-      expect(run(75), greaterThan(run(10)));
+      expect(run('chat', 75), greaterThan(run('finance', 75)));
+      expect(run('chat', 10), lessThan(run('finance', 10)));
     });
   });
 

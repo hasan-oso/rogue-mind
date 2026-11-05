@@ -15,6 +15,7 @@ import '../../services/region_edge.dart';
 import '../../services/progress_service.dart';
 import '../widgets/top_bar.dart';
 import 'ai_screen.dart';
+import 'control_screen.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
 import '../widgets/world_sheet.dart';
@@ -362,6 +363,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     );
   }
 
+  void _openControlScreen() => _openFullScreen(() => ControlScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
+
   void _openAiScreen() => _openFullScreen(() => AiScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
 
   void _openWorldSheet() => _openFullScreen(() => WorldSheet(controller: _controller));
@@ -414,6 +417,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
             onClose: () => Navigator.of(ctx).pop(),
             onPerform: (o) => _controller.performOption(o, regionId: region.id),
             onSelectNeighbor: (r) => _controller.selectRegion(r.id),
+            isolation: _controller.isFreeRescuer ? CountryCuts(controller: _controller, regionId: region.id) : null,
           );
         },
       ),
@@ -525,16 +529,26 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           height: 36,
           child: Row(
             children: [
-              cell(const Key('cell_breached'), l.matchBarBreached, '${nf.n(_controller.breachedCount)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.presence), // l10n-ok: numbers + ARB text
+              if (_controller.isFreeRescuer)
+                cell(const Key('cell_investigated'), l.matchCellInvestigated, '${nf.n(state.regions.values.where((r) => r.isRevealed).length)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.primary) // l10n-ok: numbers + ARB text
+              else
+                cell(const Key('cell_breached'), l.matchBarBreached, '${nf.n(_controller.breachedCount)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.presence), // l10n-ok: numbers + ARB text
               const SizedBox(width: AppSizes.space8),
               cell(
                 const Key('cell_selected'),
                 l.matchBarSelected,
-                sel == null ? l.matchBarSelectedNone : '${RegionSheet.regionName(sel, lang)} · ${l.matchBarPresence(nf.n(sel.aiPresence))}', // l10n-ok: data name + ARB text
+                sel == null
+                    ? l.matchBarSelectedNone
+                    : (_controller.isFreeRescuer && !sel.isRevealed
+                        ? '${RegionSheet.regionName(sel, lang)} · ${l.matchUnknownRegion}' // l10n-ok: data name + ARB text
+                        : '${RegionSheet.regionName(sel, lang)} · ${l.matchBarPresence(nf.n(sel.aiPresence))}'), // l10n-ok: data name + ARB text
                 AppColors.primary,
               ),
               const SizedBox(width: AppSizes.space8),
-              cell(const Key('cell_contained'), l.matchBarContained, nf.n(_controller.containedCount), AppColors.success),
+              if (_controller.isFreeRescuer)
+                cell(const Key('cell_isolated'), l.matchCellIsolated, nf.n(_controller.activeIsolationCount), AppColors.warning)
+              else
+                cell(const Key('cell_contained'), l.matchBarContained, nf.n(_controller.containedCount), AppColors.success),
             ],
           ),
         ),
@@ -546,9 +560,9 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                 key: const Key('btn_ai'),
                 icon: Icons.psychology,
                 color: AppColors.secondary,
-                title: l.matchBtnAi,
+                title: _controller.isFreeRescuer ? l.matchBtnControl : l.matchBtnAi,
                 subtitle: nf.n(state.globalVars.points),
-                onTap: _openAiScreen,
+                onTap: _controller.isFreeRescuer ? _openControlScreen : _openAiScreen,
               ),
               const SizedBox(width: AppSizes.space12),
               _bottomButton(
@@ -574,7 +588,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
     // G10 immersive: the map is full-bleed (under the camera cut-out); only the bars with buttons keep to the safe area.
     final inset = MediaQuery.paddingOf(context);
-    final aiBar = _controller.isFreeRogue;
+    final aiBar = _controller.isFreeRogue || _controller.isFreeRescuer;
     final barHeight = aiBar ? 56.0 + 44.0 : 56.0; // the AI role has a row of three counters above its two buttons
 
     return PopScope(
@@ -626,6 +640,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                       speed: _controller.speed,
                       ownProgress: _controller.ownProgress,
                       opponentProgress: _controller.opponentProgress,
+                      authority: _controller.isFreeRescuer ? _controller.authority : null,
+                      authorityMax: _controller.isFreeRescuer ? _controller.authorityMax : 150,
                       onSpeedChanged: (s) => _controller.setSpeed(s),
                       onTogglePause: () => _controller.togglePause(),
                     ),

@@ -1,5 +1,37 @@
 {
   "schemaVersion": 1,
+  "rescuerRules": {
+    "authorityStart": 110,
+    "authorityMax": 150,
+    "panicAttentionAbove": 40,
+    "panicPerDay": 0.05,
+    "visibleSpreadPerDay": 0.035,
+    "rebellionTrustBelow": 35,
+    "rebellionLoss": 6,
+    "isolationCostPerDay": {
+      "fibre": 1.0,
+      "cable": 1.5,
+      "sat": 0.5
+    },
+    "isolationEconomyDrainPerDay": {
+      "fibre": 0.6,
+      "cable": 0.8,
+      "sat": 0.2
+    },
+    "isolationPanicPerDay": {
+      "fibre": 0.05,
+      "cable": 0.08,
+      "sat": 0.02
+    },
+    "teamsStart": 2,
+    "teamsMax": 3,
+    "teamTravelDaysMin": 3,
+    "teamTravelDaysMax": 9,
+    "teamTravelFullDistanceDeg": 180,
+    "investigateDays": 4,
+    "secondChanceAuthority": 40,
+    "typeRevealInvestigations": 2
+  },
   "aiScreen": {
     "previewFactors": {
       "growthPctToSpread": 0.1,

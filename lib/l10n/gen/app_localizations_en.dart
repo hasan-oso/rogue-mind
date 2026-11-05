@@ -1156,6 +1156,174 @@ class AppLocalizationsEn extends AppLocalizations {
       'The match is saved automatically; continue it from the menu.';
 
   @override
+  String get controlTitle => 'Control';
+
+  @override
+  String get controlTabControl => 'Control';
+
+  @override
+  String get controlTabIsolate => 'Isolate';
+
+  @override
+  String get controlTabResponse => 'Response';
+
+  @override
+  String get controlTabOps => 'Operations';
+
+  @override
+  String get branchResearch => 'Research';
+
+  @override
+  String get branchGovernance => 'Governance';
+
+  @override
+  String get branchInfrastructure => 'Infrastructure';
+
+  @override
+  String get branchSociety => 'Society';
+
+  @override
+  String get branchResponse => 'Response';
+
+  @override
+  String get controlBarPoints => 'Points';
+
+  @override
+  String get controlBarSpread => 'Spread rate';
+
+  @override
+  String get controlBarDanger => 'Danger';
+
+  @override
+  String get controlBarRebel => 'Rebellion risk';
+
+  @override
+  String get controlAuthority => 'Authority';
+
+  @override
+  String get controlInfoTitle => 'What you have found out about the AI';
+
+  @override
+  String get controlTypeUnknown => 'Type: unknown until revealed';
+
+  @override
+  String controlTypeHint(Object n) {
+    return 'Investigate at least $n countries to reveal its type and rule.';
+  }
+
+  @override
+  String controlTypeKnown(Object name) {
+    return 'Type: $name';
+  }
+
+  @override
+  String controlKnownCount(Object n, Object total) {
+    return 'Countries investigated: $n of $total';
+  }
+
+  @override
+  String get controlLastLoss => 'Why authority last fell';
+
+  @override
+  String get controlLossNone => 'No authority lost yet';
+
+  @override
+  String get lossPanicAttention => 'Panic: the world\'s attention is high';
+
+  @override
+  String get lossPanicSpread => 'Panic: the AI\'s spread is visible';
+
+  @override
+  String get lossPanicIsolation => 'Panic: isolation';
+
+  @override
+  String lossRebellion(Object region) {
+    return 'Rebellion in $region';
+  }
+
+  @override
+  String get isolateHint =>
+      'Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once.';
+
+  @override
+  String isolateUpkeep(Object n) {
+    return 'Active cuts cost $n points a day';
+  }
+
+  @override
+  String get isolateNone => 'No active cut';
+
+  @override
+  String get isolateFibre => 'Cut the internet';
+
+  @override
+  String get isolateCable => 'Cut the cables';
+
+  @override
+  String get isolateSat => 'Jam the satellites';
+
+  @override
+  String get isolateContinentAll => 'Whole continent';
+
+  @override
+  String isolateCostDay(Object n) {
+    return '$n/day';
+  }
+
+  @override
+  String get opsTitle => 'Teams';
+
+  @override
+  String opsTeam(Object n) {
+    return 'Team $n';
+  }
+
+  @override
+  String get opsIdle => 'Ready';
+
+  @override
+  String opsTravel(Object region, Object d) {
+    return 'On the way to $region: $d days';
+  }
+
+  @override
+  String opsInvestigate(Object region, Object d) {
+    return 'Investigating $region: $d days';
+  }
+
+  @override
+  String get opsUnknownTitle => 'Unknown countries (???)';
+
+  @override
+  String get opsSend => 'Send';
+
+  @override
+  String opsTravelDays(Object n) {
+    return '$n days';
+  }
+
+  @override
+  String get opsAllKnown => 'Every country is known';
+
+  @override
+  String get opsNoTeam => 'No team is ready now';
+
+  @override
+  String get matchCellInvestigated => 'Investigated';
+
+  @override
+  String get matchCellIsolated => 'Isolated';
+
+  @override
+  String get matchUnknownRegion => '??? — needs an investigation';
+
+  @override
+  String get matchBtnControl => 'Control';
+
+  @override
+  String get topbarAuthority => 'Authority';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

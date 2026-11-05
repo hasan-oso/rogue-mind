@@ -32,6 +32,14 @@ class EndingEvaluator {
       }
 
       // Lose condition
+      if (freeRuleset && state.globalVars.authority <= 0.0) {
+        state.ended = true;
+        final isNarrow = cont >= narrowLoseProgressMin;
+        final result = isNarrow ? 'narrowLose' : 'lose';
+        state.endResult = result;
+        state.endReason = 'authority_lost';
+        return MatchEnded(result: result, endingKey: result);
+      }
       if (freeRuleset && loc < 80.0 && state.day >= durationDays) {
         state.ended = true;
         state.endResult = 'narrowWin';

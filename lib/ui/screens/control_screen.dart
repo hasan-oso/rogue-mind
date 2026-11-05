@@ -1,0 +1,367 @@
+import 'package:engine/engine.dart';
+import 'package:flutter/material.dart';
+import '../../core/num_format.dart';
+import '../../core/sizes.dart';
+import '../../core/svg_icon.dart';
+import '../../core/theme.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../services/game_repository.dart';
+import '../../services/match_controller.dart';
+import 'ai_screen.dart';
+
+/// The rescuer's control screen (docs/G11_SPEC.md 4.2), over the map. It is the [AiScreen] with other tabs: Control (what
+/// has been found out about the AI + the research and governance tree), Isolate (cut internet / cables, jam satellites
+/// per continent + the infrastructure tree; per country on the country sheet), Response (society and response tree) and
+/// Operations (teams that travel to a country and investigate it). Its four bars: points, spread rate, danger,
+/// rebellion risk - they live here, not on the map (D91).
+class ControlScreen extends StatelessWidget {
+  const ControlScreen({super.key, required this.controller, this.initialTab = 0, this.onClose});
+  final MatchController controller;
+  final int initialTab;
+  final VoidCallback? onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    return AiScreen(
+      controller: controller,
+      initialTab: initialTab,
+      onClose: onClose,
+      showAuthority: true,
+      tabsBuilder: (l) => [
+        AiTabSpec(
+          iconId: 'tab_control',
+          label: l.controlTabControl,
+          branches: const ['research', 'governance'],
+          header: (context, c) => DiscoveredInfoStrip(controller: c),
+        ),
+        AiTabSpec(
+          iconId: 'tab_isolate',
+          label: l.controlTabIsolate,
+          branches: const ['infrastructure'],
+          header: (context, c) => ContinentCuts(controller: c),
+        ),
+        AiTabSpec(iconId: 'tab_response', label: l.controlTabResponse, branches: const ['society', 'response']),
+        AiTabSpec(iconId: 'tab_ops', label: l.controlTabOps, builder: (context, c) => OperationsTab(controller: c)),
+      ],
+      barsBuilder: (l, c) => RescuerBars(controller: c),
+    );
+  }
+}
+
+/// Icon of a channel: the bolt cutter for the internet, the plug for cables, the satellite for jamming.
+String _channelIcon(String ch) => switch (ch) { 'fibre' => 'tab_isolate', 'cable' => 'cable', _ => 'satellite' }; // l10n-ok: icon ids
+
+String _t(dynamic m, String lang) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
+
+/// What the rescuer knows about the AI: its type (after a few investigations), how many countries are known, why authority
+/// fell last.
+class DiscoveredInfoStrip extends StatelessWidget {
+  const DiscoveredInfoStrip({super.key, required this.controller});
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final nf = NumFmt.of(context);
+    final c = controller;
+    final type = c.aiTypeData;
+    final typeLine = c.typeRevealed && type != null
+        ? l.controlTypeKnown(_t(type['name'], lang))
+        : l.controlTypeUnknown;
+    final ruleLine = c.typeRevealed && type != null
+        ? '${_t((type['rule'] as Map)['name'], lang)}: ${_t((type['rule'] as Map)['description'], lang)}' // l10n-ok: data text
+        : l.controlTypeHint(nf.n(c.typeRevealAt));
+    final loss = c.authorityLoss;
+    String lossText() {
+      if (loss == null) return l.controlLossNone;
+      return switch (loss.kind) {
+        'panic_attention' => l.lossPanicAttention,
+        'panic_spread' => l.lossPanicSpread,
+        'panic_isolation' => l.lossPanicIsolation,
+        _ => l.lossRebellion(loss.regionId == null ? '' : MatchController.regionNameFor(loss.regionId!, lang)),
+      };
+    }
+
+    return Container(
+      key: const Key('control_info'),
+      padding: const EdgeInsets.all(AppSizes.space8),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(typeLine, key: const Key('control_type'), style: TextStyle(fontWeight: FontWeight.bold, color: c.typeRevealed ? AppColors.primary : AppColors.textSecondary)),
+                Text(ruleLine, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSizes.space12),
+          Expanded(
+            flex: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.controlKnownCount(nf.n(state(c).regions.values.where((r) => r.isRevealed).length), nf.n(state(c).regions.length)),
+                    key: const Key('control_known'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall)),
+                Text(l.controlLastLoss, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+                Text(lossText(), key: const Key('control_loss'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.warning, fontWeight: FontWeight.bold)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  MatchState state(MatchController c) => c.state;
+}
+
+/// Continent-wide cuts: for every continent the three channels (cut the internet, cut the cables, jam the satellites) as
+/// toggles that show whether none / some / all countries of the continent have it on, and what they cost per day.
+class ContinentCuts extends StatelessWidget {
+  const ContinentCuts({super.key, required this.controller});
+  final MatchController controller;
+
+  static const List<(String, String)> channels = [('fibre', 'fibre'), ('cable', 'cable'), ('sat', 'sat')];
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final nf = NumFmt.of(context);
+    final c = controller;
+    final continents = (GameRepository.instance.regionsRaw['continents'] as List).cast<Map<String, dynamic>>();
+    String label(String ch) => switch (ch) { 'fibre' => l.isolateFibre, 'cable' => l.isolateCable, _ => l.isolateSat };
+
+    return Container(
+      key: const Key('continent_cuts'),
+      padding: const EdgeInsets.all(AppSizes.space8),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Expanded(child: Text(l.isolateHint, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3))),
+            const SizedBox(width: AppSizes.space8),
+            Text(
+              c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.d1(c.isolationUpkeep)),
+              key: const Key('isolation_upkeep'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: c.activeIsolationCount == 0 ? AppColors.textSecondary : AppColors.warning),
+            ),
+          ]),
+          const SizedBox(height: AppSizes.space4),
+          Wrap(
+            spacing: AppSizes.space8,
+            runSpacing: AppSizes.space4,
+            children: [
+              for (final k in continents)
+                _continent(context, l, lang, nf, k['id'] as String, _t(k['name'], lang), label),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _continent(BuildContext context, AppLocalizations l, String lang, NumFmt nf, String id, String name, String Function(String) label) {
+    final c = controller;
+    final inside = c.state.regions.values.where((r) => r.continent == id).toList();
+    return Container(
+      key: Key('continent_$id'),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      decoration: BoxDecoration(color: AppColors.surfaceElevated, borderRadius: BorderRadius.circular(AppSizes.radiusSmall)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontCaption)),
+          const SizedBox(width: 6),
+          for (final (ch, _) in channels)
+            Builder(builder: (context) {
+              final on = inside.where((r) => c.isolationsOf(r.id).contains(ch)).length;
+              final all = on == inside.length;
+              final some = on > 0 && !all;
+              return Padding(
+                padding: const EdgeInsets.only(left: 3),
+                child: Tooltip(
+                  message: '${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch)))}', // l10n-ok: ARB texts
+                  child: InkWell(
+                    key: Key('cut_${id}_$ch'),
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                    onTap: () => c.setIsolation(continent: id, channel: ch, on: !all),
+                    child: Container(
+                      width: 30,
+                      height: 26,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: all ? AppColors.warning.withValues(alpha: 0.35) : (some ? AppColors.warning.withValues(alpha: 0.15) : Colors.transparent),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                        border: Border.all(color: all || some ? AppColors.warning : AppColors.cardBorder),
+                      ),
+                      child: SvgIcon(_channelIcon(ch), size: 16, color: all || some ? AppColors.warning : AppColors.textSecondary),
+                    ),
+                  ),
+                ),
+              );
+            }),
+        ],
+      ),
+    );
+  }
+}
+
+/// The three channel toggles of one country (used on the country sheet): cut internet, cut cables, jam satellites.
+class CountryCuts extends StatelessWidget {
+  const CountryCuts({super.key, required this.controller, required this.regionId});
+  final MatchController controller;
+  final String regionId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
+    final c = controller;
+    final cuts = c.isolationsOf(regionId);
+    String label(String ch) => switch (ch) { 'fibre' => l.isolateFibre, 'cable' => l.isolateCable, _ => l.isolateSat };
+    return Wrap(
+      key: Key('country_cuts_$regionId'),
+      spacing: AppSizes.space8,
+      runSpacing: AppSizes.space4,
+      children: [
+        for (final ch in const ['fibre', 'cable', 'sat'])
+          FilterChip(
+            key: Key('country_cut_$ch'),
+            selected: cuts.contains(ch),
+            avatar: SvgIcon(_channelIcon(ch), size: 16, color: cuts.contains(ch) ? AppColors.sea : AppColors.textSecondary),
+            label: Text('${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch)))}'), // l10n-ok: ARB texts
+            onSelected: (v) => c.setIsolation(regionId: regionId, channel: ch, on: v),
+          ),
+      ],
+    );
+  }
+}
+
+/// Operations: the teams (idle / on the way / investigating) and the countries that are still "???". Tapping "send" next to
+/// a country sends the first idle team there; the days the trip takes are shown first.
+class OperationsTab extends StatelessWidget {
+  const OperationsTab({super.key, required this.controller});
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final nf = NumFmt.of(context);
+    final c = controller;
+    final unknown = c.state.regions.values.where((r) => !r.isRevealed).toList()
+      ..sort((a, b) => (c.teamDays(a.id) ?? 0).compareTo(c.teamDays(b.id) ?? 0));
+    final idle = c.teams.where((t) => t.isIdle).toList();
+
+    Widget teamCard(TeamState t) {
+      final target = t.targetId == null ? '' : MatchController.regionNameFor(t.targetId!, lang);
+      final text = switch (t.phase) {
+        TeamState.travel => l.opsTravel(target, nf.n(t.daysLeft)),
+        TeamState.investigate => l.opsInvestigate(target, nf.n(t.daysLeft)),
+        _ => l.opsIdle,
+      };
+      final busy = !t.isIdle;
+      return Container(
+        key: Key('team_${t.id}'),
+        padding: const EdgeInsets.all(AppSizes.space8),
+        decoration: BoxDecoration(
+          color: busy ? AppColors.primary.withValues(alpha: 0.12) : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+          border: Border.all(color: busy ? AppColors.primary : AppColors.cardBorder),
+        ),
+        child: Row(children: [
+          const SvgIcon('tab_ops', size: 26, color: AppColors.primary),
+          const SizedBox(width: AppSizes.space8),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l.opsTeam(nf.n(t.id + 1)), style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(text, key: Key('team_${t.id}_state'), style: TextStyle(fontSize: AppSizes.fontBodySmall, color: busy ? AppColors.primary : AppColors.textSecondary)),
+            ]),
+          ),
+        ]),
+      );
+    }
+
+    return Row(
+      key: const Key('ops_tab'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          width: 250,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(l.opsTitle, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            const SizedBox(height: AppSizes.space4),
+            for (final t in c.teams) ...[teamCard(t), const SizedBox(height: AppSizes.space8)],
+          ]),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(AppSizes.space8),
+            decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
+            child: unknown.isEmpty
+                ? Center(child: Text(l.opsAllKnown, style: const TextStyle(color: AppColors.textSecondary)))
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(idle.isEmpty ? l.opsNoTeam : l.opsUnknownTitle, key: const Key('ops_unknown_title'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      const SizedBox(height: AppSizes.space4),
+                      Expanded(
+                        child: ListView(
+                          children: [
+                            for (final r in unknown)
+                              ListTile(
+                                key: Key('unknown_${r.id}'),
+                                dense: true,
+                                title: Text(MatchController.regionNameFor(r.id, lang)),
+                                subtitle: Text(l.opsTravelDays(nf.n(c.teamDays(r.id) ?? 0))),
+                                trailing: FilledButton(
+                                  key: Key('send_${r.id}'),
+                                  onPressed: idle.isEmpty ? null : () => c.sendTeam(idle.first.id, r.id),
+                                  child: Text(l.opsSend),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The rescuer's four bars: points, spread rate, danger, rebellion risk.
+class RescuerBars extends StatelessWidget {
+  const RescuerBars({super.key, required this.controller});
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = controller;
+    final pointsMax = (GameRepository.instance.balanceConstants['pointsMax'] as num).toDouble();
+    return Row(
+      key: const Key('rescuer_bars'),
+      children: [
+        Expanded(child: GhostBar(key: const Key('bar_points'), label: l.controlBarPoints, value: 100.0 * c.state.globalVars.points / pointsMax, delta: 0, color: AppColors.bubble)),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(child: GhostBar(key: const Key('bar_rate'), label: l.controlBarSpread, value: (c.spreadRate * 10).clamp(0.0, 100.0), delta: 0, color: AppColors.presence, higherIsWorse: true)),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(child: GhostBar(key: const Key('bar_danger'), label: l.controlBarDanger, value: c.state.globalVars.lossOfControl, delta: 0, color: AppColors.warning, higherIsWorse: true)),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(child: GhostBar(key: const Key('bar_rebel'), label: l.controlBarRebel, value: c.rebellionRisk, delta: 0, color: AppColors.secondary, higherIsWorse: true)),
+      ],
+    );
+  }
+}

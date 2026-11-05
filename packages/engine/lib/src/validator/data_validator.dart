@@ -624,6 +624,21 @@ class DataValidator {
     for (final k in ['growthPctToSpread', 'stealthPctToVisibility', 'capabilityPctToCapability', 'stealthPointToVisibility']) {
       if (pf?[k] is! num) errors.add('free_play.json aiScreen.previewFactors.$k is missing');
     }
+    final rr = d['rescuerRules'] as Map<String, dynamic>?;
+    for (final k in [
+      'authorityStart', 'authorityMax', 'panicAttentionAbove', 'panicPerDay', 'visibleSpreadPerDay', 'rebellionTrustBelow', 'rebellionLoss',
+      'teamsStart', 'teamsMax', 'teamTravelDaysMin', 'teamTravelDaysMax', 'teamTravelFullDistanceDeg', 'investigateDays', 'secondChanceAuthority', 'typeRevealInvestigations',
+    ]) {
+      if (rr?[k] is! num) errors.add('free_play.json rescuerRules.$k is missing');
+    }
+    for (final g in ['isolationCostPerDay', 'isolationEconomyDrainPerDay', 'isolationPanicPerDay']) {
+      for (final ch in ['fibre', 'cable', 'sat']) {
+        if (((rr?[g] as Map?)?[ch]) is! num) errors.add('free_play.json rescuerRules.$g.$ch is missing');
+      }
+    }
+    if (rr != null && (rr['teamTravelDaysMin'] as num? ?? 0) > (rr['teamTravelDaysMax'] as num? ?? 0)) {
+      errors.add('free_play.json rescuerRules: teamTravelDaysMin is above teamTravelDaysMax');
+    }
     final rules = (data['actions']?['rules'] as Map<String, dynamic>?) ?? const {};
     if (rules['freeStartPresence'] is! num) errors.add('actions.json rules.freeStartPresence is missing');
   }

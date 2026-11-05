@@ -4,6 +4,7 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../core/num_format.dart';
+import '../../core/svg_icon.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 class MatchTopBar extends StatelessWidget {
@@ -17,7 +18,14 @@ class MatchTopBar extends StatelessWidget {
     this.opponentProgress,
     this.totalDays = 240,
     this.undetected = false,
+    this.authority,
+    this.authorityMax = 150,
   });
+
+  /// The rescuer's authority (free play, G11d). When given, it replaces the two progress bars: the rescuer's map shows
+  /// authority and points only (its four bars live on the control screen).
+  final double? authority;
+  final double authorityMax;
 
   final MatchState state;
   final int speed;
@@ -81,6 +89,46 @@ class MatchTopBar extends StatelessWidget {
           ),
           const SizedBox(width: AppSizes.space12),
 
+          if (authority != null)
+            Expanded(
+              child: Container(
+                key: const Key('topbar_authority'),
+                padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space2),
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceElevated,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                  border: Border.all(color: AppColors.primary.withValues(alpha: 0.5)),
+                ),
+                child: Row(
+                  children: [
+                    const SvgIcon('authority', size: 18, color: AppColors.primary),
+                    const SizedBox(width: AppSizes.space8),
+                    Text(nf.n(authority!), key: const Key('topbar_authority_value'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                    const SizedBox(width: AppSizes.space8),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(l.topbarAuthority, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                          const SizedBox(height: 2),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(2),
+                            child: LinearProgressIndicator(
+                              value: (authority! / authorityMax).clamp(0.0, 1.0),
+                              backgroundColor: AppColors.card,
+                              valueColor: AlwaysStoppedAnimation<Color>(authority! < 30 ? AppColors.warning : AppColors.primary),
+                              minHeight: 4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else ...[
           // Adversary bar: AI autonomy (rescuer) / human countermeasures (rogue AI)
           Expanded(
             child: _ProgressBar(
@@ -105,6 +153,7 @@ class MatchTopBar extends StatelessWidget {
               valueText: '${nf.d1(own)}%',
             ),
           ),
+          ],
           const SizedBox(width: AppSizes.space12),
 
           // Day counter

@@ -1153,6 +1153,174 @@ class AppLocalizationsTr extends AppLocalizations {
       'Maç otomatik kaydedilir; menüden devam edebilirsin.';
 
   @override
+  String get controlTitle => 'Kontrol';
+
+  @override
+  String get controlTabControl => 'Kontrol';
+
+  @override
+  String get controlTabIsolate => 'Yalıtım';
+
+  @override
+  String get controlTabResponse => 'Karşılık';
+
+  @override
+  String get controlTabOps => 'Operasyonlar';
+
+  @override
+  String get branchResearch => 'Araştırma';
+
+  @override
+  String get branchGovernance => 'Yönetişim';
+
+  @override
+  String get branchInfrastructure => 'Altyapı';
+
+  @override
+  String get branchSociety => 'Toplum';
+
+  @override
+  String get branchResponse => 'Karşılık';
+
+  @override
+  String get controlBarPoints => 'Puan';
+
+  @override
+  String get controlBarSpread => 'Yayılma hızı';
+
+  @override
+  String get controlBarDanger => 'Tehlike';
+
+  @override
+  String get controlBarRebel => 'İsyan riski';
+
+  @override
+  String get controlAuthority => 'Otorite';
+
+  @override
+  String get controlInfoTitle => 'Yapay zekâ hakkında öğrendiklerin';
+
+  @override
+  String get controlTypeUnknown => 'Tür: bulunana dek bilinmiyor';
+
+  @override
+  String controlTypeHint(Object n) {
+    return 'Türünü ve kuralını açmak için en az $n ülkeyi araştır.';
+  }
+
+  @override
+  String controlTypeKnown(Object name) {
+    return 'Tür: $name';
+  }
+
+  @override
+  String controlKnownCount(Object n, Object total) {
+    return 'Araştırılan ülkeler: $n / $total';
+  }
+
+  @override
+  String get controlLastLoss => 'Son otorite kaybının nedeni';
+
+  @override
+  String get controlLossNone => 'Henüz otorite kaybetmedin';
+
+  @override
+  String get lossPanicAttention => 'Panik: dünyanın dikkati yüksek';
+
+  @override
+  String get lossPanicSpread => 'Panik: yapay zekânın yayılması görünüyor';
+
+  @override
+  String get lossPanicIsolation => 'Panik: yalıtım';
+
+  @override
+  String lossRebellion(Object region) {
+    return '$region bölgesinde isyan';
+  }
+
+  @override
+  String get isolateHint =>
+      'Her yalıtım her gün puana mal olur, ekonomiyi düşürür, paniği artırır; istediğinde kaldır, bağlantı hemen döner.';
+
+  @override
+  String isolateUpkeep(Object n) {
+    return 'Etkin yalıtım günde $n puana mal oluyor';
+  }
+
+  @override
+  String get isolateNone => 'Etkin yalıtım yok';
+
+  @override
+  String get isolateFibre => 'İnterneti kes';
+
+  @override
+  String get isolateCable => 'Kabloları kes';
+
+  @override
+  String get isolateSat => 'Uyduları boz';
+
+  @override
+  String get isolateContinentAll => 'Tüm kıta';
+
+  @override
+  String isolateCostDay(Object n) {
+    return '$n/gün';
+  }
+
+  @override
+  String get opsTitle => 'Ekipler';
+
+  @override
+  String opsTeam(Object n) {
+    return 'Ekip $n';
+  }
+
+  @override
+  String get opsIdle => 'Hazır';
+
+  @override
+  String opsTravel(Object region, Object d) {
+    return '$region bölgesine gidiyor: $d gün';
+  }
+
+  @override
+  String opsInvestigate(Object region, Object d) {
+    return '$region bölgesini araştırıyor: $d gün';
+  }
+
+  @override
+  String get opsUnknownTitle => 'Bilinmeyen ülkeler (???)';
+
+  @override
+  String get opsSend => 'Gönder';
+
+  @override
+  String opsTravelDays(Object n) {
+    return '$n gün';
+  }
+
+  @override
+  String get opsAllKnown => 'Tüm ülkeler biliniyor';
+
+  @override
+  String get opsNoTeam => 'Şu an hazır ekip yok';
+
+  @override
+  String get matchCellInvestigated => 'Araştırılan';
+
+  @override
+  String get matchCellIsolated => 'Yalıtılan';
+
+  @override
+  String get matchUnknownRegion => '??? — araştırma gerekir';
+
+  @override
+  String get matchBtnControl => 'Kontrol';
+
+  @override
+  String get topbarAuthority => 'Otorite';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

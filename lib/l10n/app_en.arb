@@ -720,6 +720,144 @@
   "pauseRestart": "Restart the match",
   "pauseHome": "Home",
   "pauseSaved": "The match is saved automatically; continue it from the menu.",
+  "controlTitle": "Control",
+  "controlTabControl": "Control",
+  "controlTabIsolate": "Isolate",
+  "controlTabResponse": "Response",
+  "controlTabOps": "Operations",
+  "branchResearch": "Research",
+  "branchGovernance": "Governance",
+  "branchInfrastructure": "Infrastructure",
+  "branchSociety": "Society",
+  "branchResponse": "Response",
+  "controlBarPoints": "Points",
+  "controlBarSpread": "Spread rate",
+  "controlBarDanger": "Danger",
+  "controlBarRebel": "Rebellion risk",
+  "controlAuthority": "Authority",
+  "controlInfoTitle": "What you have found out about the AI",
+  "controlTypeUnknown": "Type: unknown until revealed",
+  "controlTypeHint": "Investigate at least {n} countries to reveal its type and rule.",
+  "@controlTypeHint": {
+    "description": "control.type_hint",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "controlTypeKnown": "Type: {name}",
+  "@controlTypeKnown": {
+    "description": "control.type_known",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "controlKnownCount": "Countries investigated: {n} of {total}",
+  "@controlKnownCount": {
+    "description": "control.known_count",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "controlLastLoss": "Why authority last fell",
+  "controlLossNone": "No authority lost yet",
+  "lossPanicAttention": "Panic: the world's attention is high",
+  "lossPanicSpread": "Panic: the AI's spread is visible",
+  "lossPanicIsolation": "Panic: isolation",
+  "lossRebellion": "Rebellion in {region}",
+  "@lossRebellion": {
+    "description": "loss.rebellion",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      }
+    }
+  },
+  "isolateHint": "Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once.",
+  "isolateUpkeep": "Active cuts cost {n} points a day",
+  "@isolateUpkeep": {
+    "description": "isolate.upkeep",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "isolateNone": "No active cut",
+  "isolateFibre": "Cut the internet",
+  "isolateCable": "Cut the cables",
+  "isolateSat": "Jam the satellites",
+  "isolateContinentAll": "Whole continent",
+  "isolateCostDay": "{n}/day",
+  "@isolateCostDay": {
+    "description": "isolate.cost_day",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "opsTitle": "Teams",
+  "opsTeam": "Team {n}",
+  "@opsTeam": {
+    "description": "ops.team",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "opsIdle": "Ready",
+  "opsTravel": "On the way to {region}: {d} days",
+  "@opsTravel": {
+    "description": "ops.travel",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      },
+      "d": {
+        "type": "Object"
+      }
+    }
+  },
+  "opsInvestigate": "Investigating {region}: {d} days",
+  "@opsInvestigate": {
+    "description": "ops.investigate",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      },
+      "d": {
+        "type": "Object"
+      }
+    }
+  },
+  "opsUnknownTitle": "Unknown countries (???)",
+  "opsSend": "Send",
+  "opsTravelDays": "{n} days",
+  "@opsTravelDays": {
+    "description": "ops.travel_days",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "opsAllKnown": "Every country is known",
+  "opsNoTeam": "No team is ready now",
+  "matchCellInvestigated": "Investigated",
+  "matchCellIsolated": "Isolated",
+  "matchUnknownRegion": "??? — needs an investigation",
+  "matchBtnControl": "Control",
+  "topbarAuthority": "Authority",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

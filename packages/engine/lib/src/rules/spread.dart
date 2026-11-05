@@ -3,6 +3,7 @@ import '../model/match_state.dart';
 import '../model/region_state.dart';
 import 'ai_types.dart';
 import 'closures.dart';
+import 'network.dart';
 import 'effects.dart';
 
 class HexLink {
@@ -19,7 +20,11 @@ class SpreadSimulator {
     required this.links,
     required this.constants,
     required this.closures,
+    this.network,
   });
+
+  /// Free play: the three channels of data/network.json replace the hex graph (docs/G11_SPEC.md 3.5).
+  final NetworkChannels? network;
 
   final Closures closures;
 
@@ -140,7 +145,8 @@ class SpreadSimulator {
 
       // Inflow from all connected neighbors
       var inflowSum = 0.0;
-      final incoming = links[r.id] ?? const [];
+      final incoming = network != null ? const <HexLink>[] : (links[r.id] ?? const []);
+      if (network != null) inflowSum = network!.inflowInto(r, state, type, linkMult);
       for (final link in incoming) {
         final neighbor = state.regions[link.targetId]!;
         final c_j = neighbor.connectivity;

@@ -4,6 +4,7 @@ import 'bubble.dart';
 import 'global_vars.dart';
 import 'lab_effects.dart';
 import 'region_state.dart';
+import 'team_state.dart';
 
 /// Complete, serializable state of an in-progress match.
 class MatchState {
@@ -28,6 +29,12 @@ class MatchState {
     Set<String>? deferredEventIds,
     this.baseRegionId,
     this.aiTypeId,
+    Map<String, Set<String>>? isolations,
+    List<TeamState>? teams,
+    this.authorityLossKind,
+    this.authorityLossRegion,
+    this.authorityLossDay = -1,
+    this.investigations = 0,
     this.lastDecisionDay = -1000,
     this.pendingEvent,
     this.ended = false,
@@ -45,7 +52,9 @@ class MatchState {
         firedEventIds = firedEventIds ?? {},
         breachedRegionIds = breachedRegionIds ?? {},
         startRegionIds = startRegionIds ?? [],
-        deferredEventIds = deferredEventIds ?? {};
+        deferredEventIds = deferredEventIds ?? {},
+        isolations = isolations ?? {},
+        teams = teams ?? [];
 
   final String scenarioId;
   final String difficulty;
@@ -78,6 +87,21 @@ class MatchState {
 
   /// The AI type of this match (data/ai_types.json); null in the six scenarios.
   final String? aiTypeId;
+
+  /// Rescuer (G11d): the channels that are cut per country - 'fibre', 'cable' or 'sat' (jammed) - until the player
+  /// takes them back.
+  final Map<String, Set<String>> isolations;
+
+  /// The rescuer's response teams.
+  final List<TeamState> teams;
+
+  /// Why authority last dropped: panic_attention / panic_spread / panic_isolation / rebellion (+ the country and the day).
+  String? authorityLossKind;
+  String? authorityLossRegion;
+  int authorityLossDay;
+
+  /// Countries a team has finished investigating (the enemy type is revealed after a few, G11d).
+  int investigations;
 
   /// Day of the last decision window (event with choices): decisions keep a minimum gap (D75/G10).
   int lastDecisionDay;
@@ -115,6 +139,12 @@ class MatchState {
         'deferred_event_ids': deferredEventIds.toList(),
         if (baseRegionId != null) 'base_region_id': baseRegionId,
         if (aiTypeId != null) 'ai_type_id': aiTypeId,
+        'isolations': isolations.map((k, v) => MapEntry(k, v.toList())),
+        'teams': teams.map((t) => t.toJson()).toList(),
+        if (authorityLossKind != null) 'authority_loss_kind': authorityLossKind,
+        if (authorityLossRegion != null) 'authority_loss_region': authorityLossRegion,
+        'authority_loss_day': authorityLossDay,
+        'investigations': investigations,
         'last_decision_day': lastDecisionDay,
         if (pendingEvent != null) 'pending_event': pendingEvent,
         'ended': ended,
@@ -155,6 +185,12 @@ class MatchState {
         deferredEventIds: ((json['deferred_event_ids'] as List?) ?? const []).map((e) => e as String).toSet(),
         baseRegionId: json['base_region_id'] as String?,
         aiTypeId: json['ai_type_id'] as String?,
+        isolations: ((json['isolations'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as List).cast<String>().toSet())),
+        teams: ((json['teams'] as List?) ?? const []).map((t) => TeamState.fromJson(t as Map<String, dynamic>)).toList(),
+        authorityLossKind: json['authority_loss_kind'] as String?,
+        authorityLossRegion: json['authority_loss_region'] as String?,
+        authorityLossDay: json['authority_loss_day'] as int? ?? -1,
+        investigations: json['investigations'] as int? ?? 0,
         lastDecisionDay: json['last_decision_day'] as int? ?? -1000,
         pendingEvent: json['pending_event'] as Map<String, dynamic>?,
         ended: json['ended'] as bool,

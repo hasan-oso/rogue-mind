@@ -2146,6 +2146,300 @@ abstract class AppLocalizations {
   /// **'The match is saved automatically; continue it from the menu.'**
   String get pauseSaved;
 
+  /// No description provided for @controlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get controlTitle;
+
+  /// No description provided for @controlTabControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get controlTabControl;
+
+  /// No description provided for @controlTabIsolate.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolate'**
+  String get controlTabIsolate;
+
+  /// No description provided for @controlTabResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get controlTabResponse;
+
+  /// No description provided for @controlTabOps.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get controlTabOps;
+
+  /// No description provided for @branchResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get branchResearch;
+
+  /// No description provided for @branchGovernance.
+  ///
+  /// In en, this message translates to:
+  /// **'Governance'**
+  String get branchGovernance;
+
+  /// No description provided for @branchInfrastructure.
+  ///
+  /// In en, this message translates to:
+  /// **'Infrastructure'**
+  String get branchInfrastructure;
+
+  /// No description provided for @branchSociety.
+  ///
+  /// In en, this message translates to:
+  /// **'Society'**
+  String get branchSociety;
+
+  /// No description provided for @branchResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get branchResponse;
+
+  /// No description provided for @controlBarPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get controlBarPoints;
+
+  /// No description provided for @controlBarSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread rate'**
+  String get controlBarSpread;
+
+  /// No description provided for @controlBarDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger'**
+  String get controlBarDanger;
+
+  /// No description provided for @controlBarRebel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebellion risk'**
+  String get controlBarRebel;
+
+  /// No description provided for @controlAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority'**
+  String get controlAuthority;
+
+  /// No description provided for @controlInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have found out about the AI'**
+  String get controlInfoTitle;
+
+  /// No description provided for @controlTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: unknown until revealed'**
+  String get controlTypeUnknown;
+
+  /// control.type_hint
+  ///
+  /// In en, this message translates to:
+  /// **'Investigate at least {n} countries to reveal its type and rule.'**
+  String controlTypeHint(Object n);
+
+  /// control.type_known
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {name}'**
+  String controlTypeKnown(Object name);
+
+  /// control.known_count
+  ///
+  /// In en, this message translates to:
+  /// **'Countries investigated: {n} of {total}'**
+  String controlKnownCount(Object n, Object total);
+
+  /// No description provided for @controlLastLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Why authority last fell'**
+  String get controlLastLoss;
+
+  /// No description provided for @controlLossNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No authority lost yet'**
+  String get controlLossNone;
+
+  /// No description provided for @lossPanicAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Panic: the world\'s attention is high'**
+  String get lossPanicAttention;
+
+  /// No description provided for @lossPanicSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Panic: the AI\'s spread is visible'**
+  String get lossPanicSpread;
+
+  /// No description provided for @lossPanicIsolation.
+  ///
+  /// In en, this message translates to:
+  /// **'Panic: isolation'**
+  String get lossPanicIsolation;
+
+  /// loss.rebellion
+  ///
+  /// In en, this message translates to:
+  /// **'Rebellion in {region}'**
+  String lossRebellion(Object region);
+
+  /// No description provided for @isolateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once.'**
+  String get isolateHint;
+
+  /// isolate.upkeep
+  ///
+  /// In en, this message translates to:
+  /// **'Active cuts cost {n} points a day'**
+  String isolateUpkeep(Object n);
+
+  /// No description provided for @isolateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No active cut'**
+  String get isolateNone;
+
+  /// No description provided for @isolateFibre.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut the internet'**
+  String get isolateFibre;
+
+  /// No description provided for @isolateCable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut the cables'**
+  String get isolateCable;
+
+  /// No description provided for @isolateSat.
+  ///
+  /// In en, this message translates to:
+  /// **'Jam the satellites'**
+  String get isolateSat;
+
+  /// No description provided for @isolateContinentAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole continent'**
+  String get isolateContinentAll;
+
+  /// isolate.cost_day
+  ///
+  /// In en, this message translates to:
+  /// **'{n}/day'**
+  String isolateCostDay(Object n);
+
+  /// No description provided for @opsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get opsTitle;
+
+  /// ops.team
+  ///
+  /// In en, this message translates to:
+  /// **'Team {n}'**
+  String opsTeam(Object n);
+
+  /// No description provided for @opsIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get opsIdle;
+
+  /// ops.travel
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to {region}: {d} days'**
+  String opsTravel(Object region, Object d);
+
+  /// ops.investigate
+  ///
+  /// In en, this message translates to:
+  /// **'Investigating {region}: {d} days'**
+  String opsInvestigate(Object region, Object d);
+
+  /// No description provided for @opsUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown countries (???)'**
+  String get opsUnknownTitle;
+
+  /// No description provided for @opsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get opsSend;
+
+  /// ops.travel_days
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String opsTravelDays(Object n);
+
+  /// No description provided for @opsAllKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Every country is known'**
+  String get opsAllKnown;
+
+  /// No description provided for @opsNoTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'No team is ready now'**
+  String get opsNoTeam;
+
+  /// No description provided for @matchCellInvestigated.
+  ///
+  /// In en, this message translates to:
+  /// **'Investigated'**
+  String get matchCellInvestigated;
+
+  /// No description provided for @matchCellIsolated.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolated'**
+  String get matchCellIsolated;
+
+  /// No description provided for @matchUnknownRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'??? — needs an investigation'**
+  String get matchUnknownRegion;
+
+  /// No description provided for @matchBtnControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Control'**
+  String get matchBtnControl;
+
+  /// No description provided for @topbarAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority'**
+  String get topbarAuthority;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

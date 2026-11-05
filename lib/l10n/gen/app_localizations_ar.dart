@@ -1142,6 +1142,174 @@ class AppLocalizationsAr extends AppLocalizations {
       'تُحفظ المباراة تلقائياً ويمكنك متابعتها من القائمة.';
 
   @override
+  String get controlTitle => 'التحكم';
+
+  @override
+  String get controlTabControl => 'التحكم';
+
+  @override
+  String get controlTabIsolate => 'العزل';
+
+  @override
+  String get controlTabResponse => 'الاستجابة';
+
+  @override
+  String get controlTabOps => 'العمليات';
+
+  @override
+  String get branchResearch => 'البحث';
+
+  @override
+  String get branchGovernance => 'الحوكمة';
+
+  @override
+  String get branchInfrastructure => 'البنية التحتية';
+
+  @override
+  String get branchSociety => 'المجتمع';
+
+  @override
+  String get branchResponse => 'الاستجابة';
+
+  @override
+  String get controlBarPoints => 'النقاط';
+
+  @override
+  String get controlBarSpread => 'معدل الانتشار';
+
+  @override
+  String get controlBarDanger => 'الخطورة';
+
+  @override
+  String get controlBarRebel => 'خطر العصيان';
+
+  @override
+  String get controlAuthority => 'السلطة';
+
+  @override
+  String get controlInfoTitle => 'ما اكتشفتَه عن الذكاء';
+
+  @override
+  String get controlTypeUnknown => 'النوع: مجهول حتى يُكشف';
+
+  @override
+  String controlTypeHint(Object n) {
+    return 'حقّق في $n بلدين على الأقل ليُكشف نوعه وقاعدته.';
+  }
+
+  @override
+  String controlTypeKnown(Object name) {
+    return 'النوع: $name';
+  }
+
+  @override
+  String controlKnownCount(Object n, Object total) {
+    return 'بلدان محقَّق فيها: $n من $total';
+  }
+
+  @override
+  String get controlLastLoss => 'سبب آخر خسارة في السلطة';
+
+  @override
+  String get controlLossNone => 'لم تخسر سلطة بعد';
+
+  @override
+  String get lossPanicAttention => 'ذعر: انتباه العالم مرتفع';
+
+  @override
+  String get lossPanicSpread => 'ذعر: انتشار الذكاء مرئي';
+
+  @override
+  String get lossPanicIsolation => 'ذعر: العزل';
+
+  @override
+  String lossRebellion(Object region) {
+    return 'عصيان في $region';
+  }
+
+  @override
+  String get isolateHint =>
+      'كل عزل يكلّف نقاطاً كل يوم ويخفض الاقتصاد ويزيد الذعر؛ ألغِه متى شئت فيعود الربط فوراً.';
+
+  @override
+  String isolateUpkeep(Object n) {
+    return 'العزل النشط يكلّف $n نقطة كل يوم';
+  }
+
+  @override
+  String get isolateNone => 'لا عزل نشط';
+
+  @override
+  String get isolateFibre => 'قطع الإنترنت';
+
+  @override
+  String get isolateCable => 'قطع الكابلات';
+
+  @override
+  String get isolateSat => 'تشويش الأقمار';
+
+  @override
+  String get isolateContinentAll => 'القارة كلها';
+
+  @override
+  String isolateCostDay(Object n) {
+    return '$n/يوم';
+  }
+
+  @override
+  String get opsTitle => 'الفرق';
+
+  @override
+  String opsTeam(Object n) {
+    return 'الفريق $n';
+  }
+
+  @override
+  String get opsIdle => 'جاهز';
+
+  @override
+  String opsTravel(Object region, Object d) {
+    return 'في الطريق إلى $region: $d أيام';
+  }
+
+  @override
+  String opsInvestigate(Object region, Object d) {
+    return 'يحقق في $region: $d أيام';
+  }
+
+  @override
+  String get opsUnknownTitle => 'بلدان مجهولة (؟؟؟)';
+
+  @override
+  String get opsSend => 'أرسل';
+
+  @override
+  String opsTravelDays(Object n) {
+    return '$n أيام';
+  }
+
+  @override
+  String get opsAllKnown => 'كل البلدان معلومة';
+
+  @override
+  String get opsNoTeam => 'لا فريق جاهز الآن';
+
+  @override
+  String get matchCellInvestigated => 'محقَّق';
+
+  @override
+  String get matchCellIsolated => 'معزول';
+
+  @override
+  String get matchUnknownRegion => '؟؟؟ — يلزم تحقيق';
+
+  @override
+  String get matchBtnControl => 'التحكم';
+
+  @override
+  String get topbarAuthority => 'السلطة';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

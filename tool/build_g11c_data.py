@@ -91,6 +91,16 @@ free_rescuer = {
     'tutorialSteps': [], 'designNotes': 'G11 free play, rescuer role (D91). The enemy type is drawn from the match seed and unknown until revealed.',
 }
 free = {'schemaVersion': 1,
+        'rescuerRules': {
+            'authorityStart': 110, 'authorityMax': 150,
+            'panicAttentionAbove': 40, 'panicPerDay': 0.05, 'visibleSpreadPerDay': 0.035,
+            'rebellionTrustBelow': 35, 'rebellionLoss': 6,
+            'isolationCostPerDay': {'fibre': 1.0, 'cable': 1.5, 'sat': 0.5},
+            'isolationEconomyDrainPerDay': {'fibre': 0.6, 'cable': 0.8, 'sat': 0.2},
+            'isolationPanicPerDay': {'fibre': 0.05, 'cable': 0.08, 'sat': 0.02},
+            'teamsStart': 2, 'teamsMax': 3, 'teamTravelDaysMin': 3, 'teamTravelDaysMax': 9, 'teamTravelFullDistanceDeg': 180,
+            'investigateDays': 4, 'secondChanceAuthority': 40, 'typeRevealInvestigations': 2,
+        },
         'aiScreen': {'previewFactors': {'growthPctToSpread': 0.1, 'stealthPctToVisibility': -0.2, 'capabilityPctToCapability': 0.2, 'stealthPointToVisibility': -0.5}},
         'note': 'G11 free-play pseudo scenarios (docs/G11_SPEC.md 1.2, 3.3). Same shape as scenarios.json (frozen, never edited); the engine looks here after scenarios.json. The AI type of a match comes from data/ai_types.json.',
         'scenarios': [free_rogue, free_rescuer]}

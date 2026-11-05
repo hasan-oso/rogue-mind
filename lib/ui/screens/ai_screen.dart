@@ -40,12 +40,37 @@ class BranchLayout {
   }
 }
 
+/// One tab of [AiScreen]: ability branches drawn as hexagonal nodes, or a [builder] with its own content.
+class AiTabSpec {
+  const AiTabSpec({required this.iconId, required this.label, this.branches = const [], this.builder, this.header});
+  final String iconId;
+  final String label;
+
+  /// Ability categories shown as nodes (empty for a custom tab).
+  final List<String> branches;
+
+  /// Own content of the tab (the AI's info, the rescuer's isolation and operations).
+  final Widget Function(BuildContext context, MatchController controller)? builder;
+
+  /// A strip above the nodes of a node tab (the rescuer's discovered info, the continent cuts).
+  final Widget Function(BuildContext context, MatchController controller)? header;
+}
+
 /// The AI screen (docs/G11_SPEC.md 4.1), over the map: four tabs (the AI / spread / abilities / resilience), hexagonal
 /// nodes with an icon each in three states, the details of the selected node with its price and an upgrade button, and
 /// three bars at the bottom (spread, visibility, capability) that show a ghost piece with the expected effect of the
 /// selected node before it is bought.
 class AiScreen extends StatefulWidget {
-  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose});
+  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose, this.tabsBuilder, this.barsBuilder, this.showAuthority = false});
+
+  /// Other tabs (the rescuer's control screen, G11d); default: the four tabs of the AI.
+  final List<AiTabSpec> Function(AppLocalizations l)? tabsBuilder;
+
+  /// Other bars under the tabs; default: spread, visibility, capability with the ghost of the selected node.
+  final Widget Function(AppLocalizations l, MatchController c)? barsBuilder;
+
+  /// Show the authority next to the points (rescuer).
+  final bool showAuthority;
 
   final MatchController controller;
   final int initialTab;
@@ -81,8 +106,7 @@ class _AiScreenState extends State<AiScreen> {
   List<Map<String, dynamic>> get _abilities => GameRepository.instance.abilitiesForRole(c.state.role);
 
   /// "3/11": owned abilities over all abilities of a tab's branches (null for the info tab).
-  String? _ownedCount(int tab) {
-    final branches = AiScreen.tabBranches[tab];
+  String? _ownedCount(List<String> branches) {
     if (branches.isEmpty) return null;
     final list = [for (final a in _abilities) if (branches.contains(a['category'])) a['id'] as String];
     final owned = list.where(c.state.ownedAbilityIds.contains).length;
@@ -105,14 +129,16 @@ class _AiScreenState extends State<AiScreen> {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final nf = NumFmt.of(context);
-    final tabs = [
-      ('tab_ai', l.aiTabInfo),
-      ('tab_spread', l.aiTabSpread),
-      ('tab_abilities', l.aiTabAbilities),
-      ('tab_resist', l.aiTabResist),
+    final specs = widget.tabsBuilder?.call(l) ?? [
+      AiTabSpec(iconId: 'tab_ai', label: l.aiTabInfo, builder: (_, ctl) => _InfoTab(controller: ctl)),
+      AiTabSpec(iconId: 'tab_spread', label: l.aiTabSpread, branches: AiScreen.tabBranches[1]),
+      AiTabSpec(iconId: 'tab_abilities', label: l.aiTabAbilities, branches: AiScreen.tabBranches[2]),
+      AiTabSpec(iconId: 'tab_resist', label: l.aiTabResist, branches: AiScreen.tabBranches[3]),
     ];
+    final tabs = [for (final s in specs) (s.iconId, s.label)];
+    final spec = specs[_tab.clamp(0, specs.length - 1)];
     final selected = _ability(_selected);
-    final preview = selected != null && _stateOf(selected) != NodeState.owned ? c.abilityPreview(selected) : null;
+    final preview = !c.isRescuer && selected != null && _stateOf(selected) != NodeState.owned ? c.abilityPreview(selected) : null;
 
     return Material(
       key: const Key('ai_screen'),
@@ -136,22 +162,28 @@ class _AiScreenState extends State<AiScreen> {
                     child: Row(
                       children: [
                         for (var i = 0; i < tabs.length; i++) ...[
-                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, count: _ownedCount(i), selected: i == _tab, onTap: () => setState(() => _tab = i))),
+                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, count: _ownedCount(specs[i].branches), selected: i == _tab, onTap: () => setState(() => _tab = i))),
                           if (i < tabs.length - 1) const SizedBox(width: AppSizes.space4),
                         ],
                       ],
                     ),
                   ),
                   const SizedBox(width: AppSizes.space12),
+                  if (widget.showAuthority) ...[
+                    const SvgIcon('authority', size: 18, color: AppColors.primary),
+                    const SizedBox(width: 4),
+                    Text(nf.n(c.authority), key: const Key('ai_authority'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: AppSizes.fontBodyLarge)),
+                    const SizedBox(width: AppSizes.space12),
+                  ],
                   const SvgIcon('points', size: 18, color: AppColors.bubble),
                   const SizedBox(width: 4),
                   Text(nf.n(c.state.globalVars.points), key: const Key('ai_points'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble, fontSize: AppSizes.fontBodyLarge)),
                 ],
               ),
               const SizedBox(height: AppSizes.space8),
-              Expanded(child: _tab == 0 ? _InfoTab(controller: c) : _nodesTab(context, lang, l, selected)),
+              Expanded(child: spec.builder != null ? spec.builder!(context, c) : _nodesTab(context, lang, l, selected, spec.branches, spec.header)),
               const SizedBox(height: AppSizes.space8),
-              _bars(l, preview),
+              widget.barsBuilder != null ? widget.barsBuilder!(l, c) : _bars(l, preview),
             ],
           ),
         ),
@@ -159,10 +191,10 @@ class _AiScreenState extends State<AiScreen> {
     );
   }
 
-  Widget _nodesTab(BuildContext context, String lang, AppLocalizations l, Map<String, dynamic>? selected) {
-    final branches = AiScreen.tabBranches[_tab];
+  Widget _nodesTab(BuildContext context, String lang, AppLocalizations l, Map<String, dynamic>? selected, List<String> branches,
+      Widget Function(BuildContext, MatchController)? header) {
     final dir = Directionality.of(context);
-    return Row(
+    final body = Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
@@ -184,6 +216,14 @@ class _AiScreenState extends State<AiScreen> {
         SizedBox(width: AppSizes.aiDetailsWidth, child: _details(context, lang, l, selected)),
       ],
     );
+    if (header == null) return body;
+    return Column(
+      children: [
+        header(context, c),
+        const SizedBox(height: AppSizes.space8),
+        Expanded(child: body),
+      ],
+    );
   }
 
   String _branchLabel(AppLocalizations l, String id) => switch (id) {
@@ -191,6 +231,11 @@ class _AiScreenState extends State<AiScreen> {
         'influence' => l.aiBranchInfluence,
         'capability' => l.aiBranchCapability,
         'stealth' => l.aiBranchStealth,
+        'research' => l.branchResearch,
+        'governance' => l.branchGovernance,
+        'infrastructure' => l.branchInfrastructure,
+        'society' => l.branchSociety,
+        'response' => l.branchResponse,
         _ => l.aiBranchResilience,
       };
 

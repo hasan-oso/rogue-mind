@@ -1,0 +1,225 @@
+import 'dart:math' as math;
+
+import '../commands.dart';
+import '../model/match_state.dart';
+import '../model/region_state.dart';
+import '../model/team_state.dart';
+
+/// The rescuer's own mechanics in free play (docs/G11_SPEC.md 4.2, data/free_play.json `rescuerRules`): authority
+/// (lost to panic and rebellion), isolation (cut fibre / cut cables / jam satellites per country or continent, all
+/// cancellable, paid every day), and teams that travel to a country and investigate it.
+class RescuerRules {
+  RescuerRules(this._r, this._centroids);
+
+  final Map<String, dynamic> _r;
+  final Map<String, List<double>> _centroids;
+
+  factory RescuerRules.fromData(Map<String, dynamic> freePlay, Map<String, List<double>> centroids) =>
+      RescuerRules((freePlay['rescuerRules'] as Map).cast<String, dynamic>(), centroids);
+
+  double _d(String k) {
+    final v = _r[k];
+    if (v == null) throw StateError('free_play.json rescuerRules.$k is missing');
+    return (v as num).toDouble();
+  }
+
+  double _ch(String group, String channel) => ((_r[group] as Map)[channel] as num).toDouble();
+
+  double get authorityStart => _d('authorityStart');
+  double get authorityMax => _d('authorityMax');
+  /// Authority a second chance gives back after a loss by lost authority.
+  double get secondChanceAuthority => _d('secondChanceAuthority');
+  /// Investigations after which the enemy AI's type and special rule are known.
+  int get typeRevealAt => _d('typeRevealInvestigations').round();
+  int get teamsStart => _d('teamsStart').round();
+  int get teamsMax => _d('teamsMax').round();
+
+  /// Cost in points per day of an active isolation of [channel] in one country.
+  double isolationCost(String channel) => _ch('isolationCostPerDay', channel);
+
+  /// Start of a match: authority and the idle teams.
+  void init(MatchState s, {int authorityBonus = 0}) {
+    s.globalVars.authority = authorityStart + authorityBonus;
+    s.teams
+      ..clear()
+      ..addAll([for (var i = 0; i < teamsStart; i++) TeamState(id: i)]);
+  }
+
+  // ---------- authority ----------
+
+  void _lose(MatchState s, double amount, String kind, [String? regionId]) {
+    if (amount <= 0) return;
+    s.globalVars.authority -= amount;
+    s.authorityLossKind = kind;
+    s.authorityLossRegion = regionId;
+    s.authorityLossDay = s.day;
+  }
+
+  void _applyFloor(MatchState s) {
+    final floor = s.labEffects.authorityFloor.toDouble();
+    if (s.globalVars.authority < floor) s.globalVars.authority = floor;
+    if (s.globalVars.authority > authorityMax) s.globalVars.authority = authorityMax;
+  }
+
+  /// A harsh action (or an isolation) in a country whose trust is low: the people rise up and authority drops once.
+  List<EngineEvent> onHarsh(MatchState s, RegionState region) {
+    if (region.trust >= _d('rebellionTrustBelow')) return const [];
+    final loss = _d('rebellionLoss');
+    _lose(s, loss, 'rebellion', region.id); // l10n-ok: reason code
+    _applyFloor(s);
+    return [AuthorityLost('rebellion', region.id, loss)];
+  }
+
+  // ---------- isolation ----------
+
+  Iterable<RegionState> _targets(MatchState s, String? regionId, String? continent) {
+    if (regionId != null) {
+      final r = s.regions[regionId];
+      return r == null ? const [] : [r];
+    }
+    return s.regions.values.where((r) => r.continent == continent);
+  }
+
+  /// Turns [channel] isolation on or off for a country or a whole continent. Turning off returns the link at once and only
+  /// the day in progress has been paid (docs/G11_SPEC.md 4.2). Returns the changes made (empty when nothing changed).
+  List<EngineEvent> setIsolation(MatchState s, {String? regionId, String? continent, required String channel, required bool on}) {
+    final out = <EngineEvent>[];
+    for (final r in _targets(s, regionId, continent)) {
+      final set = s.isolations.putIfAbsent(r.id, () => <String>{});
+      final changed = on ? set.add(channel) : set.remove(channel);
+      if (set.isEmpty) s.isolations.remove(r.id);
+      if (!changed) continue;
+      out.add(IsolationChanged(r.id, channel, on));
+      if (on) out.addAll(onHarsh(s, r));
+    }
+    return out;
+  }
+
+  /// Daily upkeep of the active isolations: points, economy and panic. When the points do not cover the day the most
+  /// expensive isolations are released first.
+  List<EngineEvent> _isolationDay(MatchState s) {
+    final out = <EngineEvent>[];
+    double total() {
+      var t = 0.0;
+      for (final e in s.isolations.entries) {
+        for (final ch in e.value) {
+          t += isolationCost(ch);
+        }
+      }
+      return t;
+    }
+
+    var guard = 0;
+    while (total() > s.globalVars.points && s.isolations.isNotEmpty && guard++ < 500) {
+      // release the dearest channel of the country that holds the most
+      String? bestRegion;
+      String? bestCh;
+      var bestCost = -1.0;
+      for (final e in s.isolations.entries) {
+        for (final ch in e.value) {
+          if (isolationCost(ch) > bestCost) {
+            bestCost = isolationCost(ch);
+            bestRegion = e.key;
+            bestCh = ch;
+          }
+        }
+      }
+      s.isolations[bestRegion]!.remove(bestCh);
+      if (s.isolations[bestRegion]!.isEmpty) s.isolations.remove(bestRegion);
+      out.add(IsolationChanged(bestRegion!, bestCh!, false, auto: true));
+    }
+    s.globalVars.points -= total();
+
+    var panic = 0.0;
+    for (final e in s.isolations.entries) {
+      final region = s.regions[e.key]!;
+      for (final ch in e.value) {
+        region.economy -= _ch('isolationEconomyDrainPerDay', ch);
+        panic += _ch('isolationPanicPerDay', ch);
+      }
+    }
+    _isolationPanic = panic;
+    return out;
+  }
+
+  double _isolationPanic = 0.0;
+
+  // ---------- teams ----------
+
+  /// Days a team needs to reach [regionId] from the rescuer's base.
+  int travelDays(MatchState s, String regionId) {
+    final base = s.baseRegionId;
+    final minD = _d('teamTravelDaysMin'), maxD = _d('teamTravelDaysMax'), full = _d('teamTravelFullDistanceDeg');
+    if (base == null || _centroids[base] == null || _centroids[regionId] == null) return minD.round();
+    final a = _centroids[base]!, b = _centroids[regionId]!;
+    var dx = (a[0] - b[0]).abs();
+    if (dx > 180) dx = 360 - dx;
+    final dist = math.sqrt(dx * dx + math.pow(a[1] - b[1], 2));
+    return (minD + (maxD - minD) * math.min(1.0, dist / full)).round();
+  }
+
+  List<EngineEvent> sendTeam(MatchState s, int teamId, String regionId) {
+    final team = s.teams.where((t) => t.id == teamId).firstOrNull;
+    if (team == null) return [const CommandRejected('No such team')];
+    if (!team.isIdle) return [const CommandRejected('The team is busy')];
+    final r = s.regions[regionId];
+    if (r == null) return [const CommandRejected('Region not found')];
+    if (r.isRevealed) return [const CommandRejected('This country is already investigated')];
+    if (s.teams.any((t) => !t.isIdle && t.targetId == regionId)) return [const CommandRejected('A team is already going there')];
+    final days = travelDays(s, regionId);
+    team
+      ..phase = TeamState.travel
+      ..targetId = regionId
+      ..daysLeft = days;
+    return [TeamSent(teamId, regionId, days)];
+  }
+
+  List<EngineEvent> _teamsDay(MatchState s) {
+    final out = <EngineEvent>[];
+    for (final t in s.teams) {
+      if (t.isIdle) continue;
+      t.daysLeft--;
+      if (t.daysLeft > 0) continue;
+      if (t.phase == TeamState.travel) {
+        t.phase = TeamState.investigate;
+        t.daysLeft = _d('investigateDays').round();
+        out.add(TeamArrived(t.id, t.targetId!));
+      } else {
+        final r = s.regions[t.targetId!];
+        if (r != null) r.isRevealed = true;
+        s.investigations++;
+        out.add(RegionInvestigated(t.targetId!, t.id));
+        t
+          ..phase = TeamState.idle
+          ..targetId = null
+          ..daysLeft = 0;
+      }
+    }
+    return out;
+  }
+
+  // ---------- one day ----------
+
+  /// Teams move, isolations are paid, authority falls by panic (attention, visible spread, isolations).
+  List<EngineEvent> dailyStep(MatchState s) {
+    final out = <EngineEvent>[];
+    out.addAll(_teamsDay(s));
+    out.addAll(_isolationDay(s));
+
+    final g = s.globalVars;
+    final fromAttention = _d('panicPerDay') * math.max(0.0, g.attention - _d('panicAttentionAbove'));
+    final seen = s.regions.values.where((r) => r.isRevealed).toList();
+    final visibleMean = seen.isEmpty ? 0.0 : seen.fold(0.0, (a, r) => a + r.aiPresence) / seen.length;
+    final fromSpread = _d('visibleSpreadPerDay') * visibleMean;
+    final fromIsolation = _isolationPanic;
+    final total = fromAttention + fromSpread + fromIsolation;
+    if (total > 0) {
+      final kind = fromAttention >= fromSpread && fromAttention >= fromIsolation
+          ? 'panic_attention' // l10n-ok: reason code
+          : (fromSpread >= fromIsolation ? 'panic_spread' : 'panic_isolation'); // l10n-ok: reason code
+      _lose(s, total, kind);
+    }
+    _applyFloor(s);
+    return out;
+  }
+}

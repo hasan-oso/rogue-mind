@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "note": "G11d: the rescuer's control screen (control, isolation, response, operations), the free-play top bar and bottom bar of the rescuer.",
+  "keys": {
+    "control.title": { "ar": "التحكم", "tr": "Kontrol", "en": "Control" },
+    "control.tab_control": { "ar": "التحكم", "tr": "Kontrol", "en": "Control" },
+    "control.tab_isolate": { "ar": "العزل", "tr": "Yalıtım", "en": "Isolate" },
+    "control.tab_response": { "ar": "الاستجابة", "tr": "Karşılık", "en": "Response" },
+    "control.tab_ops": { "ar": "العمليات", "tr": "Operasyonlar", "en": "Operations" },
+
+    "branch.research": { "ar": "البحث", "tr": "Araştırma", "en": "Research" },
+    "branch.governance": { "ar": "الحوكمة", "tr": "Yönetişim", "en": "Governance" },
+    "branch.infrastructure": { "ar": "البنية التحتية", "tr": "Altyapı", "en": "Infrastructure" },
+    "branch.society": { "ar": "المجتمع", "tr": "Toplum", "en": "Society" },
+    "branch.response": { "ar": "الاستجابة", "tr": "Karşılık", "en": "Response" },
+
+    "control.bar_points": { "ar": "النقاط", "tr": "Puan", "en": "Points" },
+    "control.bar_spread": { "ar": "معدل الانتشار", "tr": "Yayılma hızı", "en": "Spread rate" },
+    "control.bar_danger": { "ar": "الخطورة", "tr": "Tehlike", "en": "Danger" },
+    "control.bar_rebel": { "ar": "خطر العصيان", "tr": "İsyan riski", "en": "Rebellion risk" },
+
+    "control.authority": { "ar": "السلطة", "tr": "Otorite", "en": "Authority" },
+    "control.info_title": { "ar": "ما اكتشفتَه عن الذكاء", "tr": "Yapay zekâ hakkında öğrendiklerin", "en": "What you have found out about the AI" },
+    "control.type_unknown": { "ar": "النوع: مجهول حتى يُكشف", "tr": "Tür: bulunana dek bilinmiyor", "en": "Type: unknown until revealed" },
+    "control.type_hint": { "ar": "حقّق في {n} بلدين على الأقل ليُكشف نوعه وقاعدته.", "tr": "Türünü ve kuralını açmak için en az {n} ülkeyi araştır.", "en": "Investigate at least {n} countries to reveal its type and rule." },
+    "control.type_known": { "ar": "النوع: {name}", "tr": "Tür: {name}", "en": "Type: {name}" },
+    "control.known_count": { "ar": "بلدان محقَّق فيها: {n} من {total}", "tr": "Araştırılan ülkeler: {n} / {total}", "en": "Countries investigated: {n} of {total}" },
+    "control.last_loss": { "ar": "سبب آخر خسارة في السلطة", "tr": "Son otorite kaybının nedeni", "en": "Why authority last fell" },
+    "control.loss_none": { "ar": "لم تخسر سلطة بعد", "tr": "Henüz otorite kaybetmedin", "en": "No authority lost yet" },
+    "loss.panic_attention": { "ar": "ذعر: انتباه العالم مرتفع", "tr": "Panik: dünyanın dikkati yüksek", "en": "Panic: the world's attention is high" },
+    "loss.panic_spread": { "ar": "ذعر: انتشار الذكاء مرئي", "tr": "Panik: yapay zekânın yayılması görünüyor", "en": "Panic: the AI's spread is visible" },
+    "loss.panic_isolation": { "ar": "ذعر: العزل", "tr": "Panik: yalıtım", "en": "Panic: isolation" },
+    "loss.rebellion": { "ar": "عصيان في {region}", "tr": "{region} bölgesinde isyan", "en": "Rebellion in {region}" },
+
+    "isolate.hint": { "ar": "كل عزل يكلّف نقاطاً كل يوم ويخفض الاقتصاد ويزيد الذعر؛ ألغِه متى شئت فيعود الربط فوراً.", "tr": "Her yalıtım her gün puana mal olur, ekonomiyi düşürür, paniği artırır; istediğinde kaldır, bağlantı hemen döner.", "en": "Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once." },
+    "isolate.upkeep": { "ar": "العزل النشط يكلّف {n} نقطة كل يوم", "tr": "Etkin yalıtım günde {n} puana mal oluyor", "en": "Active cuts cost {n} points a day" },
+    "isolate.none": { "ar": "لا عزل نشط", "tr": "Etkin yalıtım yok", "en": "No active cut" },
+    "isolate.fibre": { "ar": "قطع الإنترنت", "tr": "İnterneti kes", "en": "Cut the internet" },
+    "isolate.cable": { "ar": "قطع الكابلات", "tr": "Kabloları kes", "en": "Cut the cables" },
+    "isolate.sat": { "ar": "تشويش الأقمار", "tr": "Uyduları boz", "en": "Jam the satellites" },
+    "isolate.continent_all": { "ar": "القارة كلها", "tr": "Tüm kıta", "en": "Whole continent" },
+    "isolate.cost_day": { "ar": "{n}/يوم", "tr": "{n}/gün", "en": "{n}/day" },
+
+    "ops.title": { "ar": "الفرق", "tr": "Ekipler", "en": "Teams" },
+    "ops.team": { "ar": "الفريق {n}", "tr": "Ekip {n}", "en": "Team {n}" },
+    "ops.idle": { "ar": "جاهز", "tr": "Hazır", "en": "Ready" },
+    "ops.travel": { "ar": "في الطريق إلى {region}: {d} أيام", "tr": "{region} bölgesine gidiyor: {d} gün", "en": "On the way to {region}: {d} days" },
+    "ops.investigate": { "ar": "يحقق في {region}: {d} أيام", "tr": "{region} bölgesini araştırıyor: {d} gün", "en": "Investigating {region}: {d} days" },
+    "ops.unknown_title": { "ar": "بلدان مجهولة (؟؟؟)", "tr": "Bilinmeyen ülkeler (???)", "en": "Unknown countries (???)" },
+    "ops.send": { "ar": "أرسل", "tr": "Gönder", "en": "Send" },
+    "ops.travel_days": { "ar": "{n} أيام", "tr": "{n} gün", "en": "{n} days" },
+    "ops.all_known": { "ar": "كل البلدان معلومة", "tr": "Tüm ülkeler biliniyor", "en": "Every country is known" },
+    "ops.no_team": { "ar": "لا فريق جاهز الآن", "tr": "Şu an hazır ekip yok", "en": "No team is ready now" },
+
+    "match.cell_investigated": { "ar": "محقَّق", "tr": "Araştırılan", "en": "Investigated" },
+    "match.cell_isolated": { "ar": "معزول", "tr": "Yalıtılan", "en": "Isolated" },
+    "match.unknown_region": { "ar": "؟؟؟ — يلزم تحقيق", "tr": "??? — araştırma gerekir", "en": "??? — needs an investigation" },
+    "match.btn_control": { "ar": "التحكم", "tr": "Kontrol", "en": "Control" },
+    "topbar.authority": { "ar": "السلطة", "tr": "Otorite", "en": "Authority" }
+  }
+}

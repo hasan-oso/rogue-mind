@@ -11,6 +11,8 @@ import 'rng.dart';
 import 'rules/ai_types.dart';
 import 'rules/effects.dart';
 import 'rules/endings.dart';
+import 'rules/network.dart';
+import 'rules/rescuer.dart';
 import 'rules/events.dart';
 import 'rules/opponent.dart';
 import 'rules/closures.dart';
@@ -64,6 +66,8 @@ class Engine {
   late EventSimulator _eventSim;
   late EndingEvaluator _endingEvaluator;
   AiTypeRules _type = AiTypeRules.none;
+  NetworkChannels? _network;
+  RescuerRules? _rescuer;
   final Map<String, List<double>> _centroids = {};
 
   /// Rules of this match's AI type (neutral without a type).
@@ -134,7 +138,10 @@ class Engine {
       _centroids[r['id'] as String] = [c[0].toDouble(), c[1].toDouble()];
     }
     _closures = Closures(rules);
-    _spreadSim = SpreadSimulator(links: links, constants: balanceConstants, closures: _closures);
+    final net = data['network'] as Map<String, dynamic>?;
+    _network = isFree && net != null ? NetworkChannels.fromData(net) : null;
+    _rescuer = isFree && state.role == 'rescuer' ? RescuerRules.fromData(data['free_play'] as Map<String, dynamic>, _centroids) : null;
+    _spreadSim = SpreadSimulator(links: links, constants: balanceConstants, closures: _closures, network: _network);
     _roleSim = RoleStepSimulator(
       balanceConstants,
       rules: rules,
@@ -338,6 +345,9 @@ class Engine {
       if (r.aiPresence >= breachAt) state.breachedRegionIds.add(r.id);
     }
 
+    // rescuer (free play): authority and the idle teams
+    _rescuer?.init(state, authorityBonus: state.labEffects.authorityStartAdd);
+
     // lab option "first ability free": granted at day 0 (the cheapest available one)
     if (state.labEffects.freeFirstAbility) {
       final id = _cheapestAvailableAbility();
@@ -378,6 +388,16 @@ class Engine {
 
       case PerformAction(actionId: final aId, regionId: final regId):
         return _applyPerformAction(aId, regId);
+
+      case SetIsolation(regionId: final rid, continent: final cont, channel: final ch, on: final on):
+        if (_rescuer == null) return [const CommandRejected('Isolation belongs to the free-play rescuer')];
+        if (!NetworkChannels.channels.contains(ch)) return [CommandRejected('Unknown channel: $ch')];
+        if ((rid == null) == (cont == null)) return [const CommandRejected('Name a country or a continent')];
+        return _rescuer!.setIsolation(state, regionId: rid, continent: cont, channel: ch, on: on);
+
+      case SendTeam(teamId: final tid, regionId: final rid):
+        if (_rescuer == null) return [const CommandRejected('Teams belong to the free-play rescuer')];
+        return _rescuer!.sendTeam(state, tid, rid);
 
       case UseLiquidity(abilityId: final id):
         return _applyUseLiquidity(id);
@@ -662,7 +682,11 @@ class Engine {
       r.clampAll();
     }
     state.globalVars.clampAll((balanceConstants['pointsMax'] as num).toDouble());
-    return [ActionPerformed(actionId: actionId, regionId: regionId)];
+    // a harsh action in a country that does not trust the agency costs authority (rebellion, G11d)
+    final rebellion = def['harsh'] == true && regionId != null && _rescuer != null
+        ? _rescuer!.onHarsh(state, state.regions[regionId]!)
+        : const <EngineEvent>[];
+    return [ActionPerformed(actionId: actionId, regionId: regionId), ...rebellion];
   }
 
   /// Second chance (ads_config endOfMatch.secondChance): after a loss by loss of control / complete countermeasures
@@ -682,6 +706,8 @@ class Engine {
     if (state.role == 'rescuer') {
       final reset = (eff['lossOfControlResetTo'] as num).toDouble();
       if (state.globalVars.lossOfControl > reset) state.globalVars.lossOfControl = reset;
+      final back = _rescuer?.secondChanceAuthority;
+      if (back != null && state.globalVars.authority < back) state.globalVars.authority = back;
     } else {
       final cut = (eff['countermeasureCut'] as num).toDouble();
       state.globalVars.countermeasureProgress = math.max(0.0, state.globalVars.countermeasureProgress - cut);
@@ -865,6 +891,12 @@ class Engine {
     return events;
   }
 
+  /// Days a team needs to reach [regionId] (null outside the free-play rescuer).
+  int? teamTravelDays(String regionId) => _rescuer?.travelDays(state, regionId);
+
+  /// Points per day an isolation of [channel] costs in one country (null outside the free-play rescuer).
+  double? isolationCostPerDay(String channel) => _rescuer?.isolationCost(channel);
+
   /// Lab option "shorter cooldowns": [days] reduced by labEffects.actionCooldownPct percent (never below one day).
   int _shortenCooldown(int days) {
     final pct = state.labEffects.actionCooldownPct;
@@ -962,6 +994,10 @@ class Engine {
       opponentParam2: _oppParam2,
       opponentParam3: _oppParam3,
     );
+
+    // 5a. Rescuer (free play): teams, isolation upkeep, authority
+    final rescuer = _rescuer;
+    if (rescuer != null) emitted.addAll(rescuer.dailyStep(state));
 
     // 5b. The world's economy recovers slowly towards its start value (D75)
     final ecoStart = (rules['economyStart'] as num).toDouble();

@@ -11,6 +11,7 @@ class GlobalVars {
     this.autonomyProgress = 0.0,
     this.countermeasureProgress = 0.0,
     this.points = 0.0,
+    this.authority = 110.0,
   });
 
   double lossOfControl;
@@ -23,6 +24,9 @@ class GlobalVars {
   double autonomyProgress;
   double countermeasureProgress;
   double points;
+
+  /// The rescuer's authority (0..150, G11d): lost to panic and rebellion; at 0 the rescuer loses (free play).
+  double authority;
 
   double getByName(String name) {
     switch (name) {
@@ -46,6 +50,8 @@ class GlobalVars {
         return countermeasureProgress;
       case 'points':
         return points;
+      case 'authority':
+        return authority;
       default:
         throw ArgumentError('Unknown global var: $name');
     }
@@ -83,6 +89,9 @@ class GlobalVars {
       case 'points':
         points = value;
         break;
+      case 'authority':
+        authority = value;
+        break;
       default:
         throw ArgumentError('Unknown global var: $name');
     }
@@ -99,6 +108,7 @@ class GlobalVars {
     autonomyProgress = autonomyProgress.clamp(0.0, 100.0);
     countermeasureProgress = countermeasureProgress.clamp(0.0, 100.0);
     points = points.clamp(0.0, pointsMax);
+    authority = authority.clamp(0.0, 150.0);
   }
 
   GlobalVars copy() => GlobalVars(
@@ -112,6 +122,7 @@ class GlobalVars {
         autonomyProgress: autonomyProgress,
         countermeasureProgress: countermeasureProgress,
         points: points,
+        authority: authority,
       );
 
   Map<String, dynamic> toJson() => {
@@ -125,6 +136,7 @@ class GlobalVars {
         'autonomy_progress': autonomyProgress,
         'countermeasure_progress': countermeasureProgress,
         'points': points,
+        'authority': authority,
       };
 
   factory GlobalVars.fromJson(Map<String, dynamic> json) => GlobalVars(
@@ -138,6 +150,7 @@ class GlobalVars {
         autonomyProgress: (json['autonomy_progress'] as num).toDouble(),
         countermeasureProgress: (json['countermeasure_progress'] as num).toDouble(),
         points: (json['points'] as num).toDouble(),
+        authority: (json['authority'] as num?)?.toDouble() ?? 110.0,
       );
 }
 

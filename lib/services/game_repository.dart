@@ -125,5 +125,6 @@ class GameRepository {
         'ai_types': _aiTypesJson ?? {},
         'free_play': _freePlayJson ?? {},
         'lab_slots': _labSlotsJson ?? {},
+        'network': _networkJson ?? {},
       };
 }
