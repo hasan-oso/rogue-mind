@@ -27,7 +27,7 @@ Set<String> adHooks = {'research_boost', 'delay_opponent', 'intel_report'};
 int adBoostCap = 3;
 bool simAds = false; // --ads: the bots also use the in-match rewarded buttons (+10 points, delay the opponent, intelligence report)
 
-final Map<String, int> smartOpts = {'actions': 1, 'ability_actions': 0, 'ops': 1, 'value': 0, 'order': 0, 'no_hack_datacenter': 1}; // hacking a data centre costs more than it gives; targeted ability actions raise attention more than they give
+final Map<String, int> smartOpts = {'none': 1, 'nb_top': 6, 'nb_every': 3, 'nb_best': 50, 'nb_bubbles': 75, 'actions': 1, 'ability_actions': 0, 'ops': 1, 'value': 1, 'order': 0, 'no_hack_datacenter': 1}; // hacking a data centre costs more than it gives; targeted ability actions raise attention more than they give
 
 const _allBots = ['bot_idle', 'bot_none', 'bot_none20', 'bot_smart', 'bot_greedy'];
 
@@ -200,7 +200,7 @@ void _smartBuy(Engine e, List<Map<String, dynamic>> abilities, String role) {
   }
 
   open.sort((a, b) => score(b).compareTo(score(a)));
-  for (final a in open.take(4)) {
+  for (final a in open.take(smartOpts['top'] ?? 4)) {
     final res = e.apply(BuyAbility(a['id'] as String));
     if (_ok(res)) return;
     final m = RegExp(r'need (\d+), have ([\d.]+)').firstMatch(res.whereType<CommandRejected>().first.reason);
@@ -234,6 +234,37 @@ void _smartBuyByCategory(Engine e, List<Map<String, dynamic>> abilities, String 
     if (_ok(res)) return;
     final m = RegExp(r'need (\d+), have ([\d.]+)').firstMatch(res.whereType<CommandRejected>().first.reason);
     if (m != null && int.parse(m.group(1)!) - double.parse(m.group(2)!) <= 10) return;
+  }
+}
+
+/// G11m: the ordinary BEGINNER (bot_none, `--smart none=1`, the default): looks at the shop every second day, reads what an ability does and
+/// picks one of the four best-looking ones at random (not always the best), takes 80% of the bubbles, answers a decision well
+/// 6 times out of 10. The naive floor of the old bot_none (cheapest first, 60% of the bubbles, random answers) is `--smart none=0`.
+void _beginnerBuy(Engine e, List<Map<String, dynamic>> abilities, String role, math.Random rnd) {
+  if (role == 'rescuer' && (smartOpts['nb_cat'] ?? 0) == 1) {
+    _smartBuyByCategory(e, abilities, role); // the rescuer's tree has an order that a beginner follows when he reads it
+    return;
+  }
+  final owned = e.state.ownedAbilityIds;
+  final g = e.state.globalVars;
+  final open = abilities.where((a) {
+    if (owned.contains(a['id'])) return false;
+    final req = (a['requires'] as List? ?? const []).cast<String>();
+    final conf = (a['conflicts'] as List? ?? const []).cast<String>();
+    return req.every(owned.contains) && !conf.any(owned.contains);
+  }).toList();
+  double v(Map<String, dynamic> a, String k) => ((a['rates'] as Map<String, dynamic>? ?? const {})[k] as num? ?? 0).toDouble();
+  double score(Map<String, dynamic> a) {
+    final value = role == 'rescuer'
+        ? v(a, 'containment_progress') + v(a, 'loc_reduce_pct') / 100.0 + v(a, 'cm_reduce_pct') / 100.0 + v(a, 'reveal') * 0.1
+        : v(a, 'autonomy') + v(a, 'growth_pct') * 0.03 + v(a, 'capability_pct') * 0.01 + v(a, 'points_pct') * 0.01 + (v(a, 'stealth_pct') * 0.015 + v(a, 'attention_decay_pct') * 0.015 + v(a, 'cm_reduce_pct') * 0.02) * (g.attention >= 40 ? 3.0 : 1.0);
+    return value / _cost(e, a['id'] as String);
+  }
+
+  open.sort((a, b) => score(b).compareTo(score(a)));
+  final top = open.take(smartOpts['nb_top'] ?? 4).toList()..shuffle(rnd);
+  for (final a in top) {
+    if (_ok(e.apply(BuyAbility(a['id'] as String)))) return;
   }
 }
 
@@ -365,12 +396,13 @@ void _rescuerOps(Engine e, String bot, math.Random rnd) {
   for (final t in e.state.teams.where((t) => t.isIdle)) {
     final cand = unknown.where((r) => !targeted.contains(r.id)).toList();
     if (cand.isEmpty) break;
-    final pick = bot == 'bot_smart' || bot == 'bot_greedy'
+    final pick = bot == 'bot_smart' || bot == 'bot_greedy' || (bot == 'bot_none' && (smartOpts['nb_near'] ?? 1) == 1)
         ? (cand..sort((a, b) => (e.teamTravelDays(a.id) ?? 99).compareTo(e.teamTravelDays(b.id) ?? 99))).first
         : cand[rnd.nextInt(cand.length)];
     if (_ok(e.apply(SendTeam(t.id, pick.id)))) targeted.add(pick.id);
   }
-  if (bot != 'bot_smart') return;
+  // G11m: the beginner also cuts the fibre and the cables of the countries he knows are infected, but only every tenth day
+  if (bot != 'bot_smart' && !(bot == 'bot_none' && (smartOpts['nb_iso'] ?? 1) == 1 && e.state.day % (smartOpts['nb_iso_every'] ?? 10) == 0)) return;
   final authority = e.state.globalVars.authority;
   for (final r in e.state.regions.values.where((r) => r.isRevealed)) {
     final cut = e.state.isolations[r.id] ?? const <String>{};
@@ -407,7 +439,7 @@ Cell runCell({
 
     if (bot != 'bot_idle') {
       final ids = e.state.regions.keys.toList();
-      final pick = (bot == 'bot_none' || bot == 'bot_none20')
+      final pick = (bot == 'bot_none' || bot == 'bot_none20') && (smartOpts['nb_start'] ?? 0) == 0
           ? ids[rnd.nextInt(ids.length)]
           : (e.state.startRegionIds.isNotEmpty ? e.state.startRegionIds.first : _best(e.state.regions.values.toList(), (r) => r.compute.toDouble())!);
       e.apply(ChooseStartRegion(pick));
@@ -417,13 +449,17 @@ Cell runCell({
     final adUse = <String, int>{};
     while (!e.state.ended && e.state.day < 240 && guard++ < 1000) {
       if (bot != 'bot_idle') {
-        final ratio = (bot == 'bot_none' || bot == 'bot_none20') ? 0.6 : 1.0;
+        final ratio = (bot == 'bot_none' || bot == 'bot_none20') ? ((smartOpts['none'] ?? 1) == 1 ? (smartOpts['nb_bubbles'] ?? 80) / 100.0 : 0.6) : 1.0;
         for (final id in e.state.bubbles.map((b) => b.id).toList()) {
           if (ratio >= 1.0 || rnd.nextDouble() < ratio) e.apply(CollectBubble(id));
         }
       }
       if (e.state.pendingEvent != null) {
-        if (bot == 'bot_none' || bot == 'bot_none20') {
+        if ((bot == 'bot_none' || bot == 'bot_none20') && (smartOpts['none'] ?? 1) == 1 && rnd.nextDouble() < (smartOpts['nb_best'] ?? 60) / 100.0) {
+          final choices = (e.state.pendingEvent!['choices'] as List? ?? const []).cast<Map<String, dynamic>>();
+          final order = [for (var i = 0; i < choices.length; i++) i]..sort((a, b) => _choiceScore(choices[b], role).compareTo(_choiceScore(choices[a], role)));
+          _resolveEvent(e, (n) => order);
+        } else if (bot == 'bot_none' || bot == 'bot_none20') {
           final r = rnd.nextDouble();
           final first = r < 0.5 ? 0 : (r < 0.85 ? 1 : 2);
           _resolveEvent(e, (n) => [first >= n ? n - 1 : first, 0]);
@@ -446,12 +482,17 @@ Cell runCell({
           if (role == 'rescuer') _rescuerOps(e, bot, rnd);
         case 'bot_none':
         case 'bot_none20':
-          if (bot == 'bot_none' || day % 20 == 0) {
+          if ((smartOpts['none'] ?? 1) == 1) {
+            if (bot == 'bot_none' ? day % (smartOpts['nb_every'] ?? 2) == 0 : day % 20 == 0) _beginnerBuy(e, abilities, role, rnd);
+          } else if (bot == 'bot_none' || day % 20 == 0) {
             for (final ab in cheapest) {
               if (!e.state.ownedAbilityIds.contains(ab['id']) && _ok(e.apply(BuyAbility(ab['id'] as String)))) break;
             }
           }
-          if (day % 15 == 0 || (bot == 'bot_none20' && day % 20 == 0)) {
+          if ((smartOpts['none'] ?? 1) == 1 && bot == 'bot_none') {
+            // G11m: the beginner reads the situation like the good player (the same choice of actions) but only every few days
+            if (day % (smartOpts['nb_act_every'] ?? 6) == 0) _actions(e, role, 'bot_smart', rnd);
+          } else if (day % 15 == 0 || (bot == 'bot_none20' && day % 20 == 0)) {
             _abilityActions(e, abilities, role, smart: false);
             _actions(e, role, bot, rnd);
           }
@@ -461,7 +502,7 @@ Cell runCell({
           if (smartOpts['ability_actions'] == 1) _abilityActions(e, abilities, role, smart: true);
           if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: true);
           _smartBuy(e, abilities, role);
-          if (smartOpts['actions'] == 1 && day % 3 == 0) _actions(e, role, bot, rnd);
+          if (smartOpts['actions'] == 1 && day % (smartOpts['act_every'] ?? 3) == 0) _actions(e, role, bot, rnd);
           if (role == 'rescuer' && smartOpts['ops'] == 1) _rescuerOps(e, bot, rnd);
         default:
           break;

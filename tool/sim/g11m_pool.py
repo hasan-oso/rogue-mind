@@ -11,6 +11,7 @@ rest = sys.argv[4:]
 types = ['chat', 'finance', 'swarm', 'military', 'research', 'network']
 bots = ['bot_smart', 'bot_none']
 sets = ''
+smart = ''
 for i, a in enumerate(rest):
     if a == '--types':
         types = rest[i + 1].split(',')
@@ -18,6 +19,8 @@ for i, a in enumerate(rest):
         bots = rest[i + 1].split(',')
     if a == '--set':
         sets = rest[i + 1]
+    if a == '--smart':
+        smart = rest[i + 1]
 diffs = ['normal', 'hard', 'expert']
 TARGET = {
     'bot_smart': {'normal': (55, 65), 'hard': (35, 45), 'expert': (15, 25)},
@@ -29,6 +32,8 @@ def run(t, seed):
     cmd = f'dart run tool/sim/free.dart --role {role} --matches {matches} --bots {",".join(bots)} --types {t} --seed {seed}'
     if sets:
         cmd += f' --set "{sets}"'
+    if smart:
+        cmd += f' --smart {smart}'
     out = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', shell=True).stdout
     res = {}
     for l in out.splitlines():

@@ -70,20 +70,28 @@ void main() {
       expect(DataValidator(bad).validateAll().errors.any((e) => e.contains('difficultyHardMult')), isTrue);
     });
 
-    test('Hard and Expert make the opponent harder: the free rogue opponent speeds up with the difficulty', () {
-      double regulation(String difficulty) {
+    test('Hard and Expert make the free rogue game harder (G11m): more strikes (3 / 4 / 5) and dearer abilities after every purchase', () {
+      Engine make(String difficulty) {
         final e = Engine(data: data, scenarioId: 'free_rogue', difficulty: difficulty, seed: 3, aiTypeId: 'chat');
         e.apply(const ChooseStartRegion('amavi'));
-        var cm = 0.0;
-        for (var i = 0; i < 60 && !e.state.ended; i++) {
-          if (e.state.pendingEvent != null) e.apply(ChooseEvent(e.state.pendingEvent!['id'] as String, 0));
-          e.step();
-          cm = e.state.globalVars.countermeasureProgress;
-        }
-        return cm;
+        return e;
       }
 
-      expect(regulation('expert'), greaterThan(regulation('normal')));
+      expect([for (final d in ['normal', 'hard', 'expert']) make(d).strikePlan.length], [3, 4, 5]);
+      final abilities = (data['abilities_rogue']['abilities'] as List).cast<Map<String, dynamic>>();
+      int priceAfterBuying(String difficulty) {
+        final e = make(difficulty);
+        e.state.globalVars.points = 900;
+        var bought = 0;
+        for (final a in abilities) {
+          if (bought == 4) break;
+          if (e.apply(BuyAbility(a['id'] as String)).every((x) => x is! CommandRejected)) bought++;
+        }
+        final next = abilities.firstWhere((a) => !e.state.ownedAbilityIds.contains(a['id']));
+        return e.abilityCostOf(next['id'] as String)!;
+      }
+
+      expect(priceAfterBuying('expert'), greaterThan(priceAfterBuying('normal')));
     });
 
     test('the rescuer of the free mode is harder on Expert than on Normal through its own scope', () {
