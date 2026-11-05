@@ -146,7 +146,7 @@ void main() {
       await leave(tester);
     });
 
-    testWidgets('a completed ad grants +10 points and consumes the offer', (tester) async {
+    testWidgets('a completed ad grants the points of the button (10 for the AI, 1 for the rescuer: its points are smaller) and consumes the offer', (tester) async {
       AdsHub.service = FakeAdService(grantsReward: true);
       final c = controllerAt();
       await pumpMatch(tester, c);
@@ -157,7 +157,8 @@ void main() {
       await tester.tap(find.byKey(const Key('newslog_ad_offer')));
       await frames(tester);
 
-      expect(c.state.globalVars.points, before + 10);
+      expect(c.state.globalVars.points, before + c.pointsBoostValue);
+      expect(c.pointsBoostValue, c.isRescuer ? 1 : 10);
       expect(find.byKey(const Key('newslog_ad_offer')), findsNothing);
       await leave(tester);
     });

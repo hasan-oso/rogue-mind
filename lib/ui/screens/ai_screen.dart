@@ -180,7 +180,7 @@ class _AiScreenState extends State<AiScreen> {
                   const SizedBox(width: 4),
                   Text(nf.n(c.state.globalVars.points), key: const Key('ai_points'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble, fontSize: AppSizes.fontBodyLarge)),
                   const SizedBox(width: AppSizes.space8),
-                  HookAdButton(controller: c, hookId: 'research_boost', label: l.adPlus10),
+                  HookAdButton(controller: c, hookId: 'research_boost', label: l.adPlusPoints(nf.n(c.pointsBoostValue))),
                 ],
               ),
               const SizedBox(height: AppSizes.space8),

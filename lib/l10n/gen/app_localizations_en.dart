@@ -1517,9 +1517,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupBorrowUsed => 'You borrowed a feature for this match';
 
   @override
-  String get adPlus10 => '+10 points';
-
-  @override
   String get adReveal => 'Reveal the country now';
 
   @override
@@ -1599,6 +1596,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resultReasonCountermeasuresCompleted =>
       'Humans completed the countermeasures: their progress hit 100%.';
+
+  @override
+  String adPlusPoints(Object n) {
+    return '+$n points';
+  }
 
   @override
   String abilitiesTabCount(Object a, Object b) {

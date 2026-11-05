@@ -4,22 +4,23 @@ import '../model/region_state.dart';
 /// only answers questions ("how much faster does the AI grow here?") and keeps no state of its own. A match without a
 /// type (the six scenarios) uses [AiTypeRules.none] and every answer is neutral.
 class AiTypeRules {
-  const AiTypeRules._(this.id, this._p);
+  const AiTypeRules._(this.id, this._p, [this._role]);
 
   /// No type: all multipliers 1, no caps, no periodic rules.
   static const AiTypeRules none = AiTypeRules._(null, {});
 
   /// Rules of [typeId] from the decoded data/ai_types.json; [none] when [typeId] is null. An unknown id is an error.
-  factory AiTypeRules.fromData(Map<String, dynamic>? aiTypes, String? typeId) {
+  factory AiTypeRules.fromData(Map<String, dynamic>? aiTypes, String? typeId, {String? role}) {
     if (typeId == null) return none;
     final list = (aiTypes?['types'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
     final t = list.cast<Map<String, dynamic>?>().firstWhere((x) => x?['id'] == typeId, orElse: () => null);
     if (t == null) throw StateError('data/ai_types.json has no type "$typeId"');
-    return AiTypeRules._(typeId, (t['params'] as Map).cast<String, dynamic>());
+    return AiTypeRules._(typeId, (t['params'] as Map).cast<String, dynamic>(), role);
   }
 
   final String? id;
   final Map<String, dynamic> _p;
+  final String? _role;
 
   double _d(String k) {
     final v = _p[k];
@@ -40,15 +41,15 @@ class AiTypeRules {
   /// Spread through one link: military and research spread slower overall; the network type is faster over sea cables
   /// and slower over land fibre.
   double linkMult({required bool sea}) {
-    switch (id) {
-      case 'military':
-      case 'research':
-        return _d('spreadMult');
-      case 'network':
-        return sea ? _d('cableSpeedMult') : _d('fibreSpeedMult');
-      default:
-        return 1.0;
-    }
+    final base = switch (id) {
+      'military' || 'research' => _d('spreadMult'),
+      'network' => sea ? _d('cableSpeedMult') : _d('fibreSpeedMult'),
+      _ => 1.0,
+    };
+    // G11g: the optional `rescuerSpreadMult` of any type sets how fast the AI of the type spreads when the player is the rescuer
+    // (the type's slowness is an advantage for the rescuer, so it is calibrated apart from the AI role)
+    final side = _role == 'rescuer' ? ((_p['rescuerSpreadMult'] as num?)?.toDouble() ?? 1.0) : 1.0;
+    return base * side;
   }
 
   /// Swarm, "distribution": the presence in any region never exceeds this (null: no cap).
@@ -73,8 +74,9 @@ class AiTypeRules {
   /// Military, "shield": a human campaign cuts only this share of what it would cut.
   double get campaignMult => id == 'military' ? _d('campaignMult') : 1.0;
 
-  /// Research: the AI gains autonomy faster.
-  double get autonomyMult => id == 'research' ? _d('autonomyMult') : 1.0;
+  /// Research: the AI gains autonomy faster. G11g: any type may carry an `autonomyMult` of its own (the calibration knob that
+  /// sets the overall pace of a type); without one it is neutral.
+  double get autonomyMult => id == 'research' ? _d('autonomyMult') : ((_p['autonomyMult'] as num?)?.toDouble() ?? 1.0);
 
   /// Research, "learning": every N days the cheapest available ability is granted free (null: no such rule).
   int? get freeUpgradePeriodDays => id == 'research' ? _d('freeUpgradePeriodDays').round() : null;

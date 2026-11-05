@@ -37,7 +37,8 @@
             "maxPerMatch": 3,
             "effect": {
                 "kind": "points_add",
-                "value": 10
+                "value": 10,
+                "rescuerValue": 1
             }
         },
         "delay_opponent": {

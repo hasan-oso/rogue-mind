@@ -962,7 +962,6 @@
   "setupEnergyNeeded": "No energy to start the match",
   "setupBorrowPick": "Pick a feature you do not own to borrow for this match only",
   "setupBorrowUsed": "You borrowed a feature for this match",
-  "adPlus10": "+10 points",
   "adReveal": "Reveal the country now",
   "adIntel": "Intelligence report",
   "adExtraTeam": "Extra team",
@@ -1002,6 +1001,15 @@
   "resultReasonTimeExpired": "Time ran out before the goal was reached.",
   "resultReasonAutonomyAchieved": "The AI reached autonomy: autonomy progress hit 100%.",
   "resultReasonCountermeasuresCompleted": "Humans completed the countermeasures: their progress hit 100%.",
+  "adPlusPoints": "+{n} points",
+  "@adPlusPoints": {
+    "description": "ad.plus_points",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

@@ -2794,12 +2794,6 @@ abstract class AppLocalizations {
   /// **'You borrowed a feature for this match'**
   String get setupBorrowUsed;
 
-  /// No description provided for @adPlus10.
-  ///
-  /// In en, this message translates to:
-  /// **'+10 points'**
-  String get adPlus10;
-
   /// No description provided for @adReveal.
   ///
   /// In en, this message translates to:
@@ -2937,6 +2931,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Humans completed the countermeasures: their progress hit 100%.'**
   String get resultReasonCountermeasuresCompleted;
+
+  /// ad.plus_points
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} points'**
+  String adPlusPoints(Object n);
 
   /// abilities.tab_count
   ///

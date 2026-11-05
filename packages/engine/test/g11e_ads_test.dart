@@ -105,4 +105,18 @@ void main() {
       expect((rw[k] as Map)['minDay'], 0, reason: '$k is not held back to day 30');
     }
   });
+
+  test('G11g: the points button gives the rogue AI 10 and the rescuer 1 (its points are on a smaller scale; data-driven)', () {
+    final rg = rogue();
+    final before = rg.state.globalVars.points;
+    expect(rg.apply(const ApplyAdReward('research_boost')).whereType<CommandRejected>(), isEmpty);
+    expect(rg.state.globalVars.points - before, 10);
+
+    final rs = Engine(data: data, scenarioId: 'free_rescuer', difficulty: 'normal', seed: 5, aiTypeId: 'chat');
+    final b2 = rs.state.globalVars.points;
+    expect(rs.apply(const ApplyAdReward('research_boost')).whereType<CommandRejected>(), isEmpty);
+    final eff = (((data['ads_config']['rewarded'] as Map)['research_boost'] as Map)['effect'] as Map);
+    expect(rs.state.globalVars.points - b2, (eff['rescuerValue'] as num).toDouble());
+    expect(eff['rescuerValue'], 1);
+  });
 }

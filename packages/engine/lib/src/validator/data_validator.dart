@@ -577,7 +577,12 @@ class DataValidator {
         if (v is! num || v <= 0) errors.add('ai_type.$id.params.$k must be a positive number');
       }
       for (final k in params.keys) {
+        if (k == 'autonomyMult' || k == 'rescuerSpreadMult') continue; // the optional pace knobs of any type (G11g)
         if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
+      }
+      for (final k in ['autonomyMult', 'rescuerSpreadMult']) {
+        final pace = params[k];
+        if (pace != null && (pace is! num || pace < 0.3 || pace > 3.0)) errors.add('ai_type.$id.params.$k must be a number in 0.3..3.0');
       }
     }
     final parts = d['nameParts'] as Map<String, dynamic>?;
@@ -616,6 +621,14 @@ class DataValidator {
       _checkText3(sc['tagline'], maxLen: 80, field: 'free_play.$id.tagline', errors: errors);
       _checkText3(sc['briefing'], maxLen: 280, field: 'free_play.$id.briefing', errors: errors);
       if (overrides[id] == null) errors.add('balance.json scenarioOverrides missing free scenario $id');
+      final ov = overrides[id] as Map<String, dynamic>?;
+      final hard = ov?['difficultyHardMult'];
+      final expert = ov?['difficultyExpertMult'];
+      if (hard != null || expert != null) {
+        if (hard is! num || expert is! num || hard < 1.0 || expert < hard || expert > 2.0) {
+          errors.add('balance.json scenarioOverrides.$id difficultyHardMult / difficultyExpertMult must be numbers with 1.0 <= hard <= expert <= 2.0');
+        }
+      }
       for (final e in (sc['events'] as List? ?? const []).cast<Map<String, dynamic>>()) {
         _checkText3(e['text'], maxLen: 200, field: 'free_play.$id.event.${e['id']}.text', errors: errors);
       }
@@ -1132,6 +1145,10 @@ class DataValidator {
 
     // Check that every adHook in scenarios has a definition in rewarded
     final rewarded = ads['rewarded'] as Map<String, dynamic>? ?? {};
+    for (final h in rewarded.entries) {
+      final rv = ((h.value as Map<String, dynamic>)['effect'] as Map<String, dynamic>?)?['rescuerValue'];
+      if (rv != null && (rv is! num || rv <= 0)) errors.add('ads_config.rewarded.${h.key}.effect.rescuerValue must be a positive number');
+    }
     final scData = data['scenarios'] as Map<String, dynamic>? ?? {};
     final scenarios = scData['scenarios'] as List? ?? [];
     for (final sc in scenarios) {

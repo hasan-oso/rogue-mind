@@ -138,13 +138,22 @@
         },
         "free_rogue": {
             "opponentPowerMult": 1.0,
-            "locMult": 1.0,
-            "cmMult": 1.0
+            "locMult": 0.8,
+            "cmMult": 2.0,
+            "difficultyHardMult": 1.05,
+            "difficultyExpertMult": 1.1
         },
         "free_rescuer": {
-            "opponentPowerMult": 1.0,
+            "opponentPowerMult": 1.1,
             "locMult": 1.0,
-            "cmMult": 0.6
+            "cmMult": 0.6,
+            "difficultyHardMult": 1.05,
+            "difficultyExpertMult": 1.09,
+            "difficultyScope": [
+                "cost",
+                "ai_adaptation",
+                "ai_growth_rate"
+            ]
         }
     },
     "difficultyScope": {

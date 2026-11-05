@@ -1515,9 +1515,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setupBorrowUsed => 'Bu maç için bir özellik ödünç aldın';
 
   @override
-  String get adPlus10 => '+10 puan';
-
-  @override
   String get adReveal => 'Ülkeyi hemen aç';
 
   @override
@@ -1596,6 +1593,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get resultReasonCountermeasuresCompleted =>
       'İnsanlar karşı önlemleri tamamladı: ilerleme %100.';
+
+  @override
+  String adPlusPoints(Object n) {
+    return '+$n puan';
+  }
 
   @override
   String abilitiesTabCount(Object a, Object b) {

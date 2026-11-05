@@ -120,6 +120,9 @@ class Engine {
 
   /// g9f: which opponent parameters the Hard/Expert multiplier scales (balance.json `difficultyScope`, per role).
   bool _difficultyScales(String role, String param) {
+    // G11g: a free-play scenario may list its own scoped parameters in scenarioOverrides (`difficultyScope`)
+    final own = ((data['balance']['scenarioOverrides'] as Map<String, dynamic>?)?[scenarioId] as Map<String, dynamic>?)?['difficultyScope'] as List?;
+    if (own != null) return own.contains(param);
     final scope = data['balance']['difficultyScope'] as Map<String, dynamic>;
     return (scope[role] as List).contains(param);
   }
@@ -133,7 +136,7 @@ class Engine {
       data['regions']['links'] as List,
     );
 
-    _type = AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>?, state.aiTypeId);
+    _type = AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>?, state.aiTypeId, role: state.role);
     for (final r in (data['regions']['regions'] as List).cast<Map<String, dynamic>>()) {
       final c = (r['centroid'] as List).cast<num>();
       _centroids[r['id'] as String] = [c[0].toDouble(), c[1].toDouble()];
@@ -172,15 +175,16 @@ class Engine {
     final opp = scenarioJson['opponent'] as Map<String, dynamic>;
     final role = scenarioJson['role'] as String;
 
-    // Difficulty multiplier
+    // Difficulty multiplier (G11g: a free-play scenario may carry its own Hard / Expert multipliers in scenarioOverrides)
     final diffMults = balanceConstants['difficultyOpponentMult'] as List;
+    final own = (data['balance']['scenarioOverrides'] as Map<String, dynamic>?)?[scenarioId] as Map<String, dynamic>?;
     double diffMult;
     switch (difficulty) {
       case 'expert':
-        diffMult = (diffMults[2] as num).toDouble();
+        diffMult = (own?['difficultyExpertMult'] as num? ?? diffMults[2] as num).toDouble();
         break;
       case 'hard':
-        diffMult = (diffMults[1] as num).toDouble();
+        diffMult = (own?['difficultyHardMult'] as num? ?? diffMults[1] as num).toDouble();
         break;
       default:
         diffMult = (diffMults[0] as num).toDouble();
@@ -747,7 +751,8 @@ class Engine {
     state.adsUsedThisMatch++;
     final eff = hook['effect'] as Map<String, dynamic>;
     final kind = eff['kind'] as String;
-    final val = (eff['value'] as num).toDouble();
+    // G11g: the rescuer's points are on a much smaller scale (its prices are 3-20), so a hook may carry its own `rescuerValue`
+    final double val = (((state.role == 'rescuer' ? eff['rescuerValue'] : null) ?? eff['value']) as num).toDouble();
 
     switch (kind) {
       case 'points_add':

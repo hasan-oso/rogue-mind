@@ -230,6 +230,12 @@ class MatchController extends ChangeNotifier {
   /// The "extra team" ad (placement 8) makes sense: every team is busy and the maximum is not reached.
   bool get canBuyExtraTeam => isFreeRescuer && state.teams.length < _engine.teamsMax && state.teams.every((t) => !t.isIdle);
 
+  /// What the "+points" button gives in this match (data/ads_config.json; the rescuer's points are on a smaller scale).
+  int get pointsBoostValue {
+    final eff = (((GameRepository.instance.adsConfig['rewarded'] as Map)['research_boost'] as Map)['effect'] as Map);
+    return (((isRescuer ? eff['rescuerValue'] : null) ?? eff['value']) as num).round();
+  }
+
   /// The "delay the opponent" ad (placement 5) is offered once the opponent is at 50% of its progress.
   bool get opponentDelayOffered => opponentProgress >= 50;
 

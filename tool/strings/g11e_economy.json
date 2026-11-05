@@ -172,11 +172,6 @@
       "tr": "Bu maç için bir özellik ödünç aldın",
       "en": "You borrowed a feature for this match"
     },
-    "ad.plus10": {
-      "ar": "+10 نقاط",
-      "tr": "+10 puan",
-      "en": "+10 points"
-    },
     "ad.reveal": {
       "ar": "اكشف البلد فوراً",
       "tr": "Ülkeyi hemen aç",
@@ -291,6 +286,11 @@
       "ar": "أكمل البشر الإجراءات المضادة: اكتمل تقدمها 100%.",
       "tr": "İnsanlar karşı önlemleri tamamladı: ilerleme %100.",
       "en": "Humans completed the countermeasures: their progress hit 100%."
+    },
+    "ad.plus_points": {
+      "ar": "+{n} نقاط",
+      "tr": "+{n} puan",
+      "en": "+{n} points"
     }
   }
 }

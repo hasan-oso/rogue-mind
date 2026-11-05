@@ -263,23 +263,25 @@ void main() {
   });
 
   group('research: learning', () {
-    test('every 20 days the cheapest available ability is granted free; autonomy +15%, spread -15%', () {
+    test('every N days (data/ai_types.json) the cheapest available ability is granted free; the type pace comes from the data', () {
       final e = started('research');
-      expect(e.type.autonomyMult, 1.15);
-      expect(e.type.linkMult(sea: false), 0.85);
+      final params = ((data['ai_types']['types'] as List).firstWhere((t) => t['id'] == 'research') as Map)['params'] as Map;
+      final period = (params['freeUpgradePeriodDays'] as num).toInt();
+      expect(e.type.autonomyMult, (params['autonomyMult'] as num).toDouble());
+      expect(e.type.linkMult(sea: false), (params['spreadMult'] as num).toDouble());
       var granted = <String>[];
-      for (var i = 0; i < 41; i++) {
+      for (var i = 0; i < 2 * period + 1; i++) {
         final ev = e.step();
         granted += ev.whereType<FreeUpgradeGranted>().map((g) => g.abilityId).toList();
         final p = e.state.pendingEvent;
         if (p != null) e.apply(ChooseEvent(p['id'] as String, 0));
-        if (e.state.day == 19) expect(e.state.ownedAbilityIds, isEmpty);
-        if (e.state.day == 20) {
+        if (e.state.day == period - 1) expect(e.state.ownedAbilityIds, isEmpty);
+        if (e.state.day == period) {
           expect(granted.length, 1);
           expect(e.state.ownedAbilityIds, {granted.first});
         }
       }
-      expect(granted.length, 2, reason: 'days 20 and 40');
+      expect(granted.length, 2, reason: 'days $period and ${2 * period}');
       expect(granted.toSet().length, 2);
       // the free upgrade is the cheapest available one: nothing cheaper (with prerequisites met) was left out
       final cat = (data['free_play']['scenarios'] as List).first['categoryCostMultipliers'] as Map;

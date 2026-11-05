@@ -1504,9 +1504,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setupBorrowUsed => 'استعرتَ ميزة لهذه المباراة';
 
   @override
-  String get adPlus10 => '+10 نقاط';
-
-  @override
   String get adReveal => 'اكشف البلد فوراً';
 
   @override
@@ -1585,6 +1582,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get resultReasonCountermeasuresCompleted =>
       'أكمل البشر الإجراءات المضادة: اكتمل تقدمها 100%.';
+
+  @override
+  String adPlusPoints(Object n) {
+    return '+$n نقاط';
+  }
 
   @override
   String abilitiesTabCount(Object a, Object b) {

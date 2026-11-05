@@ -89,7 +89,9 @@
       "params": {
         "liquidityPeriodDays": 30,
         "liquidityDiscount": 0.5,
-        "financialVisibilityMult": 2.0
+        "financialVisibilityMult": 2.0,
+        "rescuerSpreadMult": 1.05,
+        "autonomyMult": 1.1
       }
     },
     {
@@ -121,7 +123,9 @@
       "params": {
         "presenceCap": 60,
         "extraStartRegions": 2,
-        "minStartDistanceDeg": 60
+        "minStartDistanceDeg": 60,
+        "autonomyMult": 1.35,
+        "rescuerSpreadMult": 1.05
       }
     },
     {
@@ -153,7 +157,9 @@
       "params": {
         "campaignMult": 0.5,
         "detectionMult": 1.3,
-        "spreadMult": 0.8
+        "spreadMult": 0.8,
+        "autonomyMult": 0.95,
+        "rescuerSpreadMult": 1.27
       }
     },
     {
@@ -177,15 +183,16 @@
           "en": "Learning"
         },
         "description": {
-          "ar": "كل 20 يوماً يحصل على أرخص قدرة متاحة مجاناً؛ ينتشر أبطأ بـ15% ويستقل أسرع بـ15%.",
-          "tr": "Her 20 günde bir en ucuz yeteneği bedavaya alır; %15 daha yavaş yayılır, %15 daha hızlı özerkleşir.",
-          "en": "Every 20 days gets the cheapest available ability for free; spreads 15% slower and gains autonomy 15% faster."
+          "ar": "كل 50 يوماً يحصل على أرخص قدرة متاحة مجاناً؛ لكنه يستقل أبطأ بـ22%.",
+          "tr": "Her 50 günde bir en ucuz yeteneği bedavaya alır; ama %22 daha yavaş özerkleşir.",
+          "en": "Every 50 days gets the cheapest available ability for free; but gains autonomy 22% slower."
         }
       },
       "params": {
-        "freeUpgradePeriodDays": 20,
-        "spreadMult": 0.85,
-        "autonomyMult": 1.15
+        "freeUpgradePeriodDays": 50,
+        "spreadMult": 1.0,
+        "autonomyMult": 0.78,
+        "rescuerSpreadMult": 1.04
       }
     },
     {
@@ -218,7 +225,9 @@
         "satelliteJamFactor": 0.5,
         "cableSpeedMult": 1.5,
         "cableDetectionMult": 0.7,
-        "fibreSpeedMult": 0.7
+        "fibreSpeedMult": 0.7,
+        "autonomyMult": 0.8,
+        "rescuerSpreadMult": 0.82
       }
     }
   ]
