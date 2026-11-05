@@ -888,9 +888,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get setupLabLocked => 'غير مملوك';
-
-  @override
   String get setupLabBorrow => 'استعر ميزة بإعلان';
 
   @override
@@ -1270,21 +1267,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get matchBtnControl => 'التحكم';
-
-  @override
-  String get topbarAuthority => 'السلطة';
-
-  @override
-  String get rworldTabWorld => 'العالم';
-
-  @override
-  String get rworldTabAuthority => 'السلطة';
-
-  @override
-  String get rworldTabIntel => 'الاستخبارات';
-
-  @override
-  String get rworldTabData => 'البيانات';
 
   @override
   String get rworldHealthy => 'سليم';
@@ -1756,9 +1738,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worldtabsLegendQuiet => 'لا نشاط';
 
   @override
-  String get worldtabsEtaTitle => 'الوقت المتوقع لاحتوائك';
-
-  @override
   String get worldtabsSpeedsTitle => 'ما يسرّع الاحتواء';
 
   @override
@@ -1839,9 +1818,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worldtabsStatusContained => 'محتواة';
 
   @override
-  String get worldtabsTableTitle => 'الدول حسب حضور الذكاء';
-
-  @override
   String get worldtabsChartTitle => 'حضور الذكاء عبر الأيام';
 
   @override
@@ -1849,9 +1825,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get worldtabsChartEmpty => 'لا بيانات بعد';
-
-  @override
-  String get worldtabsAiMapTitle => 'ما كُشف عن الذكاء';
 
   @override
   String get worldtabsAiEtaTitle => 'الوقت المتوقع لاحتواء الذكاء';
@@ -2190,51 +2163,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get worldSheetTitle => 'العالم';
 
   @override
-  String get worldTabProgress => 'التقدّم';
-
-  @override
-  String get worldTabRegions => 'المناطق';
-
-  @override
-  String get worldLineAiAutonomy => 'فقدان السيطرة';
-
-  @override
-  String get worldLineHumanCountermeasures => 'الإجراءات المضادة البشرية';
-
-  @override
-  String worldLimitLabel(Object n) {
-    return 'حدّ الخسارة: $n';
-  }
-
-  @override
-  String get worldWaiting => 'بانتظار الأيام الأولى...';
-
-  @override
-  String get worldColRegionName => 'المنطقة';
-
-  @override
-  String get worldColPortsStatus => 'المنافذ';
-
-  @override
-  String get worldUnknown => 'غير معروف';
-
-  @override
-  String get worldAxisDays => 'الأيام';
-
-  @override
   String get matchAdBadge => 'إعلان';
 
   @override
   String get topbarPts => 'نقاط';
-
-  @override
-  String get topbarContainment => 'الاحتواء';
-
-  @override
-  String get topbarAutonomy => 'الاستقلال';
-
-  @override
-  String get topbarCountermeasures => 'الإجراءات المضادة';
 
   @override
   String get topbarResume => 'استئناف';

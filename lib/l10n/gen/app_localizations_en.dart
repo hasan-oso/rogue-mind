@@ -900,9 +900,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get setupLabLocked => 'Not owned';
-
-  @override
   String get setupLabBorrow => 'Borrow a feature with an ad';
 
   @override
@@ -1283,21 +1280,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get matchBtnControl => 'Control';
-
-  @override
-  String get topbarAuthority => 'Authority';
-
-  @override
-  String get rworldTabWorld => 'World';
-
-  @override
-  String get rworldTabAuthority => 'Authority';
-
-  @override
-  String get rworldTabIntel => 'Intelligence';
-
-  @override
-  String get rworldTabData => 'Data';
 
   @override
   String get rworldHealthy => 'Healthy';
@@ -1773,9 +1755,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldtabsLegendQuiet => 'Quiet';
 
   @override
-  String get worldtabsEtaTitle => 'Expected time until you are contained';
-
-  @override
   String get worldtabsSpeedsTitle => 'What speeds it up';
 
   @override
@@ -1860,9 +1839,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldtabsStatusContained => 'Contained';
 
   @override
-  String get worldtabsTableTitle => 'Countries by AI presence';
-
-  @override
   String get worldtabsChartTitle => 'AI presence over the days';
 
   @override
@@ -1870,9 +1846,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get worldtabsChartEmpty => 'No data yet';
-
-  @override
-  String get worldtabsAiMapTitle => 'What has been revealed about the AI';
 
   @override
   String get worldtabsAiEtaTitle => 'Expected time to contain the AI';
@@ -2211,51 +2184,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldSheetTitle => 'World';
 
   @override
-  String get worldTabProgress => 'Progress';
-
-  @override
-  String get worldTabRegions => 'Regions';
-
-  @override
-  String get worldLineAiAutonomy => 'Loss of control';
-
-  @override
-  String get worldLineHumanCountermeasures => 'Human countermeasures';
-
-  @override
-  String worldLimitLabel(Object n) {
-    return 'Loss threshold: $n';
-  }
-
-  @override
-  String get worldWaiting => 'Waiting for the first days...';
-
-  @override
-  String get worldColRegionName => 'Region';
-
-  @override
-  String get worldColPortsStatus => 'Ports';
-
-  @override
-  String get worldUnknown => 'Unknown';
-
-  @override
-  String get worldAxisDays => 'Days';
-
-  @override
   String get matchAdBadge => 'AD';
 
   @override
   String get topbarPts => 'PTS';
-
-  @override
-  String get topbarContainment => 'CONTAINMENT';
-
-  @override
-  String get topbarAutonomy => 'AUTONOMY';
-
-  @override
-  String get topbarCountermeasures => 'COUNTERMEASURES';
 
   @override
   String get topbarResume => 'Resume';

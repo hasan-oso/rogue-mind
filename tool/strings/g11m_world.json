@@ -42,11 +42,6 @@
       "tr": "Etkinlik yok",
       "en": "Quiet"
     },
-    "worldtabs.eta_title": {
-      "ar": "الوقت المتوقع لاحتوائك",
-      "tr": "Tahmini sınırlanma süresi",
-      "en": "Expected time until you are contained"
-    },
     "worldtabs.speeds_title": {
       "ar": "ما يسرّع الاحتواء",
       "tr": "Sınırlamayı hızlandıran",
@@ -177,11 +172,6 @@
       "tr": "Sınırlandı",
       "en": "Contained"
     },
-    "worldtabs.table_title": {
-      "ar": "الدول حسب حضور الذكاء",
-      "tr": "Ülkeler, yapay zekâ varlığına göre",
-      "en": "Countries by AI presence"
-    },
     "worldtabs.chart_title": {
       "ar": "حضور الذكاء عبر الأيام",
       "tr": "Günlere göre yapay zekâ varlığı",
@@ -196,11 +186,6 @@
       "ar": "لا بيانات بعد",
       "tr": "Henüz veri yok",
       "en": "No data yet"
-    },
-    "worldtabs.ai_map_title": {
-      "ar": "ما كُشف عن الذكاء",
-      "tr": "Yapay zekâ hakkında ortaya çıkanlar",
-      "en": "What has been revealed about the AI"
     },
     "worldtabs.ai_eta_title": {
       "ar": "الوقت المتوقع لاحتواء الذكاء",

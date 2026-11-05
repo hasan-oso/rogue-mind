@@ -182,11 +182,6 @@
       "tr": "{n} araştırma",
       "en": "{n} research"
     },
-    "setup.lab_locked": {
-      "ar": "غير مملوك",
-      "tr": "Sahip değilsin",
-      "en": "Not owned"
-    },
     "setup.lab_borrow": {
       "ar": "استعر ميزة بإعلان",
       "tr": "Reklamla özellik ödünç al",

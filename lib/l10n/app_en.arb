@@ -536,7 +536,6 @@
       }
     }
   },
-  "setupLabLocked": "Not owned",
   "setupLabBorrow": "Borrow a feature with an ad",
   "setupLabPicked": "{n} of 5",
   "@setupLabPicked": {
@@ -832,11 +831,6 @@
   "matchCellIsolated": "Isolated",
   "matchUnknownRegion": "??? — needs an investigation",
   "matchBtnControl": "Control",
-  "topbarAuthority": "Authority",
-  "rworldTabWorld": "World",
-  "rworldTabAuthority": "Authority",
-  "rworldTabIntel": "Intelligence",
-  "rworldTabData": "Data",
   "rworldHealthy": "Healthy",
   "rworldHealthyNote": "Of the known countries, by population",
   "rworldInfectedKnown": "Countries with the AI (of the known)",
@@ -1103,7 +1097,6 @@
   "worldtabsLegendCampaign": "Human campaign",
   "worldtabsLegendOversight": "High oversight",
   "worldtabsLegendQuiet": "Quiet",
-  "worldtabsEtaTitle": "Expected time until you are contained",
   "worldtabsSpeedsTitle": "What speeds it up",
   "worldtabsSlowsTitle": "What slows it down",
   "worldtabsUpAttention": "The world's attention is high",
@@ -1138,11 +1131,9 @@
   "worldtabsColStatus": "Status",
   "worldtabsStatusBreached": "Breached",
   "worldtabsStatusContained": "Contained",
-  "worldtabsTableTitle": "Countries by AI presence",
   "worldtabsChartTitle": "AI presence over the days",
   "worldtabsChartKnownTitle": "Known presence over the days",
   "worldtabsChartEmpty": "No data yet",
-  "worldtabsAiMapTitle": "What has been revealed about the AI",
   "worldtabsAiEtaTitle": "Expected time to contain the AI",
   "worldtabsAiRate": "Rate: {n} points a day",
   "@worldtabsAiRate": {
@@ -1494,29 +1485,8 @@
     }
   },
   "worldSheetTitle": "World",
-  "worldTabProgress": "Progress",
-  "worldTabRegions": "Regions",
-  "worldLineAiAutonomy": "Loss of control",
-  "worldLineHumanCountermeasures": "Human countermeasures",
-  "worldLimitLabel": "Loss threshold: {n}",
-  "@worldLimitLabel": {
-    "description": "world.limit_label",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      }
-    }
-  },
-  "worldWaiting": "Waiting for the first days...",
-  "worldColRegionName": "Region",
-  "worldColPortsStatus": "Ports",
-  "worldUnknown": "Unknown",
-  "worldAxisDays": "Days",
   "matchAdBadge": "AD",
   "topbarPts": "PTS",
-  "topbarContainment": "CONTAINMENT",
-  "topbarAutonomy": "AUTONOMY",
-  "topbarCountermeasures": "COUNTERMEASURES",
   "topbarResume": "Resume",
   "topbarSpeedX": "{n}×",
   "@topbarSpeedX": {

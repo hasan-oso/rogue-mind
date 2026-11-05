@@ -27,7 +27,7 @@ Set<String> adHooks = {'research_boost', 'delay_opponent', 'intel_report'};
 int adBoostCap = 3;
 bool simAds = false; // --ads: the bots also use the in-match rewarded buttons (+10 points, delay the opponent, intelligence report)
 
-final Map<String, int> smartOpts = {'nb_top': 6, 'nb_every': 3, 'nb_best': 50, 'nb_bubbles': 75, 'actions': 1, 'ability_actions': 0, 'ops': 1, 'value': 1, 'order': 0, 'no_hack_datacenter': 1}; // hacking a data centre costs more than it gives; targeted ability actions raise attention more than they give
+final Map<String, int> smartOpts = {'nb_top': 6, 'nb_every': 3, 'nb_iso': 75, 'nb_best': 50, 'nb_bubbles': 75, 'actions': 1, 'ability_actions': 0, 'ops': 1, 'value': 1, 'order': 0, 'no_hack_datacenter': 1}; // hacking a data centre costs more than it gives; targeted ability actions raise attention more than they give
 
 const _allBots = ['bot_idle', 'bot_none', 'bot_smart', 'bot_greedy'];
 
@@ -395,7 +395,8 @@ void _rescuerOps(Engine e, String bot, math.Random rnd) {
     if (_ok(e.apply(SendTeam(t.id, pick.id)))) targeted.add(pick.id);
   }
   // G11m: the beginner also cuts the fibre and the cables of the countries he knows are infected, but only every tenth day
-  if (bot != 'bot_smart' && !(bot == 'bot_none' && (smartOpts['nb_iso'] ?? 1) == 1 && e.state.day % (smartOpts['nb_iso_every'] ?? 10) == 0)) return;
+  // G11n: the beginner looks at the isolation of a country on a given day with the chance `nb_iso` percent (a person who is watching, not a clock)
+  if (bot != 'bot_smart' && !(bot == 'bot_none' && rnd.nextDouble() * 100 < (smartOpts['nb_iso'] ?? 50))) return;
   final authority = e.state.globalVars.authority;
   for (final r in e.state.regions.values.where((r) => r.isRevealed)) {
     final cut = e.state.isolations[r.id] ?? const <String>{};
@@ -476,7 +477,7 @@ Cell runCell({
           if (day % (smartOpts['nb_every'] ?? 3) == 0) _beginnerBuy(e, abilities, role, rnd);
           // the beginner reads the situation like the good player (the same choice of actions) but only every few days
           if (day % (smartOpts['nb_act_every'] ?? 6) == 0) _actions(e, role, 'bot_smart', rnd);
-          if (role == 'rescuer' && day % (smartOpts['nb_ops_every'] ?? 5) == 0) _rescuerOps(e, bot, rnd);
+          if (role == 'rescuer' && day % (smartOpts['nb_ops_every'] ?? 1) == 0) _rescuerOps(e, bot, rnd);
           if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: false);
         case 'bot_smart':
           if (smartOpts['ability_actions'] == 1) _abilityActions(e, abilities, role, smart: true);

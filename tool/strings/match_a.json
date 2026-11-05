@@ -11,21 +11,6 @@
       "tr": "PUAN",
       "en": "PTS"
     },
-    "topbar.containment": {
-      "ar": "الاحتواء",
-      "tr": "SINIRLAMA",
-      "en": "CONTAINMENT"
-    },
-    "topbar.autonomy": {
-      "ar": "الاستقلال",
-      "tr": "ÖZERKLİK",
-      "en": "AUTONOMY"
-    },
-    "topbar.countermeasures": {
-      "ar": "الإجراءات المضادة",
-      "tr": "KARŞI ÖNLEMLER",
-      "en": "COUNTERMEASURES"
-    },
     "topbar.resume": {
       "ar": "استئناف",
       "tr": "Devam",

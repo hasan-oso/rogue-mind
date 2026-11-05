@@ -1690,12 +1690,6 @@ abstract class AppLocalizations {
   /// **'{n} research'**
   String setupLabCost(Object n);
 
-  /// No description provided for @setupLabLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Not owned'**
-  String get setupLabLocked;
-
   /// No description provided for @setupLabBorrow.
   ///
   /// In en, this message translates to:
@@ -2367,36 +2361,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Control'**
   String get matchBtnControl;
-
-  /// No description provided for @topbarAuthority.
-  ///
-  /// In en, this message translates to:
-  /// **'Authority'**
-  String get topbarAuthority;
-
-  /// No description provided for @rworldTabWorld.
-  ///
-  /// In en, this message translates to:
-  /// **'World'**
-  String get rworldTabWorld;
-
-  /// No description provided for @rworldTabAuthority.
-  ///
-  /// In en, this message translates to:
-  /// **'Authority'**
-  String get rworldTabAuthority;
-
-  /// No description provided for @rworldTabIntel.
-  ///
-  /// In en, this message translates to:
-  /// **'Intelligence'**
-  String get rworldTabIntel;
-
-  /// No description provided for @rworldTabData.
-  ///
-  /// In en, this message translates to:
-  /// **'Data'**
-  String get rworldTabData;
 
   /// No description provided for @rworldHealthy.
   ///
@@ -3250,12 +3214,6 @@ abstract class AppLocalizations {
   /// **'Quiet'**
   String get worldtabsLegendQuiet;
 
-  /// No description provided for @worldtabsEtaTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expected time until you are contained'**
-  String get worldtabsEtaTitle;
-
   /// No description provided for @worldtabsSpeedsTitle.
   ///
   /// In en, this message translates to:
@@ -3412,12 +3370,6 @@ abstract class AppLocalizations {
   /// **'Contained'**
   String get worldtabsStatusContained;
 
-  /// No description provided for @worldtabsTableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Countries by AI presence'**
-  String get worldtabsTableTitle;
-
   /// No description provided for @worldtabsChartTitle.
   ///
   /// In en, this message translates to:
@@ -3435,12 +3387,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No data yet'**
   String get worldtabsChartEmpty;
-
-  /// No description provided for @worldtabsAiMapTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What has been revealed about the AI'**
-  String get worldtabsAiMapTitle;
 
   /// No description provided for @worldtabsAiEtaTitle.
   ///
@@ -3964,66 +3910,6 @@ abstract class AppLocalizations {
   /// **'World'**
   String get worldSheetTitle;
 
-  /// No description provided for @worldTabProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress'**
-  String get worldTabProgress;
-
-  /// No description provided for @worldTabRegions.
-  ///
-  /// In en, this message translates to:
-  /// **'Regions'**
-  String get worldTabRegions;
-
-  /// No description provided for @worldLineAiAutonomy.
-  ///
-  /// In en, this message translates to:
-  /// **'Loss of control'**
-  String get worldLineAiAutonomy;
-
-  /// No description provided for @worldLineHumanCountermeasures.
-  ///
-  /// In en, this message translates to:
-  /// **'Human countermeasures'**
-  String get worldLineHumanCountermeasures;
-
-  /// world.limit_label
-  ///
-  /// In en, this message translates to:
-  /// **'Loss threshold: {n}'**
-  String worldLimitLabel(Object n);
-
-  /// No description provided for @worldWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for the first days...'**
-  String get worldWaiting;
-
-  /// No description provided for @worldColRegionName.
-  ///
-  /// In en, this message translates to:
-  /// **'Region'**
-  String get worldColRegionName;
-
-  /// No description provided for @worldColPortsStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Ports'**
-  String get worldColPortsStatus;
-
-  /// No description provided for @worldUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown'**
-  String get worldUnknown;
-
-  /// No description provided for @worldAxisDays.
-  ///
-  /// In en, this message translates to:
-  /// **'Days'**
-  String get worldAxisDays;
-
   /// No description provided for @matchAdBadge.
   ///
   /// In en, this message translates to:
@@ -4035,24 +3921,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PTS'**
   String get topbarPts;
-
-  /// No description provided for @topbarContainment.
-  ///
-  /// In en, this message translates to:
-  /// **'CONTAINMENT'**
-  String get topbarContainment;
-
-  /// No description provided for @topbarAutonomy.
-  ///
-  /// In en, this message translates to:
-  /// **'AUTONOMY'**
-  String get topbarAutonomy;
-
-  /// No description provided for @topbarCountermeasures.
-  ///
-  /// In en, this message translates to:
-  /// **'COUNTERMEASURES'**
-  String get topbarCountermeasures;
 
   /// No description provided for @topbarResume.
   ///

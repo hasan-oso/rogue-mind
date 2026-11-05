@@ -1,16 +1,10 @@
 {
   "schemaVersion": 1,
   "keys": {
-    "world.sheet_title": {"ar": "العالم", "tr": "Dünya", "en": "World"},
-    "world.tab_progress": {"ar": "التقدّم", "tr": "İlerleme", "en": "Progress"},
-    "world.tab_regions": {"ar": "المناطق", "tr": "Bölgeler", "en": "Regions"},
-    "world.line_ai_autonomy": {"ar": "فقدان السيطرة", "tr": "Kontrol kaybı", "en": "Loss of control"},
-    "world.line_human_countermeasures": {"ar": "الإجراءات المضادة البشرية", "tr": "İnsan karşı önlemleri", "en": "Human countermeasures"},
-    "world.limit_label": {"ar": "حدّ الخسارة: {n}", "tr": "Kayıp eşiği: {n}", "en": "Loss threshold: {n}"},
-    "world.waiting": {"ar": "بانتظار الأيام الأولى...", "tr": "İlk günler bekleniyor...", "en": "Waiting for the first days..."},
-    "world.col_region_name": {"ar": "المنطقة", "tr": "Bölge", "en": "Region"},
-    "world.col_ports_status": {"ar": "المنافذ", "tr": "Geçişler", "en": "Ports"},
-    "world.unknown": {"ar": "غير معروف", "tr": "Bilinmiyor", "en": "Unknown"},
-    "world.axis_days": {"ar": "الأيام", "tr": "Günler", "en": "Days"}
+    "world.sheet_title": {
+      "ar": "العالم",
+      "tr": "Dünya",
+      "en": "World"
+    }
   }
 }

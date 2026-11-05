@@ -895,9 +895,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get setupLabLocked => 'Sahip değilsin';
-
-  @override
   String get setupLabBorrow => 'Reklamla özellik ödünç al';
 
   @override
@@ -1279,21 +1276,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get matchBtnControl => 'Kontrol';
-
-  @override
-  String get topbarAuthority => 'Otorite';
-
-  @override
-  String get rworldTabWorld => 'Dünya';
-
-  @override
-  String get rworldTabAuthority => 'Otorite';
-
-  @override
-  String get rworldTabIntel => 'İstihbarat';
-
-  @override
-  String get rworldTabData => 'Veriler';
 
   @override
   String get rworldHealthy => 'Sağlam';
@@ -1770,9 +1752,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldtabsLegendQuiet => 'Etkinlik yok';
 
   @override
-  String get worldtabsEtaTitle => 'Tahmini sınırlanma süresi';
-
-  @override
   String get worldtabsSpeedsTitle => 'Sınırlamayı hızlandıran';
 
   @override
@@ -1857,9 +1836,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldtabsStatusContained => 'Sınırlandı';
 
   @override
-  String get worldtabsTableTitle => 'Ülkeler, yapay zekâ varlığına göre';
-
-  @override
   String get worldtabsChartTitle => 'Günlere göre yapay zekâ varlığı';
 
   @override
@@ -1867,9 +1843,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get worldtabsChartEmpty => 'Henüz veri yok';
-
-  @override
-  String get worldtabsAiMapTitle => 'Yapay zekâ hakkında ortaya çıkanlar';
 
   @override
   String get worldtabsAiEtaTitle => 'Yapay zekâyı sınırlamak için tahmini süre';
@@ -2209,51 +2182,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldSheetTitle => 'Dünya';
 
   @override
-  String get worldTabProgress => 'İlerleme';
-
-  @override
-  String get worldTabRegions => 'Bölgeler';
-
-  @override
-  String get worldLineAiAutonomy => 'Kontrol kaybı';
-
-  @override
-  String get worldLineHumanCountermeasures => 'İnsan karşı önlemleri';
-
-  @override
-  String worldLimitLabel(Object n) {
-    return 'Kayıp eşiği: $n';
-  }
-
-  @override
-  String get worldWaiting => 'İlk günler bekleniyor...';
-
-  @override
-  String get worldColRegionName => 'Bölge';
-
-  @override
-  String get worldColPortsStatus => 'Geçişler';
-
-  @override
-  String get worldUnknown => 'Bilinmiyor';
-
-  @override
-  String get worldAxisDays => 'Günler';
-
-  @override
   String get matchAdBadge => 'REKLAM';
 
   @override
   String get topbarPts => 'PUAN';
-
-  @override
-  String get topbarContainment => 'SINIRLAMA';
-
-  @override
-  String get topbarAutonomy => 'ÖZERKLİK';
-
-  @override
-  String get topbarCountermeasures => 'KARŞI ÖNLEMLER';
 
   @override
   String get topbarResume => 'Devam';

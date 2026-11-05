@@ -2,26 +2,6 @@
   "schemaVersion": 1,
   "note": "G11d: the rescuer's World screen (world, authority, intelligence with five filters, data) and the team drag hint.",
   "keys": {
-    "rworld.tab_world": {
-      "ar": "العالم",
-      "tr": "Dünya",
-      "en": "World"
-    },
-    "rworld.tab_authority": {
-      "ar": "السلطة",
-      "tr": "Otorite",
-      "en": "Authority"
-    },
-    "rworld.tab_intel": {
-      "ar": "الاستخبارات",
-      "tr": "İstihbarat",
-      "en": "Intelligence"
-    },
-    "rworld.tab_data": {
-      "ar": "البيانات",
-      "tr": "Veriler",
-      "en": "Data"
-    },
     "rworld.healthy": {
       "ar": "سليم",
       "tr": "Sağlam",
