@@ -662,36 +662,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newslogKindBreach => 'اختراق';
 
   @override
-  String get tourStep1Rescuer =>
-      'هذا شريط الخصم، وهو الذكاء المنفلت. كلما امتلأ اقترب الخطر، فراقبه دائماً.';
-
-  @override
-  String get tourStep1Rogue =>
-      'هذا شريط الخصم، وهم البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.';
-
-  @override
-  String get tourStep2 =>
-      'هذه نقاطك. تتجمع كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.';
-
-  @override
-  String get tourStep3 => 'انقر على أي منطقة في الخريطة لترى حالتها وأفعالها.';
-
-  @override
-  String get tourStep4 =>
-      'هذه أفعال المنطقة. لكل فعل ثمن بالنقاط، والأفعال القاسية تُنقص ثقة الناس.';
-
-  @override
-  String get tourStep5 => 'اشترِ قدرة: افتح «القدرات» وابدأ بالأرخص.';
-
-  @override
-  String get tourStep6Rescuer =>
-      'لماذا الثقة مهمة؟ إذا انخفضت ثقة منطقة رفضت أفعالك القاسية فيها. ابدأ بلطف واحتفظ بالقسوة للحظة الحاسمة.';
-
-  @override
-  String get tourStep6Rogue =>
-      'لماذا الثقة مهمة؟ ثقة الناس تُبقي رقابتهم منخفضة. إن خسروها اشتدت الرقابة عليك.';
-
-  @override
   String get tourNext => 'التالي';
 
   @override
@@ -704,6 +674,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String tourProgress(Object n, Object total) {
     return '$n من $total';
   }
+
+  @override
+  String get tourDay =>
+      'هنا اليوم الحالي من 240 وأزرار السرعة: إيقاف، ×1، ×2، ×4. اليوم الواحد خمس ثوانٍ عند ×1، و×2 و×4 يُفتحان بإعلان.';
+
+  @override
+  String get tourPoints =>
+      'هذه نقاطك. تزداد كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.';
+
+  @override
+  String get tourAdversary =>
+      'هذا شريط البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.';
+
+  @override
+  String get tourRegion => 'انقر على أي بلد في الخريطة لترى حالته.';
+
+  @override
+  String get tourRegionSheet =>
+      'هذه حالة البلد: انتشارك فيه، والرقابة، وثقة الناس. الأرقام الباهتة تقدير تقريبي لبلد لم تخترقه بعد.';
+
+  @override
+  String get tourAiButton => 'افتح شاشة «الذكاء» من هذا الزر.';
+
+  @override
+  String get tourAiNodes =>
+      'كل عقدة قدرة. المس عقدة لترى سعرها وأثرها؛ الأشرطة الشبحية تُريك ما سيتغير قبل أن تدفع. اشترِ الأرخص لتبدأ.';
+
+  @override
+  String get tourAiClose => 'أغلق الشاشة بزر × لتعود إلى الخريطة.';
+
+  @override
+  String get tourFinish =>
+      'هذه أساسيات اللعبة. يمكنك إعادة «تعلّم» متى شئت من القائمة. حظاً موفقاً.';
 
   @override
   String get topbarUndetected => 'لم يُكتشف بعد: الانتباه';
@@ -792,9 +795,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get menuContinue => 'متابعة المباراة';
-
-  @override
-  String get menuSoon => 'قريباً';
 
   @override
   String get setupTitle => 'مباراة جديدة';
@@ -1522,6 +1522,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String resultUnlocked(Object name) {
     return 'فُتح لك: $name';
   }
+
+  @override
+  String get adRiTitle => 'إعلان قصير';
+
+  @override
+  String adRiBody(Object n) {
+    return 'شاهد إعلاناً قصيراً حتى نهايته لتحصل على +$n بحث.';
+  }
+
+  @override
+  String get adRiWatch => 'شاهد';
+
+  @override
+  String get adRiNo => 'لا شكراً';
+
+  @override
+  String get resultRegionsReached => 'البلدان التي وصلتَ إليها';
+
+  @override
+  String get resultRegionsContained => 'البلدان المحتواة';
+
+  @override
+  String get resultPoints => 'النقاط';
+
+  @override
+  String get resultReasonTitle => 'السبب';
+
+  @override
+  String get resultReplay => 'العب مجدداً بنفس الإعدادات';
+
+  @override
+  String get resultShare => 'شارك النتيجة';
+
+  @override
+  String get resultReasonContainmentAchieved =>
+      'احتُوي الذكاء: بلغ الاحتواء 100%.';
+
+  @override
+  String get resultReasonAuthorityLost =>
+      'فقد المنقذ سلطته: توقفت البلدان عن الاستجابة.';
+
+  @override
+  String get resultReasonWorldHeldRescuer =>
+      'مرّت 240 يوماً وصمد العالم: لم يسيطر الذكاء.';
+
+  @override
+  String get resultReasonWorldHeldRogue =>
+      'مرّت 240 يوماً وصمد العالم: لم تبلغ الاستقلال.';
+
+  @override
+  String get resultReasonLossOfControl =>
+      'خرج الأمر عن السيطرة: بلغت السيطرة المفقودة 80%.';
+
+  @override
+  String get resultReasonTimeExpired => 'انتهى الوقت قبل بلوغ الهدف.';
+
+  @override
+  String get resultReasonAutonomyAchieved =>
+      'بلغ الذكاء الاستقلال: اكتمل تقدم الاستقلال 100%.';
+
+  @override
+  String get resultReasonCountermeasuresCompleted =>
+      'أكمل البشر الإجراءات المضادة: اكتمل تقدمها 100%.';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

@@ -206,7 +206,7 @@ void main() {
     final c = rescuer();
     addTearDown(c.dispose);
     await icons(tester);
-    await tester.pumpWidget(host(MatchScreen(scenarioId: 'free_rescuer', difficulty: 'normal', controller: c, startSequence: false, introZoom: false, showTutorial: false)));
+    await tester.pumpWidget(host(MatchScreen(scenarioId: 'free_rescuer', difficulty: 'normal', controller: c, startSequence: false, introZoom: false)));
     await tester.pump();
     await tester.tap(find.byKey(const Key('btn_world')));
     await tester.pump();

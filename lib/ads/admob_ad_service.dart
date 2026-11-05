@@ -345,6 +345,12 @@ class AdMobAdService extends AdService {
   }
 
   @override
+  Future<void> onResultLeave({required double secondsSinceLastTap, required bool dialogOpen}) async {
+    if (_disposed) return;
+    await _director.onResultLeave(secondsSinceLastTap: secondsSinceLastTap, dialogOpen: dialogOpen);
+  }
+
+  @override
   void onNaturalMoment(AdMoment moment) {
     if (_disposed) return;
     _director.onMoment(moment);

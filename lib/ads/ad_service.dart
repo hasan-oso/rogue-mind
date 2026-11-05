@@ -99,6 +99,10 @@ abstract class AdService extends ChangeNotifier {
   /// seconds since the last tap and its open dialogs (the old home screen).
   void onPlayTick(double dt, {required double secondsSinceLastTap, required bool dialogOpen}) {}
 
+  /// D33 (G11f): the player left a result screen (continue / home). The only place a forced ad may come: the service
+  /// applies every rule (3 s since the last tap, 240 s since any full-screen ad, alternation, two declines, 60 s retry).
+  Future<void> onResultLeave({required double secondsSinceLastTap, required bool dialogOpen}) async {}
+
   /// A natural break just happened (quest claim, upgrade done, stage change, back from the offline dialog).
   void onNaturalMoment(AdMoment moment) {}
 

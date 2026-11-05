@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
+import '../../ads/result_leave.dart';
 import '../widgets/hook_ad_button.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
@@ -36,7 +37,7 @@ class MatchScreen extends StatefulWidget {
     required this.difficulty,
     this.seed,
     this.controller,
-    this.showTutorial,
+    this.learn = false,
     this.askStartRegion,
     this.introZoom,
     this.setup,
@@ -62,9 +63,9 @@ class MatchScreen extends StatefulWidget {
   /// with an injected controller, unless a test forces it).
   final bool? askStartRegion;
 
-  /// Forces the guided first match on or off; null: shown on the first match of the player (never in injected-controller
-  /// tests).
-  final bool? showTutorial;
+  /// "Learn" (G11f): the guided match - nine hints that follow the real screens; it costs no energy, is not saved, and its
+  /// result gives no research or unlocks.
+  final bool learn;
 
   final String scenarioId;
   final String difficulty;
@@ -82,6 +83,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   late final bool _ownsController;
   bool _dialogOpen = false;
   bool _resultShown = false;
+  bool _continuePressed = false; // the result's Continue was pressed (D33: the only exit that may show an interstitial)
+  bool _replayPending = false; // the result's "play again" was pressed and the energy paid
   bool _lossRewardPaid = false;
   GuidedTourController? _tour;
   bool _choosingStart = false;
@@ -97,6 +100,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     _ownsController = widget.controller == null;
+    ResultLeaveAds.matchOpened();
     WidgetsBinding.instance.addObserver(this);
     _controller = widget.controller ??
         MatchController(
@@ -106,6 +110,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           ownedLabFeatures: ProgressService.instance.ownedFeatures,
           config: widget.resume?.config ?? widget.setup,
           resumeFrom: widget.resume,
+          learn: widget.learn,
         );
     _controller.addListener(_onControllerUpdate);
     AudioService.instance.startMusic(); // the danger follows once the controller notifies (it may not be initialised yet)
@@ -131,9 +136,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
         _controller.setSpeed(0);
       });
     }
-    final wantTour = widget.showTutorial ?? (_ownsController && !ProgressService.instance.tutorialDone && !_controller.isFree);
-    if (wantTour) {
-      if (_choosingStart) {
+    if (widget.learn) {
+      if (_choosingStart || _sequence) {
         _tourAfterStart = true;
       } else {
         WidgetsBinding.instance.addPostFrameCallback((_) => _startTour());
@@ -187,33 +191,47 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     }
   }
 
-  /// G10c: the guided first match. The match is paused while it runs; skipping or finishing marks it done for good.
+  /// "Learn": the guided match. The match is paused while a step is showing; skipping or finishing resumes it.
   void _startTour() {
     if (!mounted || _tour != null) return;
     _tourPrevSpeed = _controller.speed == 0 ? 1 : _controller.speed;
     _controller.setSpeed(0);
     final tour = GuidedTourController(
       onFinished: (skipped) {
-        ProgressService.instance.setTutorialDone();
         _tourEntry?.remove();
         _tourEntry = null;
         if (mounted && !_controller.isFinished) _controller.setSpeed(_tourPrevSpeed);
       },
       onEnterStep: (step) {
-        // the ability step needs the bottom bar: close the region sheet that the previous steps opened
-        if (step.id == 'ability' && Navigator.of(context).canPop()) Navigator.of(context).pop();
-        // the "action" step talks about the region sheet: open one if the player skipped the tap
-        if (step.id == 'action' && _controller.selectedRegionId == null && _controller.state.regions.isNotEmpty) {
+        // the AI button step needs the bottom bar: close the region sheet that the previous steps opened
+        if (step.id == 'ai_button' && Navigator.of(context).canPop()) Navigator.of(context).pop();
+        // the "state of the country" step talks about the region sheet: open one if the player skipped the tap
+        if (step.id == 'region_sheet' && _controller.selectedRegionId == null && _controller.state.regions.isNotEmpty) {
           _openRegionSheet(_controller.state.regions.keys.first);
         }
       },
     );
     _tour = tour;
-    _tourEntry = OverlayEntry(
-      builder: (_) => GuidedTourOverlay(tour: tour, rescuer: _controller.isRescuer, anchor: context),
-    );
-    Overlay.of(context, rootOverlay: true).insert(_tourEntry!);
+    _insertTour();
     tour.begin();
+  }
+
+  /// (Re)inserts the tour overlay on top of everything: a screen opened after it (the AI screen) would otherwise cover it.
+  void _insertTour() {
+    final tour = _tour;
+    if (tour == null || tour.finished || !mounted) return;
+    _tourEntry?.remove();
+    _tourEntry = OverlayEntry(builder: (_) => GuidedTourOverlay(tour: tour, anchor: context));
+    Overlay.of(context, rootOverlay: true).insert(_tourEntry!);
+  }
+
+  /// After a screen opened or closed: the tour goes back on top and looks again for the widget it highlights.
+  void _raiseTour() {
+    if (_tour == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _insertTour();
+      WidgetsBinding.instance.addPostFrameCallback((_) => _tour?.refresh());
+    });
   }
 
   /// Leaving the app: the match stops by itself and is saved (docs/G11_SPEC.md 3.2).
@@ -234,6 +252,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     _tourEntry = null;
     _tour?.dispose();
     _controller.removeListener(_onControllerUpdate);
+    ResultLeaveAds.matchClosed();
     AudioService.instance.stopMusic();
     if (_ownsController) _controller.dispose();
     super.dispose();
@@ -284,6 +303,16 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
               controller: _controller,
               // a second chance that ends in another loss must not pay the loss reward twice
               rewardsAlreadyGranted: _lossRewardPaid && isLoss,
+              learn: widget.learn,
+              aiName: _controller.aiName,
+              onReplay: widget.learn
+                  ? null
+                  : () {
+                      if (!ProgressService.instance.consumeEnergy()) return false;
+                      _replayPending = true;
+                      return true;
+                    },
+              onContinue: () => _continuePressed = true,
             ),
           ),
         );
@@ -291,14 +320,22 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
         if (!mounted) return;
         if (resume == true) {
           _resultShown = false; // the engine reopened the match: keep playing
+        } else if (_replayPending) {
+          unawaited(MatchSaveStore.clear());
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute<void>(
+              builder: (_) => MatchScreen(scenarioId: widget.scenarioId, difficulty: widget.difficulty, setup: _controller.config),
+            ),
+          );
         } else {
           Navigator.of(context).pop();
+          if (_continuePressed && !widget.learn) unawaited(ResultLeaveAds.afterResult()); // D33: the interstitial, if allowed
         }
       });
     }
   }
 
-  void _openFullScreen(Widget Function() build) {
+  void _openFullScreen(Widget Function() build, {VoidCallback? onClosed}) {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -307,7 +344,11 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
         listenable: _controller,
         builder: (context, _) => build(),
       ),
-    );
+    ).then((_) {
+      onClosed?.call();
+      _raiseTour();
+    });
+    _raiseTour();
   }
 
   void _openAbilitiesSheet() {
@@ -352,13 +393,16 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           restartLabel: l.pauseRestart,
           homeLabel: l.pauseHome,
           onContinue: resume,
+          restartEnabled: widget.learn || ProgressService.instance.energy.canStart(DateTime.now()),
           onRestart: () {
+            // a new match costs energy like any other (Learn is free)
+            if (!widget.learn && !ProgressService.instance.consumeEnergy()) return;
             final nav = Navigator.of(context);
             nav.pop();
             unawaited(MatchSaveStore.clear());
             nav.pushReplacement(
               MaterialPageRoute<void>(
-                builder: (_) => MatchScreen(scenarioId: widget.scenarioId, difficulty: widget.difficulty, setup: _controller.config),
+                builder: (_) => MatchScreen(scenarioId: widget.scenarioId, difficulty: widget.difficulty, setup: _controller.config, learn: widget.learn),
               ),
             );
           },
@@ -373,7 +417,10 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
   void _openControlScreen() => _openFullScreen(() => ControlScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
 
-  void _openAiScreen() => _openFullScreen(() => AiScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
+  void _openAiScreen() {
+    _openFullScreen(() => AiScreen(controller: _controller, onClose: () => Navigator.of(context).pop()), onClosed: () => _tour?.aiClosed());
+    _tour?.aiOpened();
+  }
 
   void _openWorldSheet() => _controller.isFreeRescuer ? _openFullScreen(() => RescuerWorldScreen(controller: _controller, onClose: () => Navigator.of(context).pop())) : _openWorldSheetDefault();
 
@@ -867,6 +914,7 @@ class _PauseCard extends StatelessWidget {
     required this.onContinue,
     required this.onRestart,
     required this.onHome,
+    this.restartEnabled = true,
   });
   final String title;
   final String note;
@@ -876,6 +924,7 @@ class _PauseCard extends StatelessWidget {
   final VoidCallback onContinue;
   final VoidCallback onRestart;
   final VoidCallback onHome;
+  final bool restartEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -899,7 +948,7 @@ class _PauseCard extends StatelessWidget {
               const SizedBox(height: AppSizes.space12),
               FilledButton(key: const Key('pause_continue'), onPressed: onContinue, child: Text(continueLabel)),
               const SizedBox(height: AppSizes.space8),
-              OutlinedButton(key: const Key('pause_restart'), onPressed: onRestart, child: Text(restartLabel)),
+              OutlinedButton(key: const Key('pause_restart'), onPressed: restartEnabled ? onRestart : null, child: Text(restartLabel)),
               const SizedBox(height: AppSizes.space8),
               OutlinedButton(key: const Key('pause_home'), onPressed: onHome, child: Text(homeLabel)),
             ],

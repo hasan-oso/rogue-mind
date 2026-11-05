@@ -1,11 +1,15 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../ads/ad_director.dart';
+import '../../ads/ads_hub.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/game_repository.dart';
 import '../../services/match_save.dart';
+import '../../services/new_game_config.dart';
 import '../../services/progress_service.dart';
 import '../map/world_image.dart';
 import '../../services/menu_ads.dart';
@@ -22,6 +26,16 @@ const kVersionLabel = 'v0.5.0';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  /// "Learn": a guided free-play match (the AI role, the first type, Normal); no energy, never saved, pays nothing.
+  void _startLearn(BuildContext context) {
+    final seed = DateTime.now().millisecondsSinceEpoch;
+    final parts = (GameRepository.instance.aiTypesRaw['nameParts'] as Map).cast<String, dynamic>();
+    final config = NewGameConfig(role: 'rogue_ai', aiTypeId: 'chat', difficulty: 'normal', aiName: AiNames.random(parts, seed));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => MatchScreen(scenarioId: config.scenarioId, difficulty: 'normal', seed: seed, setup: config, learn: true)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final progress = ProgressService.instance;
@@ -29,7 +43,7 @@ class HomeScreen extends StatelessWidget {
     final title = l.homeTitle;
     final subtitle = l.homeSubtitle;
 
-    return Scaffold(
+    return _ForcedAdHost(child: Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -208,8 +222,7 @@ class HomeScreen extends StatelessWidget {
                                   key: const Key('menu_learn'),
                                   icon: Icons.school,
                                   label: l.menuLearn,
-                                  soon: l.menuSoon,
-                                  onTap: null,
+                                  onTap: () => _startLearn(context),
                                 ),
                                 _MenuButton(
                                   key: const Key('menu_scenarios'),
@@ -250,8 +263,60 @@ class HomeScreen extends StatelessWidget {
       ),
         ],
       ),
-    );
+    ));
   }
+}
+
+/// Supplies the pre-screen and the reward of the rewarded interstitial to the ad service while the menu exists (D33): reward
+/// text, a clear "No thanks", no timer. The reward (research) comes from data/ads_config.json.
+class _ForcedAdHost extends StatefulWidget {
+  const _ForcedAdHost({required this.child});
+  final Widget child;
+
+  @override
+  State<_ForcedAdHost> createState() => _ForcedAdHostState();
+}
+
+class _ForcedAdHostState extends State<_ForcedAdHost> {
+  late final AdForcedHooks _hooks;
+
+  int get _reward => (((GameRepository.instance.adsConfig['interstitial'] as Map)['rewardedInterstitialReward'] as Map)['value'] as num).toInt();
+
+  @override
+  void initState() {
+    super.initState();
+    _hooks = AdForcedHooks(prompt: _prompt, onRewarded: () => ProgressService.instance.grantResearch(_reward, reason: 'Rewarded interstitial')); // l10n-ok: log text
+    AdsHub.service.forcedHooks = _hooks;
+  }
+
+  @override
+  void dispose() {
+    if (identical(AdsHub.service.forcedHooks, _hooks)) AdsHub.service.forcedHooks = null;
+    super.dispose();
+  }
+
+  Future<bool> _prompt() async {
+    if (!mounted) return false;
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false, // no timer and no auto-dismiss: only the two buttons answer
+      builder: (ctx) => AlertDialog(
+        key: const Key('ri_prompt'),
+        title: Text(l.adRiTitle),
+        content: Text(l.adRiBody(nf.n(_reward))),
+        actions: [
+          TextButton(key: const Key('ri_no'), onPressed: () => Navigator.of(ctx).pop(false), child: Text(l.adRiNo)),
+          FilledButton(key: const Key('ri_watch'), onPressed: () => Navigator.of(ctx).pop(true), child: Text(l.adRiWatch)),
+        ],
+      ),
+    );
+    return ok ?? false;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _QuickLangSwitcher extends StatelessWidget {
@@ -351,12 +416,11 @@ class _CurrencyPill extends StatelessWidget {
   }
 }
 
-/// One of the five secondary menu buttons. [onTap] null = not available yet (the [soon] note is shown).
+/// One of the five secondary menu buttons.
 class _MenuButton extends StatelessWidget {
-  const _MenuButton({super.key, required this.icon, required this.label, required this.onTap, this.soon});
+  const _MenuButton({super.key, required this.icon, required this.label, required this.onTap});
   final IconData icon;
   final String label;
-  final String? soon;
   final VoidCallback? onTap;
 
   @override
@@ -376,7 +440,6 @@ class _MenuButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall)),
-            if (soon != null) Text(soon!, style: const TextStyle(fontSize: 9, color: AppColors.textSecondary)),
           ],
         ),
         onPressed: onTap,

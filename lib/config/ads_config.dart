@@ -68,6 +68,10 @@ class AdsConfig {
   /// A forced ad is never shown sooner than this after ANY other full-screen ad (forced or chosen by the player).
   static const int fullScreenGapSec = 90;
 
+  /// D33 (G11f): the interstitial that follows leaving a result screen is never shown sooner than this after ANY other
+  /// full-screen ad (a rewarded one included). Mirrors `interstitial.minGapSec` of data/ads_config.json (a test keeps them equal).
+  static const int resultLeaveGapSec = 240;
+
   /// No ad of any kind (and no rewarded buttons) this long after the start of the first-ever session.
   static const int firstSessionNoAdsSec = 240;
 

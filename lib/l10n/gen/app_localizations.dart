@@ -1282,54 +1282,6 @@ abstract class AppLocalizations {
   /// **'Breach'**
   String get newslogKindBreach;
 
-  /// No description provided for @tourStep1Rescuer.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it.'**
-  String get tourStep1Rescuer;
-
-  /// No description provided for @tourStep1Rogue.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you.'**
-  String get tourStep1Rogue;
-
-  /// No description provided for @tourStep2.
-  ///
-  /// In en, this message translates to:
-  /// **'These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points.'**
-  String get tourStep2;
-
-  /// No description provided for @tourStep3.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap any region on the map to see its status and actions.'**
-  String get tourStep3;
-
-  /// No description provided for @tourStep4.
-  ///
-  /// In en, this message translates to:
-  /// **'These are the region\'s actions. Each one costs points, and harsh ones lower people\'s trust.'**
-  String get tourStep4;
-
-  /// No description provided for @tourStep5.
-  ///
-  /// In en, this message translates to:
-  /// **'Buy an ability: open Abilities and start with the cheapest.'**
-  String get tourStep5;
-
-  /// No description provided for @tourStep6Rescuer.
-  ///
-  /// In en, this message translates to:
-  /// **'Why does trust matter? When a region\'s trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment.'**
-  String get tourStep6Rescuer;
-
-  /// No description provided for @tourStep6Rogue.
-  ///
-  /// In en, this message translates to:
-  /// **'Why does trust matter? People\'s trust keeps oversight low. If they lose it, oversight tightens around you.'**
-  String get tourStep6Rogue;
-
   /// No description provided for @tourNext.
   ///
   /// In en, this message translates to:
@@ -1353,6 +1305,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} of {total}'**
   String tourProgress(Object n, Object total);
+
+  /// No description provided for @tourDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad.'**
+  String get tourDay;
+
+  /// No description provided for @tourPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points.'**
+  String get tourPoints;
+
+  /// No description provided for @tourAdversary.
+  ///
+  /// In en, this message translates to:
+  /// **'This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you.'**
+  String get tourAdversary;
+
+  /// No description provided for @tourRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any country on the map to see its state.'**
+  String get tourRegion;
+
+  /// No description provided for @tourRegionSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the country\'s state: your spread, oversight and people\'s trust. Faded numbers are a rough estimate for a country you have not entered yet.'**
+  String get tourRegionSheet;
+
+  /// No description provided for @tourAiButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the AI screen with this button.'**
+  String get tourAiButton;
+
+  /// No description provided for @tourAiNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin.'**
+  String get tourAiNodes;
+
+  /// No description provided for @tourAiClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the screen with the × button to go back to the map.'**
+  String get tourAiClose;
+
+  /// No description provided for @tourFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Those are the basics. You can repeat Learn from the menu whenever you like. Good luck.'**
+  String get tourFinish;
 
   /// No description provided for @topbarUndetected.
   ///
@@ -1509,12 +1515,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue match'**
   String get menuContinue;
-
-  /// No description provided for @menuSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon'**
-  String get menuSoon;
 
   /// No description provided for @setupTitle.
   ///
@@ -2829,6 +2829,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlocked: {name}'**
   String resultUnlocked(Object name);
+
+  /// No description provided for @adRiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A short ad'**
+  String get adRiTitle;
+
+  /// ad.ri_body
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad to the end to get +{n} research.'**
+  String adRiBody(Object n);
+
+  /// No description provided for @adRiWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get adRiWatch;
+
+  /// No description provided for @adRiNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get adRiNo;
+
+  /// No description provided for @resultRegionsReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries reached'**
+  String get resultRegionsReached;
+
+  /// No description provided for @resultRegionsContained.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries contained'**
+  String get resultRegionsContained;
+
+  /// No description provided for @resultPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get resultPoints;
+
+  /// No description provided for @resultReasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get resultReasonTitle;
+
+  /// No description provided for @resultReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again with the same settings'**
+  String get resultReplay;
+
+  /// No description provided for @resultShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the result'**
+  String get resultShare;
+
+  /// No description provided for @resultReasonContainmentAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI was contained: containment reached 100%.'**
+  String get resultReasonContainmentAchieved;
+
+  /// No description provided for @resultReasonAuthorityLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The rescuer lost its authority: the countries stopped responding.'**
+  String get resultReasonAuthorityLost;
+
+  /// No description provided for @resultReasonWorldHeldRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'240 days passed and the world held: the AI did not take control.'**
+  String get resultReasonWorldHeldRescuer;
+
+  /// No description provided for @resultReasonWorldHeldRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'240 days passed and the world held: you did not reach autonomy.'**
+  String get resultReasonWorldHeldRogue;
+
+  /// No description provided for @resultReasonLossOfControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Control was lost: loss of control reached 80%.'**
+  String get resultReasonLossOfControl;
+
+  /// No description provided for @resultReasonTimeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ran out before the goal was reached.'**
+  String get resultReasonTimeExpired;
+
+  /// No description provided for @resultReasonAutonomyAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI reached autonomy: autonomy progress hit 100%.'**
+  String get resultReasonAutonomyAchieved;
+
+  /// No description provided for @resultReasonCountermeasuresCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Humans completed the countermeasures: their progress hit 100%.'**
+  String get resultReasonCountermeasuresCompleted;
 
   /// abilities.tab_count
   ///

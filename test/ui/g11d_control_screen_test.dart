@@ -213,7 +213,7 @@ void main() {
           locale: const Locale('ar'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: MatchScreen(scenarioId: 'free_rescuer', difficulty: 'normal', controller: c, startSequence: false, introZoom: false, showTutorial: false),
+          home: MatchScreen(scenarioId: 'free_rescuer', difficulty: 'normal', controller: c, startSequence: false, introZoom: false),
         );
 
     testWidgets('the rescuer top bar shows authority and points, not the two progress bars; the bottom bar has its own counters', (tester) async {

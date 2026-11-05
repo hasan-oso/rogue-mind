@@ -5,7 +5,6 @@ import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/services/match_controller.dart';
-import 'package:zerooversight/services/progress_service.dart';
 import 'package:zerooversight/ui/map/world_geometry.dart';
 import 'package:zerooversight/ui/map/world_painter.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
@@ -20,7 +19,6 @@ void main() {
   setUpAll(() async {
     AudioService.instance.sfxEnabled = false;
     await GameRepository.instance.loadAll();
-    await ProgressService.instance.setTutorialDone();
   });
 
   Future<void> frames(WidgetTester tester, {int n = 3}) async {
@@ -54,7 +52,6 @@ void main() {
           scenarioId: c.scenarioId,
           difficulty: 'normal',
           controller: c,
-          showTutorial: false,
           askStartRegion: ask,
           introZoom: zoom,
         ),
@@ -243,7 +240,7 @@ void main() {
         theme: AppTheme.darkTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, showTutorial: false, askStartRegion: false),
+        home: MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, askStartRegion: false),
       ),
     );
     await frames(tester);

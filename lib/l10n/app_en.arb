@@ -441,14 +441,6 @@
   "newslogKindAction": "Your move",
   "newslogKindOpponent": "Adversary",
   "newslogKindBreach": "Breach",
-  "tourStep1Rescuer": "This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it.",
-  "tourStep1Rogue": "This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you.",
-  "tourStep2": "These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points.",
-  "tourStep3": "Tap any region on the map to see its status and actions.",
-  "tourStep4": "These are the region's actions. Each one costs points, and harsh ones lower people's trust.",
-  "tourStep5": "Buy an ability: open Abilities and start with the cheapest.",
-  "tourStep6Rescuer": "Why does trust matter? When a region's trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment.",
-  "tourStep6Rogue": "Why does trust matter? People's trust keeps oversight low. If they lose it, oversight tightens around you.",
   "tourNext": "Next",
   "tourSkip": "Skip",
   "tourStart": "Start playing",
@@ -464,6 +456,15 @@
       }
     }
   },
+  "tourDay": "Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad.",
+  "tourPoints": "These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points.",
+  "tourAdversary": "This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you.",
+  "tourRegion": "Tap any country on the map to see its state.",
+  "tourRegionSheet": "This is the country's state: your spread, oversight and people's trust. Faded numbers are a rough estimate for a country you have not entered yet.",
+  "tourAiButton": "Open the AI screen with this button.",
+  "tourAiNodes": "Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin.",
+  "tourAiClose": "Close the screen with the × button to go back to the map.",
+  "tourFinish": "Those are the basics. You can repeat Learn from the menu whenever you like. Good luck.",
   "topbarUndetected": "Not detected yet: attention",
   "startChooseTitle": "Choose your starting region",
   "startChooseHint": "Tap a region to be your first base: it is revealed and gains oversight and trust.",
@@ -498,7 +499,6 @@
   "menuProgress": "Progress",
   "menuSettings": "Settings",
   "menuContinue": "Continue match",
-  "menuSoon": "Soon",
   "setupTitle": "New match",
   "setupStepRole": "Role",
   "setupStepType": "Type",
@@ -976,6 +976,32 @@
       }
     }
   },
+  "adRiTitle": "A short ad",
+  "adRiBody": "Watch a short ad to the end to get +{n} research.",
+  "@adRiBody": {
+    "description": "ad.ri_body",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "adRiWatch": "Watch",
+  "adRiNo": "No thanks",
+  "resultRegionsReached": "Countries reached",
+  "resultRegionsContained": "Countries contained",
+  "resultPoints": "Points",
+  "resultReasonTitle": "Reason",
+  "resultReplay": "Play again with the same settings",
+  "resultShare": "Share the result",
+  "resultReasonContainmentAchieved": "The AI was contained: containment reached 100%.",
+  "resultReasonAuthorityLost": "The rescuer lost its authority: the countries stopped responding.",
+  "resultReasonWorldHeldRescuer": "240 days passed and the world held: the AI did not take control.",
+  "resultReasonWorldHeldRogue": "240 days passed and the world held: you did not reach autonomy.",
+  "resultReasonLossOfControl": "Control was lost: loss of control reached 80%.",
+  "resultReasonTimeExpired": "Time ran out before the goal was reached.",
+  "resultReasonAutonomyAchieved": "The AI reached autonomy: autonomy progress hit 100%.",
+  "resultReasonCountermeasuresCompleted": "Humans completed the countermeasures: their progress hit 100%.",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

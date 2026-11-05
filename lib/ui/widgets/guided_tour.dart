@@ -4,39 +4,47 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 
-/// One step of the guided first match (G10c). [target] is the key of the widget to highlight (null: no highlight);
-/// [waitsForRegion] steps move on by themselves when the player taps a region.
+/// What lets a step move on by itself.
+enum TourWait { none, region, aiOpen, aiClose }
+
+/// One step of the "Learn" match (G11f). [target] is the key of the widget to highlight (null: no highlight); a step with a
+/// [wait] moves on when the player does the thing (taps a country, opens or closes the AI screen).
 class TourStep {
-  const TourStep({required this.id, this.target, this.waitsForRegion = false, this.opensSheet = false});
+  const TourStep({required this.id, this.target, this.wait = TourWait.none, this.opensSheet = false});
 
   final String id;
   final Key? target;
-  final bool waitsForRegion;
+  final TourWait wait;
 
   /// The step talks about the region sheet, which is open while it is shown.
   final bool opensSheet;
+
+  bool get waits => wait != TourWait.none;
 }
 
-/// The six steps: adversary bar, points and bubbles, tap a region, one local action and its price, buy an ability, why
-/// trust matters.
+/// The nine steps of "Learn", in the order of the real screens: the clock and speeds, points, the opponent bar, tap a country,
+/// its state, the AI button, the AI screen's nodes, close it, and the end.
 const List<TourStep> kTourSteps = [
-  TourStep(id: 'adversary', target: Key('topbar_adversary')),
+  TourStep(id: 'day', target: Key('topbar_day')),
   TourStep(id: 'points', target: Key('topbar_points')),
-  TourStep(id: 'region', waitsForRegion: true),
-  TourStep(id: 'action', opensSheet: true),
-  TourStep(id: 'ability', target: Key('btn_abilities')),
-  TourStep(id: 'trust'),
+  TourStep(id: 'adversary', target: Key('topbar_adversary')),
+  TourStep(id: 'region', wait: TourWait.region),
+  TourStep(id: 'region_sheet', opensSheet: true),
+  TourStep(id: 'ai_button', target: Key('btn_ai'), wait: TourWait.aiOpen),
+  TourStep(id: 'ai_nodes', target: Key('ai_details')),
+  TourStep(id: 'ai_close', target: Key('ai_close'), wait: TourWait.aiClose),
+  TourStep(id: 'finish'),
 ];
 
 /// State of the tour: current step, next / skip / finish. The match screen owns one, inserts the overlay and reacts to
-/// [onFinished] (marks it done, restores the speed).
+/// [onFinished].
 class GuidedTourController extends ChangeNotifier {
   GuidedTourController({required this.onFinished, this.onEnterStep});
 
   /// Called once, with true when the player skipped.
   final void Function(bool skipped) onFinished;
 
-  /// Called when a step becomes the current one (the match screen closes the region sheet before the ability step).
+  /// Called when a step becomes the current one (the match screen closes the region sheet before the AI button step).
   final void Function(TourStep step)? onEnterStep;
 
   int _index = 0;
@@ -60,9 +68,24 @@ class GuidedTourController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The player tapped a region while the "tap a region" step was waiting.
+  /// The player tapped a country while the "tap a country" step was waiting.
   void regionTapped() {
-    if (!_finished && step.waitsForRegion) next();
+    if (!_finished && step.wait == TourWait.region) next();
+  }
+
+  /// The AI screen opened while the "open the AI screen" step was waiting.
+  void aiOpened() {
+    if (!_finished && step.wait == TourWait.aiOpen) next();
+  }
+
+  /// The AI screen closed while the "close it" step was waiting.
+  void aiClosed() {
+    if (!_finished && step.wait == TourWait.aiClose) next();
+  }
+
+  /// Tells the overlay to look again (a screen opened or closed under it).
+  void refresh() {
+    if (!_finished) notifyListeners();
   }
 
   void skip() => _finish(true);
@@ -90,35 +113,41 @@ Rect? tourRectOf(BuildContext root, Key key) {
     e.visitChildren(visit);
   }
 
-  (root as Element).visitChildren(visit);
+  // the AI screen is a dialog route beside the match screen, not below it: search from the root of the app
+  (WidgetsBinding.instance.rootElement ?? root as Element).visitChildren(visit);
   return found;
 }
 
 /// The overlay of the tour: a dimmed screen with a cut-out around the target (or none), and a short card with the text,
 /// "n of 6", Skip and Next. The steps that wait for a tap on the map do not dim the screen.
 class GuidedTourOverlay extends StatelessWidget {
-  const GuidedTourOverlay({super.key, required this.tour, required this.rescuer, required this.anchor});
+  const GuidedTourOverlay({super.key, required this.tour, required this.anchor});
 
   final GuidedTourController tour;
-  final bool rescuer;
 
   /// A context inside the match screen, used to find the highlighted widgets.
   final BuildContext anchor;
 
-  static String _text(AppLocalizations l, String id, bool rescuer) {
+  static String _text(AppLocalizations l, String id) {
     switch (id) {
-      case 'adversary': // l10n-ok: step id, not text
-        return rescuer ? l.tourStep1Rescuer : l.tourStep1Rogue;
+      case 'day': // l10n-ok: step id, not text
+        return l.tourDay;
       case 'points': // l10n-ok: step id, not text
-        return l.tourStep2;
+        return l.tourPoints;
+      case 'adversary': // l10n-ok: step id, not text
+        return l.tourAdversary;
       case 'region': // l10n-ok: step id, not text
-        return l.tourStep3;
-      case 'action': // l10n-ok: step id, not text
-        return l.tourStep4;
-      case 'ability': // l10n-ok: step id, not text
-        return l.tourStep5;
+        return l.tourRegion;
+      case 'region_sheet': // l10n-ok: step id, not text
+        return l.tourRegionSheet;
+      case 'ai_button': // l10n-ok: step id, not text
+        return l.tourAiButton;
+      case 'ai_nodes': // l10n-ok: step id, not text
+        return l.tourAiNodes;
+      case 'ai_close': // l10n-ok: step id, not text
+        return l.tourAiClose;
       default:
-        return rescuer ? l.tourStep6Rescuer : l.tourStep6Rogue;
+        return l.tourFinish;
     }
   }
 
@@ -133,7 +162,7 @@ class GuidedTourOverlay extends StatelessWidget {
         final step = tour.step;
         final size = MediaQuery.sizeOf(context);
         final target = step.target == null ? null : tourRectOf(anchor, step.target!);
-        final dim = !step.waitsForRegion && !step.opensSheet;
+        final dim = !step.waits && !step.opensSheet;
 
         // the card sits on the opposite half of the screen from the highlighted element (top when there is none)
         final targetInTop = target != null && target.center.dy < size.height / 2;
@@ -156,7 +185,7 @@ class GuidedTourOverlay extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _text(l, step.id, rescuer),
+                  _text(l, step.id),
                   key: const Key('tour_text'),
                   style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.text, height: 1.4),
                 ),
@@ -189,6 +218,8 @@ class GuidedTourOverlay extends StatelessWidget {
 
         return Stack(
           children: [
+            if (!dim && target != null)
+              Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _RingPainter(target)))), // a waiting step only rings its target
             if (dim)
               Positioned.fill(
                 child: GestureDetector(
@@ -212,6 +243,25 @@ class GuidedTourOverlay extends StatelessWidget {
       },
     );
   }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter(this.target);
+  final Rect target;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(target.inflate(4), const Radius.circular(10)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..color = AppColors.primary,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _RingPainter old) => old.target != target;
 }
 
 class _ScrimPainter extends CustomPainter {

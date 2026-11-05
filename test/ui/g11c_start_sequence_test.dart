@@ -112,7 +112,7 @@ void main() {
     });
   });
 
-  testWidgets('menu: six buttons, Play opens the start sequence, Learn and Progress are not open yet', (tester) async {
+  testWidgets('menu: six buttons, Play opens the start sequence', (tester) async {
     phone(tester);
     await tester.pumpWidget(app(const HomeScreen()));
     await tester.pump();
@@ -120,7 +120,7 @@ void main() {
       expect(find.byKey(Key(k)), findsOneWidget, reason: k);
     }
     expect(find.byKey(const Key('menu_continue')), findsNothing, reason: 'no saved match yet');
-    expect(tester.widget<OutlinedButton>(find.descendant(of: find.byKey(const Key('menu_learn')), matching: find.byType(OutlinedButton))).onPressed, isNull);
+    expect(tester.widget<OutlinedButton>(find.descendant(of: find.byKey(const Key('menu_learn')), matching: find.byType(OutlinedButton))).onPressed, isNotNull, reason: 'G11f: Learn is open');
     await tester.tap(find.byKey(const Key('menu_play')));
     await tester.pumpAndSettle();
     expect(find.byType(NewGameScreen), findsOneWidget);
@@ -356,7 +356,7 @@ void main() {
       phone(tester);
       final c = controller('chat', rescuer: true);
       addTearDown(c.dispose);
-      await tester.pumpWidget(app(MatchScreen(scenarioId: 'free_rescuer', difficulty: 'normal', controller: c, startSequence: true, introZoom: false, showTutorial: false)));
+      await tester.pumpWidget(app(MatchScreen(scenarioId: 'free_rescuer', difficulty: 'normal', controller: c, startSequence: true, introZoom: false)));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const Key('welcome_card')), findsOneWidget);

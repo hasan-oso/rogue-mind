@@ -662,38 +662,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newslogKindBreach => 'İlk iz';
 
   @override
-  String get tourStep1Rescuer =>
-      'Bu rakip çubuğu, kontrolden çıkan yapay zekâ. Doldukça tehlike yaklaşır; hep izle.';
-
-  @override
-  String get tourStep1Rogue =>
-      'Bu rakip çubuğu: insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.';
-
-  @override
-  String get tourStep2 =>
-      'Bunlar puanların. Her gün birikir; haritada çıkan baloncuklara dokun, ekstra puan topla.';
-
-  @override
-  String get tourStep3 =>
-      'Durumunu ve eylemlerini görmek için haritada herhangi bir bölgeye dokun.';
-
-  @override
-  String get tourStep4 =>
-      'Bunlar bölgenin eylemleri. Her eylemin puan bedeli var; sert eylemler halkın güvenini azaltır.';
-
-  @override
-  String get tourStep5 =>
-      'Bir yetenek satın al: «Yetenekler»i aç ve en ucuzla başla.';
-
-  @override
-  String get tourStep6Rescuer =>
-      'Güven neden önemli? Bir bölgenin güveni düşerse sert eylemlerini orada reddeder. Nazik başla, sertliği kritik ana sakla.';
-
-  @override
-  String get tourStep6Rogue =>
-      'Güven neden önemli? Halkın güveni gözetimi düşük tutar. Kaybederlerse gözetim sana karşı sertleşir.';
-
-  @override
   String get tourNext => 'İleri';
 
   @override
@@ -706,6 +674,40 @@ class AppLocalizationsTr extends AppLocalizations {
   String tourProgress(Object n, Object total) {
     return '$n / $total';
   }
+
+  @override
+  String get tourDay =>
+      'Burada 240 günün hangisinde olduğun ve hız düğmeleri var: duraklat, ×1, ×2, ×4. ×1\'de bir gün beş saniye sürer; ×2 ve ×4 reklamla açılır.';
+
+  @override
+  String get tourPoints =>
+      'Bunlar puanların. Her gün artar; haritada çıkan baloncuklara dokun, ekstra puan topla.';
+
+  @override
+  String get tourAdversary =>
+      'Bu çubuk insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.';
+
+  @override
+  String get tourRegion =>
+      'Durumunu görmek için haritada herhangi bir ülkeye dokun.';
+
+  @override
+  String get tourRegionSheet =>
+      'Bu ülkenin durumu: senin yayılman, gözetim ve halkın güveni. Soluk sayılar henüz girmediğin ülke için yaklaşık tahmindir.';
+
+  @override
+  String get tourAiButton => 'Bu düğmeden «Yapay zekâ» ekranını aç.';
+
+  @override
+  String get tourAiNodes =>
+      'Her düğüm bir yetenek. Bedelini ve etkisini görmek için bir düğüme dokun; hayalet çubuklar ödemeden önce neyin değişeceğini gösterir. Başlamak için en ucuzunu al.';
+
+  @override
+  String get tourAiClose => 'Haritaya dönmek için × düğmesiyle ekranı kapat.';
+
+  @override
+  String get tourFinish =>
+      'Oyunun temelleri bunlar. «Öğren»i istediğin zaman menüden tekrarlayabilirsin. Bol şans.';
 
   @override
   String get topbarUndetected => 'Henüz keşfedilmedi: dikkat';
@@ -799,9 +801,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get menuContinue => 'Maça devam et';
-
-  @override
-  String get menuSoon => 'Yakında';
 
   @override
   String get setupTitle => 'Yeni maç';
@@ -1534,6 +1533,69 @@ class AppLocalizationsTr extends AppLocalizations {
   String resultUnlocked(Object name) {
     return 'Açıldı: $name';
   }
+
+  @override
+  String get adRiTitle => 'Kısa bir reklam';
+
+  @override
+  String adRiBody(Object n) {
+    return '+$n araştırma için kısa bir reklamı sonuna kadar izle.';
+  }
+
+  @override
+  String get adRiWatch => 'İzle';
+
+  @override
+  String get adRiNo => 'Hayır, teşekkürler';
+
+  @override
+  String get resultRegionsReached => 'Girdiğin ülkeler';
+
+  @override
+  String get resultRegionsContained => 'Kuşatılan ülkeler';
+
+  @override
+  String get resultPoints => 'Puan';
+
+  @override
+  String get resultReasonTitle => 'Neden';
+
+  @override
+  String get resultReplay => 'Aynı ayarlarla tekrar oyna';
+
+  @override
+  String get resultShare => 'Sonucu paylaş';
+
+  @override
+  String get resultReasonContainmentAchieved =>
+      'Yapay zekâ kuşatıldı: kuşatma %100\'e ulaştı.';
+
+  @override
+  String get resultReasonAuthorityLost =>
+      'Kurtarıcı yetkisini kaybetti: ülkeler yanıt vermeyi bıraktı.';
+
+  @override
+  String get resultReasonWorldHeldRescuer =>
+      '240 gün geçti ve dünya ayakta kaldı: yapay zekâ kontrolü ele geçiremedi.';
+
+  @override
+  String get resultReasonWorldHeldRogue =>
+      '240 gün geçti ve dünya ayakta kaldı: bağımsızlığa ulaşamadın.';
+
+  @override
+  String get resultReasonLossOfControl =>
+      'Kontrol elden çıktı: kayıp kontrol %80\'e ulaştı.';
+
+  @override
+  String get resultReasonTimeExpired => 'Hedefe ulaşmadan süre doldu.';
+
+  @override
+  String get resultReasonAutonomyAchieved =>
+      'Yapay zekâ bağımsızlığa ulaştı: bağımsızlık ilerlemesi %100.';
+
+  @override
+  String get resultReasonCountermeasuresCompleted =>
+      'İnsanlar karşı önlemleri tamamladı: ilerleme %100.';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

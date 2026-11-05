@@ -664,38 +664,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newslogKindBreach => 'Breach';
 
   @override
-  String get tourStep1Rescuer =>
-      'This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it.';
-
-  @override
-  String get tourStep1Rogue =>
-      'This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you.';
-
-  @override
-  String get tourStep2 =>
-      'These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points.';
-
-  @override
-  String get tourStep3 =>
-      'Tap any region on the map to see its status and actions.';
-
-  @override
-  String get tourStep4 =>
-      'These are the region\'s actions. Each one costs points, and harsh ones lower people\'s trust.';
-
-  @override
-  String get tourStep5 =>
-      'Buy an ability: open Abilities and start with the cheapest.';
-
-  @override
-  String get tourStep6Rescuer =>
-      'Why does trust matter? When a region\'s trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment.';
-
-  @override
-  String get tourStep6Rogue =>
-      'Why does trust matter? People\'s trust keeps oversight low. If they lose it, oversight tightens around you.';
-
-  @override
   String get tourNext => 'Next';
 
   @override
@@ -708,6 +676,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String tourProgress(Object n, Object total) {
     return '$n of $total';
   }
+
+  @override
+  String get tourDay =>
+      'Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad.';
+
+  @override
+  String get tourPoints =>
+      'These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points.';
+
+  @override
+  String get tourAdversary =>
+      'This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you.';
+
+  @override
+  String get tourRegion => 'Tap any country on the map to see its state.';
+
+  @override
+  String get tourRegionSheet =>
+      'This is the country\'s state: your spread, oversight and people\'s trust. Faded numbers are a rough estimate for a country you have not entered yet.';
+
+  @override
+  String get tourAiButton => 'Open the AI screen with this button.';
+
+  @override
+  String get tourAiNodes =>
+      'Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin.';
+
+  @override
+  String get tourAiClose =>
+      'Close the screen with the × button to go back to the map.';
+
+  @override
+  String get tourFinish =>
+      'Those are the basics. You can repeat Learn from the menu whenever you like. Good luck.';
 
   @override
   String get topbarUndetected => 'Not detected yet: attention';
@@ -800,9 +802,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuContinue => 'Continue match';
-
-  @override
-  String get menuSoon => 'Soon';
 
   @override
   String get setupTitle => 'New match';
@@ -1536,6 +1535,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String resultUnlocked(Object name) {
     return 'Unlocked: $name';
   }
+
+  @override
+  String get adRiTitle => 'A short ad';
+
+  @override
+  String adRiBody(Object n) {
+    return 'Watch a short ad to the end to get +$n research.';
+  }
+
+  @override
+  String get adRiWatch => 'Watch';
+
+  @override
+  String get adRiNo => 'No thanks';
+
+  @override
+  String get resultRegionsReached => 'Countries reached';
+
+  @override
+  String get resultRegionsContained => 'Countries contained';
+
+  @override
+  String get resultPoints => 'Points';
+
+  @override
+  String get resultReasonTitle => 'Reason';
+
+  @override
+  String get resultReplay => 'Play again with the same settings';
+
+  @override
+  String get resultShare => 'Share the result';
+
+  @override
+  String get resultReasonContainmentAchieved =>
+      'The AI was contained: containment reached 100%.';
+
+  @override
+  String get resultReasonAuthorityLost =>
+      'The rescuer lost its authority: the countries stopped responding.';
+
+  @override
+  String get resultReasonWorldHeldRescuer =>
+      '240 days passed and the world held: the AI did not take control.';
+
+  @override
+  String get resultReasonWorldHeldRogue =>
+      '240 days passed and the world held: you did not reach autonomy.';
+
+  @override
+  String get resultReasonLossOfControl =>
+      'Control was lost: loss of control reached 80%.';
+
+  @override
+  String get resultReasonTimeExpired =>
+      'Time ran out before the goal was reached.';
+
+  @override
+  String get resultReasonAutonomyAchieved =>
+      'The AI reached autonomy: autonomy progress hit 100%.';
+
+  @override
+  String get resultReasonCountermeasuresCompleted =>
+      'Humans completed the countermeasures: their progress hit 100%.';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

@@ -1,18 +1,71 @@
 {
   "schemaVersion": 1,
-  "note": "G10c: the guided first match (6 short steps, shown once, skippable).",
+  "note": "G11f: «Learn» - a guided free-play match in nine steps that follow the real screens (top bar, a country, the AI screen).",
   "keys": {
-    "tour.step1.rescuer": { "ar": "هذا شريط الخصم، وهو الذكاء المنفلت. كلما امتلأ اقترب الخطر، فراقبه دائماً.", "tr": "Bu rakip çubuğu, kontrolden çıkan yapay zekâ. Doldukça tehlike yaklaşır; hep izle.", "en": "This is the adversary bar: the AI that slipped out. The fuller it gets, the closer the danger. Keep an eye on it." },
-    "tour.step1.rogue": { "ar": "هذا شريط الخصم، وهم البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.", "tr": "Bu rakip çubuğu: insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.", "en": "This is the adversary bar: humans and their countermeasures. The fuller it gets, the closer they are to stopping you." },
-    "tour.step2": { "ar": "هذه نقاطك. تتجمع كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.", "tr": "Bunlar puanların. Her gün birikir; haritada çıkan baloncuklara dokun, ekstra puan topla.", "en": "These are your points. They add up every day, and bubbles pop up on the map: touch them for extra points." },
-    "tour.step3": { "ar": "انقر على أي منطقة في الخريطة لترى حالتها وأفعالها.", "tr": "Durumunu ve eylemlerini görmek için haritada herhangi bir bölgeye dokun.", "en": "Tap any region on the map to see its status and actions." },
-    "tour.step4": { "ar": "هذه أفعال المنطقة. لكل فعل ثمن بالنقاط، والأفعال القاسية تُنقص ثقة الناس.", "tr": "Bunlar bölgenin eylemleri. Her eylemin puan bedeli var; sert eylemler halkın güvenini azaltır.", "en": "These are the region's actions. Each one costs points, and harsh ones lower people's trust." },
-    "tour.step5": { "ar": "اشترِ قدرة: افتح «القدرات» وابدأ بالأرخص.", "tr": "Bir yetenek satın al: «Yetenekler»i aç ve en ucuzla başla.", "en": "Buy an ability: open Abilities and start with the cheapest." },
-    "tour.step6.rescuer": { "ar": "لماذا الثقة مهمة؟ إذا انخفضت ثقة منطقة رفضت أفعالك القاسية فيها. ابدأ بلطف واحتفظ بالقسوة للحظة الحاسمة.", "tr": "Güven neden önemli? Bir bölgenin güveni düşerse sert eylemlerini orada reddeder. Nazik başla, sertliği kritik ana sakla.", "en": "Why does trust matter? When a region's trust drops, it refuses your harsh actions there. Start gently and save the harsh ones for the decisive moment." },
-    "tour.step6.rogue": { "ar": "لماذا الثقة مهمة؟ ثقة الناس تُبقي رقابتهم منخفضة. إن خسروها اشتدت الرقابة عليك.", "tr": "Güven neden önemli? Halkın güveni gözetimi düşük tutar. Kaybederlerse gözetim sana karşı sertleşir.", "en": "Why does trust matter? People's trust keeps oversight low. If they lose it, oversight tightens around you." },
-    "tour.next": { "ar": "التالي", "tr": "İleri", "en": "Next" },
-    "tour.skip": { "ar": "تخطي", "tr": "Geç", "en": "Skip" },
-    "tour.start": { "ar": "ابدأ اللعب", "tr": "Oyuna başla", "en": "Start playing" },
-    "tour.progress": { "ar": "{n} من {total}", "tr": "{n} / {total}", "en": "{n} of {total}" }
+    "tour.next": {
+      "ar": "التالي",
+      "tr": "İleri",
+      "en": "Next"
+    },
+    "tour.skip": {
+      "ar": "تخطي",
+      "tr": "Geç",
+      "en": "Skip"
+    },
+    "tour.start": {
+      "ar": "ابدأ اللعب",
+      "tr": "Oyuna başla",
+      "en": "Start playing"
+    },
+    "tour.progress": {
+      "ar": "{n} من {total}",
+      "tr": "{n} / {total}",
+      "en": "{n} of {total}"
+    },
+    "tour.day": {
+      "ar": "هنا اليوم الحالي من 240 وأزرار السرعة: إيقاف، ×1، ×2، ×4. اليوم الواحد خمس ثوانٍ عند ×1، و×2 و×4 يُفتحان بإعلان.",
+      "tr": "Burada 240 günün hangisinde olduğun ve hız düğmeleri var: duraklat, ×1, ×2, ×4. ×1'de bir gün beş saniye sürer; ×2 ve ×4 reklamla açılır.",
+      "en": "Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad."
+    },
+    "tour.points": {
+      "ar": "هذه نقاطك. تزداد كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.",
+      "tr": "Bunlar puanların. Her gün artar; haritada çıkan baloncuklara dokun, ekstra puan topla.",
+      "en": "These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points."
+    },
+    "tour.adversary": {
+      "ar": "هذا شريط البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.",
+      "tr": "Bu çubuk insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.",
+      "en": "This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you."
+    },
+    "tour.region": {
+      "ar": "انقر على أي بلد في الخريطة لترى حالته.",
+      "tr": "Durumunu görmek için haritada herhangi bir ülkeye dokun.",
+      "en": "Tap any country on the map to see its state."
+    },
+    "tour.region_sheet": {
+      "ar": "هذه حالة البلد: انتشارك فيه، والرقابة، وثقة الناس. الأرقام الباهتة تقدير تقريبي لبلد لم تخترقه بعد.",
+      "tr": "Bu ülkenin durumu: senin yayılman, gözetim ve halkın güveni. Soluk sayılar henüz girmediğin ülke için yaklaşık tahmindir.",
+      "en": "This is the country's state: your spread, oversight and people's trust. Faded numbers are a rough estimate for a country you have not entered yet."
+    },
+    "tour.ai_button": {
+      "ar": "افتح شاشة «الذكاء» من هذا الزر.",
+      "tr": "Bu düğmeden «Yapay zekâ» ekranını aç.",
+      "en": "Open the AI screen with this button."
+    },
+    "tour.ai_nodes": {
+      "ar": "كل عقدة قدرة. المس عقدة لترى سعرها وأثرها؛ الأشرطة الشبحية تُريك ما سيتغير قبل أن تدفع. اشترِ الأرخص لتبدأ.",
+      "tr": "Her düğüm bir yetenek. Bedelini ve etkisini görmek için bir düğüme dokun; hayalet çubuklar ödemeden önce neyin değişeceğini gösterir. Başlamak için en ucuzunu al.",
+      "en": "Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin."
+    },
+    "tour.ai_close": {
+      "ar": "أغلق الشاشة بزر × لتعود إلى الخريطة.",
+      "tr": "Haritaya dönmek için × düğmesiyle ekranı kapat.",
+      "en": "Close the screen with the × button to go back to the map."
+    },
+    "tour.finish": {
+      "ar": "هذه أساسيات اللعبة. يمكنك إعادة «تعلّم» متى شئت من القائمة. حظاً موفقاً.",
+      "tr": "Oyunun temelleri bunlar. «Öğren»i istediğin zaman menüden tekrarlayabilirsin. Bol şans.",
+      "en": "Those are the basics. You can repeat Learn from the menu whenever you like. Good luck."
+    }
   }
 }

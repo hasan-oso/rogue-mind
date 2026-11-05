@@ -125,7 +125,11 @@ class MatchController extends ChangeNotifier {
     this.config,
     this.resumeFrom,
     this.adClock,
+    this.learn = false,
   });
+
+  /// A "Learn" match: nothing is saved (it never shows up as a match to continue).
+  final bool learn;
 
   /// Tests: the clock of the ad pacing (the 45 s global cooldown and the hook cooldowns); null = the real clock.
   final DateTime Function()? adClock;
@@ -826,6 +830,7 @@ class MatchController extends ChangeNotifier {
 
   /// Writes the save (or removes it when the match is over). Safe to call at any time and from anywhere.
   Future<void> saveNow() async {
+    if (learn) return;
     if (isFinished) {
       await MatchSaveStore.clear();
     } else {

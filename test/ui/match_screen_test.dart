@@ -8,7 +8,6 @@ import 'package:zerooversight/core/theme.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
-import 'package:zerooversight/services/progress_service.dart';
 import 'package:zerooversight/ui/map/world_geometry.dart';
 import 'package:zerooversight/ui/map/world_map.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
@@ -24,8 +23,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    // G10c: these tests are about the screen itself, not the guided first match
-    await ProgressService.instance.setTutorialDone();
     AudioService.instance.sfxEnabled = false;
     await GameRepository.instance.loadAll();
   });

@@ -94,6 +94,25 @@ class AdDirector {
     unawaited(_run(kind).whenComplete(() => _working = false));
   }
 
+  /// D33 (G11f): the player leaves a result screen. Shows the interstitial (or the rewarded-interstitial pre-screen) when
+  /// every rule of [AdScheduler.checkResultLeave] allows it; otherwise does nothing. Completes when the flow is over.
+  Future<void> onResultLeave({required double secondsSinceLastTap, required bool dialogOpen}) async {
+    if (_working) return;
+    final kind = scheduler.checkResultLeave(
+      secondsSinceLastTap: secondsSinceLastTap,
+      dialogOpen: dialogOpen,
+      adBusy: coordinator.busy,
+      disasterActive: _disaster(),
+    );
+    if (kind == null) return;
+    _working = true;
+    try {
+      await _run(kind);
+    } finally {
+      _working = false;
+    }
+  }
+
   /// A natural break just happened. The ad starts from the next play tick (so the tap gap is always fresh).
   void onMoment(AdMoment moment) {
     scheduler.moment(moment);

@@ -417,6 +417,12 @@ class FakeAdService extends AdService {
   }
 
   @override
+  Future<void> onResultLeave({required double secondsSinceLastTap, required bool dialogOpen}) async {
+    if (!forcedAds || _disposed) return;
+    await director.onResultLeave(secondsSinceLastTap: secondsSinceLastTap, dialogOpen: dialogOpen);
+  }
+
+  @override
   void onNaturalMoment(AdMoment moment) {
     if (!forcedAds || _disposed) return;
     director.onMoment(moment);

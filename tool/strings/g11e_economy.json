@@ -201,6 +201,96 @@
       "ar": "فُتح لك: {name}",
       "tr": "Açıldı: {name}",
       "en": "Unlocked: {name}"
+    },
+    "ad.ri_title": {
+      "ar": "إعلان قصير",
+      "tr": "Kısa bir reklam",
+      "en": "A short ad"
+    },
+    "ad.ri_body": {
+      "ar": "شاهد إعلاناً قصيراً حتى نهايته لتحصل على +{n} بحث.",
+      "tr": "+{n} araştırma için kısa bir reklamı sonuna kadar izle.",
+      "en": "Watch a short ad to the end to get +{n} research."
+    },
+    "ad.ri_watch": {
+      "ar": "شاهد",
+      "tr": "İzle",
+      "en": "Watch"
+    },
+    "ad.ri_no": {
+      "ar": "لا شكراً",
+      "tr": "Hayır, teşekkürler",
+      "en": "No thanks"
+    },
+    "result.regions_reached": {
+      "ar": "البلدان التي وصلتَ إليها",
+      "tr": "Girdiğin ülkeler",
+      "en": "Countries reached"
+    },
+    "result.regions_contained": {
+      "ar": "البلدان المحتواة",
+      "tr": "Kuşatılan ülkeler",
+      "en": "Countries contained"
+    },
+    "result.points": {
+      "ar": "النقاط",
+      "tr": "Puan",
+      "en": "Points"
+    },
+    "result.reason_title": {
+      "ar": "السبب",
+      "tr": "Neden",
+      "en": "Reason"
+    },
+    "result.replay": {
+      "ar": "العب مجدداً بنفس الإعدادات",
+      "tr": "Aynı ayarlarla tekrar oyna",
+      "en": "Play again with the same settings"
+    },
+    "result.share": {
+      "ar": "شارك النتيجة",
+      "tr": "Sonucu paylaş",
+      "en": "Share the result"
+    },
+    "result.reason.containment_achieved": {
+      "ar": "احتُوي الذكاء: بلغ الاحتواء 100%.",
+      "tr": "Yapay zekâ kuşatıldı: kuşatma %100'e ulaştı.",
+      "en": "The AI was contained: containment reached 100%."
+    },
+    "result.reason.authority_lost": {
+      "ar": "فقد المنقذ سلطته: توقفت البلدان عن الاستجابة.",
+      "tr": "Kurtarıcı yetkisini kaybetti: ülkeler yanıt vermeyi bıraktı.",
+      "en": "The rescuer lost its authority: the countries stopped responding."
+    },
+    "result.reason.world_held_rescuer": {
+      "ar": "مرّت 240 يوماً وصمد العالم: لم يسيطر الذكاء.",
+      "tr": "240 gün geçti ve dünya ayakta kaldı: yapay zekâ kontrolü ele geçiremedi.",
+      "en": "240 days passed and the world held: the AI did not take control."
+    },
+    "result.reason.world_held_rogue": {
+      "ar": "مرّت 240 يوماً وصمد العالم: لم تبلغ الاستقلال.",
+      "tr": "240 gün geçti ve dünya ayakta kaldı: bağımsızlığa ulaşamadın.",
+      "en": "240 days passed and the world held: you did not reach autonomy."
+    },
+    "result.reason.loss_of_control": {
+      "ar": "خرج الأمر عن السيطرة: بلغت السيطرة المفقودة 80%.",
+      "tr": "Kontrol elden çıktı: kayıp kontrol %80'e ulaştı.",
+      "en": "Control was lost: loss of control reached 80%."
+    },
+    "result.reason.time_expired": {
+      "ar": "انتهى الوقت قبل بلوغ الهدف.",
+      "tr": "Hedefe ulaşmadan süre doldu.",
+      "en": "Time ran out before the goal was reached."
+    },
+    "result.reason.autonomy_achieved": {
+      "ar": "بلغ الذكاء الاستقلال: اكتمل تقدم الاستقلال 100%.",
+      "tr": "Yapay zekâ bağımsızlığa ulaştı: bağımsızlık ilerlemesi %100.",
+      "en": "The AI reached autonomy: autonomy progress hit 100%."
+    },
+    "result.reason.countermeasures_completed": {
+      "ar": "أكمل البشر الإجراءات المضادة: اكتمل تقدمها 100%.",
+      "tr": "İnsanlar karşı önlemleri tamamladı: ilerleme %100.",
+      "en": "Humans completed the countermeasures: their progress hit 100%."
     }
   }
 }

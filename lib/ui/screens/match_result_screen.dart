@@ -8,6 +8,9 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../../services/progress_service.dart';
+import '../map/world_geometry.dart';
+import '../share/share_card.dart';
+import '../widgets/energy_bar.dart';
 
 class MatchResultScreen extends StatefulWidget {
   const MatchResultScreen({
@@ -18,7 +21,24 @@ class MatchResultScreen extends StatefulWidget {
     required this.finalState,
     this.controller,
     this.rewardsAlreadyGranted = false,
+    this.learn = false,
+    this.aiName = '',
+    this.onReplay,
+    this.onContinue,
   });
+
+  /// The AI's name, shown on the share card (free play).
+  final String aiName;
+
+  /// "Play again with the same settings": the match screen pays the energy and answers true when the new match may start
+  /// (the result then closes); null hides the button.
+  final bool Function()? onReplay;
+
+  /// The player pressed Continue (the match screen then offers the interstitial of D33 when it is allowed).
+  final VoidCallback? onContinue;
+
+  /// A "Learn" match: no research, no unlocks, no ads, no replay with energy.
+  final bool learn;
 
   final String scenarioId;
   final String difficulty;
@@ -48,6 +68,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
 
   /// Research of the match (win 3 / loss 1, data/economy.json) and what the result unlocks (G11e).
   void _recordOutcome() {
+    if (widget.learn) return; // Learn pays nothing and unlocks nothing
     final matchRewards = GameRepository.instance.economy['matchRewards'] as Map<String, dynamic>;
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
     if (widget.rewardsAlreadyGranted) {
@@ -81,6 +102,68 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     }
   }
 
+  /// The reason of the ending in one sentence (docs/G11_SPEC.md 3.6).
+  String? _reasonText(AppLocalizations l) {
+    final rescuer = widget.finalState.role == 'rescuer';
+    switch (widget.finalState.endReason) {
+      case 'containment_achieved':
+        return l.resultReasonContainmentAchieved;
+      case 'authority_lost':
+        return l.resultReasonAuthorityLost;
+      case 'world_held':
+        return rescuer ? l.resultReasonWorldHeldRescuer : l.resultReasonWorldHeldRogue;
+      case 'loss_of_control':
+        return l.resultReasonLossOfControl;
+      case 'time_expired':
+        return l.resultReasonTimeExpired;
+      case 'autonomy_achieved':
+        return l.resultReasonAutonomyAchieved;
+      case 'countermeasures_completed':
+        return l.resultReasonCountermeasuresCompleted;
+    }
+    return null;
+  }
+
+  /// Countries at the end: for the AI the countries it entered; for the rescuer the ones it entered and then cleared.
+  int get _regionsValue {
+    final st = widget.finalState;
+    final t = (((GameRepository.instance.actionsRaw['rules'] as Map?)?['breachPresence']) as num?)?.toDouble() ?? 5.0;
+    if (st.role == 'rescuer') {
+      return st.regions.values.where((r) => st.breachedRegionIds.contains(r.id) && r.aiPresence < t).length;
+    }
+    return st.breachedRegionIds.length;
+  }
+
+  bool _sharing = false;
+
+  Future<void> _share() async {
+    if (_sharing) return;
+    setState(() => _sharing = true);
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
+    final st = widget.finalState;
+    final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
+    final rescuer = st.role == 'rescuer';
+    final data = ShareCardData(
+      appName: l.appName,
+      aiName: widget.aiName.isEmpty ? l.aiTitle : widget.aiName,
+      outcome: isWin ? l.resultTitleWin : l.resultTitleLose,
+      reason: _reasonText(l) ?? '',
+      stats: [
+        (l.resultDaysElapsed, l.resultDayOf(nf.n(st.day), nf.n(240))),
+        (rescuer ? l.resultRegionsContained : l.resultRegionsReached, nf.n(_regionsValue)),
+        (l.resultPoints, nf.n(st.globalVars.points)),
+      ],
+      win: isWin,
+      rtl: Directionality.of(context) == TextDirection.rtl,
+      presence: {for (final r in st.regions.values) r.id: r.aiPresence},
+      breached: st.breachedRegionIds,
+    );
+    final geo = WorldGeometry.fromJson(GameRepository.instance.regionsRaw);
+    await shareResultCard(data, geo);
+    if (mounted) setState(() => _sharing = false);
+  }
+
   /// Double reward: paid only after the ad was watched to the end (AdFlow), once per match.
   Future<void> _doubleRewardWithAd() async {
     final c = widget.controller;
@@ -100,6 +183,60 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     final outcome = await c.watchAdFor('second_chance');
     if (!mounted || outcome != AdWatchOutcome.granted) return;
     Navigator.of(context).pop(true);
+  }
+
+  /// "Play again with the same settings": costs one energy like any match; with none the button is off and the energy bar
+  /// (with its refill by ad) takes its place.
+  Widget _replayRow(AppLocalizations l10n) {
+    return ListenableBuilder(
+      listenable: ProgressService.instance,
+      builder: (context, _) {
+        final can = ProgressService.instance.energy.canStart(DateTime.now());
+        final replay = widget.onReplay;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppSizes.space8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(children: [
+                if (replay != null) ...[
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const Key('result_replay'),
+                      icon: const Icon(Icons.replay, size: AppSizes.iconSmall),
+                      label: Text(l10n.resultReplay, maxLines: 2, textAlign: TextAlign.center),
+                      onPressed: can
+                          ? () {
+                              if (replay()) Navigator.of(context).pop(false);
+                            }
+                          : null,
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.space8),
+                ],
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('result_share'),
+                    icon: const Icon(Icons.share, size: AppSizes.iconSmall),
+                    label: Text(l10n.resultShare, maxLines: 2, textAlign: TextAlign.center),
+                    onPressed: _sharing ? null : _share,
+                  ),
+                ),
+              ]),
+              if (replay != null && !can)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSizes.space4),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Flexible(child: Text(l10n.setupEnergyNeeded, key: const Key('result_no_energy'), style: const TextStyle(color: AppColors.warning, fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold))),
+                    const SizedBox(width: AppSizes.space8),
+                    const EnergyBar(compact: true),
+                  ]),
+                ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -184,6 +321,15 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                               ),
                             ),
                           ),
+                          if (_reasonText(l10n) != null) ...[
+                            const SizedBox(height: AppSizes.space8),
+                            Text(
+                              '${l10n.resultReasonTitle}: ${_reasonText(l10n)}', // l10n-ok: label and sentence
+                              key: const Key('result_reason'),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: AppSizes.fontBodySmall, height: 1.35, color: AppColors.textSecondary),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -217,9 +363,23 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 ),
                                 const Divider(color: AppColors.card),
                                 _StatRow(
-                                  label: l10n.resultRewardsEarned,
-                                  value: l10n.resultResearchValue(nf.signed(shownResearch)),
+                                  key: const Key('result_regions'),
+                                  label: isRescuer ? l10n.resultRegionsContained : l10n.resultRegionsReached,
+                                  value: nf.n(_regionsValue),
                                 ),
+                                const Divider(color: AppColors.card),
+                                _StatRow(
+                                  key: const Key('result_points'),
+                                  label: l10n.resultPoints,
+                                  value: nf.n(widget.finalState.globalVars.points),
+                                ),
+                                if (!widget.learn) ...[
+                                  const Divider(color: AppColors.card),
+                                  _StatRow(
+                                    label: l10n.resultRewardsEarned,
+                                    value: l10n.resultResearchValue(nf.signed(shownResearch)),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
@@ -234,7 +394,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                           ),
 
                         // Double Reward AD button (separated >= 16dp from nav buttons per D33)
-                        if (!_rewardDoubled && widget.controller != null) ...[
+                        if (!widget.learn && !_rewardDoubled && widget.controller != null) ...[
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.bubble,
@@ -261,7 +421,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                         ],
 
                         // Second Chance AD button if lost
-                        if (!isWin && widget.controller != null) ...[
+                        if (!widget.learn && !isWin && widget.controller != null) ...[
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.primary,
@@ -287,8 +447,11 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                           const SizedBox(height: AppSizes.adButtonSeparation),
                         ],
 
+                        if (!widget.learn) _replayRow(l10n),
+
                         // Primary Navigation: Return to Menu
                         ElevatedButton.icon(
+                          key: const Key('result_continue'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
                             foregroundColor: AppColors.sea,
@@ -303,6 +466,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge),
                           ),
                           onPressed: () {
+                            widget.onContinue?.call();
                             Navigator.of(context).pop(false);
                           },
                         ),
@@ -320,7 +484,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
 }
 
 class _StatRow extends StatelessWidget {
-  const _StatRow({required this.label, required this.value});
+  const _StatRow({super.key, required this.label, required this.value});
   final String label;
   final String value;
 

@@ -71,7 +71,6 @@ class ProgressService extends ChangeNotifier {
   Map<String, dynamic>? _energySaved;
   EnergyModel? _energy;
   String? _languageCode;
-  bool _tutorialDone = false;
   String _rewardedDay = '';
   int _rewardedCount = 0;
 
@@ -104,9 +103,6 @@ class ProgressService extends ChangeNotifier {
   bool isLabOptionOwned(String id) => _ownedLabOptions.contains(id);
   bool hasWon(String key, String difficulty) => _wins[key]?.contains(difficulty) ?? false;
   bool hasWonKey(String key) => _wins[key]?.isNotEmpty ?? false;
-
-  /// The guided first match (G10c) has been shown or skipped: it never comes back.
-  bool get tutorialDone => _tutorialDone;
 
   static String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
 
@@ -311,13 +307,6 @@ class ProgressService extends ChangeNotifier {
 
   // ---------- settings ----------
 
-  Future<void> setTutorialDone() async {
-    if (_tutorialDone) return;
-    _tutorialDone = true;
-    await save();
-    notifyListeners();
-  }
-
   Future<void> setLanguageCode(String? code) async {
     _languageCode = code;
     await save();
@@ -356,7 +345,6 @@ class ProgressService extends ChangeNotifier {
     _giftDay = '';
     _energySaved = null;
     _energy = null;
-    _tutorialDone = false;
     _rewardedDay = '';
     _rewardedCount = 0;
     _economyLog.clear();
@@ -372,10 +360,6 @@ class ProgressService extends ChangeNotifier {
     _ownedLabOptions.clear();
   }
 
-  /// Tests: brings the guided first match back.
-  @visibleForTesting
-  void resetTutorialForTests() => _tutorialDone = false;
-
   // ---------- storage ----------
 
   Future<void> init() async {
@@ -390,7 +374,6 @@ class ProgressService extends ChangeNotifier {
         _rescuerUnlocked = (map['rescuerUnlocked'] as bool?) ?? false;
         _ownedLabOptions.addAll((map['ownedLabOptions'] as List? ?? const []).cast<String>());
         _languageCode = map['languageCode'] as String?;
-        _tutorialDone = (map['tutorialDone'] as bool?) ?? false;
         _rewardedDay = (map['rewardedDay'] as String?) ?? '';
         _rewardedCount = (map['rewardedCount'] as int?) ?? 0;
         _totalWins = (map['totalWins'] as int?) ?? 0;
@@ -438,7 +421,6 @@ class ProgressService extends ChangeNotifier {
         'rescuerUnlocked': _rescuerUnlocked,
         'ownedLabOptions': _ownedLabOptions.toList(),
         'languageCode': _languageCode,
-        'tutorialDone': _tutorialDone,
         'rewardedDay': _rewardedDay,
         'rewardedCount': _rewardedCount,
         'totalWins': _totalWins,

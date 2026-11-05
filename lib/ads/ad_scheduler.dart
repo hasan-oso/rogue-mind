@@ -38,6 +38,7 @@ class AdSchedulerTiming {
     this.momentWindow = const Duration(seconds: AdsConfig.momentWindowSec),
     this.postpone = const Duration(seconds: AdsConfig.loadFailurePostponeSec),
     this.declinesBeforePlain = AdsConfig.declinesBeforePlain,
+    this.resultLeaveGap = const Duration(seconds: AdsConfig.resultLeaveGapSec),
   });
 
   final Duration interval;
@@ -46,6 +47,9 @@ class AdSchedulerTiming {
   final Duration momentWindow;
   final Duration postpone;
   final int declinesBeforePlain;
+
+  /// D33: the least time between the end of any full-screen ad and the interstitial after a result screen.
+  final Duration resultLeaveGap;
 }
 
 class AdScheduler {
@@ -106,6 +110,7 @@ class AdScheduler {
   int _slot = 0; // 0 = interstitial, 1 = rewarded interstitial, ...
   int _declines = 0;
   DateTime? _lastFullScreen;
+  DateTime? _resultRetryAt; // wall clock: a failed result-leave ad is tried again after the postpone time
 
   /// Total active play time seen so far, in seconds.
   double get playSeconds => _play;
@@ -184,6 +189,7 @@ class AdScheduler {
   /// No ad loaded, or it failed to show: try again after [AdSchedulerTiming.postpone] of play, silently.
   void postpone([String why = '']) {
     _postponedUntil = _play + timing.postpone.inMicroseconds / 1e6;
+    _resultRetryAt = _clock.now().add(timing.postpone);
     _say('postponed ${timing.postpone.inSeconds} s${why.isEmpty ? '' : ' ($why)'}');
   }
 
@@ -216,6 +222,33 @@ class AdScheduler {
     final m = _momentAt;
     if (m == null || _play - m > timing.momentWindow.inMicroseconds / 1e6) return null;
     if (!_gapOver()) return null;
+    return nextKind;
+  }
+
+  /// D33 (G11f): the player is leaving a result screen - the only place an interstitial may come. What to show, or null:
+  /// not in the first-session grace, not while another ad / pre-screen / dialog is up, at least [AdSchedulerTiming.tapGap]
+  /// after the last tap, not within [AdSchedulerTiming.resultLeaveGap] of any other full-screen ad (a rewarded one counts),
+  /// and not before a load-failure postpone is over. The format alternates and a rewarded interstitial becomes a plain one
+  /// after two declines (see [nextKind]). Free of side effects.
+  ForcedKind? checkResultLeave({
+    required double secondsSinceLastTap,
+    required bool dialogOpen,
+    required bool adBusy,
+    bool disasterActive = false,
+  }) {
+    if (adBusy || dialogOpen || disasterActive || _inGrace()) return null;
+    if (!(secondsSinceLastTap >= timing.tapGap.inMicroseconds / 1e6)) return null;
+    final retry = _resultRetryAt;
+    if (retry != null && _clock.now().isBefore(retry)) return null;
+    final last = _lastFullScreen;
+    if (last != null) {
+      final elapsed = _clock.now().difference(last);
+      if (elapsed.isNegative) {
+        _lastFullScreen = _clock.now(); // the clock moved back: restart the gap
+        return null;
+      }
+      if (elapsed < timing.resultLeaveGap) return null;
+    }
     return nextKind;
   }
 
