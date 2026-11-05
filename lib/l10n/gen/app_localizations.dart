@@ -3472,6 +3472,126 @@ abstract class AppLocalizations {
   /// **'Unknown'**
   String get worldtabsLegendUnknown;
 
+  /// No description provided for @learnChooserHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a lesson'**
+  String get learnChooserHint;
+
+  /// No description provided for @learnCardAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI'**
+  String get learnCardAiTitle;
+
+  /// No description provided for @learnCardAiBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread across the world without being caught. Learn the clock, the abilities and the AI screen.'**
+  String get learnCardAiBody;
+
+  /// No description provided for @learnCardRescuerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rescuer'**
+  String get learnCardRescuerTitle;
+
+  /// No description provided for @learnCardRescuerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Investigate, isolate and contain the AI. Learn authority, teams and cuts.'**
+  String get learnCardRescuerBody;
+
+  /// No description provided for @learnRAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority is your power to act. Every harsh step costs some, and at zero you lose. It sits in the top bar and turns to a warning colour when it runs low.'**
+  String get learnRAuthority;
+
+  /// No description provided for @learnRUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A grey country marked ??? is unknown: you cannot see whether the AI is there, so its numbers are hidden. Only an investigation reveals it.'**
+  String get learnRUnknown;
+
+  /// No description provided for @learnRSend.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the Operations tab of the Control screen. Drag a team onto a country of the list, or tap Send beside it. The trip takes days.'**
+  String get learnRSend;
+
+  /// learn.r_result
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days later the team is back from {country}: the country is known now, coloured on the map, with the AI\'s presence and people\'s trust shown.'**
+  String learnRResult(Object days, Object country);
+
+  /// No description provided for @learnRResultAny.
+  ///
+  /// In en, this message translates to:
+  /// **'When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI\'s presence and people\'s trust.'**
+  String get learnRResultAny;
+
+  /// No description provided for @learnRIsolate.
+  ///
+  /// In en, this message translates to:
+  /// **'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its price per day. Cutting slows the AI but costs points every day, hurts the economy and adds panic.'**
+  String get learnRIsolate;
+
+  /// No description provided for @learnRResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people.'**
+  String get learnRResponse;
+
+  /// No description provided for @learnRDrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority falls every day for three reasons: panic over the world\'s attention, over the AI\'s visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen.'**
+  String get learnRDrain;
+
+  /// No description provided for @learnRAi.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture.'**
+  String get learnRAi;
+
+  /// No description provided for @learnRFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'You are ready. You can repeat this lesson from Learn at any time.'**
+  String get learnRFinish;
+
+  /// No description provided for @learnRBackToMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the menu'**
+  String get learnRBackToMenu;
+
+  /// No description provided for @learnOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The rescuer is open'**
+  String get learnOpenTitle;
+
+  /// No description provided for @learnOpenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The agency advises a short lesson first.'**
+  String get learnOpenBody;
+
+  /// No description provided for @learnOpenLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get learnOpenLearn;
+
+  /// No description provided for @learnOpenPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play directly'**
+  String get learnOpenPlay;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

@@ -1892,6 +1892,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get worldtabsLegendUnknown => 'Unknown';
 
   @override
+  String get learnChooserHint => 'Choose a lesson';
+
+  @override
+  String get learnCardAiTitle => 'The AI';
+
+  @override
+  String get learnCardAiBody =>
+      'Spread across the world without being caught. Learn the clock, the abilities and the AI screen.';
+
+  @override
+  String get learnCardRescuerTitle => 'The rescuer';
+
+  @override
+  String get learnCardRescuerBody =>
+      'Investigate, isolate and contain the AI. Learn authority, teams and cuts.';
+
+  @override
+  String get learnRAuthority =>
+      'Authority is your power to act. Every harsh step costs some, and at zero you lose. It sits in the top bar and turns to a warning colour when it runs low.';
+
+  @override
+  String get learnRUnknown =>
+      'A grey country marked ??? is unknown: you cannot see whether the AI is there, so its numbers are hidden. Only an investigation reveals it.';
+
+  @override
+  String get learnRSend =>
+      'This is the Operations tab of the Control screen. Drag a team onto a country of the list, or tap Send beside it. The trip takes days.';
+
+  @override
+  String learnRResult(Object days, Object country) {
+    return '$days days later the team is back from $country: the country is known now, coloured on the map, with the AI\'s presence and people\'s trust shown.';
+  }
+
+  @override
+  String get learnRResultAny =>
+      'When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI\'s presence and people\'s trust.';
+
+  @override
+  String get learnRIsolate =>
+      'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its price per day. Cutting slows the AI but costs points every day, hurts the economy and adds panic.';
+
+  @override
+  String get learnRResponse =>
+      'The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people.';
+
+  @override
+  String get learnRDrain =>
+      'Authority falls every day for three reasons: panic over the world\'s attention, over the AI\'s visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen.';
+
+  @override
+  String get learnRAi =>
+      'The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture.';
+
+  @override
+  String get learnRFinish =>
+      'You are ready. You can repeat this lesson from Learn at any time.';
+
+  @override
+  String get learnRBackToMenu => 'Back to the menu';
+
+  @override
+  String get learnOpenTitle => 'The rescuer is open';
+
+  @override
+  String get learnOpenBody => 'The agency advises a short lesson first.';
+
+  @override
+  String get learnOpenLearn => 'Learn';
+
+  @override
+  String get learnOpenPlay => 'Play directly';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

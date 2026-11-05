@@ -62,7 +62,7 @@ class AiTabSpec {
 /// three bars at the bottom (spread, visibility, capability) that show a ghost piece with the expected effect of the
 /// selected node before it is bought.
 class AiScreen extends StatefulWidget {
-  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose, this.tabsBuilder, this.barsBuilder, this.showAuthority = false});
+  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose, this.tabsBuilder, this.barsBuilder, this.showAuthority = false, this.tabNotifier});
 
   /// Other tabs (the rescuer's control screen, G11d); default: the four tabs of the AI.
   final List<AiTabSpec> Function(AppLocalizations l)? tabsBuilder;
@@ -78,6 +78,10 @@ class AiScreen extends StatefulWidget {
   final String? initialSelected;
   final VoidCallback? onClose;
 
+  /// G11n (the rescuer's lesson): the open tab, shared with the lesson - it can switch the tab, and hears when the player does.
+  /// When given, its value replaces [initialTab].
+  final ValueNotifier<int>? tabNotifier;
+
   /// The branches of each node tab.
   static const List<List<String>> tabBranches = [
     [],
@@ -91,13 +95,25 @@ class AiScreen extends StatefulWidget {
 }
 
 class _AiScreenState extends State<AiScreen> {
-  late int _tab = widget.initialTab;
+  late int _tab = widget.tabNotifier?.value ?? widget.initialTab;
   String? _selected;
 
   @override
   void initState() {
     super.initState();
     _selected = widget.initialSelected;
+    widget.tabNotifier?.addListener(_followNotifier);
+  }
+
+  @override
+  void dispose() {
+    widget.tabNotifier?.removeListener(_followNotifier);
+    super.dispose();
+  }
+
+  void _followNotifier() {
+    final t = widget.tabNotifier!.value;
+    if (mounted && t != _tab) setState(() => _tab = t);
   }
 
   MatchController get c => widget.controller;
@@ -163,7 +179,10 @@ class _AiScreenState extends State<AiScreen> {
                     child: Row(
                       children: [
                         for (var i = 0; i < tabs.length; i++) ...[
-                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, count: _ownedCount(specs[i].branches), selected: i == _tab, onTap: () => setState(() => _tab = i))),
+                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, count: _ownedCount(specs[i].branches), selected: i == _tab, onTap: () {
+                            setState(() => _tab = i);
+                            widget.tabNotifier?.value = i;
+                          })),
                           if (i < tabs.length - 1) const SizedBox(width: AppSizes.space4),
                         ],
                       ],

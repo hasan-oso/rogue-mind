@@ -1889,6 +1889,79 @@ class AppLocalizationsTr extends AppLocalizations {
   String get worldtabsLegendUnknown => 'Bilinmiyor';
 
   @override
+  String get learnChooserHint => 'Bir ders seç';
+
+  @override
+  String get learnCardAiTitle => 'Yapay zekâ';
+
+  @override
+  String get learnCardAiBody =>
+      'Yakalanmadan dünyaya yayıl. Saati, yetenekleri ve yapay zekâ ekranını öğren.';
+
+  @override
+  String get learnCardRescuerTitle => 'Kurtarıcı';
+
+  @override
+  String get learnCardRescuerBody =>
+      'Yapay zekâyı araştır, yalıt, sınırla. Otoriteyi, ekipleri ve kesintileri öğren.';
+
+  @override
+  String get learnRAuthority =>
+      'Otorite, harekete geçme gücün. Her sert adım biraz götürür; sıfıra inersen kaybedersin. Üst çubukta durur ve azaldıkça uyarı rengine döner.';
+
+  @override
+  String get learnRUnknown =>
+      '??? yazan gri ülke bilinmiyor: yapay zekânın orada olup olmadığını göremezsin, bu yüzden sayıları gizli. Onu yalnızca bir araştırma ortaya çıkarır.';
+
+  @override
+  String get learnRSend =>
+      'Bu, Kontrol ekranındaki Operasyonlar sekmesi. Listedeki bir ülkenin üstüne bir ekibi sürükle ya da yanındaki «Gönder»e dokun. Yolculuk günler sürer.';
+
+  @override
+  String learnRResult(Object days, Object country) {
+    return '$days gün sonra ekip $country ülkesinden döndü: ülke artık biliniyor, haritada renklendi; yapay zekâ varlığı ve halkın güveni görünüyor.';
+  }
+
+  @override
+  String get learnRResultAny =>
+      'Ekip araştırmasını bitirince ülke bilinir olur: haritada renklenir; yapay zekâ varlığı ve halkın güveni görünür.';
+
+  @override
+  String get learnRIsolate =>
+      'Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin günlük bedeli altında yazar. Yalıtım yapay zekâyı yavaşlatır ama her gün puana mal olur, ekonomiyi vurur, paniği artırır.';
+
+  @override
+  String get learnRResponse =>
+      'Karşılık sekmesi: altyapı, toplum ve karşılık yetenekleri. Yapay zekâyı sınırlamak ve halkı yatıştırmak için puanlarını bunlara harca.';
+
+  @override
+  String get learnRDrain =>
+      'Otoriten her gün üç nedenle azalır: dünyanın dikkatinden panik, yapay zekânın görünen yayılmasından panik ve senin yalıtımlarından panik. Güveni düşük bir ülkede sert bir adım hemen otorite götürür. Burada, Dünya ekranında görürsün.';
+
+  @override
+  String get learnRAi =>
+      'Yapay zekâ sekmesi onun hakkında bildiklerini gösterir: araştırdığın ülkelerin haritası (gri = bilgi yok), bilinen ülke sayısı ve sınırlamaya kalan tahmini süre. Ne kadar çok araştırırsan resim o kadar netleşir.';
+
+  @override
+  String get learnRFinish =>
+      'Hazırsın. Bu dersi istediğin zaman «Öğren»den tekrarlayabilirsin.';
+
+  @override
+  String get learnRBackToMenu => 'Menüye dön';
+
+  @override
+  String get learnOpenTitle => 'Kurtarıcı açıldı';
+
+  @override
+  String get learnOpenBody => 'Ajans önce kısa bir ders öneriyor.';
+
+  @override
+  String get learnOpenLearn => 'Öğren';
+
+  @override
+  String get learnOpenPlay => 'Doğrudan oyna';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
