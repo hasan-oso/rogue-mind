@@ -1324,6 +1324,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String get topbarAuthority => 'Authority';
 
   @override
+  String get rworldTitle => 'World';
+
+  @override
+  String get rworldTabWorld => 'World';
+
+  @override
+  String get rworldTabAuthority => 'Authority';
+
+  @override
+  String get rworldTabIntel => 'Intelligence';
+
+  @override
+  String get rworldTabData => 'Data';
+
+  @override
+  String get rworldHealthy => 'Healthy';
+
+  @override
+  String get rworldHealthyNote => 'Of the known countries, by population';
+
+  @override
+  String get rworldInfectedKnown => 'Countries with the AI (of the known)';
+
+  @override
+  String get rworldDaysLeft => 'Days left';
+
+  @override
+  String get rworldDanger => 'Danger';
+
+  @override
+  String get rworldContainment => 'Containment';
+
+  @override
+  String get rworldAuthorityNow => 'Authority now';
+
+  @override
+  String get rworldAuthorityDaily => 'What you lose each day now';
+
+  @override
+  String get rworldDrainAttention => 'Panic over the world\'s attention';
+
+  @override
+  String get rworldDrainSpread => 'Panic over the visible spread';
+
+  @override
+  String get rworldDrainIsolation => 'Panic over the cuts';
+
+  @override
+  String get rworldDrainNone => 'No authority lost today';
+
+  @override
+  String get rworldAuthorityHint =>
+      'At zero you lose the match. The loss falls when attention calms and cuts are lifted.';
+
+  @override
+  String get rworldFilterPresence => 'Presence';
+
+  @override
+  String get rworldFilterOversight => 'Oversight';
+
+  @override
+  String get rworldFilterTrust => 'Trust';
+
+  @override
+  String get rworldFilterCables => 'Cables';
+
+  @override
+  String get rworldFilterTeams => 'Teams';
+
+  @override
+  String get rworldGrayNote => 'Grey = no information';
+
+  @override
+  String get rworldLegendLow => 'Low';
+
+  @override
+  String get rworldLegendHigh => 'High';
+
+  @override
+  String get rworldCableOk => 'Cable up';
+
+  @override
+  String get rworldCableCut => 'Cable cut';
+
+  @override
+  String get rworldTeamGoing => 'A team on the way or investigating';
+
+  @override
+  String get rworldColRegion => 'Country';
+
+  @override
+  String get rworldColPresence => 'Presence';
+
+  @override
+  String get rworldColOversight => 'Oversight';
+
+  @override
+  String get rworldColTrust => 'Trust';
+
+  @override
+  String get rworldColEconomy => 'Economy';
+
+  @override
+  String rworldDataUnknown(Object n) {
+    return '$n countries are still unknown (???)';
+  }
+
+  @override
+  String get opsDragHint => 'Drag a team onto a country, or tap Send.';
+
+  @override
+  String get rworldKnown => 'Countries investigated';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

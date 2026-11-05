@@ -269,7 +269,7 @@ class OperationsTab extends StatelessWidget {
         _ => l.opsIdle,
       };
       final busy = !t.isIdle;
-      return Container(
+      final card = Container(
         key: Key('team_${t.id}'),
         padding: const EdgeInsets.all(AppSizes.space8),
         decoration: BoxDecoration(
@@ -288,6 +288,15 @@ class OperationsTab extends StatelessWidget {
           ),
         ]),
       );
+      if (busy) return card;
+      // an idle team can be dragged onto a country of the list ("send" stays as the alternative)
+      return Draggable<int>(
+        key: Key('drag_team_${t.id}'),
+        data: t.id,
+        feedback: Material(color: Colors.transparent, child: SizedBox(width: 230, child: Opacity(opacity: 0.9, child: card))),
+        childWhenDragging: Opacity(opacity: 0.35, child: card),
+        child: card,
+      );
     }
 
     return Row(
@@ -298,6 +307,7 @@ class OperationsTab extends StatelessWidget {
           width: 250,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(l.opsTitle, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text(l.opsDragHint, key: const Key('ops_drag_hint'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted, height: 1.3)),
             const SizedBox(height: AppSizes.space4),
             for (final t in c.teams) ...[teamCard(t), const SizedBox(height: AppSizes.space8)],
           ]),
@@ -318,15 +328,26 @@ class OperationsTab extends StatelessWidget {
                         child: ListView(
                           children: [
                             for (final r in unknown)
-                              ListTile(
-                                key: Key('unknown_${r.id}'),
-                                dense: true,
-                                title: Text(MatchController.regionNameFor(r.id, lang)),
-                                subtitle: Text(l.opsTravelDays(nf.n(c.teamDays(r.id) ?? 0))),
-                                trailing: FilledButton(
-                                  key: Key('send_${r.id}'),
-                                  onPressed: idle.isEmpty ? null : () => c.sendTeam(idle.first.id, r.id),
-                                  child: Text(l.opsSend),
+                              DragTarget<int>(
+                                key: Key('drop_${r.id}'),
+                                onWillAcceptWithDetails: (d) => c.teams.any((t) => t.id == d.data && t.isIdle),
+                                onAcceptWithDetails: (d) => c.sendTeam(d.data, r.id),
+                                builder: (context, candidates, _) => Container(
+                                  decoration: BoxDecoration(
+                                    color: candidates.isNotEmpty ? AppColors.primary.withValues(alpha: 0.22) : null,
+                                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                                  ),
+                                  child: ListTile(
+                                    key: Key('unknown_${r.id}'),
+                                    dense: true,
+                                    title: Text(MatchController.regionNameFor(r.id, lang)),
+                                    subtitle: Text(l.opsTravelDays(nf.n(c.teamDays(r.id) ?? 0))),
+                                    trailing: FilledButton(
+                                      key: Key('send_${r.id}'),
+                                      onPressed: idle.isEmpty ? null : () => c.sendTeam(idle.first.id, r.id),
+                                      child: Text(l.opsSend),
+                                    ),
+                                  ),
                                 ),
                               ),
                           ],

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "note": "G11d: the rescuer's World screen (world, authority, intelligence with five filters, data) and the team drag hint.",
+  "keys": {
+    "rworld.title": {
+      "ar": "العالم",
+      "tr": "Dünya",
+      "en": "World"
+    },
+    "rworld.tab_world": {
+      "ar": "العالم",
+      "tr": "Dünya",
+      "en": "World"
+    },
+    "rworld.tab_authority": {
+      "ar": "السلطة",
+      "tr": "Otorite",
+      "en": "Authority"
+    },
+    "rworld.tab_intel": {
+      "ar": "الاستخبارات",
+      "tr": "İstihbarat",
+      "en": "Intelligence"
+    },
+    "rworld.tab_data": {
+      "ar": "البيانات",
+      "tr": "Veriler",
+      "en": "Data"
+    },
+    "rworld.healthy": {
+      "ar": "سليم",
+      "tr": "Sağlam",
+      "en": "Healthy"
+    },
+    "rworld.healthy_note": {
+      "ar": "من البلدان المعلومة، موزوناً بالسكان",
+      "tr": "Bilinen ülkeler, nüfusa göre",
+      "en": "Of the known countries, by population"
+    },
+    "rworld.infected_known": {
+      "ar": "بلدان فيها الذكاء (من المعلومة)",
+      "tr": "Yapay zekânın bulunduğu ülkeler (bilinenlerden)",
+      "en": "Countries with the AI (of the known)"
+    },
+    "rworld.days_left": {
+      "ar": "أيام متبقية",
+      "tr": "Kalan gün",
+      "en": "Days left"
+    },
+    "rworld.danger": {
+      "ar": "الخطورة",
+      "tr": "Tehlike",
+      "en": "Danger"
+    },
+    "rworld.containment": {
+      "ar": "الاحتواء",
+      "tr": "Sınırlama",
+      "en": "Containment"
+    },
+    "rworld.authority_now": {
+      "ar": "السلطة الآن",
+      "tr": "Şimdiki otorite",
+      "en": "Authority now"
+    },
+    "rworld.authority_daily": {
+      "ar": "ما تخسره كل يوم الآن",
+      "tr": "Şu an günlük kaybın",
+      "en": "What you lose each day now"
+    },
+    "rworld.drain_attention": {
+      "ar": "ذعر من انتباه العالم",
+      "tr": "Dünyanın dikkatinden panik",
+      "en": "Panic over the world's attention"
+    },
+    "rworld.drain_spread": {
+      "ar": "ذعر من الانتشار المرئي",
+      "tr": "Görünen yayılmadan panik",
+      "en": "Panic over the visible spread"
+    },
+    "rworld.drain_isolation": {
+      "ar": "ذعر من العزل",
+      "tr": "Yalıtımdan panik",
+      "en": "Panic over the cuts"
+    },
+    "rworld.drain_none": {
+      "ar": "لا تخسر سلطة اليوم",
+      "tr": "Bugün otorite kaybı yok",
+      "en": "No authority lost today"
+    },
+    "rworld.authority_hint": {
+      "ar": "عند الصفر تخسر المباراة. تقلّ الخسارة بتهدئة الانتباه وبإزالة العزل.",
+      "tr": "Sıfırda maçı kaybedersin. Dikkati azaltıp yalıtımı kaldırırsan kayıp düşer.",
+      "en": "At zero you lose the match. The loss falls when attention calms and cuts are lifted."
+    },
+    "rworld.filter_presence": {
+      "ar": "الحضور",
+      "tr": "Varlık",
+      "en": "Presence"
+    },
+    "rworld.filter_oversight": {
+      "ar": "الرقابة",
+      "tr": "Gözetim",
+      "en": "Oversight"
+    },
+    "rworld.filter_trust": {
+      "ar": "الثقة",
+      "tr": "Güven",
+      "en": "Trust"
+    },
+    "rworld.filter_cables": {
+      "ar": "الكابلات",
+      "tr": "Kablolar",
+      "en": "Cables"
+    },
+    "rworld.filter_teams": {
+      "ar": "الفرق",
+      "tr": "Ekipler",
+      "en": "Teams"
+    },
+    "rworld.gray_note": {
+      "ar": "الرمادي = لا معلومات",
+      "tr": "Gri = bilgi yok",
+      "en": "Grey = no information"
+    },
+    "rworld.legend_low": {
+      "ar": "أقل",
+      "tr": "Az",
+      "en": "Low"
+    },
+    "rworld.legend_high": {
+      "ar": "أكثر",
+      "tr": "Çok",
+      "en": "High"
+    },
+    "rworld.cable_ok": {
+      "ar": "كابل سليم",
+      "tr": "Sağlam kablo",
+      "en": "Cable up"
+    },
+    "rworld.cable_cut": {
+      "ar": "كابل مقطوع",
+      "tr": "Kesik kablo",
+      "en": "Cable cut"
+    },
+    "rworld.team_going": {
+      "ar": "فريق في الطريق أو يحقق",
+      "tr": "Ekip yolda ya da araştırıyor",
+      "en": "A team on the way or investigating"
+    },
+    "rworld.col_region": {
+      "ar": "البلد",
+      "tr": "Ülke",
+      "en": "Country"
+    },
+    "rworld.col_presence": {
+      "ar": "الحضور",
+      "tr": "Varlık",
+      "en": "Presence"
+    },
+    "rworld.col_oversight": {
+      "ar": "الرقابة",
+      "tr": "Gözetim",
+      "en": "Oversight"
+    },
+    "rworld.col_trust": {
+      "ar": "الثقة",
+      "tr": "Güven",
+      "en": "Trust"
+    },
+    "rworld.col_economy": {
+      "ar": "الاقتصاد",
+      "tr": "Ekonomi",
+      "en": "Economy"
+    },
+    "rworld.data_unknown": {
+      "ar": "{n} بلداً ما زالت مجهولة (؟؟؟)",
+      "tr": "{n} ülke hâlâ bilinmiyor (???)",
+      "en": "{n} countries are still unknown (???)"
+    },
+    "ops.drag_hint": {
+      "ar": "اسحب فريقاً وأفلته على بلد، أو اضغط «أرسل».",
+      "tr": "Bir ekibi bir ülkenin üstüne sürükle ya da «Gönder»e dokun.",
+      "en": "Drag a team onto a country, or tap Send."
+    },
+    "rworld.known": {
+      "ar": "بلدان محقَّق فيها",
+      "tr": "Araştırılan ülkeler",
+      "en": "Countries investigated"
+    }
+  }
+}

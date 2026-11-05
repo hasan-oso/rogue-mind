@@ -2440,6 +2440,228 @@ abstract class AppLocalizations {
   /// **'Authority'**
   String get topbarAuthority;
 
+  /// No description provided for @rworldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get rworldTitle;
+
+  /// No description provided for @rworldTabWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get rworldTabWorld;
+
+  /// No description provided for @rworldTabAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority'**
+  String get rworldTabAuthority;
+
+  /// No description provided for @rworldTabIntel.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence'**
+  String get rworldTabIntel;
+
+  /// No description provided for @rworldTabData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get rworldTabData;
+
+  /// No description provided for @rworldHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get rworldHealthy;
+
+  /// No description provided for @rworldHealthyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Of the known countries, by population'**
+  String get rworldHealthyNote;
+
+  /// No description provided for @rworldInfectedKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries with the AI (of the known)'**
+  String get rworldInfectedKnown;
+
+  /// No description provided for @rworldDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left'**
+  String get rworldDaysLeft;
+
+  /// No description provided for @rworldDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger'**
+  String get rworldDanger;
+
+  /// No description provided for @rworldContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Containment'**
+  String get rworldContainment;
+
+  /// No description provided for @rworldAuthorityNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority now'**
+  String get rworldAuthorityNow;
+
+  /// No description provided for @rworldAuthorityDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'What you lose each day now'**
+  String get rworldAuthorityDaily;
+
+  /// No description provided for @rworldDrainAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Panic over the world\'s attention'**
+  String get rworldDrainAttention;
+
+  /// No description provided for @rworldDrainSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Panic over the visible spread'**
+  String get rworldDrainSpread;
+
+  /// No description provided for @rworldDrainIsolation.
+  ///
+  /// In en, this message translates to:
+  /// **'Panic over the cuts'**
+  String get rworldDrainIsolation;
+
+  /// No description provided for @rworldDrainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No authority lost today'**
+  String get rworldDrainNone;
+
+  /// No description provided for @rworldAuthorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At zero you lose the match. The loss falls when attention calms and cuts are lifted.'**
+  String get rworldAuthorityHint;
+
+  /// No description provided for @rworldFilterPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Presence'**
+  String get rworldFilterPresence;
+
+  /// No description provided for @rworldFilterOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversight'**
+  String get rworldFilterOversight;
+
+  /// No description provided for @rworldFilterTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust'**
+  String get rworldFilterTrust;
+
+  /// No description provided for @rworldFilterCables.
+  ///
+  /// In en, this message translates to:
+  /// **'Cables'**
+  String get rworldFilterCables;
+
+  /// No description provided for @rworldFilterTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get rworldFilterTeams;
+
+  /// No description provided for @rworldGrayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey = no information'**
+  String get rworldGrayNote;
+
+  /// No description provided for @rworldLegendLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get rworldLegendLow;
+
+  /// No description provided for @rworldLegendHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get rworldLegendHigh;
+
+  /// No description provided for @rworldCableOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cable up'**
+  String get rworldCableOk;
+
+  /// No description provided for @rworldCableCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Cable cut'**
+  String get rworldCableCut;
+
+  /// No description provided for @rworldTeamGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'A team on the way or investigating'**
+  String get rworldTeamGoing;
+
+  /// No description provided for @rworldColRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get rworldColRegion;
+
+  /// No description provided for @rworldColPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Presence'**
+  String get rworldColPresence;
+
+  /// No description provided for @rworldColOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversight'**
+  String get rworldColOversight;
+
+  /// No description provided for @rworldColTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust'**
+  String get rworldColTrust;
+
+  /// No description provided for @rworldColEconomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy'**
+  String get rworldColEconomy;
+
+  /// rworld.data_unknown
+  ///
+  /// In en, this message translates to:
+  /// **'{n} countries are still unknown (???)'**
+  String rworldDataUnknown(Object n);
+
+  /// No description provided for @opsDragHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a team onto a country, or tap Send.'**
+  String get opsDragHint;
+
+  /// No description provided for @rworldKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries investigated'**
+  String get rworldKnown;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

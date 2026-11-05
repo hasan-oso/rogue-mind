@@ -16,6 +16,7 @@ import '../../services/progress_service.dart';
 import '../widgets/top_bar.dart';
 import 'ai_screen.dart';
 import 'control_screen.dart';
+import 'rescuer_world_screen.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
 import '../widgets/world_sheet.dart';
@@ -367,7 +368,9 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
   void _openAiScreen() => _openFullScreen(() => AiScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
 
-  void _openWorldSheet() => _openFullScreen(() => WorldSheet(controller: _controller));
+  void _openWorldSheet() => _controller.isFreeRescuer ? _openFullScreen(() => RescuerWorldScreen(controller: _controller, onClose: () => Navigator.of(context).pop())) : _openWorldSheetDefault();
+
+  void _openWorldSheetDefault() => _openFullScreen(() => WorldSheet(controller: _controller));
 
   void _openAdversarySheet() => _openFullScreen(
         () => AdversarySheet(

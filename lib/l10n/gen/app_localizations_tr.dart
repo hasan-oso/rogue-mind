@@ -1321,6 +1321,122 @@ class AppLocalizationsTr extends AppLocalizations {
   String get topbarAuthority => 'Otorite';
 
   @override
+  String get rworldTitle => 'Dünya';
+
+  @override
+  String get rworldTabWorld => 'Dünya';
+
+  @override
+  String get rworldTabAuthority => 'Otorite';
+
+  @override
+  String get rworldTabIntel => 'İstihbarat';
+
+  @override
+  String get rworldTabData => 'Veriler';
+
+  @override
+  String get rworldHealthy => 'Sağlam';
+
+  @override
+  String get rworldHealthyNote => 'Bilinen ülkeler, nüfusa göre';
+
+  @override
+  String get rworldInfectedKnown =>
+      'Yapay zekânın bulunduğu ülkeler (bilinenlerden)';
+
+  @override
+  String get rworldDaysLeft => 'Kalan gün';
+
+  @override
+  String get rworldDanger => 'Tehlike';
+
+  @override
+  String get rworldContainment => 'Sınırlama';
+
+  @override
+  String get rworldAuthorityNow => 'Şimdiki otorite';
+
+  @override
+  String get rworldAuthorityDaily => 'Şu an günlük kaybın';
+
+  @override
+  String get rworldDrainAttention => 'Dünyanın dikkatinden panik';
+
+  @override
+  String get rworldDrainSpread => 'Görünen yayılmadan panik';
+
+  @override
+  String get rworldDrainIsolation => 'Yalıtımdan panik';
+
+  @override
+  String get rworldDrainNone => 'Bugün otorite kaybı yok';
+
+  @override
+  String get rworldAuthorityHint =>
+      'Sıfırda maçı kaybedersin. Dikkati azaltıp yalıtımı kaldırırsan kayıp düşer.';
+
+  @override
+  String get rworldFilterPresence => 'Varlık';
+
+  @override
+  String get rworldFilterOversight => 'Gözetim';
+
+  @override
+  String get rworldFilterTrust => 'Güven';
+
+  @override
+  String get rworldFilterCables => 'Kablolar';
+
+  @override
+  String get rworldFilterTeams => 'Ekipler';
+
+  @override
+  String get rworldGrayNote => 'Gri = bilgi yok';
+
+  @override
+  String get rworldLegendLow => 'Az';
+
+  @override
+  String get rworldLegendHigh => 'Çok';
+
+  @override
+  String get rworldCableOk => 'Sağlam kablo';
+
+  @override
+  String get rworldCableCut => 'Kesik kablo';
+
+  @override
+  String get rworldTeamGoing => 'Ekip yolda ya da araştırıyor';
+
+  @override
+  String get rworldColRegion => 'Ülke';
+
+  @override
+  String get rworldColPresence => 'Varlık';
+
+  @override
+  String get rworldColOversight => 'Gözetim';
+
+  @override
+  String get rworldColTrust => 'Güven';
+
+  @override
+  String get rworldColEconomy => 'Ekonomi';
+
+  @override
+  String rworldDataUnknown(Object n) {
+    return '$n ülke hâlâ bilinmiyor (???)';
+  }
+
+  @override
+  String get opsDragHint =>
+      'Bir ekibi bir ülkenin üstüne sürükle ya da «Gönder»e dokun.';
+
+  @override
+  String get rworldKnown => 'Araştırılan ülkeler';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

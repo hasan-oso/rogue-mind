@@ -130,19 +130,14 @@ class RescuerRules {
     }
     s.globalVars.points -= total();
 
-    var panic = 0.0;
     for (final e in s.isolations.entries) {
       final region = s.regions[e.key]!;
       for (final ch in e.value) {
         region.economy -= _ch('isolationEconomyDrainPerDay', ch);
-        panic += _ch('isolationPanicPerDay', ch);
       }
     }
-    _isolationPanic = panic;
     return out;
   }
-
-  double _isolationPanic = 0.0;
 
   // ---------- teams ----------
 
@@ -200,19 +195,31 @@ class RescuerRules {
 
   // ---------- one day ----------
 
+  /// What authority loses per day right now, by cause: panic over the world's attention, panic over the visible spread
+  /// of the AI, and panic over the active isolations (the Authority tab shows these three).
+  ({double attention, double spread, double isolation, double total}) authorityBreakdown(MatchState s) {
+    final fromAttention = _d('panicPerDay') * math.max(0.0, s.globalVars.attention - _d('panicAttentionAbove'));
+    final seen = s.regions.values.where((r) => r.isRevealed).toList();
+    final visibleMean = seen.isEmpty ? 0.0 : seen.fold(0.0, (a, r) => a + r.aiPresence) / seen.length;
+    final fromSpread = _d('visibleSpreadPerDay') * visibleMean;
+    var fromIsolation = 0.0;
+    for (final channels in s.isolations.values) {
+      for (final ch in channels) {
+        fromIsolation += _ch('isolationPanicPerDay', ch);
+      }
+    }
+    return (attention: fromAttention, spread: fromSpread, isolation: fromIsolation, total: fromAttention + fromSpread + fromIsolation);
+  }
+
   /// Teams move, isolations are paid, authority falls by panic (attention, visible spread, isolations).
   List<EngineEvent> dailyStep(MatchState s) {
     final out = <EngineEvent>[];
     out.addAll(_teamsDay(s));
     out.addAll(_isolationDay(s));
 
-    final g = s.globalVars;
-    final fromAttention = _d('panicPerDay') * math.max(0.0, g.attention - _d('panicAttentionAbove'));
-    final seen = s.regions.values.where((r) => r.isRevealed).toList();
-    final visibleMean = seen.isEmpty ? 0.0 : seen.fold(0.0, (a, r) => a + r.aiPresence) / seen.length;
-    final fromSpread = _d('visibleSpreadPerDay') * visibleMean;
-    final fromIsolation = _isolationPanic;
-    final total = fromAttention + fromSpread + fromIsolation;
+    final b = authorityBreakdown(s);
+    final fromAttention = b.attention, fromSpread = b.spread, fromIsolation = b.isolation;
+    final total = b.total;
     if (total > 0) {
       final kind = fromAttention >= fromSpread && fromAttention >= fromIsolation
           ? 'panic_attention' // l10n-ok: reason code

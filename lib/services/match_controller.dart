@@ -219,6 +219,9 @@ class MatchController extends ChangeNotifier {
 
   List<TeamState> get teams => state.teams;
 
+  /// What authority loses per day right now, by cause (null outside the free-play rescuer).
+  ({double attention, double spread, double isolation, double total})? get authorityBreakdown => _engine.authorityBreakdown;
+
   int? teamDays(String regionId) => _engine.teamTravelDays(regionId);
 
   bool sendTeam(int teamId, String regionId) {

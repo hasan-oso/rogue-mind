@@ -1310,6 +1310,120 @@ class AppLocalizationsAr extends AppLocalizations {
   String get topbarAuthority => 'السلطة';
 
   @override
+  String get rworldTitle => 'العالم';
+
+  @override
+  String get rworldTabWorld => 'العالم';
+
+  @override
+  String get rworldTabAuthority => 'السلطة';
+
+  @override
+  String get rworldTabIntel => 'الاستخبارات';
+
+  @override
+  String get rworldTabData => 'البيانات';
+
+  @override
+  String get rworldHealthy => 'سليم';
+
+  @override
+  String get rworldHealthyNote => 'من البلدان المعلومة، موزوناً بالسكان';
+
+  @override
+  String get rworldInfectedKnown => 'بلدان فيها الذكاء (من المعلومة)';
+
+  @override
+  String get rworldDaysLeft => 'أيام متبقية';
+
+  @override
+  String get rworldDanger => 'الخطورة';
+
+  @override
+  String get rworldContainment => 'الاحتواء';
+
+  @override
+  String get rworldAuthorityNow => 'السلطة الآن';
+
+  @override
+  String get rworldAuthorityDaily => 'ما تخسره كل يوم الآن';
+
+  @override
+  String get rworldDrainAttention => 'ذعر من انتباه العالم';
+
+  @override
+  String get rworldDrainSpread => 'ذعر من الانتشار المرئي';
+
+  @override
+  String get rworldDrainIsolation => 'ذعر من العزل';
+
+  @override
+  String get rworldDrainNone => 'لا تخسر سلطة اليوم';
+
+  @override
+  String get rworldAuthorityHint =>
+      'عند الصفر تخسر المباراة. تقلّ الخسارة بتهدئة الانتباه وبإزالة العزل.';
+
+  @override
+  String get rworldFilterPresence => 'الحضور';
+
+  @override
+  String get rworldFilterOversight => 'الرقابة';
+
+  @override
+  String get rworldFilterTrust => 'الثقة';
+
+  @override
+  String get rworldFilterCables => 'الكابلات';
+
+  @override
+  String get rworldFilterTeams => 'الفرق';
+
+  @override
+  String get rworldGrayNote => 'الرمادي = لا معلومات';
+
+  @override
+  String get rworldLegendLow => 'أقل';
+
+  @override
+  String get rworldLegendHigh => 'أكثر';
+
+  @override
+  String get rworldCableOk => 'كابل سليم';
+
+  @override
+  String get rworldCableCut => 'كابل مقطوع';
+
+  @override
+  String get rworldTeamGoing => 'فريق في الطريق أو يحقق';
+
+  @override
+  String get rworldColRegion => 'البلد';
+
+  @override
+  String get rworldColPresence => 'الحضور';
+
+  @override
+  String get rworldColOversight => 'الرقابة';
+
+  @override
+  String get rworldColTrust => 'الثقة';
+
+  @override
+  String get rworldColEconomy => 'الاقتصاد';
+
+  @override
+  String rworldDataUnknown(Object n) {
+    return '$n بلداً ما زالت مجهولة (؟؟؟)';
+  }
+
+  @override
+  String get opsDragHint => 'اسحب فريقاً وأفلته على بلد، أو اضغط «أرسل».';
+
+  @override
+  String get rworldKnown => 'بلدان محقَّق فيها';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

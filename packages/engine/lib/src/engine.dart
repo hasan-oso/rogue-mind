@@ -891,6 +891,9 @@ class Engine {
     return events;
   }
 
+  /// Today's authority loss by cause (null outside the free-play rescuer).
+  ({double attention, double spread, double isolation, double total})? get authorityBreakdown => _rescuer?.authorityBreakdown(state);
+
   /// Days a team needs to reach [regionId] (null outside the free-play rescuer).
   int? teamTravelDays(String regionId) => _rescuer?.travelDays(state, regionId);
 
