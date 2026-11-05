@@ -91,12 +91,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    // G11i: the map is the area between the top bar and the news ticker, edge to edge sideways (under the cut-out)
+    // G11l: the map is the area between the top row and the info strip, edge to edge sideways (under the cut-out)
     final map = tester.getRect(find.byType(WorldMapWidget));
     expect(map.left, 0);
     expect(map.width, 1280);
-    expect(map.top, 24 + 44, reason: 'right under the top bar');
-    expect(map.bottom, lessThanOrEqualTo(tester.getRect(find.byKey(const Key('btn_newslog'))).top));
+    expect(map.top, tester.getRect(find.byKey(const Key('match_top_bar'))).bottom, reason: 'right under the top row');
+    expect(map.top, 24 + 48);
+    expect(map.bottom, lessThanOrEqualTo(tester.getRect(find.byKey(const Key('info_strip'))).top));
 
     // every button of the bottom bar starts to the right of the cut-out
     for (final key in ['btn_abilities', 'btn_world', 'btn_adversary']) {

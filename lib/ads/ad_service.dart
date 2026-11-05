@@ -153,7 +153,11 @@ abstract class AdService extends ChangeNotifier {
   }
 
   /// The banner strip (G11i, `BannerSlot`): the ad view, or nothing while ads cannot run. The slot reserves the space.
-  Widget buildBanner(BuildContext context) => const SizedBox.shrink();
+  ///
+  /// G11l: the view is built ONCE per slot and kept alive; [visible] only says whether it may be drawn now (a window, the pause menu
+  /// or another screen is over it). Building and disposing it at every window used to restart the ad request each time, so on a
+  /// phone it hardly ever finished loading. [width] is the room the slot has (an adaptive banner fills it).
+  Widget buildBanner(BuildContext context, {bool visible = true, double? width}) => const SizedBox.shrink();
 
   /// UMP privacy options entry (Settings screen shows it only when required).
   bool get privacyOptionsRequired;

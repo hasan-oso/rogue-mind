@@ -635,14 +635,16 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     required String subtitle,
     required VoidCallback onTap,
     Key? key,
+    int flex = 2,
   }) {
     return Expanded(
+      flex: flex,
       child: InkWell(
         key: key,
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
         child: Container(
-          constraints: const BoxConstraints(minHeight: AppSizes.minTouch),
+          height: 52,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             color: AppColors.surfaceElevated,
@@ -678,10 +680,12 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// The AI role's bottom: [breached | selected country | contained] counters over the two big buttons (AI, world).
-  Widget _aiBottomBar(AppLocalizations l, NumFmt nf, MatchState state) {
+  /// G11l: the three-cell info strip right under the map: [breached | selected country | contained] (the rescuer's free play:
+  /// investigated / selected / isolated). In the scenarios the adversary button sits at its end (the bottom row is [abilities | banner | world]).
+  Widget _infoStrip(AppLocalizations l, NumFmt nf, MatchState state, double height) {
     final lang = Localizations.localeOf(context).languageCode;
     final sel = _controller.selectedRegionId == null ? null : state.regions[_controller.selectedRegionId!];
+    final scenario = !(_controller.isFreeRogue || _controller.isFreeRescuer);
     Widget cell(Key key, String title, String value, Color color) => Expanded(
           child: Container(
             key: key,
@@ -689,67 +693,108 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
             decoration: BoxDecoration(color: AppColors.surfaceElevated, borderRadius: BorderRadius.circular(AppSizes.radiusSmall), border: Border.all(color: color.withValues(alpha: 0.6))),
             child: Row(
               children: [
-                Text(title, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, fontWeight: FontWeight.bold)),
-                const Spacer(),
-                Flexible(child: Text(value, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontBodySmall, color: color, fontWeight: FontWeight.bold))),
+                Flexible(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, fontWeight: FontWeight.bold))),
+                const SizedBox(width: 6),
+                Flexible(flex: 2, child: Align(alignment: AlignmentDirectional.centerEnd, child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontBodySmall, color: color, fontWeight: FontWeight.bold)))),
               ],
             ),
           ),
         );
-    return Column(
-      children: [
-        SizedBox(
-          height: 36,
-          child: Row(
-            children: [
-              if (_controller.isFreeRescuer)
-                cell(const Key('cell_investigated'), l.matchCellInvestigated, '${nf.n(state.regions.values.where((r) => r.isRevealed).length)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.primary) // l10n-ok: numbers + ARB text
-              else
-                cell(const Key('cell_breached'), l.matchBarBreached, '${nf.n(_controller.breachedCount)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.presence), // l10n-ok: numbers + ARB text
-              const SizedBox(width: AppSizes.space8),
-              cell(
-                const Key('cell_selected'),
-                l.matchBarSelected,
-                sel == null
-                    ? l.matchBarSelectedNone
-                    : (_controller.isFreeRescuer && !sel.isRevealed
-                        ? '${RegionSheet.regionName(sel, lang)} · ${l.matchUnknownRegion}' // l10n-ok: data name + ARB text
-                        : '${RegionSheet.regionName(sel, lang)} · ${l.matchBarPresence(nf.n(sel.aiPresence))}'), // l10n-ok: data name + ARB text
-                AppColors.primary,
-              ),
-              const SizedBox(width: AppSizes.space8),
-              if (_controller.isFreeRescuer)
-                cell(const Key('cell_isolated'), l.matchCellIsolated, nf.n(_controller.activeIsolationCount), AppColors.warning)
-              else
-                cell(const Key('cell_contained'), l.matchBarContained, nf.n(_controller.containedCount), AppColors.success),
-            ],
+    return Container(
+      key: const Key('info_strip'),
+      height: height,
+      color: AppColors.surface.withValues(alpha: 0.95),
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: 3),
+      child: Row(
+        children: [
+          if (_controller.isFreeRescuer)
+            cell(const Key('cell_investigated'), l.matchCellInvestigated, '${nf.n(state.regions.values.where((r) => r.isRevealed).length)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.primary) // l10n-ok: numbers + ARB text
+          else
+            cell(const Key('cell_breached'), l.matchBarBreached, '${nf.n(_controller.breachedCount)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.presence), // l10n-ok: numbers + ARB text
+          const SizedBox(width: AppSizes.space8),
+          cell(
+            const Key('cell_selected'),
+            l.matchBarSelected,
+            sel == null
+                ? l.matchBarSelectedNone
+                : (_controller.isFreeRescuer && !sel.isRevealed
+                    ? '${RegionSheet.regionName(sel, lang)} · ${l.matchUnknownRegion}' // l10n-ok: data name + ARB text
+                    : '${RegionSheet.regionName(sel, lang)} · ${l.matchBarPresence(nf.n(sel.aiPresence))}'), // l10n-ok: data name + ARB text
+            AppColors.primary,
           ),
-        ),
-        const SizedBox(height: 4),
-        Expanded(
-          child: Row(
-            children: [
-              _bottomButton(
-                key: const Key('btn_ai'),
-                icon: Icons.psychology,
-                color: AppColors.secondary,
-                title: _controller.isFreeRescuer ? l.matchBtnControl : l.matchBtnAi,
-                subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
-                onTap: _controller.isFreeRescuer ? _openControlScreen : _openAiScreen,
+          const SizedBox(width: AppSizes.space8),
+          if (_controller.isFreeRescuer)
+            cell(const Key('cell_isolated'), l.matchCellIsolated, nf.n(_controller.activeIsolationCount), AppColors.warning)
+          else
+            cell(const Key('cell_contained'), l.matchBarContained, nf.n(_controller.containedCount), AppColors.success),
+          if (scenario) ...[
+            const SizedBox(width: AppSizes.space8),
+            InkWell(
+              key: const Key('btn_adversary'),
+              onTap: _openAdversarySheet,
+              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(color: AppColors.surfaceElevated, borderRadius: BorderRadius.circular(AppSizes.radiusSmall), border: Border.all(color: AppColors.presence.withValues(alpha: 0.7), width: 1.5)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Icon(Icons.shield_moon, size: 16, color: AppColors.presence),
+                  const SizedBox(width: 6),
+                  Text(l.matchBtnAdversary, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.text)),
+                  const SizedBox(width: 6),
+                  Text(nf.pct(_controller.opponentProgress), style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.presence)),
+                ]),
               ),
-              const SizedBox(width: AppSizes.space12),
-              _bottomButton(
-                key: const Key('btn_world'),
-                icon: Icons.public,
-                color: AppColors.primary,
-                title: l.matchBtnWorld,
-                subtitle: l.matchBtnProgressPair(nf.pct(_controller.ownProgress), nf.pct(_controller.opponentProgress)),
-                onTap: _openWorldSheet,
-              ),
-            ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// G11l: the bottom row, as tall as the banner: [AI / control (or abilities)] | the banner | [world], with 8 dp or more between
+  /// the banner and each button.
+  Widget _bottomRow(AppLocalizations l, NumFmt nf, MatchState state, EdgeInsets inset) {
+    final aiBar = _controller.isFreeRogue || _controller.isFreeRescuer;
+    final themeAccent = state.role == 'rescuer' ? AppColors.primary : AppColors.secondary;
+    return Container(
+      key: const Key('bottom_row'),
+      height: AppSizes.bannerRowHeight + inset.bottom,
+      color: AppColors.surface.withValues(alpha: 0.95),
+      padding: EdgeInsets.only(left: AppSizes.space12 + inset.left, right: AppSizes.space12 + inset.right, bottom: inset.bottom),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (aiBar)
+            _bottomButton(
+              key: const Key('btn_ai'),
+              icon: Icons.psychology,
+              color: AppColors.secondary,
+              title: _controller.isFreeRescuer ? l.matchBtnControl : l.matchBtnAi,
+              subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
+              onTap: _controller.isFreeRescuer ? _openControlScreen : _openAiScreen,
+            )
+          else
+            _bottomButton(
+              key: const Key('btn_abilities'),
+              icon: Icons.hub,
+              color: themeAccent,
+              title: l.matchBtnAbilities(nf.n(state.ownedAbilityIds.length)),
+              subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
+              onTap: _openAbilitiesSheet,
+            ),
+          const SizedBox(width: AppSizes.bannerGap),
+          Expanded(flex: 5, child: BannerSlot(hidden: widget.learn || _tour != null, compact: true)),
+          const SizedBox(width: AppSizes.bannerGap),
+          _bottomButton(
+            key: const Key('btn_world'),
+            icon: Icons.public,
+            color: AppColors.primary,
+            title: l.matchBtnWorld,
+            subtitle: l.matchBtnProgressPair(nf.pct(_controller.ownProgress), nf.pct(_controller.opponentProgress)),
+            onTap: _openWorldSheet,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -761,15 +806,15 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
     // G10 immersive: the map is full-bleed (under the camera cut-out); only the bars with buttons keep to the safe area.
     final inset = MediaQuery.paddingOf(context);
+    // G11l, from the bottom: the bottom row (two big buttons with the banner between them, as tall as the banner), the three-cell info
+    // strip, the map (it takes everything that is left, nothing of it is under a bar), and ONE slim top row (ticker, day, speed, points).
     final aiBar = _controller.isFreeRogue || _controller.isFreeRescuer;
-    final barHeight = aiBar ? 56.0 + 44.0 : 56.0; // the AI role has a row of three counters above its two buttons
-    // G11i: from the bottom: the two big buttons, the banner strip (>= 8 dp from any button), the news ticker, then the map
-    // between the top bar and the ticker (nothing of the map is ever under a bar or the banner)
-    const tickerHeight = 26.0;
-    final bannerBottom = barHeight + inset.bottom;
-    final tickerBottom = bannerBottom + BannerSlot.height;
-    final mapTop = inset.top + 44.0;
-    final mapBottom = tickerBottom + tickerHeight;
+    final tall = MediaQuery.sizeOf(context).height >= 600;
+    final topHeight = tall ? 48.0 : 40.0; // <= 56
+    final stripHeight = tall ? 40.0 : 32.0; // <= 44
+    final bottomHeight = AppSizes.bannerRowHeight + inset.bottom; // <= 64 + the system inset
+    final mapTop = inset.top + topHeight;
+    final mapBottom = bottomHeight + stripHeight;
 
     return PopScope(
       canPop: false,
@@ -781,8 +826,6 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           listenable: _controller,
           builder: (context, _) {
             final state = _controller.state;
-            final isRescuer = state.role == 'rescuer';
-            final themeAccent = isRescuer ? AppColors.primary : AppColors.secondary;
 
             return Stack(
               children: [
@@ -820,11 +863,10 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                     bottom: false,
                     child: MatchTopBar(
                       key: const Key('match_top_bar'),
-                      undetected: _controller.adversaryUndetected,
                       state: state,
                       speed: _controller.speed,
-                      ownProgress: _controller.ownProgress,
-                      opponentProgress: _controller.opponentProgress,
+                      height: topHeight,
+                      ticker: NewsTickerBar(key: const Key('btn_newslog'), embedded: true, controller: _controller, onTap: _openNewsLog),
                       authority: _controller.isFreeRescuer ? _controller.authority : null,
                       authorityMax: _controller.isFreeRescuer ? _controller.authorityMax : 150,
                       lockedSpeeds: {for (final s in const [2, 4]) if (!_controller.isSpeedUnlocked(s)) s},
@@ -863,77 +905,20 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                     ),
                   ),
 
-                // Layer 3: news ticker under the map; a tap opens the news log
+                // Layer 3: the three-cell info strip right under the map
                 PositionedDirectional(
                   start: 0,
                   end: 0,
-                  bottom: tickerBottom,
-                  child: SafeArea(
-                    top: false,
-                    bottom: false,
-                    child: NewsTickerBar(key: const Key('btn_newslog'), controller: _controller, onTap: _openNewsLog),
-                  ),
+                  bottom: bottomHeight,
+                  child: SafeArea(top: false, bottom: false, child: _infoStrip(l, nf, state, stripHeight)),
                 ),
 
-                // The banner strip (G11i): reserved in every match; hidden in windows, the pause menu and "Learn"
-                PositionedDirectional(
-                  start: 0,
-                  end: 0,
-                  bottom: bannerBottom,
-                  child: Container(
-                    color: AppColors.surface.withValues(alpha: 0.6),
-                    child: BannerSlot(hidden: widget.learn || _tour != null),
-                  ),
-                ),
-
-                // Layer 4: bottom bar with three large buttons: abilities / world / adversary
+                // Layer 4: the bottom row: two big buttons with the banner between them
                 PositionedDirectional(
                   start: 0,
                   end: 0,
                   bottom: 0,
-                  child: Container(
-                    height: barHeight + inset.bottom,
-                    color: AppColors.surface.withValues(alpha: 0.95),
-                    padding: EdgeInsets.only(
-                      left: AppSizes.space12 + inset.left,
-                      right: AppSizes.space12 + inset.right,
-                      top: 4,
-                      bottom: 4 + inset.bottom,
-                    ),
-                    child: aiBar
-                        ? _aiBottomBar(l, nf, state)
-                        : Row(
-                      children: [
-                        _bottomButton(
-                          key: const Key('btn_abilities'),
-                          icon: Icons.hub,
-                          color: themeAccent,
-                          title: l.matchBtnAbilities(nf.n(state.ownedAbilityIds.length)),
-                          subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
-                          onTap: _openAbilitiesSheet,
-                        ),
-                        const SizedBox(width: AppSizes.space12),
-                        _bottomButton(
-                          key: const Key('btn_world'),
-                          icon: Icons.public,
-                          color: AppColors.primary,
-                          title: l.matchBtnWorld,
-                          subtitle: l.matchBtnProgressPair(nf.pct(_controller.ownProgress), nf.pct(_controller.opponentProgress)),
-                          onTap: _openWorldSheet,
-                        ),
-                        const SizedBox(width: AppSizes.space12),
-                        _bottomButton(
-                          key: const Key('btn_adversary'),
-                          icon: Icons.shield_moon,
-                          color: AppColors.presence,
-                          title: l.matchBtnAdversary,
-                          subtitle: nf.pct(_controller.opponentProgress),
-                          onTap: _openAdversarySheet,
-                        ),
-
-                      ],
-                    ),
-                  ),
+                  child: _bottomRow(l, nf, state, inset),
                 ),
               ],
             );

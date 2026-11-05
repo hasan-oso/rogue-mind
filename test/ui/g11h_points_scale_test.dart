@@ -75,9 +75,9 @@ void main() {
 
   testWidgets('the top bar counter reads on the role scale', (tester) async {
     phone(tester);
-    await tester.pumpWidget(app(MatchTopBar(state: state('rescuer', 8.8), speed: 1, onSpeedChanged: (_) {}, onTogglePause: () {})));
+    await tester.pumpWidget(app(MatchTopBar(state: state('rescuer', 8.8), speed: 1, onSpeedChanged: (_) {}, onTogglePause: () {}, ticker: const SizedBox())));
     expect(find.text('88'), findsOneWidget);
-    await tester.pumpWidget(app(MatchTopBar(state: state('rogue_ai', 8.8), speed: 1, onSpeedChanged: (_) {}, onTogglePause: () {})));
+    await tester.pumpWidget(app(MatchTopBar(state: state('rogue_ai', 8.8), speed: 1, onSpeedChanged: (_) {}, onTogglePause: () {}, ticker: const SizedBox())));
     expect(find.text('9'), findsOneWidget);
   });
 

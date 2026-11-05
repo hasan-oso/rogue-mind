@@ -7,7 +7,6 @@ import 'package:zerooversight/ads/ad_service.dart';
 import 'package:zerooversight/ads/ads_hub.dart';
 import 'package:zerooversight/ads/banner_slot.dart';
 import 'package:zerooversight/core/points_scale.dart';
-import 'package:zerooversight/core/sizes.dart';
 import 'package:zerooversight/core/theme.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
@@ -98,24 +97,6 @@ void main() {
       await frames(tester);
       expect(find.byKey(const Key('test_banner')), findsOneWidget, reason: 'match');
       await tester.pumpWidget(const SizedBox());
-    });
-
-    testWidgets('in the match: above the big buttons (8 dp or more from any), under the news ticker, and the map sits between the bars', (tester) async {
-      size(tester, 1280, 720);
-      for (final scenario in ['free_rogue', 'free_rescuer']) {
-        final c = free(scenario);
-        await tester.pumpWidget(app(match(c)));
-        await frames(tester);
-        final banner = tester.getRect(find.byKey(const Key('test_banner')));
-        final bar = tester.getRect(find.byKey(const Key('btn_ai'))).expandToInclude(tester.getRect(find.byKey(const Key('btn_world'))));
-        expect(banner.bottom, lessThanOrEqualTo(bar.top - AppSizes.bannerGap), reason: '$scenario: 8 dp above the buttons');
-        final ticker = tester.getRect(find.byKey(const Key('btn_newslog')));
-        expect(ticker.bottom, lessThanOrEqualTo(banner.top - AppSizes.bannerGap), reason: '$scenario: 8 dp under the ticker');
-        final map = tester.getRect(find.byType(WorldMapWidget));
-        expect(map.bottom, lessThanOrEqualTo(ticker.top), reason: '$scenario: no map under the ticker, the banner or the buttons');
-        expect(map.top, greaterThanOrEqualTo(tester.getRect(find.byKey(const Key('match_top_bar'))).bottom), reason: '$scenario: no map under the top bar');
-        await tester.pumpWidget(const SizedBox());
-      }
     });
 
     testWidgets('hidden while a window, the pause menu or Learn is open; back when they close', (tester) async {

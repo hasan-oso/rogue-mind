@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/sizes.dart';
-import '../l10n/gen/app_localizations.dart';
 
 import 'ad_director.dart';
 import 'ad_flow.dart';
@@ -495,20 +494,48 @@ class FakeAdService extends AdService {
     return out.earned;
   }
 
-  /// The test banner of the fake: a labelled strip (tests and the desktop run look for the key).
+  /// How many banner views were created (one per slot: a window over the slot must not create another, G11l).
+  int bannerLoads = 0;
+
+  /// The test banner of the fake: a plain strip the size of a loaded banner, without text (tests and the desktop run look for
+  /// the key). It is created once and only drawn while [visible].
   @override
-  Widget buildBanner(BuildContext context) => Container(
-        key: const Key('test_banner'),
-        width: AppSizes.bannerWidth,
-        height: AppSizes.bannerHeight,
-        alignment: Alignment.center,
-        color: const Color(0xFF26364F),
-        child: Text(AppLocalizations.of(context).adsTestBanner, style: const TextStyle(color: Color(0xFFB7C4D8), fontSize: 11)),
-      );
+  Widget buildBanner(BuildContext context, {bool visible = true, double? width}) => _FakeBanner(service: this, visible: visible, width: width);
 
   @override
   bool get privacyOptionsRequired => false;
 
   @override
   Future<void> showPrivacyOptions() async {}
+}
+
+/// The fake's banner view: counts its creation, draws a plain strip while visible (G11l).
+class _FakeBanner extends StatefulWidget {
+  const _FakeBanner({required this.service, required this.visible, required this.width});
+  final FakeAdService service;
+  final bool visible;
+  final double? width;
+
+  @override
+  State<_FakeBanner> createState() => _FakeBannerState();
+}
+
+class _FakeBannerState extends State<_FakeBanner> {
+  @override
+  void initState() {
+    super.initState();
+    widget.service.bannerLoads++;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.visible) return const SizedBox.shrink();
+    final w = math.max(AppSizes.bannerWidth, math.min(widget.width ?? AppSizes.bannerWidth, AppSizes.bannerMaxWidth));
+    return Container(
+      key: const Key('test_banner'),
+      width: math.min(w, widget.width ?? w),
+      height: AppSizes.bannerHeight,
+      color: const Color(0xFF26364F),
+    );
+  }
 }

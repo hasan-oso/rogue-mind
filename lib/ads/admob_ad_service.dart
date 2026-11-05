@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ads_config.dart';
 import '../core/immersive.dart';
+import '../core/sizes.dart';
 import 'ad_director.dart';
 import 'ad_flow.dart';
 import 'ad_policy.dart';
@@ -218,7 +219,7 @@ class AdMobAdService extends AdService {
   }
 
   @override
-  Widget buildBanner(BuildContext context) => _AdMobBanner(service: this);
+  Widget buildBanner(BuildContext context, {bool visible = true, double? width}) => _AdMobBanner(service: this, visible: visible, width: width);
 
   // ---------------------------------------------------------------- session / availability
 
@@ -582,11 +583,15 @@ class _AdSlot<T extends Ad> {
   }
 }
 
-/// The banner view (G11i): one 320x50 test banner per visible [BannerSlot]. It loads when ads can run (consent given, SDK ready,
-/// first-session grace over), retries after a failed load, and disposes its ad with the screen.
+/// The banner view (G11i, G11l): ONE adaptive test banner per [BannerSlot], created with the slot and kept for as long as the slot
+/// lives; [visible] only decides whether it is drawn (a window or another screen over it hides it, and showing it again needs no
+/// new request). It loads when ads can run (consent given, SDK ready, first-session grace over), waits [AdsConfig.loadFailurePostponeSec]
+/// after a failed load and asks again, and logs every step with the other ad messages (`[ads] banner ...`).
 class _AdMobBanner extends StatefulWidget {
-  const _AdMobBanner({required this.service});
+  const _AdMobBanner({required this.service, required this.visible, required this.width});
   final AdMobAdService service;
+  final bool visible;
+  final double? width;
 
   @override
   State<_AdMobBanner> createState() => _AdMobBannerState();
@@ -594,8 +599,13 @@ class _AdMobBanner extends StatefulWidget {
 
 class _AdMobBannerState extends State<_AdMobBanner> {
   BannerAd? _ad;
+  AdSize? _size;
   bool _loaded = false;
+  bool _requesting = false;
   Timer? _retry;
+  String? _lastWait;
+
+  static void _log(String m) => AdMobAdService._log('banner $m');
 
   @override
   void initState() {
@@ -604,30 +614,83 @@ class _AdMobBannerState extends State<_AdMobBanner> {
     _maybeLoad();
   }
 
-  void _maybeLoad() {
+  @override
+  void didUpdateWidget(covariant _AdMobBanner old) {
+    super.didUpdateWidget(old);
+    if (widget.visible && !old.visible) _maybeLoad();
+  }
+
+  /// The room the ad may take: the width the slot has, up to the widest banner, at least a standard banner; at most one banner row high.
+  int get _adWidth => math.max(AppSizes.bannerWidth, math.min(widget.width ?? AppSizes.bannerWidth, AppSizes.bannerMaxWidth)).floor();
+
+  void _wait(String why) {
+    if (_lastWait == why) return;
+    _lastWait = why;
+    _log('waiting: $why');
+  }
+
+  Future<void> _maybeLoad() async {
     final s = widget.service;
-    if (!mounted || _ad != null || !s._adsReady || s._policy.inGrace) return;
+    if (!mounted || _ad != null || _requesting) return;
+    if (!widget.visible) return; // nothing to show yet: ask when the slot is first seen
+    if (!s._adsReady) {
+      if (s._initFinished) {
+        _wait('ads cannot run (no consent or SDK not ready)'); // l10n-ok: debug log, never shown to the player
+      } else {
+        _wait('ads are starting (consent / SDK)'); // l10n-ok: debug log, never shown to the player
+      }
+      return;
+    }
+    if (s._policy.inGrace) {
+      _wait('first-session grace, ${s._policy.graceRemaining().inSeconds} s left');
+      return;
+    }
+    _lastWait = null;
+    _requesting = true;
+    AdSize size = AdSize.banner;
+    try {
+      // adaptive: as wide as the room between the buttons, never taller than the bottom row
+      size = AdSize.getInlineAdaptiveBannerAdSize(_adWidth, AppSizes.bannerRowHeight.floor());
+    } catch (e) {
+      _log('adaptive size unavailable ($e): standard banner');
+    }
+    if (!mounted) {
+      _requesting = false;
+      return;
+    }
+    _size = size;
     final ad = BannerAd(
       adUnitId: AdsConfig.bannerId,
-      size: AdSize.banner,
+      size: size,
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          _log('loaded (${size.width}x${size.height})');
+          _requesting = false;
           if (mounted) setState(() => _loaded = true);
         },
-        onAdFailedToLoad: (failed, _) {
+        onAdFailedToLoad: (failed, error) {
+          _log('failed to load: code ${error.code} ${error.message}; trying again in ${AdsConfig.loadFailurePostponeSec} s');
+          _requesting = false;
           failed.dispose();
           if (_ad == failed) _ad = null;
           _retry?.cancel();
           _retry = Timer(const Duration(seconds: AdsConfig.loadFailurePostponeSec), _maybeLoad);
         },
+        onAdImpression: (_) => _log('impression'),
       ),
     );
     _ad = ad;
+    _log('requesting (unit ${AdsConfig.bannerId}, ${size.width}x${size.height})');
     try {
-      ad.load();
-    } catch (_) {
+      await ad.load();
+    } catch (e) {
+      _log('load threw: $e; trying again in ${AdsConfig.loadFailurePostponeSec} s');
+      _requesting = false;
+      _ad?.dispose();
       _ad = null;
+      _retry?.cancel();
+      _retry = Timer(const Duration(seconds: AdsConfig.loadFailurePostponeSec), _maybeLoad);
     }
   }
 
@@ -642,7 +705,11 @@ class _AdMobBannerState extends State<_AdMobBanner> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (!_loaded || ad == null) return const SizedBox.shrink();
-    return SizedBox(width: ad.size.width.toDouble(), height: ad.size.height.toDouble(), child: AdWidget(ad: ad));
+    // hidden or not loaded yet: nothing is drawn, the slot keeps its size (no text)
+    if (!widget.visible || !_loaded || ad == null) return const SizedBox.shrink();
+    final size = _size ?? ad.size;
+    return ClipRect(
+      child: SizedBox(width: size.width.toDouble(), height: math.min(size.height.toDouble(), AppSizes.bannerRowHeight), child: AdWidget(ad: ad)),
+    );
   }
 }

@@ -10,7 +10,6 @@ import 'package:zerooversight/ui/map/world_map.dart';
 import 'package:zerooversight/ui/map/world_painter.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
 import 'package:zerooversight/ui/widgets/region_sheet.dart';
-import 'package:zerooversight/ui/widgets/top_bar.dart';
 
 /// Version 20 fixes: the adversary bar moves (and says "not detected yet" before it starts), the start of the match is
 /// known (where the AI began, the rescuer's own first base).
@@ -94,33 +93,6 @@ void main() {
         seen.add(c.adversaryUndetected ? 'a${c.attention.round()}' : 'c${c.opponentProgress.round()}');
       }
       expect(seen.length, greaterThan(3));
-    });
-
-    testWidgets('top bar: before the adversary starts it reads "Not detected yet: attention 12%"', (tester) async {
-      final c = make('s2_open_weights');
-      c.state.globalVars.attention = 12;
-      c.state.globalVars.countermeasureProgress = 0;
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.darkTheme,
-          locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
-            body: MatchTopBar(
-              state: c.state,
-              speed: 1,
-              onSpeedChanged: (_) {},
-              onTogglePause: () {},
-              ownProgress: c.ownProgress,
-              opponentProgress: c.opponentProgress,
-              undetected: true,
-            ),
-          ),
-        ),
-      );
-      expect(find.text('Not detected yet: attention'), findsOneWidget);
-      expect(find.text('12%'), findsOneWidget);
     });
   });
 

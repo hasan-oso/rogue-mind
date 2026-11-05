@@ -7,7 +7,10 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
 
 class NewsTickerBar extends StatelessWidget {
-  const NewsTickerBar({super.key, required this.controller, this.onTap});
+  const NewsTickerBar({super.key, required this.controller, this.onTap, this.embedded = false});
+
+  /// G11l: inside the top row (no borders of its own, as tall as the row lets it be).
+  final bool embedded;
 
   final MatchController controller;
   final VoidCallback? onTap;
@@ -75,13 +78,15 @@ class NewsTickerBar extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        height: 26,
+        height: embedded ? null : 26,
         decoration: BoxDecoration(
           color: AppColors.sea.withValues(alpha: 0.9),
-          border: const Border(
-            top: BorderSide(color: AppColors.surfaceElevated, width: 1),
-            bottom: BorderSide(color: AppColors.surfaceElevated, width: 1),
-          ),
+          border: embedded
+              ? null
+              : const Border(
+                  top: BorderSide(color: AppColors.surfaceElevated, width: 1),
+                  bottom: BorderSide(color: AppColors.surfaceElevated, width: 1),
+                ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8),
         child: Row(

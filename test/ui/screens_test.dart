@@ -64,6 +64,7 @@ void main() {
           speed: 1,
           onSpeedChanged: (_) {},
           onTogglePause: () {},
+          ticker: const SizedBox(),
         ),
       ),
     );
@@ -71,12 +72,9 @@ void main() {
     final l = AppLocalizations.of(tester.element(find.byType(MatchTopBar)));
     expect(find.text(l.matchDayof(12, 240)), findsOneWidget);
     expect(find.text('880'), findsOneWidget, reason: 'G11h: the rescuer reads its points x10 (88 internal)');
-    // rescuer: own goal = containment, adversary = the AI's loss of control (autonomy only exists in the rogue simulation)
-    expect(find.text(l.topbarContainment), findsOneWidget);
-    expect(find.text('45.0%'), findsOneWidget);
-    expect(find.text(l.statLossOfControl), findsOneWidget);
-    expect(find.text('20.0%'), findsOneWidget);
-    expect(find.byKey(const Key('topbar_adversary')), findsOneWidget);
+    // G11l: one slim row (ticker, day, speed, points); the two progress bars moved to the World screen and button
+    expect(find.byKey(const Key('topbar_adversary')), findsNothing);
+    expect(find.byKey(const Key('topbar_containment')), findsNothing);
   });
 
   testWidgets('EventDialog renders title, choices and adHook', (tester) async {
