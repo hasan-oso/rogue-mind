@@ -166,14 +166,14 @@ class Engine {
     _closures = Closures(rules);
     final net = data['network'] as Map<String, dynamic>?;
     _network = isFree && net != null ? NetworkChannels.fromData(net) : null;
-    _rescuer = isFree && state.role == 'rescuer' ? RescuerRules.fromData(data['free_play'] as Map<String, dynamic>, _centroids) : null;
+    _rescuer = isFree && state.role == 'rescuer' ? RescuerRules.fromData(data['free_play'] as Map<String, dynamic>, _centroids, difficulty) : null;
     _spreadSim = SpreadSimulator(links: links, constants: balanceConstants, closures: _closures, network: _network);
     _roleSim = RoleStepSimulator(
       balanceConstants,
       rules: rules,
       locMult: scenarioOverride('locMult'),
       cmMult: scenarioOverride('cmMult'),
-      autonomyMult: _type.autonomyMult,
+      autonomyMult: _type.autonomyMult * (state.role == 'rogue_ai' ? _type.difficultyMult(difficulty) : 1.0),
       incomeMult: (optionalOverride('incomeMult') ?? 1.0) * (isFree ? ((_scarcity('incomeByDifficulty') as Map<String, dynamic>)[difficulty] as num).toDouble() : 1.0),
       bubbleChance: optionalOverride('bubbleChance'),
     );

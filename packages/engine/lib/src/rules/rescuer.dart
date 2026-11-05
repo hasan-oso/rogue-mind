@@ -9,13 +9,23 @@ import '../model/team_state.dart';
 /// (lost to panic and rebellion), isolation (cut fibre / cut cables / jam satellites per country or continent, all
 /// cancellable, paid every day), and teams that travel to a country and investigate it.
 class RescuerRules {
-  RescuerRules(this._r, this._centroids);
+  RescuerRules(this._r, this._centroids, [this.difficulty = 'normal']);
+
+  /// The difficulty of the match: G11n eases the first stretch of the NORMAL difficulty only (rescuerRules.normalEase).
+  final String difficulty;
 
   final Map<String, dynamic> _r;
   final Map<String, List<double>> _centroids;
 
-  factory RescuerRules.fromData(Map<String, dynamic> freePlay, Map<String, List<double>> centroids) =>
-      RescuerRules((freePlay['rescuerRules'] as Map).cast<String, dynamic>(), centroids);
+  factory RescuerRules.fromData(Map<String, dynamic> freePlay, Map<String, List<double>> centroids, [String difficulty = 'normal']) =>
+      RescuerRules((freePlay['rescuerRules'] as Map).cast<String, dynamic>(), centroids, difficulty);
+
+  double _ease(String k) {
+    final m = _r['normalEase'];
+    final v = m is Map ? m[k] : null;
+    if (v == null) throw StateError('free_play.json rescuerRules.normalEase.$k is missing');
+    return (v as num).toDouble();
+  }
 
   double _d(String k) {
     final v = _r[k];
@@ -161,7 +171,11 @@ class RescuerRules {
     if (r == null) return [const CommandRejected('Region not found')];
     if (r.isRevealed) return [const CommandRejected('This country is already investigated')];
     if (s.teams.any((t) => !t.isIdle && t.targetId == regionId)) return [const CommandRejected('A team is already going there')];
-    final days = travelDays(s, regionId);
+    var days = travelDays(s, regionId);
+    // G11n: on Normal the very first team of the match arrives within `firstTeamDays` days
+    if (difficulty == 'normal' && s.investigations == 0 && !s.teams.any((x) => !x.isIdle)) {
+      days = math.min(days, _ease('firstTeamDays').round());
+    }
     team
       ..phase = TeamState.travel
       ..targetId = regionId
@@ -219,12 +233,18 @@ class RescuerRules {
 
     final b = authorityBreakdown(s);
     final fromAttention = b.attention, fromSpread = b.spread, fromIsolation = b.isolation;
-    final total = b.total;
+    var total = b.total;
+    // G11n: on Normal the panic eats authority `panicMult` as fast during the first `days` days
+    if (difficulty == 'normal' && s.day <= _ease('days')) total *= _ease('panicMult');
     if (total > 0) {
       final kind = fromAttention >= fromSpread && fromAttention >= fromIsolation
           ? 'panic_attention' // l10n-ok: reason code
           : (fromSpread >= fromIsolation ? 'panic_spread' : 'panic_isolation'); // l10n-ok: reason code
       _lose(s, total, kind);
+    }
+    // G11n: on Normal an agency in trouble (authority below `regenBelow`) wins back `regenPerDay` a day: a safety net for a first match
+    if (difficulty == 'normal' && s.globalVars.authority < _ease('regenBelow')) {
+      s.globalVars.authority = math.min(authorityMax, s.globalVars.authority + _ease('regenPerDay'));
     }
     _applyFloor(s);
     return out;

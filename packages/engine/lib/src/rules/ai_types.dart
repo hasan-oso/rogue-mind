@@ -76,6 +76,14 @@ class AiTypeRules {
 
   /// Research: the AI gains autonomy faster. G11g: any type may carry an `autonomyMult` of its own (the calibration knob that
   /// sets the overall pace of a type); without one it is neutral.
+  /// G11n: the optional per-type knobs of the harder levels (`hardMult`, `expertMult`, default 1.0): the AI's autonomy pace is multiplied by
+  /// the one of the match's difficulty, so one type that is too hard (or too easy) on Hard / Expert can be set right alone.
+  double difficultyMult(String difficulty) => switch (difficulty) {
+        'hard' => (_p['hardMult'] as num?)?.toDouble() ?? 1.0,
+        'expert' => (_p['expertMult'] as num?)?.toDouble() ?? 1.0,
+        _ => 1.0,
+      };
+
   double get autonomyMult => id == 'research' ? _d('autonomyMult') : ((_p['autonomyMult'] as num?)?.toDouble() ?? 1.0);
 
   /// Research, "learning": every N days the cheapest available ability is granted free (null: no such rule).

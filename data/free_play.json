@@ -30,7 +30,14 @@
     "teamTravelFullDistanceDeg": 180,
     "investigateDays": 4,
     "secondChanceAuthority": 40,
-    "typeRevealInvestigations": 2
+    "typeRevealInvestigations": 2,
+    "normalEase": {
+      "panicMult": 0.7,
+      "days": 60,
+      "firstTeamDays": 2,
+      "regenBelow": 60,
+      "regenPerDay": 0.15
+    }
   },
   "aiScreen": {
     "previewFactors": {

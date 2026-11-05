@@ -7,10 +7,13 @@ import 'effects.dart';
 
 /// One strike of the plan of a match: which (`id`), on which day, and its definition from data/free_strikes.json.
 class StrikePlanItem {
-  const StrikePlanItem(this.id, this.day, this.def);
+  const StrikePlanItem(this.id, this.day, this.def, [this.luck = 1.0]);
   final String id;
   final int day;
   final Map<String, dynamic> def;
+
+  /// G11n: the luck of this strike, drawn from the seed in 1 - `luckSpread` .. 1 + `luckSpread` (some matches take a gentler blow, some a harder one).
+  final double luck;
 }
 
 /// G11m: the adversary's big strikes in free play. The plan (which strikes, on which days) is drawn at the start of the match from
@@ -20,7 +23,7 @@ class StrikePlanItem {
 class StrikeSimulator {
   StrikeSimulator({required Map<String, dynamic> config, required String role, required String difficulty, required int seed})
       : warnDays = ((config['schedule'] as Map<String, dynamic>)['warnDays'] as num).toInt(),
-        scale = ((config['scale'] as Map<String, dynamic>)[difficulty] as num).toDouble(),
+        scale = (((config['scale'] as Map<String, dynamic>)[role] as Map<String, dynamic>)[difficulty] as num).toDouble(),
         plan = _draw(config, role, difficulty, seed);
 
   final int warnDays;
@@ -33,6 +36,7 @@ class StrikeSimulator {
     final first = (sched['firstDay'] as num).toInt();
     final last = (sched['lastDay'] as num).toInt();
     final jitter = (sched['jitterDays'] as num).toInt();
+    final luckSpread = (sched['luckSpread'] as num).toDouble();
     final mine = [
       for (final s in (config['strikes'] as List).cast<Map<String, dynamic>>())
         if (s['role'] == role) s,
@@ -55,7 +59,7 @@ class StrikeSimulator {
       used.add(pick['id'] as String);
       final span = count <= 1 ? 0 : (last - first) * k / (count - 1);
       final day = (first + span + rng.nextIntRange(-jitter, jitter)).round().clamp(first - jitter, last + jitter);
-      out.add(StrikePlanItem(pick['id'] as String, day, pick));
+      out.add(StrikePlanItem(pick['id'] as String, day, pick, 1.0 + (rng.nextDouble() * 2 - 1) * luckSpread));
     }
     return out;
   }
@@ -80,7 +84,7 @@ class StrikeSimulator {
     return out;
   }
 
-  double _scaled(String op, double v) => op == 'mul' ? math.max(0.05, 1 - (1 - v) * scale) : v * scale;
+  double _scaled(String op, double v, double luck) => op == 'mul' ? math.max(0.05, 1 - (1 - v) * scale * luck) : v * scale * luck;
 
   /// Applies the strike; returns the ids of the countries it hit.
   List<String> _apply(MatchState state, StrikePlanItem item, double pointsMax) {
@@ -89,7 +93,7 @@ class StrikeSimulator {
       state,
       [
         for (final e in (item.def['global'] as List? ?? const []).cast<Map<String, dynamic>>())
-          {'target': 'global', 'var': e['var'], 'op': e['op'], 'value': _scaled(e['op'] as String, (e['value'] as num).toDouble())},
+          {'target': 'global', 'var': e['var'], 'op': e['op'], 'value': _scaled(e['op'] as String, (e['value'] as num).toDouble(), item.luck)},
       ],
       source: 'event',
       sourceId: 'strike_$id',
@@ -116,7 +120,7 @@ class StrikeSimulator {
         state,
         [
           for (final e in (reg['effects'] as List).cast<Map<String, dynamic>>())
-            {'target': {'region': r.id}, 'var': e['var'], 'op': e['op'], 'value': _scaled(e['op'] as String, (e['value'] as num).toDouble())},
+            {'target': {'region': r.id}, 'var': e['var'], 'op': e['op'], 'value': _scaled(e['op'] as String, (e['value'] as num).toDouble(), item.luck)},
         ],
         source: 'event',
         sourceId: 'strike_${id}_${r.id}',

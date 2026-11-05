@@ -70,13 +70,16 @@ void main() {
 
   test('effects are scaled by the difficulty: add x scale, mul 1 - (1 - v) x scale; regions are picked by presence', () {
     final one = {
-      'scale': {'normal': 1.0, 'hard': 1.2, 'expert': 1.4},
+      'scale': {
+        'rogue_ai': {'normal': 1.0, 'hard': 1.2, 'expert': 1.4},
+      },
       'schedule': {
         'count': {'normal': 1, 'hard': 1, 'expert': 1},
         'firstDay': 50,
         'lastDay': 60,
         'jitterDays': 0,
         'warnDays': 5,
+        'luckSpread': 0.0,
       },
       'strikes': [
         {

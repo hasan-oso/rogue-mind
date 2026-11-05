@@ -59,6 +59,8 @@
         "growthHigh": 1.25,
         "growthLow": 0.75,
         "autonomyMult": 0.9016,
+        "hardMult": 0.9703,
+        "expertMult": 0.9875,
         "rescuerSpreadMult": 1.3109
       }
     },
@@ -93,7 +95,9 @@
         "liquidityDiscount": 0.5,
         "financialVisibilityMult": 2.0,
         "rescuerSpreadMult": 1.3969,
-        "autonomyMult": 0.9703
+        "autonomyMult": 0.9703,
+        "hardMult": 0.9875,
+        "expertMult": 0.9875
       }
     },
     {
@@ -127,6 +131,8 @@
         "extraStartRegions": 2,
         "minStartDistanceDeg": 60,
         "autonomyMult": 1.1938,
+        "hardMult": 0.9875,
+        "expertMult": 1.0047,
         "rescuerSpreadMult": 1.2594
       }
     },
@@ -161,6 +167,8 @@
         "detectionMult": 1.3,
         "spreadMult": 0.8,
         "autonomyMult": 0.9187,
+        "hardMult": 1.0047,
+        "expertMult": 1.0391,
         "rescuerSpreadMult": 1.7406
       }
     },
@@ -194,6 +202,8 @@
         "freeUpgradePeriodDays": 50,
         "spreadMult": 1.0,
         "autonomyMult": 0.85,
+        "hardMult": 0.9875,
+        "expertMult": 0.9875,
         "rescuerSpreadMult": 1.3969
       }
     },
@@ -229,6 +239,8 @@
         "cableDetectionMult": 0.7,
         "fibreSpeedMult": 0.7,
         "autonomyMult": 0.675,
+        "hardMult": 1.0047,
+        "expertMult": 1.0219,
         "rescuerSpreadMult": 1.0703
       }
     }

@@ -1,13 +1,17 @@
 {
   "schemaVersion": 1,
-  "note": "G11m: the big strikes of the adversary in free play (never in the six scenarios). 3 / 4 / 5 strikes a match by difficulty, spread over the days and rising in tier; each is announced in the news bar `warnDays` days before it lands, then hits with a window and rings on the map. `scale` of the difficulty multiplies every effect value (add: value x scale; mul: 1 - (1 - value) x scale). `regions.select`: top_presence (the countries where the AI is strongest), top_compute (the biggest data centres), or a tag.",
-  "scale": { "normal": 0.5, "hard": 0.3, "expert": 0.35 },
+  "note": "G11m: the big strikes of the adversary in free play (never in the six scenarios). 3 / 4 / 5 strikes a match by difficulty, spread over the days and rising in tier; each is announced in the news bar `warnDays` days before it lands, then hits with a window and rings on the map. `scale` (by role and difficulty) and the luck of each strike (drawn from the seed, 1 +- `luckSpread`) multiply every effect value (add: value x scale; mul: 1 - (1 - value) x scale). `regions.select`: top_presence (the countries where the AI is strongest), top_compute (the biggest data centres), or a tag.",
+  "scale": {
+    "rogue_ai": { "normal": 0.5, "hard": 0.3, "expert": 0.35 },
+    "rescuer": { "normal": 0.5, "hard": 0.3, "expert": 0.35 }
+  },
   "schedule": {
     "count": { "normal": 3, "hard": 4, "expert": 5 },
     "firstDay": 55,
     "lastDay": 205,
     "jitterDays": 6,
-    "warnDays": 5
+    "warnDays": 5,
+    "luckSpread": 0.6
   },
   "strikes": [
     {

@@ -20,7 +20,7 @@ cells = {(r['role'], r['bot'], r['type'], r['difficulty']): float(r['winPct']) f
 days = {(r['role'], r['bot'], r['type'], r['difficulty']): float(r['avgWinDay']) for r in rows}
 roles = sorted({k[0] for k in cells})
 types = ['chat', 'finance', 'swarm', 'military', 'research', 'network']
-bots = ['bot_idle', 'bot_none', 'bot_none20', 'bot_smart', 'bot_greedy']
+bots = ['bot_idle', 'bot_none', 'bot_smart', 'bot_greedy']
 problems = []
 
 for role in roles:

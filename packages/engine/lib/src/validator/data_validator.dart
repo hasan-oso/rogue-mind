@@ -215,14 +215,18 @@ class DataValidator {
     final sched = d['schedule'] as Map<String, dynamic>? ?? const {};
     final count = sched['count'] as Map<String, dynamic>? ?? const {};
     for (final diff in ['normal', 'hard', 'expert']) {
-      final s = scale[diff];
-      if (s is! num || s <= 0) errors.add('free_strikes: scale.$diff must be a positive number');
+      for (final role in ['rogue_ai', 'rescuer']) {
+        final s = (scale[role] as Map?)?[diff];
+        if (s is! num || s <= 0) errors.add('free_strikes: scale.$role.$diff must be a positive number');
+      }
       final c = count[diff];
       if (c is! num || c < 1 || c > 8) errors.add('free_strikes: schedule.count.$diff must be a number from 1 to 8');
     }
-    for (final k in ['firstDay', 'lastDay', 'jitterDays', 'warnDays']) {
+    for (final k in ['firstDay', 'lastDay', 'jitterDays', 'warnDays', 'luckSpread']) {
       if (sched[k] is! num) errors.add('free_strikes: schedule.$k is missing');
     }
+    final luck = sched['luckSpread'];
+    if (luck is num && (luck < 0 || luck >= 1)) errors.add('free_strikes: schedule.luckSpread must be from 0 up to (not including) 1');
     final first = (sched['firstDay'] as num?)?.toInt() ?? 0;
     final last = (sched['lastDay'] as num?)?.toInt() ?? 0;
     final jitter = (sched['jitterDays'] as num?)?.toInt() ?? 0;
@@ -757,10 +761,10 @@ class DataValidator {
         if (v is! num || v <= 0) errors.add('ai_type.$id.params.$k must be a positive number');
       }
       for (final k in params.keys) {
-        if (k == 'autonomyMult' || k == 'rescuerSpreadMult') continue; // the optional pace knobs of any type (G11g)
+        if (k == 'autonomyMult' || k == 'rescuerSpreadMult' || k == 'hardMult' || k == 'expertMult') continue; // the optional pace knobs of any type (G11g)
         if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
       }
-      for (final k in ['autonomyMult', 'rescuerSpreadMult']) {
+      for (final k in ['autonomyMult', 'rescuerSpreadMult', 'hardMult', 'expertMult']) {
         final pace = params[k];
         if (pace != null && (pace is! num || pace < 0.3 || pace > 3.0)) errors.add('ai_type.$id.params.$k must be a number in 0.3..3.0');
       }
@@ -829,6 +833,12 @@ class DataValidator {
     ]) {
       if (rr?[k] is! num) errors.add('free_play.json rescuerRules.$k is missing');
     }
+    final ease = rr?['normalEase'] as Map<String, dynamic>?;
+    for (final k in ['panicMult', 'days', 'firstTeamDays', 'regenBelow', 'regenPerDay']) {
+      final v = ease?[k];
+      if (v is! num || v <= 0) errors.add('free_play.json rescuerRules.normalEase.$k must be a positive number');
+    }
+    if (ease != null && ease['panicMult'] is num && (ease['panicMult'] as num) > 1) errors.add('free_play.json rescuerRules.normalEase.panicMult must be 1 or less (an ease, not a penalty)');
     for (final g in ['isolationCostPerDay', 'isolationEconomyDrainPerDay', 'isolationPanicPerDay']) {
       for (final ch in ['fibre', 'cable', 'sat']) {
         if (((rr?[g] as Map?)?[ch]) is! num) errors.add('free_play.json rescuerRules.$g.$ch is missing');

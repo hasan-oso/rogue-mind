@@ -219,15 +219,18 @@ void main() {
       expect(dFar, inInclusiveRange(3, 9));
       expect(dFar, greaterThan(dNear));
 
-      final sent = e.apply(SendTeam(0, far)).whereType<TeamSent>().single;
+      // G11n: on Normal the very first team of the match arrives within 2 days (the second one has the travel time of the map)
+      final first = e.apply(SendTeam(0, near)).whereType<TeamSent>().single;
+      expect(first.days, lessThanOrEqualTo(2));
+      final sent = e.apply(SendTeam(1, far)).whereType<TeamSent>().single;
       expect(sent.days, dFar);
-      expect(e.state.teams.first.phase, TeamState.travel);
+      expect(e.state.teams[1].phase, TeamState.travel);
       expect(e.state.regions[far]!.isRevealed, isFalse);
       var arrived = 0;
       var investigated = false;
       for (var i = 0; i < dFar + 4 + 1; i++) {
         final ev = e.step();
-        arrived += ev.whereType<TeamArrived>().length;
+        arrived += ev.whereType<TeamArrived>().where((x) => x.teamId == 1).length;
         investigated = investigated || ev.whereType<RegionInvestigated>().any((x) => x.regionId == far);
         final p = e.state.pendingEvent;
         if (p != null) e.apply(ChooseEvent(p['id'] as String, 0));

@@ -11,6 +11,8 @@ for i, a in enumerate(sys.argv[7:]):
     if a == '--types':
         types = sys.argv[8 + i].split(',')
 knob = 'autonomyMult' if role == 'rogue_ai' else 'rescuerSpreadMult'
+if role == 'rogue_ai' and diff in ('hard', 'expert'):
+    knob = diff + 'Mult'  # G11n: the per-type knob of the harder level (data/ai_types.json hardMult / expertMult)
 lo, hi = (0.3, 2.5) if role == 'rogue_ai' else (0.4, 2.6)
 easier_with_higher = role == 'rogue_ai'
 
