@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:engine/engine.dart';
 import '../ads/ad_service.dart';
@@ -7,6 +8,7 @@ import '../ads/match_ad_gate.dart';
 import 'ability_preview.dart';
 import 'audio_service.dart';
 import 'game_repository.dart';
+import 'match_save.dart';
 import 'new_game_config.dart';
 import 'progress_service.dart';
 
@@ -121,7 +123,11 @@ class MatchController extends ChangeNotifier {
     this.seed,
     this.ownedLabFeatures = const {},
     this.config,
+    this.resumeFrom,
   });
+
+  /// A saved match to continue instead of starting a new one (docs/G11_SPEC.md 3.2).
+  final MatchSave? resumeFrom;
 
   /// The start sequence's choices of a free-play match (null: a scenario match).
   final NewGameConfig? config;
@@ -478,6 +484,29 @@ class MatchController extends ChangeNotifier {
       throw ArgumentError('Scenario $scenarioId not found in repository');
     }
 
+    final resume = resumeFrom;
+    if (resume != null) {
+      _engine = Engine.fromState(data: repo.fullData, state: resume.state);
+      _gate = MatchAdGate(
+        adsConfig: repo.adsConfig,
+        adHooksStartDay: (scJson['adHooksStartDay'] as num?)?.toInt() ?? 30,
+        rewardedToday: () => ProgressService.instance.rewardedToday,
+      );
+      _progressHistory.clear();
+      _newsHistory
+        ..clear()
+        ..addAll([
+          for (final n in resume.news)
+            NewsItem(day: (n['day'] as num).toInt(), eventId: n['id'] as String, kind: n['kind'] as String, text: (n['text'] as Map).cast<String, dynamic>(), isDecision: false),
+        ]);
+      _flashes.clear();
+      _focus = null;
+      _pendingEvent = _engine.state.pendingEvent;
+      _recordProgress();
+      _speed = 0; // a resumed match waits for the player
+      return;
+    }
+
     _engine = Engine(
       data: repo.fullData,
       scenarioId: scenarioId,
@@ -694,6 +723,32 @@ class MatchController extends ChangeNotifier {
     _handleEngineEvents(emitted);
     _surfaceTodaysEvent(emitted);
     notifyListeners();
+    if (isFinished || state.day % autosaveEveryDays == 0) unawaited(saveNow()); // D24: every 10 days; the end removes the save
+  }
+
+  /// Autosave period in simulated days (docs/G11_SPEC.md 3.2, D24).
+  static const int autosaveEveryDays = 10;
+
+  /// The match as a save: the engine's state, the start sequence's choices and the last headlines.
+  MatchSave snapshot() => MatchSave(
+        scenarioId: scenarioId,
+        difficulty: difficulty,
+        seed: state.seed,
+        config: config,
+        engineState: jsonDecode(jsonEncode(state.toJson())) as Map<String, dynamic>,
+        news: [
+          for (final n in _newsHistory.skip(_newsHistory.length > 30 ? _newsHistory.length - 30 : 0))
+            {'day': n.day, 'id': n.eventId, 'kind': n.kind, 'text': n.text},
+        ],
+      );
+
+  /// Writes the save (or removes it when the match is over). Safe to call at any time and from anywhere.
+  Future<void> saveNow() async {
+    if (isFinished) {
+      await MatchSaveStore.clear();
+    } else {
+      await MatchSaveStore.save(snapshot());
+    }
   }
 
   /// Only the events the engine emitted for today are considered, never the cumulative

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
 import '../../core/sizes.dart';
@@ -8,6 +9,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/audio_service.dart';
 import '../../services/match_controller.dart';
+import '../../services/match_save.dart';
 import '../../services/new_game_config.dart';
 import '../../services/region_edge.dart';
 import '../../services/progress_service.dart';
@@ -37,7 +39,11 @@ class MatchScreen extends StatefulWidget {
     this.introZoom,
     this.setup,
     this.startSequence,
+    this.resume,
   });
+
+  /// A saved match to continue (menu: continue match).
+  final MatchSave? resume;
 
   /// The choices of the start sequence of a free-play match (null for scenarios and injected-controller tests).
   final NewGameConfig? setup;
@@ -69,7 +75,7 @@ class MatchScreen extends StatefulWidget {
   State<MatchScreen> createState() => _MatchScreenState();
 }
 
-class _MatchScreenState extends State<MatchScreen> {
+class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   late final MatchController _controller;
   late final bool _ownsController;
   bool _dialogOpen = false;
@@ -89,13 +95,15 @@ class _MatchScreenState extends State<MatchScreen> {
   void initState() {
     super.initState();
     _ownsController = widget.controller == null;
+    WidgetsBinding.instance.addObserver(this);
     _controller = widget.controller ??
         MatchController(
           scenarioId: widget.scenarioId,
           difficulty: widget.difficulty,
           seed: widget.seed,
           ownedLabFeatures: ProgressService.instance.ownedFeatures,
-          config: widget.setup,
+          config: widget.resume?.config ?? widget.setup,
+          resumeFrom: widget.resume,
         );
     _controller.addListener(_onControllerUpdate);
     AudioService.instance.startMusic(); // the danger follows once the controller notifies (it may not be initialised yet)
@@ -206,8 +214,20 @@ class _MatchScreenState extends State<MatchScreen> {
     tour.begin();
   }
 
+  /// Leaving the app: the match stops by itself and is saved (docs/G11_SPEC.md 3.2).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) return;
+    if (!_controller.isFinished) {
+      _controller.setSpeed(0);
+      unawaited(_controller.saveNow());
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    if (_ownsController && !_controller.isFinished) unawaited(_controller.saveNow());
     _tourEntry?.remove();
     _tourEntry = null;
     _tour?.dispose();
@@ -298,6 +318,47 @@ class _MatchScreenState extends State<MatchScreen> {
         points: _controller.state.globalVars.points,
         onBuyAbility: (id) => _controller.buyAbility(id),
       ),
+    );
+  }
+
+  /// The pause menu (docs/G11_SPEC.md 3.2): continue / restart the match / home. Opened by the back button; the clock
+  /// stands still while it is open and the match is saved.
+  void _openPauseMenu() {
+    if (_controller.isFinished) return;
+    final prev = _controller.speed == 0 ? 1 : _controller.speed;
+    _controller.setSpeed(0);
+    unawaited(_controller.saveNow());
+    _openFullScreen(
+      () {
+        final l = AppLocalizations.of(context);
+        void resume() {
+          Navigator.of(context).pop();
+          if (mounted && !_controller.isFinished && !_choosingStart && !_sequence) _controller.setSpeed(prev);
+        }
+
+        return _PauseCard(
+          title: l.pauseTitle,
+          note: l.pauseSaved,
+          continueLabel: l.pauseContinue,
+          restartLabel: l.pauseRestart,
+          homeLabel: l.pauseHome,
+          onContinue: resume,
+          onRestart: () {
+            final nav = Navigator.of(context);
+            nav.pop();
+            unawaited(MatchSaveStore.clear());
+            nav.pushReplacement(
+              MaterialPageRoute<void>(
+                builder: (_) => MatchScreen(scenarioId: widget.scenarioId, difficulty: widget.difficulty, setup: _controller.config),
+              ),
+            );
+          },
+          onHome: () {
+            unawaited(_controller.saveNow());
+            Navigator.of(context).popUntil((r) => r.isFirst);
+          },
+        );
+      },
     );
   }
 
@@ -516,7 +577,12 @@ class _MatchScreenState extends State<MatchScreen> {
     final aiBar = _controller.isFreeRogue;
     final barHeight = aiBar ? 56.0 + 44.0 : 56.0; // the AI role has a row of three counters above its two buttons
 
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _openPauseMenu();
+      },
+      child: Scaffold(
       body: ListenableBuilder(
           listenable: _controller,
           builder: (context, _) {
@@ -681,6 +747,7 @@ class _MatchScreenState extends State<MatchScreen> {
             );
           },
         ),
+      ),
     );
   }
 }
@@ -772,6 +839,60 @@ class _WelcomeCard extends StatelessWidget {
               Text(body, style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary, height: 1.45)),
               const SizedBox(height: AppSizes.space12),
               Align(alignment: AlignmentDirectional.centerEnd, child: FilledButton(key: const Key('welcome_ok'), onPressed: onOk, child: Text(okLabel))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The pause menu card: three buttons and a note that the match is saved.
+class _PauseCard extends StatelessWidget {
+  const _PauseCard({
+    required this.title,
+    required this.note,
+    required this.continueLabel,
+    required this.restartLabel,
+    required this.homeLabel,
+    required this.onContinue,
+    required this.onRestart,
+    required this.onHome,
+  });
+  final String title;
+  final String note;
+  final String continueLabel;
+  final String restartLabel;
+  final String homeLabel;
+  final VoidCallback onContinue;
+  final VoidCallback onRestart;
+  final VoidCallback onHome;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Material(
+        key: const Key('pause_card'),
+        color: AppColors.surfaceElevated,
+        elevation: 10,
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 360),
+          padding: const EdgeInsets.all(AppSizes.space16),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.primary.withValues(alpha: 0.7))),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(title, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+              const SizedBox(height: AppSizes.space4),
+              Text(note, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
+              const SizedBox(height: AppSizes.space12),
+              FilledButton(key: const Key('pause_continue'), onPressed: onContinue, child: Text(continueLabel)),
+              const SizedBox(height: AppSizes.space8),
+              OutlinedButton(key: const Key('pause_restart'), onPressed: onRestart, child: Text(restartLabel)),
+              const SizedBox(height: AppSizes.space8),
+              OutlinedButton(key: const Key('pause_home'), onPressed: onHome, child: Text(homeLabel)),
             ],
           ),
         ),

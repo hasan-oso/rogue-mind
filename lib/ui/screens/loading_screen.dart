@@ -7,6 +7,7 @@ import '../../core/svg_icon.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/audio_service.dart';
+import '../../services/match_save.dart';
 import '../map/world_image.dart';
 
 /// The twelve loading tips of the current language (G11b).
@@ -106,6 +107,7 @@ class StartupGate extends StatefulWidget {
       SvgIcons.preload(ids),
       WorldImage.load(),
       AudioService.instance.load(),
+      MatchSaveStore.load(),
     ]);
   }
   final Duration minShow;

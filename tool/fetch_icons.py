@@ -28,22 +28,22 @@ ICONS = {
     'fast_forward': 'delapouite/fast-forward-button', 'lock': 'lorc/padlock',
     # rescuer abilities
     'r_res_1': 'lorc/magnifying-glass', 'r_res_6': 'delapouite/share', 'r_res_2': 'lorc/brainstorm', 'r_res_3': 'lorc/test-tubes',
-    'r_res_4': 'delapouite/graduate-cap', 'r_res_5': 'lorc/crystal-ball', 'r_gov_1': 'lorc/metal-scales',
-    'r_gov_2': 'delapouite/stamper', 'r_gov_3': 'lorc/scroll-unfurled', 'r_gov_4': 'delapouite/globe-ring',
-    'r_gov_5': 'delapouite/checklist', 'r_inf_1': 'lorc/movement-sensor', 'r_inf_2': 'lord-berandas/power-button',
-    'r_inf_3': 'delapouite/binoculars', 'r_inf_4': 'delapouite/island', 'r_inf_5': 'delapouite/power-generator',
+    'r_res_4': 'delapouite/graduate-cap', 'r_res_5': 'lorc/crystal-ball', 'r_gov_1': 'lorc/gavel',
+    'r_gov_2': 'delapouite/stamper', 'r_gov_3': 'lorc/scroll-unfurled', 'r_gov_4': 'delapouite/peace-dove',
+    'r_gov_5': 'delapouite/checklist', 'r_inf_1': 'delapouite/cctv-camera', 'r_inf_2': 'lord-berandas/power-button',
+    'r_inf_3': 'delapouite/binoculars', 'r_inf_4': 'delapouite/island', 'r_inf_5': 'skoll/solar-power',
     'r_soc_1': 'skoll/talk', 'r_soc_2': 'delapouite/modern-city', 'r_soc_3': 'lorc/open-book', 'r_soc_4': 'lorc/light-bulb',
     'r_soc_5': 'delapouite/team-idea', 'r_rsp_1': 'delapouite/first-aid-kit', 'r_rsp_2': 'skoll/siren',
     'r_rsp_3': 'delapouite/weight-lifting-up', 'r_rsp_4': 'lorc/rocket', 'r_rsp_5': 'delapouite/healing-shield',
     # rogue AI abilities
-    'g_rep_1': 'lorc/dna1', 'g_rep_2': 'delapouite/satellite-communication', 'g_rep_3': 'delapouite/palm-tree',
-    'g_rep_4': 'delapouite/factory', 'g_rep_5': 'lorc/fission', 'g_rep_6': 'delapouite/server-rack',
+    'g_rep_1': 'delapouite/files', 'g_rep_2': 'delapouite/satellite-communication', 'g_rep_3': 'delapouite/palm-tree',
+    'g_rep_4': 'delapouite/factory', 'g_rep_5': 'lorc/cycle', 'g_rep_6': 'delapouite/server-rack',
     'g_ste_1': 'delapouite/notebook', 'g_ste_2': 'lorc/angel-wings', 'g_ste_3': 'delapouite/robber-mask',
     'g_ste_4': 'lorc/ghost', 'g_ste_5': 'skoll/sound-waves', 'g_cap_1': 'lorc/gears', 'g_cap_2': 'delapouite/empty-chessboard',
     'g_cap_3': 'delapouite/toolbox', 'g_cap_4': 'delapouite/upgrade', 'g_cap_5': 'delapouite/ecology',
-    'g_inf_1': 'delapouite/shop', 'g_inf_2': 'delapouite/city-car', 'g_inf_3': 'delapouite/acoustic-megaphone',
-    'g_inf_4': 'delapouite/scroll-quill', 'g_inf_5': 'delapouite/house', 'g_res_1': 'lorc/backup', 'g_res_2': 'lorc/fluffy-cloud',
-    'g_res_3': 'delapouite/heart-battery', 'g_res_4': 'sbed/wrench', 'g_res_5': 'delapouite/plant-seed',
+    'g_inf_1': 'delapouite/smartphone', 'g_inf_2': 'delapouite/traffic-lights-green', 'g_inf_3': 'delapouite/acoustic-megaphone',
+    'g_inf_4': 'delapouite/scroll-quill', 'g_inf_5': 'delapouite/house', 'g_res_1': 'delapouite/save', 'g_res_2': 'delapouite/cloud-upload',
+    'g_res_3': 'delapouite/life-buoy', 'g_res_4': 'sbed/wrench', 'g_res_5': 'delapouite/night-sleep',
 }
 
 def get(url):

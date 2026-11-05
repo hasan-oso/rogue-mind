@@ -41,7 +41,8 @@ void main() {
       final path = SvgIcons.pathFromSvg(f.readAsStringSync());
       final b = path.getBounds();
       expect(b.isEmpty, isFalse, reason: f.path);
-      expect(b.width, lessThanOrEqualTo(1.001), reason: '${f.path} must not include the 512 background square');
+      expect(b.width, lessThanOrEqualTo(1.05), reason: '${f.path}: a glyph may overshoot its box by a hair, no more');
+      expect(path.contains(const Offset(0.004, 0.004)), isFalse, reason: '${f.path} must not include the 512 background square');
       expect(b.width > 0.4 || b.height > 0.4, isTrue, reason: f.path);
     }
   });

@@ -1137,6 +1137,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setupConFew => 'nüfus az';
 
   @override
+  String get pauseTitle => 'Duraklatıldı';
+
+  @override
+  String get pauseContinue => 'Devam et';
+
+  @override
+  String get pauseRestart => 'Maçı yeniden başlat';
+
+  @override
+  String get pauseHome => 'Ana ekran';
+
+  @override
+  String get pauseSaved =>
+      'Maç otomatik kaydedilir; menüden devam edebilirsin.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

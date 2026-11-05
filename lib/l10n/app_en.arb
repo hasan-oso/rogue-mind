@@ -715,6 +715,11 @@
   "settingsUnlockAllDone": "Everything unlocked",
   "setupProPop": "a large population",
   "setupConFew": "few people",
+  "pauseTitle": "Paused",
+  "pauseContinue": "Continue",
+  "pauseRestart": "Restart the match",
+  "pauseHome": "Home",
+  "pauseSaved": "The match is saved automatically; continue it from the menu.",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

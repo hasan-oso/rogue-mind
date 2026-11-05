@@ -9,7 +9,7 @@ enum NodeState { locked, available, owned }
 
 /// A hexagonal node drawn in code (no image): outline and fill by [state], a glow when [selected], the ability's icon
 /// in the middle. [semanticLabel] is read by screen readers and used by the tests to find the node.
-class HexNode extends StatelessWidget {
+class HexNode extends StatefulWidget {
   const HexNode({
     super.key,
     required this.iconId,
@@ -18,7 +18,11 @@ class HexNode extends StatelessWidget {
     required this.onTap,
     this.radius = AppSizes.aiNodeRadius,
     this.semanticLabel,
+    this.pulse = false,
   });
+
+  /// A node the player can buy right now breathes gently (G11c polish): a slow scale and glow, never faster than 2.4 s.
+  final bool pulse;
 
   final String iconId;
   final NodeState state;
@@ -39,6 +43,41 @@ class HexNode extends StatelessWidget {
     return p..close();
   }
 
+  @override
+  State<HexNode> createState() => _HexNodeState();
+}
+
+class _HexNodeState extends State<HexNode> with SingleTickerProviderStateMixin {
+  late final AnimationController _breath;
+
+  @override
+  void initState() {
+    super.initState();
+    _breath = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+    if (widget.pulse) _breath.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(covariant HexNode old) {
+    super.didUpdateWidget(old);
+    if (widget.pulse && !_breath.isAnimating) {
+      _breath.repeat(reverse: true);
+    } else if (!widget.pulse && _breath.isAnimating) {
+      _breath.stop();
+      _breath.value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _breath.dispose();
+    super.dispose();
+  }
+
+  NodeState get state => widget.state;
+  bool get selected => widget.selected;
+  double get radius => widget.radius;
+
   Color get _accent => switch (state) {
         NodeState.owned => AppColors.primary,
         NodeState.available => AppColors.bubble,
@@ -51,19 +90,21 @@ class HexNode extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: semanticLabel,
+      label: widget.semanticLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: SizedBox(
+        onTap: widget.onTap,
+        child: ScaleTransition(
+          scale: widget.pulse ? Tween<double>(begin: 1.0, end: 1.07).animate(CurvedAnimation(parent: _breath, curve: Curves.easeInOut)) : const AlwaysStoppedAnimation<double>(1.0),
+          child: SizedBox(
           width: size,
           height: size,
           child: Stack(
             alignment: Alignment.center,
             children: [
-              CustomPaint(size: Size(size, size), painter: _HexPainter(state: state, selected: selected, accent: _accent, radius: radius)),
+              CustomPaint(size: Size(size, size), painter: _HexPainter(state: state, selected: selected, accent: _accent, radius: radius, glow: widget.pulse)),
               SvgIcon(
-                iconId,
+                widget.iconId,
                 size: radius * 0.95,
                 color: state == NodeState.owned ? AppColors.sea : (state == NodeState.available ? AppColors.text : AppColors.textMuted),
               ),
@@ -72,13 +113,15 @@ class HexNode extends StatelessWidget {
             ],
           ),
         ),
+        ),
       ),
     );
   }
 }
 
 class _HexPainter extends CustomPainter {
-  _HexPainter({required this.state, required this.selected, required this.accent, required this.radius});
+  _HexPainter({required this.state, required this.selected, required this.accent, required this.radius, this.glow = false});
+  final bool glow;
   final NodeState state;
   final bool selected;
   final Color accent;
@@ -87,11 +130,11 @@ class _HexPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = HexNode.hexPath(radius * 0.92, center: Offset(size.width / 2, size.height / 2));
-    if (selected) {
+    if (selected || glow) {
       canvas.drawPath(
         path,
         Paint()
-          ..color = accent.withValues(alpha: 0.45)
+          ..color = accent.withValues(alpha: selected ? 0.45 : 0.28)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 7
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
@@ -118,5 +161,5 @@ class _HexPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _HexPainter old) =>
-      old.state != state || old.selected != selected || old.accent != accent || old.radius != radius;
+      old.state != state || old.selected != selected || old.accent != accent || old.radius != radius || old.glow != glow;
 }

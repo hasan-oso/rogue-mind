@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
+import '../../services/new_game_config.dart';
 import '../screens/match_screen.dart';
 import 'world_map.dart';
 
@@ -16,7 +17,7 @@ import 'world_map.dart';
 /// Started only with --dart-define=PERF_PROBE=true (tool/perf_phone.ps1), never reachable from the game.
 /// Variant of one probe run, chosen at launch by the route `/perf?sim=1&full=0&backdrop=1` (adb `am start --es route`).
 class PerfOptions {
-  const PerfOptions({this.sim = true, this.full = false, this.backdrop = true, this.layers = 'tmd', this.shadow = true, this.image = true, this.net = true});
+  const PerfOptions({this.sim = true, this.full = false, this.backdrop = true, this.layers = 'tmd', this.shadow = true, this.image = true, this.net = true, this.free = false});
 
   /// The daily simulation keeps running (x4) during the gestures.
   final bool sim;
@@ -39,6 +40,9 @@ class PerfOptions {
   /// Fibre, cables and satellites (G11b).
   final bool net;
 
+  /// A free-play match of the AI role (G11c: the new bottom bar and map) instead of scenario s1.
+  final bool free;
+
   factory PerfOptions.fromRoute(String route) {
     final q = Uri.tryParse(route)?.queryParameters ?? const {};
     return PerfOptions(
@@ -49,10 +53,11 @@ class PerfOptions {
       shadow: q['shadow'] != '0',
       image: q['image'] != '0',
       net: q['net'] != '0',
+      free: q['free'] == '1',
     );
   }
 
-  String get label => 'sim=${sim ? 1 : 0} full=${full ? 1 : 0} backdrop=${backdrop ? 1 : 0} layers=$layers shadow=${shadow ? 1 : 0} image=${image ? 1 : 0} net=${net ? 1 : 0}';
+  String get label => 'sim=${sim ? 1 : 0} full=${full ? 1 : 0} backdrop=${backdrop ? 1 : 0} layers=$layers shadow=${shadow ? 1 : 0} image=${image ? 1 : 0} net=${net ? 1 : 0} free=${free ? 1 : 0}';
 }
 
 class MapPerfProbe extends StatefulWidget {
@@ -82,7 +87,16 @@ class _MapPerfProbeState extends State<MapPerfProbe> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    _controller = MatchController(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 1)..init();
+    _controller = widget.options.free
+        ? (MatchController(
+            scenarioId: 'free_rogue',
+            difficulty: 'normal',
+            seed: 1,
+            config: NewGameConfig(aiTypeId: 'chat', aiName: 'Perf-1'), // l10n-ok: probe data
+          )
+          ..init()
+          ..chooseStartRegion('amavi'))
+        : (MatchController(scenarioId: 's1_first_signal', difficulty: 'normal', seed: 1)..init());
     // the simulation runs during the probe (x4), so the terrain/markers repaint like in a match; PERF_PAUSE_SIM stops it
     _controller.setSpeed(widget.options.sim ? 4 : 0);
     _controller.addListener(_answerDecisions);
@@ -239,7 +253,7 @@ class _MapPerfProbeState extends State<MapPerfProbe> with SingleTickerProviderSt
       builder: (context, _) {
         // PERF_FULL_MATCH: the real match screen (top bar, bottom bar, news bar...) around the map, as in a match
         if (widget.options.full) {
-          return MatchScreen(scenarioId: _controller.scenarioId, difficulty: 'normal', controller: _controller);
+          return MatchScreen(scenarioId: _controller.scenarioId, difficulty: 'normal', controller: _controller, startSequence: false);
         }
         return Scaffold(
           body: WorldMapWidget(

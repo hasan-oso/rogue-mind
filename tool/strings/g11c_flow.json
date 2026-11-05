@@ -536,6 +536,31 @@
       "ar": "سكان قليلون",
       "tr": "nüfus az",
       "en": "few people"
+    },
+    "pause.title": {
+      "ar": "إيقاف مؤقت",
+      "tr": "Duraklatıldı",
+      "en": "Paused"
+    },
+    "pause.continue": {
+      "ar": "متابعة",
+      "tr": "Devam et",
+      "en": "Continue"
+    },
+    "pause.restart": {
+      "ar": "إعادة المباراة",
+      "tr": "Maçı yeniden başlat",
+      "en": "Restart the match"
+    },
+    "pause.home": {
+      "ar": "الرئيسية",
+      "tr": "Ana ekran",
+      "en": "Home"
+    },
+    "pause.saved": {
+      "ar": "تُحفظ المباراة تلقائياً ويمكنك متابعتها من القائمة.",
+      "tr": "Maç otomatik kaydedilir; menüden devam edebilirsin.",
+      "en": "The match is saved automatically; continue it from the menu."
     }
   }
 }

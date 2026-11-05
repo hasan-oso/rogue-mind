@@ -12,7 +12,10 @@ import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/services/match_controller.dart';
 import 'package:zerooversight/services/new_game_config.dart';
+import 'package:zerooversight/ui/map/world_image.dart';
+import 'package:zerooversight/ui/map/world_map.dart';
 import 'package:zerooversight/ui/screens/ai_screen.dart';
+import 'package:zerooversight/ui/widgets/hex_node.dart';
 
 /// G11c: the AI screen. Tabs, hexagonal nodes in three states, details with price, the three ghost bars, and the golden
 /// picture docs/ref/g11_ai_screen_ar.png with the real nodes of the game in Arabic.
@@ -36,14 +39,17 @@ void main() {
     return c;
   }
 
-  Widget host(MatchController c, {String lang = 'ar', int tab = 0, String? selected, String? font}) => MaterialApp(
+  Widget host(MatchController c, {String lang = 'ar', int tab = 0, String? selected, String? font, Widget? behind}) => MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.darkTheme.copyWith(textTheme: font == null ? null : AppTheme.darkTheme.textTheme.apply(fontFamily: font)),
         locale: Locale(lang),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
-          body: ListenableBuilder(listenable: c, builder: (context, _) => AiScreen(controller: c, initialTab: tab, initialSelected: selected, onClose: () {})),
+          body: Stack(children: [
+            if (behind != null) Positioned.fill(child: behind),
+            Positioned.fill(child: ListenableBuilder(listenable: c, builder: (context, _) => AiScreen(controller: c, initialTab: tab, initialSelected: selected, onClose: () {}))),
+          ]),
         ),
       );
 
@@ -157,6 +163,58 @@ void main() {
     expect(find.byKey(const Key('ai_upgrade')), findsOneWidget);
   });
 
+  testWidgets('a node the player can afford breathes; owned, locked and unaffordable nodes do not', (tester) async {
+    bigScreen(tester);
+    final c = newController('chat');
+    addTearDown(c.dispose);
+    await loadIcons(tester);
+    c.state.globalVars.points = 100;
+    await tester.pumpWidget(host(c, tab: 1));
+    await tester.pump();
+    bool pulses(String id) => tester.widget<HexNode>(find.byKey(Key('node_$id'))).pulse;
+    expect(pulses('g_rep_1'), isTrue, reason: 'available and affordable');
+    expect(pulses('g_rep_2'), isFalse, reason: 'locked until g_rep_1');
+    c.buyAbility('g_rep_1');
+    await tester.pump();
+    expect(pulses('g_rep_1'), isFalse, reason: 'owned');
+    expect(pulses('g_rep_2'), isTrue, reason: 'unlocked and affordable now');
+    c.state.globalVars.points = 1;
+    c.selectRegion(null); // any controller notification: the screen rebuilds
+    await tester.pump();
+    expect(pulses('g_rep_2'), isFalse, reason: 'available but not affordable');
+    // the breathing is slow: never an animation faster than 2.4 s per breath
+    c.state.globalVars.points = 100;
+    c.selectRegion(null);
+    await tester.pump();
+    final scale = tester.widget<ScaleTransition>(find.descendant(of: find.byKey(const Key('node_g_rep_2')), matching: find.byType(ScaleTransition)));
+    expect(scale.scale.value, 1.0);
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(scale.scale.value, greaterThan(1.0));
+    expect(scale.scale.value, lessThanOrEqualTo(1.07));
+  });
+
+  testWidgets('every node tab shows how many abilities are owned (3/11) and counts follow purchases', (tester) async {
+    bigScreen(tester);
+    final c = newController('chat');
+    addTearDown(c.dispose);
+    await loadIcons(tester);
+    String countOf(int tab) => tester.widget<Text>(find.descendant(of: find.byKey(Key('ai_tab_$tab')), matching: find.byKey(const Key('tab_count')))).data!;
+    await tester.pumpWidget(host(c));
+    await tester.pump();
+    expect(find.descendant(of: find.byKey(const Key('ai_tab_0')), matching: find.byKey(const Key('tab_count'))), findsNothing, reason: 'the info tab has no count');
+    expect(countOf(1), '0/11');
+    expect(countOf(2), '0/5');
+    expect(countOf(3), '0/10');
+    c.state.globalVars.points = 500;
+    for (final id in ['g_rep_1', 'g_inf_1', 'g_cap_1', 'g_ste_1']) {
+      c.buyAbility(id);
+    }
+    await tester.pump();
+    expect(countOf(1), '2/11');
+    expect(countOf(2), '1/5');
+    expect(countOf(3), '1/10');
+  });
+
   testWidgets('not enough points: the upgrade button is disabled and says so', (tester) async {
     bigScreen(tester);
     final c = newController('chat');
@@ -233,8 +291,26 @@ void main() {
     c.state.globalVars.aiCapability = 38;
     expect(c.state.ownedAbilityIds.length, greaterThanOrEqualTo(4));
 
+    await tester.runAsync(() => WorldImage.load());
+    final repo = GameRepository.instance;
     final key = GlobalKey();
-    await tester.pumpWidget(RepaintBoundary(key: key, child: host(c, tab: 1, selected: 'g_rep_5', font: 'G11AiArabic')));
+    await tester.pumpWidget(RepaintBoundary(
+      key: key,
+      child: host(
+        c,
+        tab: 1,
+        selected: 'g_rep_5',
+        font: 'G11AiArabic',
+        behind: WorldMapWidget(
+          regions: c.state.regions.values.toList(),
+          worldData: repo.regionsRaw,
+          networkData: repo.networkRaw,
+          role: 'rogue_ai',
+          bubbles: const [],
+          labelFontFamily: 'G11AiArabic',
+        ),
+      ),
+    ));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
     await tester.runAsync(() async {

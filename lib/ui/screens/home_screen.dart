@@ -5,9 +5,11 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../services/match_save.dart';
 import '../../services/progress_service.dart';
 import '../map/world_image.dart';
 import 'lab_screen.dart';
+import 'match_screen.dart';
 import 'new_game_screen.dart';
 import 'scenario_select_screen.dart';
 import 'settings_screen.dart';
@@ -158,19 +160,30 @@ class HomeScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             // G11c: six buttons in the order of docs/G11_SPEC.md 1.1 (Play first and wide, the other five in a grid)
-                            if (progress.hasSavedMatch)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: AppSizes.space8),
-                                child: SizedBox(
-                                  height: 46,
-                                  child: OutlinedButton.icon(
-                                    key: const Key('menu_continue'),
-                                    onPressed: null,
-                                    icon: const Icon(AppIcons.play, size: AppSizes.iconSmall),
-                                    label: Text(l.menuContinue),
-                                  ),
-                                ),
-                              ),
+                            ValueListenableBuilder<bool>(
+                              valueListenable: MatchSaveStore.hasSave,
+                              builder: (context, has, _) => !has
+                                  ? const SizedBox.shrink()
+                                  : Padding(
+                                      padding: const EdgeInsets.only(bottom: AppSizes.space8),
+                                      child: SizedBox(
+                                        height: 46,
+                                        child: OutlinedButton.icon(
+                                          key: const Key('menu_continue'),
+                                          onPressed: () async {
+                                            final nav = Navigator.of(context);
+                                            final save = await MatchSaveStore.load();
+                                            if (save == null) return;
+                                            nav.push(MaterialPageRoute<void>(
+                                              builder: (_) => MatchScreen(scenarioId: save.scenarioId, difficulty: save.difficulty, resume: save),
+                                            ));
+                                          },
+                                          icon: const Icon(AppIcons.play, size: AppSizes.iconSmall),
+                                          label: Text(l.menuContinue),
+                                        ),
+                                      ),
+                                    ),
+                            ),
                             SizedBox(
                               height: 54,
                               child: ElevatedButton.icon(

@@ -1140,6 +1140,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupConFew => 'few people';
 
   @override
+  String get pauseTitle => 'Paused';
+
+  @override
+  String get pauseContinue => 'Continue';
+
+  @override
+  String get pauseRestart => 'Restart the match';
+
+  @override
+  String get pauseHome => 'Home';
+
+  @override
+  String get pauseSaved =>
+      'The match is saved automatically; continue it from the menu.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

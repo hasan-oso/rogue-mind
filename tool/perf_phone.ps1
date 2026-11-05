@@ -6,7 +6,7 @@
 # restores the previous value at the end; it installs the profile build (an installed release build with another
 # signature must be removed first) and force-stops it afterwards.
 # Output: build\perf_phone_<variant>.jsonl per variant (one json line per section) and the engine line (Impeller/Skia).
-param([switch]$InstallAuthorized, [string]$Device = '', [switch]$SkipBuild, [string]$VariantList = '',
+param([switch]$InstallAuthorized, [string]$Device = '', [switch]$SkipBuild, [string]$VariantList = '', [int]$BuildNumber = 0,
       [string[]]$Variants = @('sim=0&layers=tmd', 'sim=0&layers=md', 'sim=0&layers=td', 'sim=0&layers=tm', 'sim=0&shadow=0',
                               'sim=0&backdrop=0', 'sim=1&layers=tmd', 'sim=0&full=1', 'sim=1&full=1'))
 if ($VariantList) { $Variants = $VariantList -split ';' }
@@ -18,7 +18,8 @@ New-Item -ItemType Directory -Force build | Out-Null
 $build = [int]((Get-Content tool\version.txt | Select-Object -First 1).Trim())
 $pkg = 'com.zirave.zerooversight'
 if (-not $SkipBuild) {
-    & flutter build apk --profile "--build-number=$($build + 100)" --dart-define=PERF_PROBE=true
+    $bn = if ($BuildNumber -gt 0) { $BuildNumber } else { $build + 100 }
+    & flutter build apk --profile "--build-number=$bn" --dart-define=PERF_PROBE=true
     if ($LASTEXITCODE -ne 0) { Write-Host 'profile build failed'; exit 4 }
 }
 & adb -s $Device install -r build\app\outputs\flutter-apk\app-profile.apk

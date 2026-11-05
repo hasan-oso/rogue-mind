@@ -1126,6 +1126,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setupConFew => 'سكان قليلون';
 
   @override
+  String get pauseTitle => 'إيقاف مؤقت';
+
+  @override
+  String get pauseContinue => 'متابعة';
+
+  @override
+  String get pauseRestart => 'إعادة المباراة';
+
+  @override
+  String get pauseHome => 'الرئيسية';
+
+  @override
+  String get pauseSaved =>
+      'تُحفظ المباراة تلقائياً ويمكنك متابعتها من القائمة.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

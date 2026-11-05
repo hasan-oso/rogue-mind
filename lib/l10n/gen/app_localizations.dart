@@ -2116,6 +2116,36 @@ abstract class AppLocalizations {
   /// **'few people'**
   String get setupConFew;
 
+  /// No description provided for @pauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get pauseTitle;
+
+  /// No description provided for @pauseContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get pauseContinue;
+
+  /// No description provided for @pauseRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the match'**
+  String get pauseRestart;
+
+  /// No description provided for @pauseHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get pauseHome;
+
+  /// No description provided for @pauseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The match is saved automatically; continue it from the menu.'**
+  String get pauseSaved;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

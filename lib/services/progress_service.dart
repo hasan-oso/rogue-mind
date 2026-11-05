@@ -71,9 +71,6 @@ class ProgressService extends ChangeNotifier {
   String? get languageCode => _languageCode;
 
   /// AI types the player can use (the first, "chat", is free) and whether the rescuer role is open (G11c).
-  /// A saved match to continue (docs/G11_SPEC.md 3.2). Saving and resuming arrive in a later stage: false until then.
-  bool get hasSavedMatch => false;
-
   Set<String> get unlockedAiTypes => Set.unmodifiable(_unlockedAiTypes);
   bool get rescuerUnlocked => _rescuerUnlocked;
 

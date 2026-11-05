@@ -80,6 +80,16 @@ class _AiScreenState extends State<AiScreen> {
 
   List<Map<String, dynamic>> get _abilities => GameRepository.instance.abilitiesForRole(c.state.role);
 
+  /// "3/11": owned abilities over all abilities of a tab's branches (null for the info tab).
+  String? _ownedCount(int tab) {
+    final branches = AiScreen.tabBranches[tab];
+    if (branches.isEmpty) return null;
+    final list = [for (final a in _abilities) if (branches.contains(a['category'])) a['id'] as String];
+    final owned = list.where(c.state.ownedAbilityIds.contains).length;
+    final nf = NumFmt.of(context);
+    return '${nf.n(owned)}/${nf.n(list.length)}'; // numbers only
+  }
+
   Map<String, dynamic>? _ability(String? id) => id == null ? null : _abilities.where((a) => a['id'] == id).firstOrNull;
 
   NodeState _stateOf(Map<String, dynamic> a) {
@@ -106,7 +116,7 @@ class _AiScreenState extends State<AiScreen> {
 
     return Material(
       key: const Key('ai_screen'),
-      color: AppColors.sea.withValues(alpha: 0.94),
+      color: AppColors.sea.withValues(alpha: 0.78), // the map shows through at about 22% (reference look)
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space8, AppSizes.space12, AppSizes.space8),
@@ -126,7 +136,7 @@ class _AiScreenState extends State<AiScreen> {
                     child: Row(
                       children: [
                         for (var i = 0; i < tabs.length; i++) ...[
-                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, selected: i == _tab, onTap: () => setState(() => _tab = i))),
+                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, count: _ownedCount(i), selected: i == _tab, onTap: () => setState(() => _tab = i))),
                           if (i < tabs.length - 1) const SizedBox(width: AppSizes.space4),
                         ],
                       ],
@@ -222,6 +232,7 @@ class _AiScreenState extends State<AiScreen> {
                     key: Key('node_${a['id']}'),
                     iconId: a['id'] as String,
                     state: _stateOf(a),
+                    pulse: _stateOf(a) == NodeState.available && c.state.globalVars.points >= c.abilityCost(a['id'] as String),
                     selected: _selected == a['id'],
                     semanticLabel: _t(a['name'], lang),
                     onTap: () => setState(() => _selected = a['id'] as String),
@@ -326,9 +337,10 @@ class _AiScreenState extends State<AiScreen> {
 }
 
 class _TabButton extends StatelessWidget {
-  const _TabButton({super.key, required this.iconId, required this.label, required this.selected, required this.onTap});
+  const _TabButton({super.key, required this.iconId, required this.label, required this.selected, required this.onTap, this.count});
   final String iconId;
   final String label;
+  final String? count;
   final bool selected;
   final VoidCallback onTap;
 
@@ -346,13 +358,20 @@ class _TabButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
           border: Border.all(color: selected ? AppColors.primary : AppColors.cardBorder),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             SvgIcon(iconId, size: 20, color: color),
             const SizedBox(width: 6),
-            Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: color))),
+            Text(label, style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: color)),
+            if (count != null) ...[
+              const SizedBox(width: 6),
+              Text(count!, key: const Key('tab_count'), style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: selected ? AppColors.sea : AppColors.bubble)),
+            ],
           ],
+        ),
         ),
       ),
     );
@@ -381,7 +400,7 @@ class GhostBar extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(label, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary))),
             const Spacer(),
             Text(nf.pct(v), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.text)),
             if (delta.abs() >= 0.05)
