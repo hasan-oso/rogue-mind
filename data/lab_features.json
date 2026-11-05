@@ -209,9 +209,9 @@
                 "en": "Opening Budget"
             },
             "description": {
-                "ar": "+5 نقاط عند بداية كل مباراة.",
-                "tr": "Her maçın başında +5 puan.",
-                "en": "+5 points at the start of every match."
+                "ar": "نقاط إضافية عند بداية كل مباراة: +{pts}.",
+                "tr": "Her maçın başında +{pts} puan.",
+                "en": "+{pts} points at the start of every match."
             },
             "costResearch": 7,
             "requires": [],
@@ -449,9 +449,9 @@
                 "en": "Stronger Chance"
             },
             "description": {
-                "ar": "فرصة الإنقاذ عند الخسارة تعطي 10 نقاط إضافية.",
-                "tr": "Kaybederken ikinci şans 10 puan daha fazla verir.",
-                "en": "The second chance on defeat gives 10 extra points."
+                "ar": "فرصة الإنقاذ عند الخسارة تعطي نقاطاً إضافية: {pts}.",
+                "tr": "Kaybederken ikinci şans {pts} puan daha fazla verir.",
+                "en": "The second chance on defeat gives {pts} extra points."
             },
             "costResearch": 26,
             "requires": [

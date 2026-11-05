@@ -142,7 +142,7 @@ class ContinentCuts extends StatelessWidget {
           Expanded(child: Text(l.isolateHint, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3))),
           const SizedBox(width: AppSizes.space8),
           Text(
-            c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.d1(c.isolationUpkeep * c.pointsScale)),
+            c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.n(c.isolationUpkeep * c.pointsScale)),
             key: const Key('isolation_upkeep'),
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: c.activeIsolationCount == 0 ? AppColors.textSecondary : AppColors.warning),
           ),
@@ -229,7 +229,7 @@ class IsolationCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(label(ch), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.text)),
-                          Text('${l.isolateCostDay(nf.d1(cost))} · $stateText', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
+                          Text('${l.isolateCostDay(nf.n(cost))} · $stateText', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
                         ],
                       ),
                     ),
@@ -287,7 +287,7 @@ class CountryCuts extends StatelessWidget {
             key: Key('country_cut_$ch'),
             selected: cuts.contains(ch),
             avatar: SvgIcon(_channelIcon(ch), size: 16, color: cuts.contains(ch) ? AppColors.sea : AppColors.textSecondary),
-            label: Text('${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch) * c.pointsScale))}'), // l10n-ok: ARB texts
+            label: Text('${label(ch)} · ${l.isolateCostDay(nf.n(c.isolationCostPerDay(ch) * c.pointsScale))}'), // l10n-ok: ARB texts
             onSelected: (v) => c.setIsolation(regionId: regionId, channel: ch, on: v),
           ),
       ],

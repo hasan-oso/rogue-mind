@@ -1714,6 +1714,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get labDiscovered => 'المختبر المكتشف';
 
   @override
+  String get setupRoleRogueL1 => 'تفوز بالسيطرة على العالم قبل أن يحتويك البشر';
+
+  @override
+  String get setupRoleRogueL2 => 'تخسر إن اكتشفك البشر وعزلوك';
+
+  @override
+  String get setupRoleRogueL3 => 'أسلوبك: التخفي والانتشار والتحايل';
+
+  @override
+  String get setupRoleRescuerL1 => 'تفوز باحتواء الذكاء قبل أن يستقل';
+
+  @override
+  String get setupRoleRescuerL2 => 'تخسر إن انهارت ثقة الناس أو استقل الذكاء';
+
+  @override
+  String get setupRoleRescuerL3 => 'أسلوبك: التحقيق والمراقبة والعزل';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

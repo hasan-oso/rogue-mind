@@ -112,7 +112,7 @@ class SetupCard extends StatelessWidget {
                       for (final line in lines)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 2),
-                          child: Text(line, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+                          child: Text(line, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontCaption, color: selected ? AppColors.text : AppColors.textSecondary)), // G11k: readable on the lit card
                         ),
                     ],
                     if (locked) ...[

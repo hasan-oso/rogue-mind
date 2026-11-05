@@ -46,10 +46,12 @@ class GlassPanel extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: dim
               ? [Colors.white.withValues(alpha: 0.03), Colors.white.withValues(alpha: 0.01)]
-              : [Colors.white.withValues(alpha: selected ? 0.16 : 0.10), Colors.white.withValues(alpha: selected ? 0.07 : 0.03)],
+              : [Colors.white.withValues(alpha: selected ? 0.12 : 0.10), Colors.white.withValues(alpha: selected ? 0.05 : 0.03)],
         ),
         border: Border.all(color: selected ? color : Colors.white.withValues(alpha: dim ? 0.08 : 0.18), width: selected ? 2 : 1),
-        boxShadow: selected ? [BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 16)] : const [],
+        // G11k: the glow is drawn OUTSIDE the panel only (a translucent panel would otherwise be lit from behind and turn into
+        // a bright gold/purple slab that washes out its light text).
+        boxShadow: selected ? [BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 16, blurStyle: BlurStyle.outer)] : const [],
       ),
       child: child,
     );

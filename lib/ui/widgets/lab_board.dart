@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/num_format.dart';
+import '../../core/points_scale.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
 import '../../core/theme.dart';
@@ -24,7 +25,11 @@ class LabBoard extends StatefulWidget {
     required this.discovered,
     required this.borrowStrip,
     required this.startButton,
+    this.role = 'rogue_ai',
   });
+
+  /// The role being set up: the amounts of points in the option texts are read on its scale (G11k).
+  final String role;
 
   /// data/lab_slots.json `slots`.
   final List<Map<String, dynamic>> slots;
@@ -55,6 +60,8 @@ class _LabBoardState extends State<LabBoard> {
   String? _focus; // the option described on the right
 
   static String _t(dynamic m, String lang) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
+
+  String _desc(Map<String, dynamic> o) => PointsScale.fillLab(_t(o['description'], widget.lang), o, widget.role);
 
   Map<String, dynamic>? _option(String? id) {
     if (id == null) return null;
@@ -97,7 +104,7 @@ class _LabBoardState extends State<LabBoard> {
                             children: [
                               Text(_t(focus['name'], widget.lang), key: const Key('lab_focus_name'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge, color: AppColors.primary)),
                               const SizedBox(height: AppSizes.space4),
-                              Text(_t(focus['description'], widget.lang), key: const Key('lab_focus_text'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.4)),
+                              Text(_desc(focus), key: const Key('lab_focus_text'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.4)),
                             ],
                           ),
                   ),
@@ -135,76 +142,122 @@ class _LabBoardState extends State<LabBoard> {
       return center + Offset(math.cos(a) * radius * 1.25, math.sin(a) * radius);
     }
 
-    final children = <Widget>[
+    final base = <Widget>[
       Positioned.fill(child: CustomPaint(painter: _BoardPainter([for (var i = 0; i < n; i++) at(i)], [for (final s in widget.slots) widget.picks.containsKey(s['id'])], radius * 0.55))),
     ];
+    final aboveScrim = <Widget>[]; // the slot whose options are open stays lit above the dimmed board
+    int? openIndex;
     for (var i = 0; i < n; i++) {
       final slot = widget.slots[i];
       final id = slot['id'] as String;
       final picked = widget.picks[id];
       final pos = at(i);
       final optionIndex = picked == null ? null : ((slot['options'] as List).cast<Map<String, dynamic>>().indexWhere((o) => o['id'] == picked) + 1);
-      children.add(Positioned(
-        left: pos.dx - hex / 2,
-        top: pos.dy - hex / 2,
-        width: hex,
-        height: hex,
-        child: GestureDetector(
-          key: Key('lab_slot_$id'),
-          behavior: HitTestBehavior.opaque,
-          onTap: () => setState(() {
-            _open = _open == id ? null : id;
-            _focus = picked;
-          }),
-          child: Stack(alignment: Alignment.center, children: [
-            CustomPaint(size: Size(hex, hex), painter: _SlotPainter(filled: picked != null, open: _open == id)),
-            if (picked == null) Icon(Icons.add, size: hex * 0.42, color: AppColors.primary) else SvgIcon(slot['icon'] as String, size: hex * 0.44, color: AppColors.sea),
-            if (optionIndex != null)
-              PositionedDirectional(
-                end: hex * 0.06,
-                bottom: hex * 0.06,
-                child: Container(
-                  width: 18,
-                  height: 18,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(color: AppColors.bubble, shape: BoxShape.circle),
-                  child: Text('$optionIndex', key: Key('lab_slot_mark_$id'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.sea)), // l10n-ok: option number
+      final parts = <Widget>[
+        Positioned(
+          left: pos.dx - hex / 2,
+          top: pos.dy - hex / 2,
+          width: hex,
+          height: hex,
+          child: GestureDetector(
+            key: Key('lab_slot_$id'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() {
+              _open = _open == id ? null : id;
+              _focus = picked;
+            }),
+            child: Stack(alignment: Alignment.center, children: [
+              CustomPaint(size: Size(hex, hex), painter: _SlotPainter(filled: picked != null, open: _open == id)),
+              if (picked == null) Icon(Icons.add, size: hex * 0.42, color: AppColors.primary) else SvgIcon(slot['icon'] as String, size: hex * 0.44, color: AppColors.sea),
+              if (optionIndex != null)
+                PositionedDirectional(
+                  end: hex * 0.06,
+                  bottom: hex * 0.06,
+                  child: Container(
+                    width: 18,
+                    height: 18,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(color: AppColors.bubble, shape: BoxShape.circle),
+                    child: Text('$optionIndex', key: Key('lab_slot_mark_$id'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.sea)), // l10n-ok: option number
+                  ),
                 ),
-              ),
-          ]),
+            ]),
+          ),
         ),
-      ));
-      children.add(Positioned(
-        left: pos.dx - hex,
-        top: pos.dy + hex / 2 + 2,
-        width: hex * 2,
-        child: Text(_t(slot['name'], widget.lang), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
-      ));
-    }
-    final openSlot = widget.slots.where((s) => s['id'] == _open).firstOrNull;
-    if (openSlot != null) {
-      children.add(Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => setState(() => _open = null), child: const ColoredBox(color: Color(0x66070E1A)))));
-      children.add(Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: math.min(size.width - 16, 460), maxHeight: size.height - 8),
-          child: GlassPanel(
-            key: Key('lab_options_${openSlot['id']}'),
-            blur: true,
-            padding: const EdgeInsets.all(AppSizes.space8),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final o in (openSlot['options'] as List).cast<Map<String, dynamic>>()) _option_(l, openSlot['id'] as String, o),
-                ],
-              ),
+        // the name sits on a dark backing so that the line to the chip does not run through it (G11k)
+        Positioned(
+          left: pos.dx - hex,
+          top: pos.dy + hex / 2 + 2,
+          width: hex * 2,
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+              decoration: BoxDecoration(color: AppColors.sea.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(6)),
+              child: Text(_t(slot['name'], widget.lang), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
             ),
           ),
         ),
-      ));
+      ];
+      if (id == _open) {
+        openIndex = i;
+        aboveScrim.addAll(parts);
+      } else {
+        base.addAll(parts);
+      }
+    }
+    final children = <Widget>[...base];
+    if (openIndex != null) {
+      final openSlot = widget.slots[openIndex];
+      children.add(Positioned.fill(child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => setState(() => _open = null), child: const ColoredBox(color: Color(0x66070E1A)))));
+      children.addAll(aboveScrim);
+      children.add(_optionsPanel(l, openSlot, at(openIndex), hex, size));
     }
     return Stack(clipBehavior: Clip.hardEdge, children: children);
+  }
+
+  /// The three options of an open slot, next to the slot (on the side with more room) or, on a narrow board, below or above it:
+  /// never over the slot itself (G11k).
+  Widget _optionsPanel(AppLocalizations l, Map<String, dynamic> slot, Offset pos, double hex, Size size) {
+    const gap = 10.0;
+    const margin = 4.0;
+    final freeRight = size.width - (pos.dx + hex / 2) - gap - margin;
+    final freeLeft = pos.dx - hex / 2 - gap - margin;
+    final panel = GlassPanel(
+      key: Key('lab_options_${slot['id']}'),
+      blur: true,
+      padding: const EdgeInsets.all(AppSizes.space8),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final o in (slot['options'] as List).cast<Map<String, dynamic>>()) _option_(l, slot['id'] as String, o),
+          ],
+        ),
+      ),
+    );
+    final free = math.max(freeRight, freeLeft);
+    if (free >= 220) {
+      final width = math.min(free, 380.0).toDouble();
+      final toRight = freeRight >= freeLeft;
+      final yFrac = (pos.dy / size.height * 2 - 1).clamp(-1.0, 1.0);
+      return Positioned(
+        left: toRight ? pos.dx + hex / 2 + gap : pos.dx - hex / 2 - gap - width,
+        width: width,
+        top: margin,
+        bottom: margin,
+        child: Align(alignment: Alignment(0, yFrac), child: panel),
+      );
+    }
+    // narrow board: below the slot's name, or above the slot when there is more room there
+    final width = math.min(size.width - 2 * margin - 8, 380.0);
+    final left = (pos.dx - width / 2).clamp(margin, math.max(margin, size.width - width - margin)).toDouble();
+    final below = size.height - (pos.dy + hex / 2 + 24) - margin;
+    final above = pos.dy - hex / 2 - gap - margin;
+    if (below >= above) {
+      return Positioned(left: left, width: width, top: pos.dy + hex / 2 + 24, bottom: margin, child: Align(alignment: Alignment.topCenter, child: panel));
+    }
+    return Positioned(left: left, width: width, top: margin, bottom: size.height - (pos.dy - hex / 2 - gap), child: Align(alignment: Alignment.bottomCenter, child: panel));
   }
 
   Widget _option_(AppLocalizations l, String slotId, Map<String, dynamic> o) {
@@ -241,7 +294,7 @@ class _LabBoardState extends State<LabBoard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(_t(o['name'], widget.lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody, color: AppColors.text)),
-                    Text(_t(o['description'], widget.lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
+                    Text(_desc(o), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
                   ],
                 ),
               ),

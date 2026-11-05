@@ -1089,6 +1089,12 @@
   "setupDiffExpertL2": "Prices are 6% higher",
   "setupDiffExpertL3": "Mistakes are punished quickly",
   "labDiscovered": "Lab discovered",
+  "setupRoleRogueL1": "Win: take over the world before humans contain you",
+  "setupRoleRogueL2": "Lose: humans find you and shut you down",
+  "setupRoleRogueL3": "Your style: stealth, spread and deception",
+  "setupRoleRescuerL1": "Win: contain the AI before it becomes independent",
+  "setupRoleRescuerL2": "Lose: public trust collapses or the AI goes free",
+  "setupRoleRescuerL3": "Your style: investigate, monitor, isolate",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

@@ -30,9 +30,9 @@
             "en": "Starting points"
           },
           "description": {
-            "ar": "تبدأ بثماني نقاط إضافية.",
-            "tr": "Sekiz fazladan puanla başlarsın.",
-            "en": "Start with eight extra points."
+            "ar": "نقاط إضافية عند البداية: {pts}.",
+            "tr": "{pts} fazladan puanla başlarsın.",
+            "en": "Start with {pts} extra points."
           },
           "effects": [
             {
@@ -231,9 +231,9 @@
             "en": "Stronger second chance"
           },
           "description": {
-            "ar": "الفرصة الثانية تعيد لك عشر نقاط إضافية.",
-            "tr": "İkinci şans sana on puan daha fazla verir.",
-            "en": "The second chance gives ten more."
+            "ar": "الفرصة الثانية تعيد إليك نقاطاً إضافية: {pts}.",
+            "tr": "İkinci şans sana {pts} puan daha fazla verir.",
+            "en": "The second chance gives {pts} more points."
           },
           "effects": [
             {

@@ -140,8 +140,10 @@ void main() {
     if (!await loadFonts()) return markTestSkipped('no Arabic-capable system font');
     phone(tester);
     final c = rogue();
-    c.setSpeed(1);
-    await tester.runAsync(() => SvgIcons.preload(['tab_ai', 'tab_world', 'points']));
+    // G11k: the picture must not depend on the clock. The pumps below add up to exactly one day at x1 (3000 ms), so a running
+    // simulation put a day step (and maybe an event window) on the knife edge of the last pump; the hint does not need time to pass.
+    c.setSpeed(0);
+    await tester.runAsync(() => SvgIcons.preload(['tab_ai', 'globe', 'points']));
     final key = GlobalKey();
     await tester.pumpWidget(RepaintBoundary(
       key: key,

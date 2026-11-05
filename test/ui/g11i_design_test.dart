@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zerooversight/ads/ad_service.dart';
 import 'package:zerooversight/ads/ads_hub.dart';
 import 'package:zerooversight/ads/banner_slot.dart';
+import 'package:zerooversight/core/points_scale.dart';
 import 'package:zerooversight/core/sizes.dart';
 import 'package:zerooversight/core/theme.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
@@ -299,7 +300,7 @@ void main() {
       await tester.pump();
       for (final o in (first['options'] as List).cast<Map<String, dynamic>>()) {
         expect(find.byKey(Key('lab_opt_${o['id']}')), findsOneWidget);
-        expect(find.text((o['description'] as Map)['en'] as String), findsOneWidget, reason: 'the description of ${o['id']}');
+        expect(find.text(PointsScale.fillLab((o['description'] as Map)['en'] as String, o, 'rogue_ai')), findsOneWidget, reason: 'the description of ${o['id']}');
       }
       final picked = ((first['options'] as List).first as Map)['id'] as String;
       await tester.tap(find.byKey(Key('lab_opt_$picked')));

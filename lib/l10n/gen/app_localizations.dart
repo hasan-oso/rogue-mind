@@ -3166,6 +3166,42 @@ abstract class AppLocalizations {
   /// **'Lab discovered'**
   String get labDiscovered;
 
+  /// No description provided for @setupRoleRogueL1.
+  ///
+  /// In en, this message translates to:
+  /// **'Win: take over the world before humans contain you'**
+  String get setupRoleRogueL1;
+
+  /// No description provided for @setupRoleRogueL2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose: humans find you and shut you down'**
+  String get setupRoleRogueL2;
+
+  /// No description provided for @setupRoleRogueL3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your style: stealth, spread and deception'**
+  String get setupRoleRogueL3;
+
+  /// No description provided for @setupRoleRescuerL1.
+  ///
+  /// In en, this message translates to:
+  /// **'Win: contain the AI before it becomes independent'**
+  String get setupRoleRescuerL1;
+
+  /// No description provided for @setupRoleRescuerL2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose: public trust collapses or the AI goes free'**
+  String get setupRoleRescuerL2;
+
+  /// No description provided for @setupRoleRescuerL3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your style: investigate, monitor, isolate'**
+  String get setupRoleRescuerL3;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

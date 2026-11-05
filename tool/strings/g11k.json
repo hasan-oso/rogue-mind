@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "note": "G11k: three light lines under each role card (how you win, how you lose, your style).",
+  "keys": {
+    "setup.role_rogue_l1": {
+      "ar": "تفوز بالسيطرة على العالم قبل أن يحتويك البشر",
+      "tr": "Kazanırsın: insanlar seni sınırlamadan dünyayı ele geçir",
+      "en": "Win: take over the world before humans contain you"
+    },
+    "setup.role_rogue_l2": {
+      "ar": "تخسر إن اكتشفك البشر وعزلوك",
+      "tr": "Kaybedersin: insanlar seni bulup kapatırsa",
+      "en": "Lose: humans find you and shut you down"
+    },
+    "setup.role_rogue_l3": {
+      "ar": "أسلوبك: التخفي والانتشار والتحايل",
+      "tr": "Tarzın: gizlenmek, yayılmak, aldatmak",
+      "en": "Your style: stealth, spread and deception"
+    },
+    "setup.role_rescuer_l1": {
+      "ar": "تفوز باحتواء الذكاء قبل أن يستقل",
+      "tr": "Kazanırsın: yapay zekâ bağımsızlaşmadan onu sınırla",
+      "en": "Win: contain the AI before it becomes independent"
+    },
+    "setup.role_rescuer_l2": {
+      "ar": "تخسر إن انهارت ثقة الناس أو استقل الذكاء",
+      "tr": "Kaybedersin: halkın güveni çökerse ya da yapay zekâ özgürleşirse",
+      "en": "Lose: public trust collapses or the AI goes free"
+    },
+    "setup.role_rescuer_l3": {
+      "ar": "أسلوبك: التحقيق والمراقبة والعزل",
+      "tr": "Tarzın: araştırmak, izlemek, yalıtmak",
+      "en": "Your style: investigate, monitor, isolate"
+    }
+  }
+}

@@ -199,6 +199,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
             iconId: 'tab_ai',
             title: l.setupRoleRogue,
             body: l.setupRoleRogueDesc,
+            lines: [l.setupRoleRogueL1, l.setupRoleRogueL2, l.setupRoleRogueL3],
             selected: !_config.isRescuer,
             accent: AppColors.secondary,
             onTap: () => setState(() => _config.role = 'rogue_ai'),
@@ -208,6 +209,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
             iconId: 'tab_control',
             title: l.setupRoleRescuer,
             body: l.setupRoleRescuerDesc,
+            lines: [l.setupRoleRescuerL1, l.setupRoleRescuerL2, l.setupRoleRescuerL3],
             selected: _config.isRescuer,
             lockText: progress.rescuerUnlocked ? null : l.setupLockedRole,
             footer: progress.rescuerUnlocked ? null : const AdUnlockStrip(unlockKey: 'role:rescuer'),
@@ -351,6 +353,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
     return LabBoard(
       slots: repo.labSlots,
       lang: lang,
+      role: _config.role,
       picks: _config.labPicks,
       isOwned: progress.isLabOptionOwned,
       costOf: repo.labOptionCost,
@@ -393,7 +396,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
             ),
           FilledButton(
             key: const Key('setup_start'),
-            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), textStyle: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold)),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), textStyle: (Theme.of(context).textTheme.labelLarge ?? const TextStyle()).copyWith(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold)), // G11k: keeps the theme's font
             onPressed: canStart ? () => _go(1) : null,
             child: Text(l.setupStart),
           ),

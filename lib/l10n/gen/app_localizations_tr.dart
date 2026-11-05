@@ -1725,6 +1725,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get labDiscovered => 'Keşfedilen laboratuvar';
 
   @override
+  String get setupRoleRogueL1 =>
+      'Kazanırsın: insanlar seni sınırlamadan dünyayı ele geçir';
+
+  @override
+  String get setupRoleRogueL2 => 'Kaybedersin: insanlar seni bulup kapatırsa';
+
+  @override
+  String get setupRoleRogueL3 => 'Tarzın: gizlenmek, yayılmak, aldatmak';
+
+  @override
+  String get setupRoleRescuerL1 =>
+      'Kazanırsın: yapay zekâ bağımsızlaşmadan onu sınırla';
+
+  @override
+  String get setupRoleRescuerL2 =>
+      'Kaybedersin: halkın güveni çökerse ya da yapay zekâ özgürleşirse';
+
+  @override
+  String get setupRoleRescuerL3 => 'Tarzın: araştırmak, izlemek, yalıtmak';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

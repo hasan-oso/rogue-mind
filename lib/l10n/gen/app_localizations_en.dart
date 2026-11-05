@@ -1728,6 +1728,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labDiscovered => 'Lab discovered';
 
   @override
+  String get setupRoleRogueL1 =>
+      'Win: take over the world before humans contain you';
+
+  @override
+  String get setupRoleRogueL2 => 'Lose: humans find you and shut you down';
+
+  @override
+  String get setupRoleRogueL3 => 'Your style: stealth, spread and deception';
+
+  @override
+  String get setupRoleRescuerL1 =>
+      'Win: contain the AI before it becomes independent';
+
+  @override
+  String get setupRoleRescuerL2 =>
+      'Lose: public trust collapses or the AI goes free';
+
+  @override
+  String get setupRoleRescuerL3 => 'Your style: investigate, monitor, isolate';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
