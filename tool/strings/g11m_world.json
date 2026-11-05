@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "note": "G11m: the three-tab World screens (World / Containment or AI / Data) of both roles.",
+  "keys": {
+    "worldtabs.tab_world": {
+      "ar": "العالم",
+      "tr": "Dünya",
+      "en": "World"
+    },
+    "worldtabs.tab_contain": {
+      "ar": "الاحتواء",
+      "tr": "Sınırlama",
+      "en": "Containment"
+    },
+    "worldtabs.tab_data": {
+      "ar": "البيانات",
+      "tr": "Veri",
+      "en": "Data"
+    },
+    "worldtabs.tab_ai": {
+      "ar": "الذكاء",
+      "tr": "Yapay zekâ",
+      "en": "AI"
+    },
+    "worldtabs.contain_map_title": {
+      "ar": "الدول التي تعمل على احتوائك",
+      "tr": "Seni sınırlamak için çalışan ülkeler",
+      "en": "Countries working to contain you"
+    },
+    "worldtabs.legend_campaign": {
+      "ar": "حملة بشرية",
+      "tr": "İnsan kampanyası",
+      "en": "Human campaign"
+    },
+    "worldtabs.legend_oversight": {
+      "ar": "رقابة عالية",
+      "tr": "Yüksek denetim",
+      "en": "High oversight"
+    },
+    "worldtabs.legend_quiet": {
+      "ar": "لا نشاط",
+      "tr": "Etkinlik yok",
+      "en": "Quiet"
+    },
+    "worldtabs.eta_title": {
+      "ar": "الوقت المتوقع لاحتوائك",
+      "tr": "Tahmini sınırlanma süresi",
+      "en": "Expected time until you are contained"
+    },
+    "worldtabs.speeds_title": {
+      "ar": "ما يسرّع الاحتواء",
+      "tr": "Sınırlamayı hızlandıran",
+      "en": "What speeds it up"
+    },
+    "worldtabs.slows_title": {
+      "ar": "ما يبطّئه",
+      "tr": "Yavaşlatan",
+      "en": "What slows it down"
+    },
+    "worldtabs.up_attention": {
+      "ar": "انتباه العالم مرتفع",
+      "tr": "Dünyanın dikkati yüksek",
+      "en": "The world's attention is high"
+    },
+    "worldtabs.up_breaches": {
+      "ar": "انتشارك في دول كثيرة يقلق الناس",
+      "tr": "Çok ülkeye yayılman insanları endişelendiriyor",
+      "en": "Your spread across many countries alarms people"
+    },
+    "worldtabs.up_oversight": {
+      "ar": "الرقابة العالمية مرتفعة",
+      "tr": "Küresel denetim yüksek",
+      "en": "Global oversight is high"
+    },
+    "worldtabs.up_measures": {
+      "ar": "إجراءاتك تعمل بنشاط",
+      "tr": "Önlemlerin etkin çalışıyor",
+      "en": "Your measures are working"
+    },
+    "worldtabs.up_nothing": {
+      "ar": "لا شيء مميز يسرّعه الآن",
+      "tr": "Şu an onu hızlandıran özel bir şey yok",
+      "en": "Nothing in particular speeds it up now"
+    },
+    "worldtabs.down_delay": {
+      "ar": "تأخير فعّال: بقي {n} يوماً",
+      "tr": "Gecikme etkin: {n} gün kaldı",
+      "en": "A delay is active: {n} days left"
+    },
+    "worldtabs.down_stealth_ai": {
+      "ar": "تخفّيك العالي يحجبك عنهم",
+      "tr": "Yüksek gizliliğin seni onlardan saklıyor",
+      "en": "Your high stealth hides you from them"
+    },
+    "worldtabs.down_stealth_rescuer": {
+      "ar": "تخفّي الذكاء يحجبه عنك",
+      "tr": "Yapay zekânın gizliliği onu senden saklıyor",
+      "en": "The AI's stealth hides it from you"
+    },
+    "worldtabs.down_calm": {
+      "ar": "العالم هادئ ولا ينتبه إليك",
+      "tr": "Dünya sakin, kimse sana bakmıyor",
+      "en": "The world is calm and not looking at you"
+    },
+    "worldtabs.down_unknown": {
+      "ar": "دول كثيرة لم يُحقَّق فيها بعد",
+      "tr": "Birçok ülke henüz araştırılmadı",
+      "en": "Many countries are not investigated yet"
+    },
+    "worldtabs.down_oversight_low": {
+      "ar": "الرقابة العالمية ضعيفة",
+      "tr": "Küresel denetim zayıf",
+      "en": "Global oversight is low"
+    },
+    "worldtabs.down_nothing": {
+      "ar": "لا شيء مميز يبطّئه الآن",
+      "tr": "Şu an onu yavaşlatan özel bir şey yok",
+      "en": "Nothing in particular slows it down now"
+    },
+    "worldtabs.delay_not_offered": {
+      "ar": "يتاح حين يبلغ الخصم نصف تقدّمه",
+      "tr": "Rakip yolun yarısına geldiğinde açılır",
+      "en": "Available once the opponent is halfway"
+    },
+    "worldtabs.delay_too_early": {
+      "ar": "الوقت مبكر في المباراة",
+      "tr": "Maçta henüz erken",
+      "en": "Too early in the match"
+    },
+    "worldtabs.delay_limit": {
+      "ar": "بلغت الحد المسموح",
+      "tr": "Sınıra ulaşıldı",
+      "en": "Limit reached"
+    },
+    "worldtabs.delay_wait": {
+      "ar": "انتظر قليلاً ثم حاول",
+      "tr": "Biraz bekle, sonra dene",
+      "en": "Wait a moment, then try"
+    },
+    "worldtabs.delay_no_ad": {
+      "ar": "لا إعلان متاح الآن",
+      "tr": "Şu an gösterilecek reklam yok",
+      "en": "No ad is available right now"
+    },
+    "worldtabs.delay_hint": {
+      "ar": "شاهد إعلاناً فيتوقف الخصم عدة أيام",
+      "tr": "Bir reklam izle, rakip birkaç gün durur",
+      "en": "Watch an ad and the opponent stops for some days"
+    },
+    "worldtabs.col_country": {
+      "ar": "الدولة",
+      "tr": "Ülke",
+      "en": "Country"
+    },
+    "worldtabs.col_continent": {
+      "ar": "القارة",
+      "tr": "Kıta",
+      "en": "Continent"
+    },
+    "worldtabs.col_presence": {
+      "ar": "الحضور",
+      "tr": "Varlık",
+      "en": "Presence"
+    },
+    "worldtabs.col_status": {
+      "ar": "الحالة",
+      "tr": "Durum",
+      "en": "Status"
+    },
+    "worldtabs.status_breached": {
+      "ar": "مخترقة",
+      "tr": "İhlal edildi",
+      "en": "Breached"
+    },
+    "worldtabs.status_contained": {
+      "ar": "محتواة",
+      "tr": "Sınırlandı",
+      "en": "Contained"
+    },
+    "worldtabs.table_title": {
+      "ar": "الدول حسب حضور الذكاء",
+      "tr": "Ülkeler, yapay zekâ varlığına göre",
+      "en": "Countries by AI presence"
+    },
+    "worldtabs.chart_title": {
+      "ar": "حضور الذكاء عبر الأيام",
+      "tr": "Günlere göre yapay zekâ varlığı",
+      "en": "AI presence over the days"
+    },
+    "worldtabs.chart_known_title": {
+      "ar": "الحضور المعروف عبر الأيام",
+      "tr": "Günlere göre bilinen varlık",
+      "en": "Known presence over the days"
+    },
+    "worldtabs.chart_empty": {
+      "ar": "لا بيانات بعد",
+      "tr": "Henüz veri yok",
+      "en": "No data yet"
+    },
+    "worldtabs.ai_map_title": {
+      "ar": "ما كُشف عن الذكاء",
+      "tr": "Yapay zekâ hakkında ortaya çıkanlar",
+      "en": "What has been revealed about the AI"
+    },
+    "worldtabs.ai_eta_title": {
+      "ar": "الوقت المتوقع لاحتواء الذكاء",
+      "tr": "Yapay zekâyı sınırlamak için tahmini süre",
+      "en": "Expected time to contain the AI"
+    },
+    "worldtabs.ai_rate": {
+      "ar": "المعدل: {n} نقطة كل يوم",
+      "tr": "Hız: günde {n} puan",
+      "en": "Rate: {n} points a day"
+    },
+    "worldtabs.speeds_title_rescuer": {
+      "ar": "ما يسرّع احتواءك",
+      "tr": "Sınırlamanı hızlandıran",
+      "en": "What speeds up your containment"
+    },
+    "worldtabs.slows_title_rescuer": {
+      "ar": "ما يبطّئه",
+      "tr": "Yavaşlatan",
+      "en": "What slows it down"
+    },
+    "worldtabs.legend_unknown": {
+      "ar": "غير معروفة",
+      "tr": "Bilinmiyor",
+      "en": "Unknown"
+    }
+  }
+}

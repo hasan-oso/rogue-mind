@@ -15,6 +15,7 @@ class ContainmentView {
 }
 
 /// The three numbers come from data/balance.json `worldScreen` (rateWindowDays, preparingBelowRate, farHorizonDays).
+/// [own] reads the player's own progress (the rescuer's containment, G11m) instead of the adversary's (the humans' countermeasures).
 ContainmentView containmentView({
   required bool discovered,
   required double progress,
@@ -22,6 +23,7 @@ ContainmentView containmentView({
   required int rateWindowDays,
   required double preparingBelowRate,
   required int farHorizonDays,
+  bool own = false,
 }) {
   if (!discovered) return const ContainmentView(ContainmentState.notDiscovered);
   // the humans' average advance per day over the last [rateWindowDays] days
@@ -34,7 +36,7 @@ ContainmentView containmentView({
       if (last.day - p.day >= rateWindowDays) break;
     }
     final span = last.day - first.day;
-    if (span > 0) rate = (last.opponent - first.opponent) / span;
+    if (span > 0) rate = (own ? last.own - first.own : last.opponent - first.opponent) / span;
   }
   if (rate < preparingBelowRate) return ContainmentView(ContainmentState.preparing, ratePerDay: rate);
   final days = ((100.0 - progress) / rate).ceil();

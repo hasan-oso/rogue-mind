@@ -1746,6 +1746,149 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setupRoleRescuerL3 => 'Tarzın: araştırmak, izlemek, yalıtmak';
 
   @override
+  String get worldtabsTabWorld => 'Dünya';
+
+  @override
+  String get worldtabsTabContain => 'Sınırlama';
+
+  @override
+  String get worldtabsTabData => 'Veri';
+
+  @override
+  String get worldtabsTabAi => 'Yapay zekâ';
+
+  @override
+  String get worldtabsContainMapTitle => 'Seni sınırlamak için çalışan ülkeler';
+
+  @override
+  String get worldtabsLegendCampaign => 'İnsan kampanyası';
+
+  @override
+  String get worldtabsLegendOversight => 'Yüksek denetim';
+
+  @override
+  String get worldtabsLegendQuiet => 'Etkinlik yok';
+
+  @override
+  String get worldtabsEtaTitle => 'Tahmini sınırlanma süresi';
+
+  @override
+  String get worldtabsSpeedsTitle => 'Sınırlamayı hızlandıran';
+
+  @override
+  String get worldtabsSlowsTitle => 'Yavaşlatan';
+
+  @override
+  String get worldtabsUpAttention => 'Dünyanın dikkati yüksek';
+
+  @override
+  String get worldtabsUpBreaches =>
+      'Çok ülkeye yayılman insanları endişelendiriyor';
+
+  @override
+  String get worldtabsUpOversight => 'Küresel denetim yüksek';
+
+  @override
+  String get worldtabsUpMeasures => 'Önlemlerin etkin çalışıyor';
+
+  @override
+  String get worldtabsUpNothing => 'Şu an onu hızlandıran özel bir şey yok';
+
+  @override
+  String worldtabsDownDelay(Object n) {
+    return 'Gecikme etkin: $n gün kaldı';
+  }
+
+  @override
+  String get worldtabsDownStealthAi =>
+      'Yüksek gizliliğin seni onlardan saklıyor';
+
+  @override
+  String get worldtabsDownStealthRescuer =>
+      'Yapay zekânın gizliliği onu senden saklıyor';
+
+  @override
+  String get worldtabsDownCalm => 'Dünya sakin, kimse sana bakmıyor';
+
+  @override
+  String get worldtabsDownUnknown => 'Birçok ülke henüz araştırılmadı';
+
+  @override
+  String get worldtabsDownOversightLow => 'Küresel denetim zayıf';
+
+  @override
+  String get worldtabsDownNothing => 'Şu an onu yavaşlatan özel bir şey yok';
+
+  @override
+  String get worldtabsDelayNotOffered =>
+      'Rakip yolun yarısına geldiğinde açılır';
+
+  @override
+  String get worldtabsDelayTooEarly => 'Maçta henüz erken';
+
+  @override
+  String get worldtabsDelayLimit => 'Sınıra ulaşıldı';
+
+  @override
+  String get worldtabsDelayWait => 'Biraz bekle, sonra dene';
+
+  @override
+  String get worldtabsDelayNoAd => 'Şu an gösterilecek reklam yok';
+
+  @override
+  String get worldtabsDelayHint => 'Bir reklam izle, rakip birkaç gün durur';
+
+  @override
+  String get worldtabsColCountry => 'Ülke';
+
+  @override
+  String get worldtabsColContinent => 'Kıta';
+
+  @override
+  String get worldtabsColPresence => 'Varlık';
+
+  @override
+  String get worldtabsColStatus => 'Durum';
+
+  @override
+  String get worldtabsStatusBreached => 'İhlal edildi';
+
+  @override
+  String get worldtabsStatusContained => 'Sınırlandı';
+
+  @override
+  String get worldtabsTableTitle => 'Ülkeler, yapay zekâ varlığına göre';
+
+  @override
+  String get worldtabsChartTitle => 'Günlere göre yapay zekâ varlığı';
+
+  @override
+  String get worldtabsChartKnownTitle => 'Günlere göre bilinen varlık';
+
+  @override
+  String get worldtabsChartEmpty => 'Henüz veri yok';
+
+  @override
+  String get worldtabsAiMapTitle => 'Yapay zekâ hakkında ortaya çıkanlar';
+
+  @override
+  String get worldtabsAiEtaTitle => 'Yapay zekâyı sınırlamak için tahmini süre';
+
+  @override
+  String worldtabsAiRate(Object n) {
+    return 'Hız: günde $n puan';
+  }
+
+  @override
+  String get worldtabsSpeedsTitleRescuer => 'Sınırlamanı hızlandıran';
+
+  @override
+  String get worldtabsSlowsTitleRescuer => 'Yavaşlatan';
+
+  @override
+  String get worldtabsLegendUnknown => 'Bilinmiyor';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

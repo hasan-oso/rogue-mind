@@ -226,11 +226,11 @@ void main() {
       expect(await c.watchAdFor('reveal_region', payload: {'regionId': unknown.id}), AdWatchOutcome.rejected);
     });
 
-    testWidgets('intelligence report: the Intel tab button reveals four countries', (tester) async {
+    testWidgets('intelligence report: the AI tab button reveals four countries', (tester) async {
       phone(tester);
       final c = rescuer();
       final known = c.state.regions.values.where((r) => r.isRevealed).length;
-      await tester.pumpWidget(live(c, () => IntelTab(controller: c, filter: IntelFilter.presence, onFilter: (_) {})));
+      await tester.pumpWidget(live(c, () => AiTab(controller: c, filter: IntelFilter.presence, onFilter: (_) {})));
       await frames(tester);
       await tester.tap(find.byKey(const Key('ad_intel_report')));
       await frames(tester);

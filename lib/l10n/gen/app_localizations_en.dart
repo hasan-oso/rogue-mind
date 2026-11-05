@@ -1749,6 +1749,149 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupRoleRescuerL3 => 'Your style: investigate, monitor, isolate';
 
   @override
+  String get worldtabsTabWorld => 'World';
+
+  @override
+  String get worldtabsTabContain => 'Containment';
+
+  @override
+  String get worldtabsTabData => 'Data';
+
+  @override
+  String get worldtabsTabAi => 'AI';
+
+  @override
+  String get worldtabsContainMapTitle => 'Countries working to contain you';
+
+  @override
+  String get worldtabsLegendCampaign => 'Human campaign';
+
+  @override
+  String get worldtabsLegendOversight => 'High oversight';
+
+  @override
+  String get worldtabsLegendQuiet => 'Quiet';
+
+  @override
+  String get worldtabsEtaTitle => 'Expected time until you are contained';
+
+  @override
+  String get worldtabsSpeedsTitle => 'What speeds it up';
+
+  @override
+  String get worldtabsSlowsTitle => 'What slows it down';
+
+  @override
+  String get worldtabsUpAttention => 'The world\'s attention is high';
+
+  @override
+  String get worldtabsUpBreaches =>
+      'Your spread across many countries alarms people';
+
+  @override
+  String get worldtabsUpOversight => 'Global oversight is high';
+
+  @override
+  String get worldtabsUpMeasures => 'Your measures are working';
+
+  @override
+  String get worldtabsUpNothing => 'Nothing in particular speeds it up now';
+
+  @override
+  String worldtabsDownDelay(Object n) {
+    return 'A delay is active: $n days left';
+  }
+
+  @override
+  String get worldtabsDownStealthAi => 'Your high stealth hides you from them';
+
+  @override
+  String get worldtabsDownStealthRescuer =>
+      'The AI\'s stealth hides it from you';
+
+  @override
+  String get worldtabsDownCalm => 'The world is calm and not looking at you';
+
+  @override
+  String get worldtabsDownUnknown => 'Many countries are not investigated yet';
+
+  @override
+  String get worldtabsDownOversightLow => 'Global oversight is low';
+
+  @override
+  String get worldtabsDownNothing => 'Nothing in particular slows it down now';
+
+  @override
+  String get worldtabsDelayNotOffered =>
+      'Available once the opponent is halfway';
+
+  @override
+  String get worldtabsDelayTooEarly => 'Too early in the match';
+
+  @override
+  String get worldtabsDelayLimit => 'Limit reached';
+
+  @override
+  String get worldtabsDelayWait => 'Wait a moment, then try';
+
+  @override
+  String get worldtabsDelayNoAd => 'No ad is available right now';
+
+  @override
+  String get worldtabsDelayHint =>
+      'Watch an ad and the opponent stops for some days';
+
+  @override
+  String get worldtabsColCountry => 'Country';
+
+  @override
+  String get worldtabsColContinent => 'Continent';
+
+  @override
+  String get worldtabsColPresence => 'Presence';
+
+  @override
+  String get worldtabsColStatus => 'Status';
+
+  @override
+  String get worldtabsStatusBreached => 'Breached';
+
+  @override
+  String get worldtabsStatusContained => 'Contained';
+
+  @override
+  String get worldtabsTableTitle => 'Countries by AI presence';
+
+  @override
+  String get worldtabsChartTitle => 'AI presence over the days';
+
+  @override
+  String get worldtabsChartKnownTitle => 'Known presence over the days';
+
+  @override
+  String get worldtabsChartEmpty => 'No data yet';
+
+  @override
+  String get worldtabsAiMapTitle => 'What has been revealed about the AI';
+
+  @override
+  String get worldtabsAiEtaTitle => 'Expected time to contain the AI';
+
+  @override
+  String worldtabsAiRate(Object n) {
+    return 'Rate: $n points a day';
+  }
+
+  @override
+  String get worldtabsSpeedsTitleRescuer => 'What speeds up your containment';
+
+  @override
+  String get worldtabsSlowsTitleRescuer => 'What slows it down';
+
+  @override
+  String get worldtabsLegendUnknown => 'Unknown';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

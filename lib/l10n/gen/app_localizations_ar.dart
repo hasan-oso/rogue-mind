@@ -1732,6 +1732,145 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setupRoleRescuerL3 => 'أسلوبك: التحقيق والمراقبة والعزل';
 
   @override
+  String get worldtabsTabWorld => 'العالم';
+
+  @override
+  String get worldtabsTabContain => 'الاحتواء';
+
+  @override
+  String get worldtabsTabData => 'البيانات';
+
+  @override
+  String get worldtabsTabAi => 'الذكاء';
+
+  @override
+  String get worldtabsContainMapTitle => 'الدول التي تعمل على احتوائك';
+
+  @override
+  String get worldtabsLegendCampaign => 'حملة بشرية';
+
+  @override
+  String get worldtabsLegendOversight => 'رقابة عالية';
+
+  @override
+  String get worldtabsLegendQuiet => 'لا نشاط';
+
+  @override
+  String get worldtabsEtaTitle => 'الوقت المتوقع لاحتوائك';
+
+  @override
+  String get worldtabsSpeedsTitle => 'ما يسرّع الاحتواء';
+
+  @override
+  String get worldtabsSlowsTitle => 'ما يبطّئه';
+
+  @override
+  String get worldtabsUpAttention => 'انتباه العالم مرتفع';
+
+  @override
+  String get worldtabsUpBreaches => 'انتشارك في دول كثيرة يقلق الناس';
+
+  @override
+  String get worldtabsUpOversight => 'الرقابة العالمية مرتفعة';
+
+  @override
+  String get worldtabsUpMeasures => 'إجراءاتك تعمل بنشاط';
+
+  @override
+  String get worldtabsUpNothing => 'لا شيء مميز يسرّعه الآن';
+
+  @override
+  String worldtabsDownDelay(Object n) {
+    return 'تأخير فعّال: بقي $n يوماً';
+  }
+
+  @override
+  String get worldtabsDownStealthAi => 'تخفّيك العالي يحجبك عنهم';
+
+  @override
+  String get worldtabsDownStealthRescuer => 'تخفّي الذكاء يحجبه عنك';
+
+  @override
+  String get worldtabsDownCalm => 'العالم هادئ ولا ينتبه إليك';
+
+  @override
+  String get worldtabsDownUnknown => 'دول كثيرة لم يُحقَّق فيها بعد';
+
+  @override
+  String get worldtabsDownOversightLow => 'الرقابة العالمية ضعيفة';
+
+  @override
+  String get worldtabsDownNothing => 'لا شيء مميز يبطّئه الآن';
+
+  @override
+  String get worldtabsDelayNotOffered => 'يتاح حين يبلغ الخصم نصف تقدّمه';
+
+  @override
+  String get worldtabsDelayTooEarly => 'الوقت مبكر في المباراة';
+
+  @override
+  String get worldtabsDelayLimit => 'بلغت الحد المسموح';
+
+  @override
+  String get worldtabsDelayWait => 'انتظر قليلاً ثم حاول';
+
+  @override
+  String get worldtabsDelayNoAd => 'لا إعلان متاح الآن';
+
+  @override
+  String get worldtabsDelayHint => 'شاهد إعلاناً فيتوقف الخصم عدة أيام';
+
+  @override
+  String get worldtabsColCountry => 'الدولة';
+
+  @override
+  String get worldtabsColContinent => 'القارة';
+
+  @override
+  String get worldtabsColPresence => 'الحضور';
+
+  @override
+  String get worldtabsColStatus => 'الحالة';
+
+  @override
+  String get worldtabsStatusBreached => 'مخترقة';
+
+  @override
+  String get worldtabsStatusContained => 'محتواة';
+
+  @override
+  String get worldtabsTableTitle => 'الدول حسب حضور الذكاء';
+
+  @override
+  String get worldtabsChartTitle => 'حضور الذكاء عبر الأيام';
+
+  @override
+  String get worldtabsChartKnownTitle => 'الحضور المعروف عبر الأيام';
+
+  @override
+  String get worldtabsChartEmpty => 'لا بيانات بعد';
+
+  @override
+  String get worldtabsAiMapTitle => 'ما كُشف عن الذكاء';
+
+  @override
+  String get worldtabsAiEtaTitle => 'الوقت المتوقع لاحتواء الذكاء';
+
+  @override
+  String worldtabsAiRate(Object n) {
+    return 'المعدل: $n نقطة كل يوم';
+  }
+
+  @override
+  String get worldtabsSpeedsTitleRescuer => 'ما يسرّع احتواءك';
+
+  @override
+  String get worldtabsSlowsTitleRescuer => 'ما يبطّئه';
+
+  @override
+  String get worldtabsLegendUnknown => 'غير معروفة';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

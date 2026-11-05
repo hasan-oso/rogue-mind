@@ -40,6 +40,18 @@
       "stealthPointToVisibility": -0.5
     }
   },
+  "worldTabs": {
+    "historyMaxPoints": 241,
+    "attentionHigh": 50,
+    "attentionLow": 15,
+    "manyBreaches": 8,
+    "oversightHigh": 40,
+    "oversightLow": 20,
+    "stealthHigh": 60,
+    "knownShareLow": 0.4,
+    "chartMinMax": 10,
+    "chartDayTicks": 4
+  },
   "note": "G11 free-play pseudo scenarios (docs/G11_SPEC.md 1.2, 3.3). Same shape as scenarios.json (frozen, never edited); the engine looks here after scenarios.json. The AI type of a match comes from data/ai_types.json.",
   "scenarios": [
     {
