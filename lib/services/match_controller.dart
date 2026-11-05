@@ -4,8 +4,10 @@ import 'package:engine/engine.dart';
 import '../ads/ad_service.dart';
 import '../ads/ads_hub.dart';
 import '../ads/match_ad_gate.dart';
+import 'ability_preview.dart';
 import 'audio_service.dart';
 import 'game_repository.dart';
+import 'new_game_config.dart';
 import 'progress_service.dart';
 
 /// Result of pressing an ad button (A13/g9e): a reward is only ever granted after a completed watch.
@@ -118,7 +120,11 @@ class MatchController extends ChangeNotifier {
     required this.difficulty,
     this.seed,
     this.ownedLabFeatures = const {},
+    this.config,
   });
+
+  /// The start sequence's choices of a free-play match (null: a scenario match).
+  final NewGameConfig? config;
 
   final String scenarioId;
   final String difficulty;
@@ -167,6 +173,38 @@ class MatchController extends ChangeNotifier {
   }
 
   bool get isRescuer => _engine.state.role == 'rescuer';
+
+  /// A free-play match (docs/G11_SPEC.md): not one of the six scenarios.
+  bool get isFree => _engine.isFree;
+
+  /// The AI player of a free-play match (the rogue AI role).
+  bool get isFreeRogue => isFree && !isRescuer;
+
+  /// The AI's name as the player chose it ('' without a start sequence).
+  String get aiName => config?.aiName ?? '';
+
+  /// The AI type of the match (data/ai_types.json id) and its data; null in scenarios.
+  String? get aiTypeId => _engine.state.aiTypeId;
+  Map<String, dynamic>? get aiTypeData => GameRepository.instance.aiTypes.where((t) => t['id'] == aiTypeId).firstOrNull;
+
+  /// Regions where the AI stands (presence at or above the breach threshold) and regions where it broke in once and has
+  /// been pushed back under the threshold ("contained", docs/G11_SPEC.md 4.1).
+  int get breachedCount {
+    final t = (_engine.rules['breachPresence'] as num).toDouble();
+    return state.regions.values.where((r) => r.aiPresence >= t).length;
+  }
+
+  int get containedCount {
+    final t = (_engine.rules['breachPresence'] as num).toDouble();
+    return state.regions.values.where((r) => state.breachedRegionIds.contains(r.id) && r.aiPresence < t).length;
+  }
+
+  /// The AI-screen preview of a node: how much it would move the three bars (spread, visibility, capability).
+  Map<String, double> abilityPreview(Map<String, dynamic> ability) => AbilityPreview.of(
+        ability,
+        state,
+        GameRepository.instance.freePlayRaw['aiScreen']['previewFactors'] as Map<String, dynamic>,
+      );
 
   /// The player's goal progress: containment (rescuer) or autonomy (rogue AI), 0..100.
   double get ownProgress => (isRescuer ? state.globalVars.containmentProgress : state.globalVars.autonomyProgress).clamp(0.0, 100.0);
@@ -246,7 +284,7 @@ class MatchController extends ChangeNotifier {
   String? get baseRegionId => state.baseRegionId;
 
   /// The rescuer still has to choose a base: only on day 0.
-  bool get canChooseBase => isRescuer && state.day == 0 && state.baseRegionId == null;
+  bool get canChooseBase => (isRescuer || isFree) && state.day == 0 && state.baseRegionId == null;
 
   MapFocus? _focus;
 
@@ -261,6 +299,23 @@ class MatchController extends ChangeNotifier {
   bool chooseStartRegion(String regionId) {
     final events = _engine.apply(ChooseStartRegion(regionId));
     final ok = events.every((e) => e is! CommandRejected);
+    if (ok && isFreeRogue) {
+      final templates = (GameRepository.instance.actionsRaw['templates'] as Map?)?.cast<String, dynamic>() ?? const {};
+      final t = templates['start_free_rogue'];
+      if (t is Map) _addNews('start', _localizedNews(t.cast<String, dynamic>(), regionId), id: 'start_$regionId');
+      _flashes.add(MapFlash(regionId, 'start', state.day));
+      for (final e in events.whereType<StartRegionsExtended>()) {
+        final x = templates['start_free_extra'];
+        for (final id in e.regionIds) {
+          if (x is Map) _addNews('start', _localizedNews(x.cast<String, dynamic>(), id), id: 'start_$id');
+          _flashes.add(MapFlash(id, 'start', state.day));
+        }
+      }
+      _requestFocus(regionId);
+      AudioService.instance.playBuy();
+      notifyListeners();
+      return true;
+    }
     if (ok) {
       final templates = (GameRepository.instance.actionsRaw['templates'] as Map?)?.cast<String, dynamic>() ?? const {};
       final t = templates['base'];
@@ -290,10 +345,9 @@ class MatchController extends ChangeNotifier {
   /// News text for every language from a {ar,tr,en} template with an optional {region}.
   Map<String, dynamic> _localizedNews(Map<String, dynamic> template, String? regionId) => {
         for (final lang in const ['ar', 'tr', 'en'])
-          lang: ((template[lang] ?? template['en']) as String).replaceAll(
-            '{region}',
-            regionId == null ? '' : regionNameFor(regionId, lang),
-          ),
+          lang: ((template[lang] ?? template['en']) as String)
+              .replaceAll('{region}', regionId == null ? '' : regionNameFor(regionId, lang))
+              .replaceAll('{name}', aiName),
       };
 
   void _addNews(String kind, Map<String, dynamic> text, {String id = ''}) {
@@ -430,6 +484,8 @@ class MatchController extends ChangeNotifier {
       difficulty: difficulty,
       seed: seed ?? DateTime.now().millisecondsSinceEpoch,
       ownedLabFeaturesCount: ownedLabFeatures.length,
+      aiTypeId: config == null || config!.isRescuer ? null : config!.aiTypeId,
+      labEffects: config?.labEffects(repo),
     );
 
     _gate = MatchAdGate(
@@ -481,6 +537,23 @@ class MatchController extends ChangeNotifier {
     _selectedRegionId = id;
     notifyListeners();
   }
+
+  /// What an ability costs now (the engine's price: category, difficulty and lab discounts included).
+  int abilityCost(String abilityId) => _engine.abilityCostOf(abilityId) ?? 0;
+
+  /// Finance type, "liquidity": days until the half-price purchase is ready (0 = ready); null for other types.
+  int? get liquidityDaysLeft => _engine.liquidityDaysLeft;
+
+  bool useLiquidity(String abilityId) {
+    final res = _engine.apply(UseLiquidity(abilityId));
+    final ok = res.every((e) => e is! CommandRejected);
+    if (ok) AudioService.instance.playBuy();
+    notifyListeners();
+    return ok;
+  }
+
+  /// The three AI-screen bars (0..100): spread (mean presence), visibility (world attention), capability.
+  double get spreadPct => state.regions.isEmpty ? 0 : state.regions.values.fold(0.0, (a, r) => a + r.aiPresence) / state.regions.length;
 
   void buyAbility(String abilityId) {
     final res = _engine.apply(BuyAbility(abilityId));

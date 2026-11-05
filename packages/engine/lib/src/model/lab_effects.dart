@@ -18,6 +18,12 @@ class LabEffects {
     this.progressRatePct = 0,
     this.stealthFloor = 0.0,
     this.trustFloor = 0.0,
+    this.startPresenceAdd = 0,
+    this.freeFirstAbility = false,
+    this.actionCooldownPct = 0,
+    this.freeIntelReports = 0,
+    this.authorityStartAdd = 0,
+    this.authorityFloor = 0,
   }) : startVarAdd = startVarAdd ?? {};
 
   final int startPointsAdd;
@@ -38,6 +44,24 @@ class LabEffects {
   final double stealthFloor;
   final double trustFloor;
 
+  /// G11c lab options: extra start presence of the AI, the first ability free, shorter action cooldowns (negative =
+  /// shorter, in percent), free intelligence reports per match, and the rescuer's authority start/floor (G11d consumes).
+  final int startPresenceAdd;
+  final bool freeFirstAbility;
+  final int actionCooldownPct;
+  final int freeIntelReports;
+  final int authorityStartAdd;
+  final int authorityFloor;
+
+  /// The effects of the chosen lab options of data/lab_slots.json (one per slot) for [role].
+  factory LabEffects.fromOptions(List<Map<String, dynamic>> options, String role) {
+    final features = <Map<String, dynamic>>[
+      for (final o in options)
+        for (final eff in (o['effects'] as List).cast<Map<String, dynamic>>()) {'effect': eff},
+    ];
+    return LabEffects.fromFeatures(features, role);
+  }
+
   factory LabEffects.fromFeatures(List<Map<String, dynamic>> features, String role) {
     var startPoints = 0;
     var ptsPct = 0;
@@ -56,6 +80,12 @@ class LabEffects {
     var progressRate = 0;
     var stealthFl = 0.0;
     var trustFl = 0.0;
+    var startPresence = 0;
+    var firstFree = false;
+    var cooldownPct = 0;
+    var intelReports = 0;
+    var authStart = 0;
+    var authFloor = 0;
 
     for (final feat in features) {
       final eff = feat['effect'] as Map<String, dynamic>;
@@ -118,6 +148,24 @@ class LabEffects {
         case 'trust_floor':
           if (val > trustFl) trustFl = val;
           break;
+        case 'start_presence_add':
+          startPresence += val.toInt();
+          break;
+        case 'first_ability_free':
+          firstFree = val > 0;
+          break;
+        case 'action_cooldown_pct':
+          cooldownPct += val.toInt();
+          break;
+        case 'free_intel_report':
+          intelReports += val.toInt();
+          break;
+        case 'authority_start_add':
+          authStart += val.toInt();
+          break;
+        case 'authority_floor':
+          if (val.toInt() > authFloor) authFloor = val.toInt();
+          break;
       }
     }
 
@@ -139,6 +187,12 @@ class LabEffects {
       progressRatePct: progressRate,
       stealthFloor: stealthFl,
       trustFloor: trustFl,
+      startPresenceAdd: startPresence,
+      freeFirstAbility: firstFree,
+      actionCooldownPct: cooldownPct,
+      freeIntelReports: intelReports,
+      authorityStartAdd: authStart,
+      authorityFloor: authFloor,
     );
   }
 
@@ -160,6 +214,12 @@ class LabEffects {
         'progress_rate_pct': progressRatePct,
         'stealth_floor': stealthFloor,
         'trust_floor': trustFloor,
+        'start_presence_add': startPresenceAdd,
+        'first_ability_free': freeFirstAbility,
+        'action_cooldown_pct': actionCooldownPct,
+        'free_intel_report': freeIntelReports,
+        'authority_start_add': authorityStartAdd,
+        'authority_floor': authorityFloor,
       };
 
   factory LabEffects.fromJson(Map<String, dynamic> json) => LabEffects(
@@ -182,6 +242,12 @@ class LabEffects {
         progressRatePct: json['progress_rate_pct'] as int? ?? 0,
         stealthFloor: (json['stealth_floor'] as num?)?.toDouble() ?? 0.0,
         trustFloor: (json['trust_floor'] as num?)?.toDouble() ?? 0.0,
+        startPresenceAdd: json['start_presence_add'] as int? ?? 0,
+        freeFirstAbility: json['first_ability_free'] as bool? ?? false,
+        actionCooldownPct: json['action_cooldown_pct'] as int? ?? 0,
+        freeIntelReports: json['free_intel_report'] as int? ?? 0,
+        authorityStartAdd: json['authority_start_add'] as int? ?? 0,
+        authorityFloor: json['authority_floor'] as int? ?? 0,
       );
 }
 

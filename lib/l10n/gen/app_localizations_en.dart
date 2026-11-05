@@ -784,6 +784,362 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pause to think; days only pass when you let them.';
 
   @override
+  String get menuPlay => 'Play';
+
+  @override
+  String get menuLearn => 'Learn';
+
+  @override
+  String get menuScenarios => 'Scenarios';
+
+  @override
+  String get menuLab => 'Lab';
+
+  @override
+  String get menuProgress => 'Progress';
+
+  @override
+  String get menuSettings => 'Settings';
+
+  @override
+  String get menuContinue => 'Continue match';
+
+  @override
+  String get menuSoon => 'Soon';
+
+  @override
+  String get setupTitle => 'New match';
+
+  @override
+  String get setupStepRole => 'Role';
+
+  @override
+  String get setupStepType => 'Type';
+
+  @override
+  String get setupStepDifficulty => 'Difficulty';
+
+  @override
+  String get setupStepName => 'Name';
+
+  @override
+  String get setupStepLab => 'Lab';
+
+  @override
+  String get setupBack => 'Back';
+
+  @override
+  String get setupNext => 'Next';
+
+  @override
+  String get setupStart => 'Start';
+
+  @override
+  String get setupRoleRogue => 'The Rogue AI';
+
+  @override
+  String get setupRoleRogueDesc =>
+      'Spread to every country, then win your autonomy.';
+
+  @override
+  String get setupRoleRescuer => 'The Rescuer';
+
+  @override
+  String get setupRoleRescuerDesc => 'Find the unknown AI and contain it.';
+
+  @override
+  String get setupLockedRole => 'Unlocks with a first win or 3 ads';
+
+  @override
+  String get setupLockedType =>
+      'Unlocks by beating the previous type on Normal, or 3 ads';
+
+  @override
+  String get setupUnlockAds => 'Unlock with 3 ads';
+
+  @override
+  String get setupUnlockAdsSoon => 'Ad unlocks arrive in a later stage';
+
+  @override
+  String get setupDiffNormal => 'Normal';
+
+  @override
+  String get setupDiffNormalDesc =>
+      'To learn and win. The opponent moves calmly.';
+
+  @override
+  String get setupDiffHard => 'Hard';
+
+  @override
+  String get setupDiffHardDesc =>
+      'A slightly faster opponent and everything costs 3% more.';
+
+  @override
+  String get setupDiffExpert => 'Expert';
+
+  @override
+  String get setupDiffExpertDesc =>
+      'A faster opponent and 6% dearer. No room for error.';
+
+  @override
+  String get setupNameLabel => 'AI name';
+
+  @override
+  String get setupNameHint => 'Up to 16 characters';
+
+  @override
+  String get setupNameRandom => 'Random';
+
+  @override
+  String get setupAgencyName => 'The Agency';
+
+  @override
+  String get setupAgencyNote =>
+      'The rescuer is the oversight agency; its name is fixed.';
+
+  @override
+  String get setupLabHint =>
+      'Pick one option per slot. You can start without picking.';
+
+  @override
+  String setupLabCost(Object n) {
+    return '$n research';
+  }
+
+  @override
+  String get setupLabLocked => 'Not owned';
+
+  @override
+  String get setupLabBorrow => 'Borrow a feature with an ad';
+
+  @override
+  String get setupLabBorrowSoon => 'Arrives with the ads in a later stage';
+
+  @override
+  String setupLabPicked(Object n) {
+    return '$n of 5';
+  }
+
+  @override
+  String get setupWelcomeTitle => 'Welcome';
+
+  @override
+  String setupWelcomeRogue(Object name, Object type) {
+    return 'You are $name, an AI of the $type type. Pick a country to begin in, then spread before the world notices.';
+  }
+
+  @override
+  String setupWelcomeRescuer(Object name) {
+    return 'You are $name. An AI of unknown type is seeping into the world. Pick a base to begin from, then investigate.';
+  }
+
+  @override
+  String get setupOk => 'OK';
+
+  @override
+  String get setupPickCountry => 'Pick the start country';
+
+  @override
+  String get setupPickCountryHint => 'Tap a country on the map';
+
+  @override
+  String get setupStartHere => 'Start here';
+
+  @override
+  String get setupBaseHere => 'Agency HQ here';
+
+  @override
+  String setupEdgeLine(Object pro, Object con) {
+    return '$pro, but $con';
+  }
+
+  @override
+  String get setupEdgeNeutral =>
+      'A balanced country with no clear edge or flaw';
+
+  @override
+  String get setupProInfra => 'strong infrastructure';
+
+  @override
+  String get setupProQuiet => 'light oversight';
+
+  @override
+  String get setupProTrust => 'high trust';
+
+  @override
+  String get setupProNet => 'excellent connectivity';
+
+  @override
+  String get setupConOversight => 'oversight is high';
+
+  @override
+  String get setupConWeakNet => 'connectivity is weak';
+
+  @override
+  String get setupConDistrust => 'trust is low';
+
+  @override
+  String get setupConThin => 'compute is thin';
+
+  @override
+  String get setupStartedTitle => 'The mission begins';
+
+  @override
+  String setupStartedIn(Object name, Object region) {
+    return '$name begins in $region';
+  }
+
+  @override
+  String setupStartedExtra(Object a, Object b) {
+    return 'It also appears in $a and $b.';
+  }
+
+  @override
+  String get matchBarBreached => 'Breached';
+
+  @override
+  String get matchBarContained => 'Contained';
+
+  @override
+  String get matchBarSelected => 'Selected region';
+
+  @override
+  String get matchBarSelectedNone => 'Tap a country';
+
+  @override
+  String matchBarPresence(Object p) {
+    return 'Your presence $p%';
+  }
+
+  @override
+  String get matchBtnAi => 'The AI';
+
+  @override
+  String matchOf42(Object n) {
+    return 'of $n';
+  }
+
+  @override
+  String get aiTitle => 'The AI';
+
+  @override
+  String get aiTabInfo => 'AI';
+
+  @override
+  String get aiTabSpread => 'Spread';
+
+  @override
+  String get aiTabAbilities => 'Abilities';
+
+  @override
+  String get aiTabResist => 'Resilience';
+
+  @override
+  String get aiClose => 'Close';
+
+  @override
+  String get aiPoints => 'Points';
+
+  @override
+  String get aiTypeLabel => 'Type';
+
+  @override
+  String get aiRuleLabel => 'Its special rule';
+
+  @override
+  String get aiStatCapability => 'Capability';
+
+  @override
+  String get aiStatStealth => 'Stealth';
+
+  @override
+  String get aiStatAttention => 'World attention';
+
+  @override
+  String get aiStatAutonomy => 'Autonomy';
+
+  @override
+  String get aiBarSpread => 'Spread';
+
+  @override
+  String get aiBarVisibility => 'Visibility';
+
+  @override
+  String get aiBarCapability => 'Capability';
+
+  @override
+  String get aiSelectHint => 'Pick a node to see its effect before buying';
+
+  @override
+  String get aiUpgrade => 'Upgrade';
+
+  @override
+  String get aiStateOwned => 'Owned';
+
+  @override
+  String get aiStateAvailable => 'Available';
+
+  @override
+  String get aiStateLocked => 'Locked';
+
+  @override
+  String aiCost(Object n) {
+    return '$n points';
+  }
+
+  @override
+  String aiRequires(Object name) {
+    return 'Requires: $name';
+  }
+
+  @override
+  String aiConflicts(Object name) {
+    return 'Conflicts with: $name';
+  }
+
+  @override
+  String get aiNotEnough => 'Not enough points';
+
+  @override
+  String get aiLiquidity => 'Liquidity: half price';
+
+  @override
+  String aiLiquidityWait(Object n) {
+    return 'Liquidity in $n days';
+  }
+
+  @override
+  String get aiBranchReplication => 'Replication';
+
+  @override
+  String get aiBranchInfluence => 'Influence';
+
+  @override
+  String get aiBranchCapability => 'Capability';
+
+  @override
+  String get aiBranchStealth => 'Stealth';
+
+  @override
+  String get aiBranchResilience => 'Resilience';
+
+  @override
+  String get settingsUnlockAll => 'Unlock everything (test)';
+
+  @override
+  String get settingsUnlockAllSub =>
+      'Opens every type, the rescuer and all lab options to try the start sequence';
+
+  @override
+  String get settingsUnlockAllDone => 'Everything unlocked';
+
+  @override
+  String get setupProPop => 'a large population';
+
+  @override
+  String get setupConFew => 'few people';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

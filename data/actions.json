@@ -1013,6 +1013,16 @@
             "tr": "{region} bölgesinden yola çıktın",
             "en": "You started from {region}"
         },
+        "start_free_rogue": {
+            "ar": "{name} يبدأ في {region}",
+            "tr": "{name}, {region} bölgesinde başlıyor",
+            "en": "{name} begins in {region}"
+        },
+        "start_free_extra": {
+            "ar": "{name} يظهر أيضاً في {region}",
+            "tr": "{name} ayrıca {region} bölgesinde ortaya çıkıyor",
+            "en": "{name} also appears in {region}"
+        },
         "base": {
             "ar": "قاعدتك الأولى: {region}",
             "tr": "İlk üssün: {region}",

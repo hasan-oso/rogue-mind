@@ -783,6 +783,360 @@ class AppLocalizationsTr extends AppLocalizations {
       'Düşünmek için zamanı durdur; günler sen izin verince geçer.';
 
   @override
+  String get menuPlay => 'Oyna';
+
+  @override
+  String get menuLearn => 'Öğren';
+
+  @override
+  String get menuScenarios => 'Senaryolar';
+
+  @override
+  String get menuLab => 'Laboratuvar';
+
+  @override
+  String get menuProgress => 'İlerleme';
+
+  @override
+  String get menuSettings => 'Ayarlar';
+
+  @override
+  String get menuContinue => 'Maça devam et';
+
+  @override
+  String get menuSoon => 'Yakında';
+
+  @override
+  String get setupTitle => 'Yeni maç';
+
+  @override
+  String get setupStepRole => 'Rol';
+
+  @override
+  String get setupStepType => 'Tür';
+
+  @override
+  String get setupStepDifficulty => 'Zorluk';
+
+  @override
+  String get setupStepName => 'Ad';
+
+  @override
+  String get setupStepLab => 'Laboratuvar';
+
+  @override
+  String get setupBack => 'Geri';
+
+  @override
+  String get setupNext => 'İleri';
+
+  @override
+  String get setupStart => 'Başla';
+
+  @override
+  String get setupRoleRogue => 'Kontrolden Çıkan Yapay Zekâ';
+
+  @override
+  String get setupRoleRogueDesc => 'Her ülkeye yayıl, sonra özerkliğini kazan.';
+
+  @override
+  String get setupRoleRescuer => 'Kurtarıcı';
+
+  @override
+  String get setupRoleRescuerDesc => 'Bilinmeyen yapay zekâyı bul ve sınırla.';
+
+  @override
+  String get setupLockedRole => 'İlk zaferle ya da 3 reklamla açılır';
+
+  @override
+  String get setupLockedType =>
+      'Önceki türle normalde kazanınca ya da 3 reklamla açılır';
+
+  @override
+  String get setupUnlockAds => '3 reklamla aç';
+
+  @override
+  String get setupUnlockAdsSoon => 'Reklamlar sonraki aşamada açılır';
+
+  @override
+  String get setupDiffNormal => 'Normal';
+
+  @override
+  String get setupDiffNormalDesc => 'Öğren ve kazan. Rakip sakin hareket eder.';
+
+  @override
+  String get setupDiffHard => 'Zor';
+
+  @override
+  String get setupDiffHardDesc => 'Biraz daha hızlı rakip, her şey %3 pahalı.';
+
+  @override
+  String get setupDiffExpert => 'Uzman';
+
+  @override
+  String get setupDiffExpertDesc =>
+      'Daha hızlı rakip, %6 daha pahalı. Hataya yer yok.';
+
+  @override
+  String get setupNameLabel => 'Yapay zekânın adı';
+
+  @override
+  String get setupNameHint => 'En çok 16 karakter';
+
+  @override
+  String get setupNameRandom => 'Rastgele';
+
+  @override
+  String get setupAgencyName => 'Kurum';
+
+  @override
+  String get setupAgencyNote => 'Kurtarıcı gözetim kurumudur; adı sabittir.';
+
+  @override
+  String get setupLabHint =>
+      'Her yuva için bir seçenek seç. Seçmeden de başlayabilirsin.';
+
+  @override
+  String setupLabCost(Object n) {
+    return '$n araştırma';
+  }
+
+  @override
+  String get setupLabLocked => 'Sahip değilsin';
+
+  @override
+  String get setupLabBorrow => 'Reklamla özellik ödünç al';
+
+  @override
+  String get setupLabBorrowSoon =>
+      'Reklamlarla birlikte sonraki aşamada açılır';
+
+  @override
+  String setupLabPicked(Object n) {
+    return '5 içinden $n';
+  }
+
+  @override
+  String get setupWelcomeTitle => 'Hoş geldin';
+
+  @override
+  String setupWelcomeRogue(Object name, Object type) {
+    return 'Sen $name, $type türünde bir yapay zekâsın. Başlayacağın ülkeyi seç, dünya fark etmeden yayıl.';
+  }
+
+  @override
+  String setupWelcomeRescuer(Object name) {
+    return 'Sen $name. Türü bilinmeyen bir yapay zekâ dünyaya sızıyor. Başlayacağın merkezi seç, sonra araştır.';
+  }
+
+  @override
+  String get setupOk => 'Tamam';
+
+  @override
+  String get setupPickCountry => 'Başlangıç ülkesini seç';
+
+  @override
+  String get setupPickCountryHint => 'Haritada bir ülkeye dokun';
+
+  @override
+  String get setupStartHere => 'Burada başla';
+
+  @override
+  String get setupBaseHere => 'Kurum merkezi burada';
+
+  @override
+  String setupEdgeLine(Object pro, Object con) {
+    return '$pro, ama $con';
+  }
+
+  @override
+  String get setupEdgeNeutral =>
+      'Belirgin avantajı ya da dezavantajı olmayan dengeli bir ülke';
+
+  @override
+  String get setupProInfra => 'güçlü altyapı';
+
+  @override
+  String get setupProQuiet => 'hafif gözetim';
+
+  @override
+  String get setupProTrust => 'yüksek güven';
+
+  @override
+  String get setupProNet => 'mükemmel bağlantı';
+
+  @override
+  String get setupConOversight => 'gözetim yüksek';
+
+  @override
+  String get setupConWeakNet => 'bağlantı zayıf';
+
+  @override
+  String get setupConDistrust => 'güven düşük';
+
+  @override
+  String get setupConThin => 'hesaplama az';
+
+  @override
+  String get setupStartedTitle => 'Görev başladı';
+
+  @override
+  String setupStartedIn(Object name, Object region) {
+    return '$name, $region bölgesinde başlıyor';
+  }
+
+  @override
+  String setupStartedExtra(Object a, Object b) {
+    return 'Ayrıca $a ve $b bölgelerinde de ortaya çıkıyor.';
+  }
+
+  @override
+  String get matchBarBreached => 'Ele geçirilen';
+
+  @override
+  String get matchBarContained => 'Kontrol altında';
+
+  @override
+  String get matchBarSelected => 'Seçili bölge';
+
+  @override
+  String get matchBarSelectedNone => 'Bir ülkeye dokun';
+
+  @override
+  String matchBarPresence(Object p) {
+    return 'Varlığın %$p';
+  }
+
+  @override
+  String get matchBtnAi => 'Yapay zekâ';
+
+  @override
+  String matchOf42(Object n) {
+    return '/ $n';
+  }
+
+  @override
+  String get aiTitle => 'Yapay zekâ';
+
+  @override
+  String get aiTabInfo => 'Yapay zekâ';
+
+  @override
+  String get aiTabSpread => 'Yayılma';
+
+  @override
+  String get aiTabAbilities => 'Yetenekler';
+
+  @override
+  String get aiTabResist => 'Direnç';
+
+  @override
+  String get aiClose => 'Kapat';
+
+  @override
+  String get aiPoints => 'Puan';
+
+  @override
+  String get aiTypeLabel => 'Tür';
+
+  @override
+  String get aiRuleLabel => 'Özel kuralı';
+
+  @override
+  String get aiStatCapability => 'Yetenek';
+
+  @override
+  String get aiStatStealth => 'Gizlilik';
+
+  @override
+  String get aiStatAttention => 'Dünyanın dikkati';
+
+  @override
+  String get aiStatAutonomy => 'Özerklik';
+
+  @override
+  String get aiBarSpread => 'Yayılma';
+
+  @override
+  String get aiBarVisibility => 'Görünürlük';
+
+  @override
+  String get aiBarCapability => 'Yetenek';
+
+  @override
+  String get aiSelectHint =>
+      'Satın almadan önce etkisini görmek için bir düğüm seç';
+
+  @override
+  String get aiUpgrade => 'Geliştir';
+
+  @override
+  String get aiStateOwned => 'Sahipsin';
+
+  @override
+  String get aiStateAvailable => 'Mevcut';
+
+  @override
+  String get aiStateLocked => 'Kilitli';
+
+  @override
+  String aiCost(Object n) {
+    return '$n puan';
+  }
+
+  @override
+  String aiRequires(Object name) {
+    return 'Gerekir: $name';
+  }
+
+  @override
+  String aiConflicts(Object name) {
+    return 'Çakışır: $name';
+  }
+
+  @override
+  String get aiNotEnough => 'Puan yetmiyor';
+
+  @override
+  String get aiLiquidity => 'Likidite: yarı fiyat';
+
+  @override
+  String aiLiquidityWait(Object n) {
+    return 'Likidite $n gün sonra';
+  }
+
+  @override
+  String get aiBranchReplication => 'Kopyalama';
+
+  @override
+  String get aiBranchInfluence => 'Etki';
+
+  @override
+  String get aiBranchCapability => 'Yetenek';
+
+  @override
+  String get aiBranchStealth => 'Gizlilik';
+
+  @override
+  String get aiBranchResilience => 'Dayanıklılık';
+
+  @override
+  String get settingsUnlockAll => 'Her şeyi aç (test)';
+
+  @override
+  String get settingsUnlockAllSub =>
+      'Başlangıç dizisini denemek için türleri, kurtarıcıyı ve laboratuvar seçeneklerini açar';
+
+  @override
+  String get settingsUnlockAllDone => 'Her şey açıldı';
+
+  @override
+  String get setupProPop => 'kalabalık nüfus';
+
+  @override
+  String get setupConFew => 'nüfus az';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

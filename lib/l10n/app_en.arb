@@ -492,6 +492,229 @@
   "loadingTip10": "Watching an ad is always optional, and the reward comes only after a full view.",
   "loadingTip11": "If 240 days pass without a decision the world held, and the rescuer wins.",
   "loadingTip12": "Pause to think; days only pass when you let them.",
+  "menuPlay": "Play",
+  "menuLearn": "Learn",
+  "menuScenarios": "Scenarios",
+  "menuLab": "Lab",
+  "menuProgress": "Progress",
+  "menuSettings": "Settings",
+  "menuContinue": "Continue match",
+  "menuSoon": "Soon",
+  "setupTitle": "New match",
+  "setupStepRole": "Role",
+  "setupStepType": "Type",
+  "setupStepDifficulty": "Difficulty",
+  "setupStepName": "Name",
+  "setupStepLab": "Lab",
+  "setupBack": "Back",
+  "setupNext": "Next",
+  "setupStart": "Start",
+  "setupRoleRogue": "The Rogue AI",
+  "setupRoleRogueDesc": "Spread to every country, then win your autonomy.",
+  "setupRoleRescuer": "The Rescuer",
+  "setupRoleRescuerDesc": "Find the unknown AI and contain it.",
+  "setupLockedRole": "Unlocks with a first win or 3 ads",
+  "setupLockedType": "Unlocks by beating the previous type on Normal, or 3 ads",
+  "setupUnlockAds": "Unlock with 3 ads",
+  "setupUnlockAdsSoon": "Ad unlocks arrive in a later stage",
+  "setupDiffNormal": "Normal",
+  "setupDiffNormalDesc": "To learn and win. The opponent moves calmly.",
+  "setupDiffHard": "Hard",
+  "setupDiffHardDesc": "A slightly faster opponent and everything costs 3% more.",
+  "setupDiffExpert": "Expert",
+  "setupDiffExpertDesc": "A faster opponent and 6% dearer. No room for error.",
+  "setupNameLabel": "AI name",
+  "setupNameHint": "Up to 16 characters",
+  "setupNameRandom": "Random",
+  "setupAgencyName": "The Agency",
+  "setupAgencyNote": "The rescuer is the oversight agency; its name is fixed.",
+  "setupLabHint": "Pick one option per slot. You can start without picking.",
+  "setupLabCost": "{n} research",
+  "@setupLabCost": {
+    "description": "setup.lab_cost",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupLabLocked": "Not owned",
+  "setupLabBorrow": "Borrow a feature with an ad",
+  "setupLabBorrowSoon": "Arrives with the ads in a later stage",
+  "setupLabPicked": "{n} of 5",
+  "@setupLabPicked": {
+    "description": "setup.lab_picked",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupWelcomeTitle": "Welcome",
+  "setupWelcomeRogue": "You are {name}, an AI of the {type} type. Pick a country to begin in, then spread before the world notices.",
+  "@setupWelcomeRogue": {
+    "description": "setup.welcome_rogue",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "type": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupWelcomeRescuer": "You are {name}. An AI of unknown type is seeping into the world. Pick a base to begin from, then investigate.",
+  "@setupWelcomeRescuer": {
+    "description": "setup.welcome_rescuer",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupOk": "OK",
+  "setupPickCountry": "Pick the start country",
+  "setupPickCountryHint": "Tap a country on the map",
+  "setupStartHere": "Start here",
+  "setupBaseHere": "Agency HQ here",
+  "setupEdgeLine": "{pro}, but {con}",
+  "@setupEdgeLine": {
+    "description": "setup.edge_line",
+    "placeholders": {
+      "pro": {
+        "type": "Object"
+      },
+      "con": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupEdgeNeutral": "A balanced country with no clear edge or flaw",
+  "setupProInfra": "strong infrastructure",
+  "setupProQuiet": "light oversight",
+  "setupProTrust": "high trust",
+  "setupProNet": "excellent connectivity",
+  "setupConOversight": "oversight is high",
+  "setupConWeakNet": "connectivity is weak",
+  "setupConDistrust": "trust is low",
+  "setupConThin": "compute is thin",
+  "setupStartedTitle": "The mission begins",
+  "setupStartedIn": "{name} begins in {region}",
+  "@setupStartedIn": {
+    "description": "setup.started_in",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "region": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupStartedExtra": "It also appears in {a} and {b}.",
+  "@setupStartedExtra": {
+    "description": "setup.started_extra",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      },
+      "b": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchBarBreached": "Breached",
+  "matchBarContained": "Contained",
+  "matchBarSelected": "Selected region",
+  "matchBarSelectedNone": "Tap a country",
+  "matchBarPresence": "Your presence {p}%",
+  "@matchBarPresence": {
+    "description": "match.bar_presence",
+    "placeholders": {
+      "p": {
+        "type": "Object"
+      }
+    }
+  },
+  "matchBtnAi": "The AI",
+  "matchOf42": "of {n}",
+  "@matchOf42": {
+    "description": "match.of42",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiTitle": "The AI",
+  "aiTabInfo": "AI",
+  "aiTabSpread": "Spread",
+  "aiTabAbilities": "Abilities",
+  "aiTabResist": "Resilience",
+  "aiClose": "Close",
+  "aiPoints": "Points",
+  "aiTypeLabel": "Type",
+  "aiRuleLabel": "Its special rule",
+  "aiStatCapability": "Capability",
+  "aiStatStealth": "Stealth",
+  "aiStatAttention": "World attention",
+  "aiStatAutonomy": "Autonomy",
+  "aiBarSpread": "Spread",
+  "aiBarVisibility": "Visibility",
+  "aiBarCapability": "Capability",
+  "aiSelectHint": "Pick a node to see its effect before buying",
+  "aiUpgrade": "Upgrade",
+  "aiStateOwned": "Owned",
+  "aiStateAvailable": "Available",
+  "aiStateLocked": "Locked",
+  "aiCost": "{n} points",
+  "@aiCost": {
+    "description": "ai.cost",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiRequires": "Requires: {name}",
+  "@aiRequires": {
+    "description": "ai.requires",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiConflicts": "Conflicts with: {name}",
+  "@aiConflicts": {
+    "description": "ai.conflicts",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiNotEnough": "Not enough points",
+  "aiLiquidity": "Liquidity: half price",
+  "aiLiquidityWait": "Liquidity in {n} days",
+  "@aiLiquidityWait": {
+    "description": "ai.liquidity_wait",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiBranchReplication": "Replication",
+  "aiBranchInfluence": "Influence",
+  "aiBranchCapability": "Capability",
+  "aiBranchStealth": "Stealth",
+  "aiBranchResilience": "Resilience",
+  "settingsUnlockAll": "Unlock everything (test)",
+  "settingsUnlockAllSub": "Opens every type, the rescuer and all lab options to try the start sequence",
+  "settingsUnlockAllDone": "Everything unlocked",
+  "setupProPop": "a large population",
+  "setupConFew": "few people",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

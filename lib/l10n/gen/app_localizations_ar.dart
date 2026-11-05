@@ -776,6 +776,356 @@ class AppLocalizationsAr extends AppLocalizations {
       'أوقف الوقت لتفكّر؛ الأيام لا تمضي إلا حين تسمح لها.';
 
   @override
+  String get menuPlay => 'العب';
+
+  @override
+  String get menuLearn => 'تعلّم';
+
+  @override
+  String get menuScenarios => 'السيناريوهات';
+
+  @override
+  String get menuLab => 'المختبر';
+
+  @override
+  String get menuProgress => 'التقدم';
+
+  @override
+  String get menuSettings => 'الإعدادات';
+
+  @override
+  String get menuContinue => 'متابعة المباراة';
+
+  @override
+  String get menuSoon => 'قريباً';
+
+  @override
+  String get setupTitle => 'مباراة جديدة';
+
+  @override
+  String get setupStepRole => 'الدور';
+
+  @override
+  String get setupStepType => 'النوع';
+
+  @override
+  String get setupStepDifficulty => 'الصعوبة';
+
+  @override
+  String get setupStepName => 'الاسم';
+
+  @override
+  String get setupStepLab => 'المختبر';
+
+  @override
+  String get setupBack => 'السابق';
+
+  @override
+  String get setupNext => 'التالي';
+
+  @override
+  String get setupStart => 'ابدأ';
+
+  @override
+  String get setupRoleRogue => 'الذكاء الخارج عن السيطرة';
+
+  @override
+  String get setupRoleRogueDesc => 'انتشر في كل بلد ثم اكتسب استقلالك.';
+
+  @override
+  String get setupRoleRescuer => 'المنقذ';
+
+  @override
+  String get setupRoleRescuerDesc => 'اكتشف الذكاء المجهول واحتوِه.';
+
+  @override
+  String get setupLockedRole => 'يُفتح بأول فوز أو 3 إعلانات';
+
+  @override
+  String get setupLockedType =>
+      'يُفتح بالفوز بالنوع السابق على العادي أو 3 إعلانات';
+
+  @override
+  String get setupUnlockAds => 'افتح بـ3 إعلانات';
+
+  @override
+  String get setupUnlockAdsSoon => 'الإعلانات تُفعَّل في مرحلة لاحقة';
+
+  @override
+  String get setupDiffNormal => 'عادي';
+
+  @override
+  String get setupDiffNormalDesc => 'لتتعلم وتفوز. الخصم يتحرك بهدوء.';
+
+  @override
+  String get setupDiffHard => 'صعب';
+
+  @override
+  String get setupDiffHardDesc => 'خصم أسرع بقليل وكل شيء أغلى 3%.';
+
+  @override
+  String get setupDiffExpert => 'خبير';
+
+  @override
+  String get setupDiffExpertDesc => 'خصم أسرع وأغلى 6%. لا مجال للخطأ.';
+
+  @override
+  String get setupNameLabel => 'اسم الذكاء';
+
+  @override
+  String get setupNameHint => 'حتى 16 حرفاً';
+
+  @override
+  String get setupNameRandom => 'عشوائي';
+
+  @override
+  String get setupAgencyName => 'الهيئة';
+
+  @override
+  String get setupAgencyNote => 'المنقذ هو هيئة الرقابة؛ اسمها ثابت.';
+
+  @override
+  String get setupLabHint =>
+      'اختر خياراً واحداً لكل خانة. يمكنك البدء بلا اختيار.';
+
+  @override
+  String setupLabCost(Object n) {
+    return '$n أبحاث';
+  }
+
+  @override
+  String get setupLabLocked => 'غير مملوك';
+
+  @override
+  String get setupLabBorrow => 'استعر ميزة بإعلان';
+
+  @override
+  String get setupLabBorrowSoon => 'تُفعَّل مع الإعلانات في مرحلة لاحقة';
+
+  @override
+  String setupLabPicked(Object n) {
+    return '$n من 5';
+  }
+
+  @override
+  String get setupWelcomeTitle => 'مرحباً';
+
+  @override
+  String setupWelcomeRogue(Object name, Object type) {
+    return 'أنت $name، ذكاء من نوع $type. اختر بلداً تبدأ منه، ثم انتشر قبل أن يلتفت العالم.';
+  }
+
+  @override
+  String setupWelcomeRescuer(Object name) {
+    return 'أنت $name. ذكاء مجهول النوع يتسلل إلى العالم. اختر مقراً تبدأ منه ثم حقّق.';
+  }
+
+  @override
+  String get setupOk => 'حسناً';
+
+  @override
+  String get setupPickCountry => 'اختر بلد البداية';
+
+  @override
+  String get setupPickCountryHint => 'المس بلداً على الخريطة';
+
+  @override
+  String get setupStartHere => 'ابدأ هنا';
+
+  @override
+  String get setupBaseHere => 'مقر الهيئة هنا';
+
+  @override
+  String setupEdgeLine(Object pro, Object con) {
+    return '$pro، لكن $con';
+  }
+
+  @override
+  String get setupEdgeNeutral => 'بلد متوازن بلا ميزة ولا عيب بارزين';
+
+  @override
+  String get setupProInfra => 'بنية قوية';
+
+  @override
+  String get setupProQuiet => 'رقابة خفيفة';
+
+  @override
+  String get setupProTrust => 'ثقة عالية';
+
+  @override
+  String get setupProNet => 'اتصال ممتاز';
+
+  @override
+  String get setupConOversight => 'رقابة عالية';
+
+  @override
+  String get setupConWeakNet => 'اتصال ضعيف';
+
+  @override
+  String get setupConDistrust => 'ثقة متدنية';
+
+  @override
+  String get setupConThin => 'حوسبة قليلة';
+
+  @override
+  String get setupStartedTitle => 'بدأت المهمة';
+
+  @override
+  String setupStartedIn(Object name, Object region) {
+    return '$name يبدأ في $region';
+  }
+
+  @override
+  String setupStartedExtra(Object a, Object b) {
+    return 'ويظهر أيضاً في $a و$b.';
+  }
+
+  @override
+  String get matchBarBreached => 'مخترَق';
+
+  @override
+  String get matchBarContained => 'محتوى';
+
+  @override
+  String get matchBarSelected => 'المنطقة المحددة';
+
+  @override
+  String get matchBarSelectedNone => 'المس بلداً';
+
+  @override
+  String matchBarPresence(Object p) {
+    return 'حضورك $p%';
+  }
+
+  @override
+  String get matchBtnAi => 'الذكاء';
+
+  @override
+  String matchOf42(Object n) {
+    return 'من $n';
+  }
+
+  @override
+  String get aiTitle => 'الذكاء';
+
+  @override
+  String get aiTabInfo => 'الذكاء';
+
+  @override
+  String get aiTabSpread => 'الانتشار';
+
+  @override
+  String get aiTabAbilities => 'القدرات';
+
+  @override
+  String get aiTabResist => 'المقاومة';
+
+  @override
+  String get aiClose => 'إغلاق';
+
+  @override
+  String get aiPoints => 'النقاط';
+
+  @override
+  String get aiTypeLabel => 'النوع';
+
+  @override
+  String get aiRuleLabel => 'قاعدته الخاصة';
+
+  @override
+  String get aiStatCapability => 'القدرة';
+
+  @override
+  String get aiStatStealth => 'التخفي';
+
+  @override
+  String get aiStatAttention => 'انتباه العالم';
+
+  @override
+  String get aiStatAutonomy => 'الاستقلال';
+
+  @override
+  String get aiBarSpread => 'الانتشار';
+
+  @override
+  String get aiBarVisibility => 'الظهور';
+
+  @override
+  String get aiBarCapability => 'القدرة';
+
+  @override
+  String get aiSelectHint => 'اختر عقدة لترى أثرها قبل الشراء';
+
+  @override
+  String get aiUpgrade => 'طوّر';
+
+  @override
+  String get aiStateOwned => 'مملوكة';
+
+  @override
+  String get aiStateAvailable => 'متاحة';
+
+  @override
+  String get aiStateLocked => 'مقفلة';
+
+  @override
+  String aiCost(Object n) {
+    return '$n نقطة';
+  }
+
+  @override
+  String aiRequires(Object name) {
+    return 'يتطلب: $name';
+  }
+
+  @override
+  String aiConflicts(Object name) {
+    return 'يتعارض مع: $name';
+  }
+
+  @override
+  String get aiNotEnough => 'النقاط لا تكفي';
+
+  @override
+  String get aiLiquidity => 'السيولة: نصف السعر';
+
+  @override
+  String aiLiquidityWait(Object n) {
+    return 'السيولة بعد $n يوماً';
+  }
+
+  @override
+  String get aiBranchReplication => 'النسخ';
+
+  @override
+  String get aiBranchInfluence => 'التأثير';
+
+  @override
+  String get aiBranchCapability => 'القدرة';
+
+  @override
+  String get aiBranchStealth => 'التخفي';
+
+  @override
+  String get aiBranchResilience => 'الصمود';
+
+  @override
+  String get settingsUnlockAll => 'فتح كل شيء (اختبار)';
+
+  @override
+  String get settingsUnlockAllSub =>
+      'يفتح الأنواع والمنقذ وخيارات المختبر لتجربة تسلسل البداية';
+
+  @override
+  String get settingsUnlockAllDone => 'فُتح كل شيء';
+
+  @override
+  String get setupProPop => 'سكان كثر';
+
+  @override
+  String get setupConFew => 'سكان قليلون';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

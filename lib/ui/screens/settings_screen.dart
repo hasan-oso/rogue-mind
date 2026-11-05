@@ -7,6 +7,7 @@ import '../../l10n/gen/app_localizations.dart';
 import 'economy_log_screen.dart';
 
 import '../../services/audio_service.dart';
+import '../../services/game_repository.dart';
 import '../../services/progress_service.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -127,6 +128,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 // Test Diagnostics (Only on test builds)
                 if (!AdsConfig.live) ...[
+                  Card(
+                    color: AppColors.surfaceElevated,
+                    child: ListTile(
+                      key: const Key('settings_unlock_all'),
+                      leading: const Icon(Icons.lock_open, color: AppColors.bubble),
+                      title: Text(l10n.settingsUnlockAll),
+                      subtitle: Text(l10n.settingsUnlockAllSub),
+                      onTap: () async {
+                        final repo = GameRepository.instance;
+                        final messenger = ScaffoldMessenger.of(context);
+                        final done = l10n.settingsUnlockAllDone;
+                        await ProgressService.instance.unlockEverythingForTests(
+                          [for (final t in repo.aiTypes) t['id'] as String],
+                          [for (final o in repo.labOptions) o['id'] as String],
+                        );
+                        messenger.showSnackBar(SnackBar(content: Text(done)));
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: AppSizes.space16),
                   Card(
                     color: AppColors.surfaceElevated,
                     child: ListTile(

@@ -8,8 +8,11 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/audio_service.dart';
 import '../../services/match_controller.dart';
+import '../../services/new_game_config.dart';
+import '../../services/region_edge.dart';
 import '../../services/progress_service.dart';
 import '../widgets/top_bar.dart';
+import 'ai_screen.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
 import '../widgets/world_sheet.dart';
@@ -32,7 +35,16 @@ class MatchScreen extends StatefulWidget {
     this.showTutorial,
     this.askStartRegion,
     this.introZoom,
+    this.setup,
+    this.startSequence,
   });
+
+  /// The choices of the start sequence of a free-play match (null for scenarios and injected-controller tests).
+  final NewGameConfig? setup;
+
+  /// Forces the free-play start sequence (welcome window, then the country choice) on or off; null: on in a real free-play
+  /// match, off with an injected controller.
+  final bool? startSequence;
 
   /// The short zoom on the AI's first region when the match opens; null: on in a real match, off with an injected
   /// controller.
@@ -70,6 +82,8 @@ class _MatchScreenState extends State<MatchScreen> {
   int _startPrevSpeed = 1;
   OverlayEntry? _tourEntry;
   int _tourPrevSpeed = 1;
+  bool _sequence = false; // the free-play start sequence is still running (empty map, welcome, country)
+  List<RegionState>? _hiddenRegions;
 
   @override
   void initState() {
@@ -81,13 +95,25 @@ class _MatchScreenState extends State<MatchScreen> {
           difficulty: widget.difficulty,
           seed: widget.seed,
           ownedLabFeatures: ProgressService.instance.ownedFeatures,
+          config: widget.setup,
         );
     _controller.addListener(_onControllerUpdate);
     AudioService.instance.startMusic(); // the danger follows once the controller notifies (it may not be initialised yet)
     if (_ownsController) _controller.init();
 
+    // free play (G11c): empty map -> welcome window -> choose the country -> start; the guided tour is gone from free play
+    _sequence = (widget.startSequence ?? (_ownsController && _controller.isFree)) && _controller.canChooseBase;
+    if (_sequence) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _startPrevSpeed = _controller.speed == 0 ? 1 : _controller.speed;
+        _controller.setSpeed(0);
+        _showWelcome();
+      });
+    }
+
     // the rescuer chooses a first base before anything else happens; the guided tour waits for that choice
-    _choosingStart = (widget.askStartRegion ?? _ownsController) && _controller.canChooseBase;
+    _choosingStart = !_sequence && (widget.askStartRegion ?? _ownsController) && _controller.canChooseBase;
     if (_choosingStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -95,7 +121,7 @@ class _MatchScreenState extends State<MatchScreen> {
         _controller.setSpeed(0);
       });
     }
-    final wantTour = widget.showTutorial ?? (_ownsController && !ProgressService.instance.tutorialDone);
+    final wantTour = widget.showTutorial ?? (_ownsController && !ProgressService.instance.tutorialDone && !_controller.isFree);
     if (wantTour) {
       if (_choosingStart) {
         _tourAfterStart = true;
@@ -105,10 +131,39 @@ class _MatchScreenState extends State<MatchScreen> {
     }
   }
 
+  /// The welcome window (the first of the five windows of docs/G11_SPEC.md 3.4): one sentence about the mission by role and
+  /// type, then the country choice starts.
+  void _showWelcome() {
+    if (!mounted) return;
+    _openFullScreen(
+      () => _WelcomeCard(
+        title: AppLocalizations.of(context).setupWelcomeTitle,
+        body: _welcomeText(),
+        okLabel: AppLocalizations.of(context).setupOk,
+        onOk: () {
+          Navigator.of(context).pop();
+          if (!mounted) return;
+          setState(() => _choosingStart = true);
+        },
+      ),
+    );
+  }
+
+  String _welcomeText() {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final name = _controller.aiName;
+    if (_controller.isRescuer) return l.setupWelcomeRescuer(name);
+    final type = _controller.aiTypeData;
+    final typeName = type == null ? '' : ((type['name'] as Map)[lang] ?? (type['name'] as Map)['en']).toString();
+    return l.setupWelcomeRogue(name, typeName);
+  }
+
   void _confirmBase() {
     final id = _pendingBase;
     if (id == null) return;
     if (!_controller.chooseStartRegion(id)) return;
+    _sequence = false;
     setState(() {
       _choosingStart = false;
       _pendingBase = null;
@@ -246,6 +301,8 @@ class _MatchScreenState extends State<MatchScreen> {
     );
   }
 
+  void _openAiScreen() => _openFullScreen(() => AiScreen(controller: _controller, onClose: () => Navigator.of(context).pop()));
+
   void _openWorldSheet() => _openFullScreen(() => WorldSheet(controller: _controller));
 
   void _openAdversarySheet() => _openFullScreen(
@@ -302,6 +359,37 @@ class _MatchScreenState extends State<MatchScreen> {
     ).whenComplete(() => _controller.selectRegion(null));
   }
 
+  /// The regions the map draws. During the free AI role's start sequence the map is empty: no colour, nothing revealed.
+  List<RegionState> _mapRegions(MatchState state) {
+    if (_sequence && _controller.isFreeRogue) {
+      return _hiddenRegions ??= [
+        for (final r in state.regions.values) RegionState.fromJson(r.toJson())..isRevealed = false..aiPresence = 0,
+      ];
+    }
+    return state.regions.values.toList();
+  }
+
+  /// "Strong infrastructure, but oversight is high": the selected country's edge and flaw in one line.
+  String _edgeLine(AppLocalizations l, RegionState region, MatchState state) {
+    final e = RegionEdge.of(region, state.regions.values);
+    if (e.isNeutral) return l.setupEdgeNeutral;
+    final pro = switch (e.pro) {
+      EdgeMetric.infrastructure => l.setupProInfra,
+      EdgeMetric.connectivity => l.setupProNet,
+      EdgeMetric.population => l.setupProPop,
+      EdgeMetric.trust => l.setupProTrust,
+      EdgeMetric.quiet => l.setupProQuiet,
+    };
+    final con = switch (e.con) {
+      EdgeMetric.infrastructure => l.setupConThin,
+      EdgeMetric.connectivity => l.setupConWeakNet,
+      EdgeMetric.population => l.setupConFew,
+      EdgeMetric.trust => l.setupConDistrust,
+      EdgeMetric.quiet => l.setupConOversight,
+    };
+    return l.setupEdgeLine(pro, con);
+  }
+
   Widget _bottomButton({
     required IconData icon,
     required Color color,
@@ -352,6 +440,71 @@ class _MatchScreenState extends State<MatchScreen> {
     );
   }
 
+  /// The AI role's bottom: [breached | selected country | contained] counters over the two big buttons (AI, world).
+  Widget _aiBottomBar(AppLocalizations l, NumFmt nf, MatchState state) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final sel = _controller.selectedRegionId == null ? null : state.regions[_controller.selectedRegionId!];
+    Widget cell(Key key, String title, String value, Color color) => Expanded(
+          child: Container(
+            key: key,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(color: AppColors.surfaceElevated, borderRadius: BorderRadius.circular(AppSizes.radiusSmall), border: Border.all(color: color.withValues(alpha: 0.6))),
+            child: Row(
+              children: [
+                Text(title, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, fontWeight: FontWeight.bold)),
+                const Spacer(),
+                Flexible(child: Text(value, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontBodySmall, color: color, fontWeight: FontWeight.bold))),
+              ],
+            ),
+          ),
+        );
+    return Column(
+      children: [
+        SizedBox(
+          height: 36,
+          child: Row(
+            children: [
+              cell(const Key('cell_breached'), l.matchBarBreached, '${nf.n(_controller.breachedCount)} ${l.matchOf42(nf.n(state.regions.length))}', AppColors.presence), // l10n-ok: numbers + ARB text
+              const SizedBox(width: AppSizes.space8),
+              cell(
+                const Key('cell_selected'),
+                l.matchBarSelected,
+                sel == null ? l.matchBarSelectedNone : '${RegionSheet.regionName(sel, lang)} · ${l.matchBarPresence(nf.n(sel.aiPresence))}', // l10n-ok: data name + ARB text
+                AppColors.primary,
+              ),
+              const SizedBox(width: AppSizes.space8),
+              cell(const Key('cell_contained'), l.matchBarContained, nf.n(_controller.containedCount), AppColors.success),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        Expanded(
+          child: Row(
+            children: [
+              _bottomButton(
+                key: const Key('btn_ai'),
+                icon: Icons.psychology,
+                color: AppColors.secondary,
+                title: l.matchBtnAi,
+                subtitle: nf.n(state.globalVars.points),
+                onTap: _openAiScreen,
+              ),
+              const SizedBox(width: AppSizes.space12),
+              _bottomButton(
+                key: const Key('btn_world'),
+                icon: Icons.public,
+                color: AppColors.primary,
+                title: l.matchBtnWorld,
+                subtitle: l.matchBtnProgressPair(nf.pct(_controller.ownProgress), nf.pct(_controller.opponentProgress)),
+                onTap: _openWorldSheet,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final repo = GameRepository.instance;
@@ -360,7 +513,8 @@ class _MatchScreenState extends State<MatchScreen> {
 
     // G10 immersive: the map is full-bleed (under the camera cut-out); only the bars with buttons keep to the safe area.
     final inset = MediaQuery.paddingOf(context);
-    const barHeight = 56.0;
+    final aiBar = _controller.isFreeRogue;
+    final barHeight = aiBar ? 56.0 + 44.0 : 56.0; // the AI role has a row of three counters above its two buttons
 
     return Scaffold(
       body: ListenableBuilder(
@@ -375,7 +529,7 @@ class _MatchScreenState extends State<MatchScreen> {
                 // Layer 1: the world map, always on screen
                 Positioned.fill(
                   child: WorldMapWidget(
-                    regions: state.regions.values.toList(),
+                    regions: _mapRegions(state),
                     worldData: repo.regionsRaw,
                     networkData: repo.networkRaw.isEmpty ? null : repo.networkRaw,
                     role: state.role,
@@ -421,16 +575,20 @@ class _MatchScreenState extends State<MatchScreen> {
                     child: Align(
                       alignment: Alignment.topCenter,
                       child: _StartChoiceCard(
-                        title: l.startChooseTitle,
-                        hint: l.startChooseHint,
+                        title: aiBar ? l.setupPickCountry : l.startChooseTitle,
+                        hint: aiBar
+                            ? (_pendingBase == null ? l.setupPickCountryHint : _edgeLine(l, state.regions[_pendingBase!]!, state))
+                            : l.startChooseHint,
                         pending: _pendingBase == null
                             ? null
                             : RegionSheet.regionName(state.regions[_pendingBase!]!, Localizations.localeOf(context).languageCode),
                         confirmLabel: _pendingBase == null
                             ? null
-                            : l.startChooseConfirm(
-                                RegionSheet.regionName(state.regions[_pendingBase!]!, Localizations.localeOf(context).languageCode),
-                              ),
+                            : (aiBar
+                                ? l.setupStartHere
+                                : l.startChooseConfirm(
+                                    RegionSheet.regionName(state.regions[_pendingBase!]!, Localizations.localeOf(context).languageCode),
+                                  )),
                         onConfirm: _confirmBase,
                       ),
                     ),
@@ -462,7 +620,9 @@ class _MatchScreenState extends State<MatchScreen> {
                       top: 4,
                       bottom: 4 + inset.bottom,
                     ),
-                    child: Row(
+                    child: aiBar
+                        ? _aiBottomBar(l, nf, state)
+                        : Row(
                       children: [
                         _bottomButton(
                           key: const Key('btn_abilities'),
@@ -577,6 +737,43 @@ class _StartChoiceCard extends StatelessWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The welcome window of a free-play match: one sentence about the mission and one button.
+class _WelcomeCard extends StatelessWidget {
+  const _WelcomeCard({required this.title, required this.body, required this.okLabel, required this.onOk});
+  final String title;
+  final String body;
+  final String okLabel;
+  final VoidCallback onOk;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Material(
+        key: const Key('welcome_card'),
+        color: AppColors.surfaceElevated,
+        elevation: 10,
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: AppSizes.eventDialogMaxWidth),
+          padding: const EdgeInsets.all(AppSizes.space16),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.primary.withValues(alpha: 0.7))),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(title, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+              const SizedBox(height: AppSizes.space8),
+              Text(body, style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary, height: 1.45)),
+              const SizedBox(height: AppSizes.space12),
+              Align(alignment: AlignmentDirectional.centerEnd, child: FilledButton(key: const Key('welcome_ok'), onPressed: onOk, child: Text(okLabel))),
+            ],
+          ),
         ),
       ),
     );

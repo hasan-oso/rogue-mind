@@ -338,6 +338,12 @@ class Engine {
       if (r.aiPresence >= breachAt) state.breachedRegionIds.add(r.id);
     }
 
+    // lab option "first ability free": granted at day 0 (the cheapest available one)
+    if (state.labEffects.freeFirstAbility) {
+      final id = _cheapestAvailableAbility();
+      if (id != null) _applyBuyAbility(id, free: true);
+    }
+
     // 5. Apply scenario modifiers on Day 0
     final mods = sc['modifiers'] as List? ?? const [];
     for (final m in mods) {
@@ -384,6 +390,44 @@ class Engine {
     }
   }
 
+  /// The price of an ability in points (GAME_DESIGN §8): base x category x difficulty, lab discount, [priceFactor].
+  int _costOf(Map<String, dynamic> ab, {double priceFactor = 1.0}) {
+    final baseCost = (ab['baseCost'] as num).toDouble();
+    final cat = ab['category'] as String;
+    final catMults = scenarioJson['categoryCostMultipliers'] as Map<String, dynamic>;
+    final catMult = (catMults[cat] as num?)?.toDouble() ?? 1.0;
+
+    final diffMults = balanceConstants['difficultyCostMult'] as List;
+    double diffCostMult;
+    // g9f: the cost multiplier only applies when difficultyScope lists 'cost' for this role.
+    switch (_difficultyScales(state.role, 'cost') ? difficulty : 'normal') {
+      case 'expert':
+        diffCostMult = (diffMults[2] as num).toDouble();
+        break;
+      case 'hard':
+        diffCostMult = (diffMults[1] as num).toDouble();
+        break;
+      default:
+        diffCostMult = (diffMults[0] as num).toDouble();
+        break;
+    }
+
+    var cost = (baseCost * catMult * diffCostMult).round();
+    if (labEffects.abilityCostPct != 0) {
+      cost = (cost * (1.0 + labEffects.abilityCostPct / 100.0)).round();
+    }
+    if (priceFactor != 1.0) cost = (cost * priceFactor).round();
+    if (cost < 1) cost = 1;
+    return cost;
+  }
+
+  /// What [abilityId] costs the player now (null for an unknown id): for the AI screen.
+  int? abilityCostOf(String abilityId, {double priceFactor = 1.0}) {
+    final list = (state.role == 'rescuer' ? data['abilities_rescuer']['abilities'] : data['abilities_rogue']['abilities']) as List;
+    final ab = list.cast<Map<String, dynamic>?>().firstWhere((a) => a?['id'] == abilityId, orElse: () => null);
+    return ab == null ? null : _costOf(ab, priceFactor: priceFactor);
+  }
+
   List<EngineEvent> _applyBuyAbility(String abilityId, {double priceFactor = 1.0, bool free = false}) {
     if (state.ownedAbilityIds.contains(abilityId)) {
       return [const CommandRejected('Ability already owned')];
@@ -416,33 +460,7 @@ class Engine {
       }
     }
 
-    // Calculate cost (GAME_DESIGN §8)
-    final baseCost = (ab['baseCost'] as num).toDouble();
-    final cat = ab['category'] as String;
-    final catMults = scenarioJson['categoryCostMultipliers'] as Map<String, dynamic>;
-    final catMult = (catMults[cat] as num?)?.toDouble() ?? 1.0;
-
-    final diffMults = balanceConstants['difficultyCostMult'] as List;
-    double diffCostMult;
-    // g9f: the cost multiplier only applies when difficultyScope lists 'cost' for this role.
-    switch (_difficultyScales(state.role, 'cost') ? difficulty : 'normal') {
-      case 'expert':
-        diffCostMult = (diffMults[2] as num).toDouble();
-        break;
-      case 'hard':
-        diffCostMult = (diffMults[1] as num).toDouble();
-        break;
-      default:
-        diffCostMult = (diffMults[0] as num).toDouble();
-        break;
-    }
-
-    var cost = (baseCost * catMult * diffCostMult).round();
-    if (labEffects.abilityCostPct != 0) {
-      cost = (cost * (1.0 + labEffects.abilityCostPct / 100.0)).round();
-    }
-    if (priceFactor != 1.0) cost = (cost * priceFactor).round();
-    if (cost < 1) cost = 1;
+    var cost = _costOf(ab, priceFactor: priceFactor);
     if (free) cost = 0;
 
     if (state.globalVars.points < cost) {
@@ -565,7 +583,7 @@ class Engine {
     }
 
     state.globalVars.points -= cost;
-    final cdDays = act['cooldownDays'] as int;
+    final cdDays = _shortenCooldown(act['cooldownDays'] as int);
     state.cooldowns['action_$abilityId'] = cdDays;
 
     final varName = act['var'] as String;
@@ -620,7 +638,7 @@ class Engine {
 
     state.globalVars.points -= (def['costPoints'] as num).toDouble();
     final cdMult = EffectApplier.getMulMultiplier(state, 'action_cooldown');
-    final cd = def['once'] == true ? 999 : ((def['cooldownDays'] as num) * cdMult).round();
+    final cd = def['once'] == true ? 999 : _shortenCooldown(((def['cooldownDays'] as num) * cdMult).round());
     state.cooldowns[local ? 'action_a_$actionId@$regionId' : 'action_a_$actionId'] = cd;
 
     List<dynamic> resolved(List<dynamic> effects) => [
@@ -760,7 +778,7 @@ class Engine {
     if (state.role == 'rogue_ai') {
       // the AI begins in the chosen country (and, for a swarm, in two distant ones the engine adds)
       state.baseRegionId = regionId;
-      final presence = (rules['freeStartPresence'] as num).toDouble();
+      final presence = (rules['freeStartPresence'] as num).toDouble() + state.labEffects.startPresenceAdd;
       r.aiPresence = presence;
       r.isRevealed = true;
       state.startRegionIds
@@ -819,7 +837,8 @@ class Engine {
   /// Research type, "learning": the cheapest ability whose prerequisites hold and that conflicts with nothing is
   /// granted for free. Returns its id, or null when nothing is available.
   String? _cheapestAvailableAbility() {
-    final list = (data['abilities_rogue']['abilities'] as List).cast<Map<String, dynamic>>();
+    final list = (state.role == 'rescuer' ? data['abilities_rescuer']['abilities'] : data['abilities_rogue']['abilities'] as List)
+        .cast<Map<String, dynamic>>();
     final catMults = scenarioJson['categoryCostMultipliers'] as Map<String, dynamic>;
     String? best;
     var bestCost = double.infinity;
@@ -844,6 +863,14 @@ class Engine {
     final events = _applyBuyAbility(abilityId, priceFactor: _type.liquidityDiscount);
     if (events.any((e) => e is AbilityBought)) state.cooldowns['liquidity_ready_day'] = state.day + period;
     return events;
+  }
+
+  /// Lab option "shorter cooldowns": [days] reduced by labEffects.actionCooldownPct percent (never below one day).
+  int _shortenCooldown(int days) {
+    final pct = state.labEffects.actionCooldownPct;
+    if (pct == 0 || days <= 1) return days;
+    final d = (days * (100 + pct) / 100).round();
+    return d < 1 ? 1 : d;
   }
 
   /// Days until liquidity can be used again (0 = ready); null for a type without the rule.

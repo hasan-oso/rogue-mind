@@ -1,5 +1,13 @@
 {
   "schemaVersion": 1,
+  "aiScreen": {
+    "previewFactors": {
+      "growthPctToSpread": 0.1,
+      "stealthPctToVisibility": -0.2,
+      "capabilityPctToCapability": 0.2,
+      "stealthPointToVisibility": -0.5
+    }
+  },
   "note": "G11 free-play pseudo scenarios (docs/G11_SPEC.md 1.2, 3.3). Same shape as scenarios.json (frozen, never edited); the engine looks here after scenarios.json. The AI type of a match comes from data/ai_types.json.",
   "scenarios": [
     {

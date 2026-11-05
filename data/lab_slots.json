@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "note": "The mandatory lab step (docs/G11_SPEC.md 5.2): one option per slot is chosen for each match. Costs in research per option index. Effects use the kinds of LabEffects; pendingKinds are stored but consumed by later stages.",
+  "costsResearch": [
+    6,
+    10,
+    14
+  ],
+  "pendingKinds": [
+    "authority_start_add",
+    "authority_floor",
+    "free_intel_report"
+  ],
+  "slots": [
+    {
+      "id": "launch",
+      "icon": "globe",
+      "name": {
+        "ar": "الانطلاقة",
+        "tr": "Başlangıç",
+        "en": "Launch"
+      },
+      "options": [
+        {
+          "id": "lab_l1",
+          "index": 0,
+          "name": {
+            "ar": "نقاط ابتدائية",
+            "tr": "Başlangıç puanı",
+            "en": "Starting points"
+          },
+          "description": {
+            "ar": "تبدأ بثماني نقاط إضافية.",
+            "tr": "Sekiz fazladan puanla başlarsın.",
+            "en": "Start with eight extra points."
+          },
+          "effects": [
+            {
+              "kind": "start_points_add",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": "lab_l2",
+          "index": 1,
+          "name": {
+            "ar": "بداية مكشوفة",
+            "tr": "Açık başlangıç",
+            "en": "Open start"
+          },
+          "description": {
+            "ar": "المنقذ يكشف ثلاثة بلدان إضافية؛ الذكاء يبدأ بحضور أقوى بأربع نقاط.",
+            "tr": "Kurtarıcı üç ek ülke görür; yapay zekâ dört puan daha güçlü başlar.",
+            "en": "The rescuer sees three more countries; the AI starts four points stronger."
+          },
+          "effects": [
+            {
+              "kind": "reveal_on_start",
+              "value": 3,
+              "role": "rescuer"
+            },
+            {
+              "kind": "start_presence_add",
+              "value": 4,
+              "role": "rogue_ai"
+            }
+          ]
+        },
+        {
+          "id": "lab_l3",
+          "index": 2,
+          "name": {
+            "ar": "أول قدرة مجاناً",
+            "tr": "İlk yetenek bedava",
+            "en": "First ability free"
+          },
+          "description": {
+            "ar": "أرخص قدرة متاحة تُمنح لك في اليوم الأول.",
+            "tr": "Mevcut en ucuz yetenek ilk gün sana verilir.",
+            "en": "The cheapest available ability is yours on day one."
+          },
+          "effects": [
+            {
+              "kind": "first_ability_free",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "icon": "points",
+      "name": {
+        "ar": "الاقتصاد",
+        "tr": "Ekonomi",
+        "en": "Economy"
+      },
+      "options": [
+        {
+          "id": "lab_e1",
+          "index": 0,
+          "name": {
+            "ar": "فقاعات أكثر",
+            "tr": "Daha çok baloncuk",
+            "en": "More bubbles"
+          },
+          "description": {
+            "ar": "احتمال ظهور الفقاعات أعلى بنسبة 20%.",
+            "tr": "Baloncuk çıkma olasılığı %20 artar.",
+            "en": "Bubbles appear 20% more often."
+          },
+          "effects": [
+            {
+              "kind": "bubble_chance_pct",
+              "value": 20
+            }
+          ]
+        },
+        {
+          "id": "lab_e2",
+          "index": 1,
+          "name": {
+            "ar": "قدرات أرخص",
+            "tr": "Daha ucuz yetenekler",
+            "en": "Cheaper abilities"
+          },
+          "description": {
+            "ar": "كل القدرات أرخص بنسبة 5%.",
+            "tr": "Tüm yetenekler %5 daha ucuz.",
+            "en": "Every ability costs 5% less."
+          },
+          "effects": [
+            {
+              "kind": "ability_cost_pct",
+              "value": -5
+            }
+          ]
+        },
+        {
+          "id": "lab_e3",
+          "index": 2,
+          "name": {
+            "ar": "دخل أعلى",
+            "tr": "Daha çok gelir",
+            "en": "Higher income"
+          },
+          "description": {
+            "ar": "دخل النقاط اليومي أعلى بنسبة 6%.",
+            "tr": "Günlük puan geliri %6 artar.",
+            "en": "Daily points income is 6% higher."
+          },
+          "effects": [
+            {
+              "kind": "points_pct",
+              "value": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shield",
+      "icon": "tab_resist",
+      "name": {
+        "ar": "الحماية",
+        "tr": "Koruma",
+        "en": "Protection"
+      },
+      "options": [
+        {
+          "id": "lab_s1",
+          "index": 0,
+          "name": {
+            "ar": "بداية آمنة",
+            "tr": "Güvenli başlangıç",
+            "en": "Safe start"
+          },
+          "description": {
+            "ar": "الذكاء يبدأ بتخفٍّ أعلى بثماني نقاط؛ المنقذ بسلطة أعلى بعشر.",
+            "tr": "Yapay zekâ sekiz puan daha gizli, kurtarıcı on puan daha yetkili başlar.",
+            "en": "The AI starts eight points stealthier; the rescuer ten points more authoritative."
+          },
+          "effects": [
+            {
+              "kind": "start_var_add",
+              "value": 8,
+              "role": "rogue_ai",
+              "var": "ai_stealth"
+            },
+            {
+              "kind": "authority_start_add",
+              "value": 10,
+              "role": "rescuer"
+            }
+          ]
+        },
+        {
+          "id": "lab_s2",
+          "index": 1,
+          "name": {
+            "ar": "أرضية الحماية",
+            "tr": "Koruma tabanı",
+            "en": "Safety floor"
+          },
+          "description": {
+            "ar": "التخفي لا ينزل دون 20 للذكاء؛ السلطة لا تنزل دون 15 للمنقذ.",
+            "tr": "Gizlilik yapay zekâda 20’nin, otorite kurtarıcıda 15’in altına inmez.",
+            "en": "Stealth never drops below 20 for the AI; authority never below 15 for the rescuer."
+          },
+          "effects": [
+            {
+              "kind": "stealth_floor",
+              "value": 20,
+              "role": "rogue_ai"
+            },
+            {
+              "kind": "authority_floor",
+              "value": 15,
+              "role": "rescuer"
+            }
+          ]
+        },
+        {
+          "id": "lab_s3",
+          "index": 2,
+          "name": {
+            "ar": "فرصة ثانية أقوى",
+            "tr": "Güçlü ikinci şans",
+            "en": "Stronger second chance"
+          },
+          "description": {
+            "ar": "الفرصة الثانية تعيد لك عشر نقاط إضافية.",
+            "tr": "İkinci şans sana on puan daha fazla verir.",
+            "en": "The second chance gives ten more."
+          },
+          "effects": [
+            {
+              "kind": "second_chance_strength",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempo",
+      "icon": "fast_forward",
+      "name": {
+        "ar": "الإيقاع",
+        "tr": "Tempo",
+        "en": "Tempo"
+      },
+      "options": [
+        {
+          "id": "lab_t1",
+          "index": 0,
+          "name": {
+            "ar": "خصم أبطأ",
+            "tr": "Yavaş rakip",
+            "en": "Slower opponent"
+          },
+          "description": {
+            "ar": "الخصم أبطأ بنسبة 3%.",
+            "tr": "Rakip %3 daha yavaş.",
+            "en": "The opponent is 3% slower."
+          },
+          "effects": [
+            {
+              "kind": "opponent_speed_pct",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "id": "lab_t2",
+          "index": 1,
+          "name": {
+            "ar": "تقدم أسرع",
+            "tr": "Hızlı ilerleme",
+            "en": "Faster progress"
+          },
+          "description": {
+            "ar": "تقدم هدفك أسرع بنسبة 4%.",
+            "tr": "Hedefine ilerleme %4 hızlanır.",
+            "en": "Progress to your goal is 4% faster."
+          },
+          "effects": [
+            {
+              "kind": "progress_rate_pct",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "lab_t3",
+          "index": 2,
+          "name": {
+            "ar": "تبريد أقصر",
+            "tr": "Kısa bekleme",
+            "en": "Shorter cooldowns"
+          },
+          "description": {
+            "ar": "أوقات انتظار الأفعال أقصر بنسبة 10%.",
+            "tr": "Eylem bekleme süreleri %10 kısalır.",
+            "en": "Action cooldowns are 10% shorter."
+          },
+          "effects": [
+            {
+              "kind": "action_cooldown_pct",
+              "value": -10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intel",
+      "icon": "intel",
+      "name": {
+        "ar": "الاستخبارات",
+        "tr": "İstihbarat",
+        "en": "Intelligence"
+      },
+      "options": [
+        {
+          "id": "lab_i1",
+          "index": 0,
+          "name": {
+            "ar": "إنذار مبكر",
+            "tr": "Erken uyarı",
+            "en": "Early warning"
+          },
+          "description": {
+            "ar": "تعرف الأحداث الكبرى قبل وقوعها بثلاثة أيام.",
+            "tr": "Büyük olayları üç gün önceden öğrenirsin.",
+            "en": "You hear of big events three days ahead."
+          },
+          "effects": [
+            {
+              "kind": "event_warning_days",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "lab_i2",
+          "index": 1,
+          "name": {
+            "ar": "رؤية أوسع",
+            "tr": "Geniş görüş",
+            "en": "Wider view"
+          },
+          "description": {
+            "ar": "كشف مبدئي أوسع بنسبة 10%.",
+            "tr": "Başlangıç görüşü %10 genişler.",
+            "en": "The first reveal is 10% wider."
+          },
+          "effects": [
+            {
+              "kind": "visibility_pct_add",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "lab_i3",
+          "index": 2,
+          "name": {
+            "ar": "تقرير مجاني",
+            "tr": "Bedava rapor",
+            "en": "Free report"
+          },
+          "description": {
+            "ar": "تقرير استخباراتي واحد مجاني في المباراة.",
+            "tr": "Maç başına bir bedava istihbarat raporu.",
+            "en": "One free intelligence report per match."
+          },
+          "effects": [
+            {
+              "kind": "free_intel_report",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

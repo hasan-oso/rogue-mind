@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
@@ -5,9 +6,10 @@ import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/progress_service.dart';
-import 'scenario_select_screen.dart';
-import 'daily_challenge_screen.dart';
+import '../map/world_image.dart';
 import 'lab_screen.dart';
+import 'new_game_screen.dart';
+import 'scenario_select_screen.dart';
 import 'settings_screen.dart';
 
 const kVersionLabel = 'v0.5.0';
@@ -23,7 +25,11 @@ class HomeScreen extends StatelessWidget {
     final subtitle = l.homeSubtitle;
 
     return Scaffold(
-      body: SafeArea(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const _EarthBackdrop(),
+          SafeArea(
         child: ListenableBuilder(
           listenable: progress,
           builder: (context, _) {
@@ -151,124 +157,73 @@ class HomeScreen extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // 1. Play Campaign Button
+                            // G11c: six buttons in the order of docs/G11_SPEC.md 1.1 (Play first and wide, the other five in a grid)
+                            if (progress.hasSavedMatch)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: AppSizes.space8),
+                                child: SizedBox(
+                                  height: 46,
+                                  child: OutlinedButton.icon(
+                                    key: const Key('menu_continue'),
+                                    onPressed: null,
+                                    icon: const Icon(AppIcons.play, size: AppSizes.iconSmall),
+                                    label: Text(l.menuContinue),
+                                  ),
+                                ),
+                              ),
                             SizedBox(
                               height: 54,
                               child: ElevatedButton.icon(
+                                key: const Key('menu_play'),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.primary,
                                   foregroundColor: AppColors.sea,
                                   elevation: 4,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                  ),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMedium)),
                                 ),
                                 icon: const Icon(AppIcons.play, size: AppSizes.iconMedium),
-                                label: Text(
-                                  l.homePlayCampaign,
-                                  style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold),
-                                ),
-                                onPressed: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(builder: (_) => const ScenarioSelectScreen()),
-                                  );
-                                },
+                                label: Text(l.menuPlay, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold)),
+                                onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const NewGameScreen())),
                               ),
                             ),
                             const SizedBox(height: AppSizes.space12),
-
-                            // 2. Daily Challenge Button
-                            SizedBox(
-                              height: 50,
-                              child: OutlinedButton.icon(
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: AppColors.bubble,
-                                  side: const BorderSide(color: AppColors.bubble, width: 1.5),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                  ),
+                            Wrap(
+                              spacing: AppSizes.space8,
+                              runSpacing: AppSizes.space8,
+                              children: [
+                                _MenuButton(
+                                  key: const Key('menu_learn'),
+                                  icon: Icons.school,
+                                  label: l.menuLearn,
+                                  soon: l.menuSoon,
+                                  onTap: null,
                                 ),
-                                icon: const Icon(AppIcons.calendar, size: AppSizes.iconSmall),
-                                label: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      l.homeDailyBtn,
-                                      style: const TextStyle(fontWeight: FontWeight.bold),
-                                    ),
-                                    if (progress.dailyStreak > 0) ...[
-                                      const SizedBox(width: AppSizes.space8),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.bubble.withValues(alpha: 0.2),
-                                          borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                                        ),
-                                        child: Text(
-                                          l.homeStreak(NumFmt.of(context).n(progress.dailyStreak)),
-                                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                    ],
-                                  ],
+                                _MenuButton(
+                                  key: const Key('menu_scenarios'),
+                                  icon: Icons.flag,
+                                  label: l.menuScenarios,
+                                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ScenarioSelectScreen())),
                                 ),
-                                onPressed: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(builder: (_) => const DailyChallengeScreen()),
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: AppSizes.space12),
-
-                            // 3. Research Lab Button
-                            SizedBox(
-                              height: 50,
-                              child: ElevatedButton.icon(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.surfaceElevated,
-                                  foregroundColor: AppColors.secondary,
-                                  elevation: 0,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                    side: BorderSide(color: AppColors.secondary.withValues(alpha: 0.4)),
-                                  ),
+                                _MenuButton(
+                                  key: const Key('menu_lab'),
+                                  icon: AppIcons.upgrade,
+                                  label: l.menuLab,
+                                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LabScreen())),
                                 ),
-                                icon: const Icon(AppIcons.upgrade, size: AppSizes.iconSmall),
-                                label: Text(
-                                  l.homeResearchLab,
-                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                _MenuButton(
+                                  key: const Key('menu_progress'),
+                                  icon: Icons.emoji_events,
+                                  label: l.menuProgress,
+                                  soon: l.menuSoon,
+                                  onTap: null,
                                 ),
-                                onPressed: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(builder: (_) => const LabScreen()),
-                                  );
-                                },
-                              ),
-                            ),
-                            const SizedBox(height: AppSizes.space12),
-
-                            // 4. Settings Button
-                            SizedBox(
-                              height: 46,
-                              child: TextButton.icon(
-                                style: TextButton.styleFrom(
-                                  foregroundColor: AppColors.textSecondary,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                                  ),
+                                _MenuButton(
+                                  key: const Key('menu_settings'),
+                                  icon: AppIcons.settings,
+                                  label: l.menuSettings,
+                                  onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
                                 ),
-                                icon: const Icon(AppIcons.settings, size: AppSizes.iconSmall),
-                                label: Text(
-                                  l.homeSettingsLanguages,
-                                  style: const TextStyle(fontWeight: FontWeight.bold),
-                                ),
-                                onPressed: () {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-                                  );
-                                },
-                              ),
+                              ],
                             ),
                           ],
                         ),
@@ -280,6 +235,8 @@ class HomeScreen extends StatelessWidget {
             );
           },
         ),
+      ),
+        ],
       ),
     );
   }
@@ -378,6 +335,88 @@ class _CurrencyPill extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// One of the five secondary menu buttons. [onTap] null = not available yet (the [soon] note is shown).
+class _MenuButton extends StatelessWidget {
+  const _MenuButton({super.key, required this.icon, required this.label, required this.onTap, this.soon});
+  final IconData icon;
+  final String label;
+  final String? soon;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 150,
+      height: 46,
+      child: OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.text,
+          side: BorderSide(color: AppColors.primary.withValues(alpha: onTap == null ? 0.25 : 0.6)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMedium)),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+        ),
+        icon: Icon(icon, size: AppSizes.iconSmall),
+        label: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall)),
+            if (soon != null) Text(soon!, style: const TextStyle(fontSize: 9, color: AppColors.textSecondary)),
+          ],
+        ),
+        onPressed: onTap,
+      ),
+    );
+  }
+}
+
+/// The menu's background: the Earth picture of the map drifting very slowly, dimmed so that the buttons read well.
+/// Without the picture (not loaded yet, tests) only the dark ground is drawn.
+class _EarthBackdrop extends StatefulWidget {
+  const _EarthBackdrop();
+
+  @override
+  State<_EarthBackdrop> createState() => _EarthBackdropState();
+}
+
+class _EarthBackdropState extends State<_EarthBackdrop> with SingleTickerProviderStateMixin {
+  late final AnimationController _drift;
+
+  @override
+  void initState() {
+    super.initState();
+    _drift = AnimationController(vsync: this, duration: const Duration(seconds: 120));
+    if (WorldImage.image != null) _drift.repeat();
+  }
+
+  @override
+  void dispose() {
+    _drift.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final image = WorldImage.image;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const ColoredBox(color: AppColors.sea),
+        if (image != null)
+          AnimatedBuilder(
+            animation: _drift,
+            builder: (context, _) => RawImage(
+              image: image,
+              fit: BoxFit.cover,
+              alignment: Alignment(math.sin(_drift.value * 2 * math.pi), 0),
+              filterQuality: FilterQuality.medium,
+            ),
+          ),
+        ColoredBox(color: AppColors.sea.withValues(alpha: image == null ? 0 : 0.72)),
+      ],
     );
   }
 }

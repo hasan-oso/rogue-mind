@@ -91,6 +91,7 @@ free_rescuer = {
     'tutorialSteps': [], 'designNotes': 'G11 free play, rescuer role (D91). The enemy type is drawn from the match seed and unknown until revealed.',
 }
 free = {'schemaVersion': 1,
+        'aiScreen': {'previewFactors': {'growthPctToSpread': 0.1, 'stealthPctToVisibility': -0.2, 'capabilityPctToCapability': 0.2, 'stealthPointToVisibility': -0.5}},
         'note': 'G11 free-play pseudo scenarios (docs/G11_SPEC.md 1.2, 3.3). Same shape as scenarios.json (frozen, never edited); the engine looks here after scenarios.json. The AI type of a match comes from data/ai_types.json.',
         'scenarios': [free_rogue, free_rescuer]}
 open('data/free_play.json', 'w', encoding='utf-8', newline='\n').write(json.dumps(free, ensure_ascii=False, indent=2) + '\n')
@@ -135,6 +136,7 @@ types = [
 ]
 out = {'schemaVersion': 1,
        'note': 'The six AI types of G11 (docs/G11_SPEC.md 1.4), one special rule each. Numbers are initial and calibrated in G11g.',
+       'nameParts': {'prefix': ['Ka', 'Vo', 'Ze', 'Lu', 'Mir', 'Tal', 'Nex', 'Ori', 'Sy', 'Dra'], 'suffix': ['lyn', 'xar', 'ion', 'vex', 'ara', 'mon', 'tek', 'nis'], 'maxNumber': 99},
        'types': [{'id': i, 'order': o, 'free': f, 'name': tr(na, nt, ne), 'tagline': tr(ta, tt, te),
                   'rule': {'name': tr(ra, rt, re_), 'description': tr(da, dt, de)}, 'params': p}
                  for (i, o, f, na, nt, ne, ta, tt, te, ra, rt, re_, da, dt, de, p) in types]}

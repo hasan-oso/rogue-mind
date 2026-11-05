@@ -36,9 +36,10 @@ void main() {
     await tester.pumpWidget(wrapWithTheme(const HomeScreen()));
     final l = AppLocalizations.of(tester.element(find.byType(HomeScreen)));
     expect(find.text(l.homeTitle), findsOneWidget);
-    expect(find.text(l.homePlayCampaign), findsOneWidget);
-    expect(find.text(l.homeDailyBtn), findsOneWidget);
-    expect(find.text(l.homeResearchLab), findsOneWidget);
+    // G11c: the six buttons in the order of docs/G11_SPEC.md 1.1
+    for (final t in [l.menuPlay, l.menuLearn, l.menuScenarios, l.menuLab, l.menuProgress, l.menuSettings]) {
+      expect(find.text(t), findsOneWidget, reason: t);
+    }
   });
 
   testWidgets('MatchTopBar renders day, points and containment bars', (tester) async {

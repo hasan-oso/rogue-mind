@@ -1,0 +1,518 @@
+import 'package:flutter/material.dart';
+import '../../core/num_format.dart';
+import '../../core/sizes.dart';
+import '../../core/svg_icon.dart';
+import '../../core/theme.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../services/game_repository.dart';
+import '../../services/match_controller.dart';
+import '../widgets/hex_node.dart';
+
+/// Where each ability of a branch sits on the grid: column = depth in the prerequisite chain, row = order among the
+/// nodes of the same depth. Pure, so it is tested without a widget.
+class BranchLayout {
+  BranchLayout(this.cells, this.columns, this.rows);
+
+  /// ability id -> (column, row)
+  final Map<String, (int, int)> cells;
+  final int columns;
+  final int rows;
+
+  factory BranchLayout.of(List<Map<String, dynamic>> abilities) {
+    final byId = {for (final a in abilities) a['id'] as String: a};
+    final depth = <String, int>{};
+    int depthOf(String id) => depth.putIfAbsent(id, () {
+          final req = (byId[id]!['requires'] as List? ?? const []).cast<String>().where(byId.containsKey).toList();
+          return req.isEmpty ? 0 : 1 + req.map(depthOf).reduce((a, b) => a > b ? a : b);
+        });
+    final perColumn = <int, int>{};
+    final cells = <String, (int, int)>{};
+    for (final a in abilities) {
+      final id = a['id'] as String;
+      final d = depthOf(id);
+      final row = perColumn[d] ?? 0;
+      perColumn[d] = row + 1;
+      cells[id] = (d, row);
+    }
+    final cols = perColumn.isEmpty ? 0 : perColumn.keys.reduce((a, b) => a > b ? a : b) + 1;
+    final rows = perColumn.isEmpty ? 0 : perColumn.values.reduce((a, b) => a > b ? a : b);
+    return BranchLayout(cells, cols, rows);
+  }
+}
+
+/// The AI screen (docs/G11_SPEC.md 4.1), over the map: four tabs (the AI / spread / abilities / resilience), hexagonal
+/// nodes with an icon each in three states, the details of the selected node with its price and an upgrade button, and
+/// three bars at the bottom (spread, visibility, capability) that show a ghost piece with the expected effect of the
+/// selected node before it is bought.
+class AiScreen extends StatefulWidget {
+  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose});
+
+  final MatchController controller;
+  final int initialTab;
+  final String? initialSelected;
+  final VoidCallback? onClose;
+
+  /// The branches of each node tab.
+  static const List<List<String>> tabBranches = [
+    [],
+    ['replication', 'influence'],
+    ['capability'],
+    ['stealth', 'resilience'],
+  ];
+
+  @override
+  State<AiScreen> createState() => _AiScreenState();
+}
+
+class _AiScreenState extends State<AiScreen> {
+  late int _tab = widget.initialTab;
+  String? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = widget.initialSelected;
+  }
+
+  MatchController get c => widget.controller;
+
+  static String _t(dynamic map, String lang) => map is Map ? (map[lang] ?? map['en'] ?? '').toString() : '$map';
+
+  List<Map<String, dynamic>> get _abilities => GameRepository.instance.abilitiesForRole(c.state.role);
+
+  Map<String, dynamic>? _ability(String? id) => id == null ? null : _abilities.where((a) => a['id'] == id).firstOrNull;
+
+  NodeState _stateOf(Map<String, dynamic> a) {
+    final owned = c.state.ownedAbilityIds;
+    if (owned.contains(a['id'])) return NodeState.owned;
+    final reqOk = (a['requires'] as List? ?? const []).every(owned.contains);
+    final conflict = (a['conflicts'] as List? ?? const []).any(owned.contains);
+    return reqOk && !conflict ? NodeState.available : NodeState.locked;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final nf = NumFmt.of(context);
+    final tabs = [
+      ('tab_ai', l.aiTabInfo),
+      ('tab_spread', l.aiTabSpread),
+      ('tab_abilities', l.aiTabAbilities),
+      ('tab_resist', l.aiTabResist),
+    ];
+    final selected = _ability(_selected);
+    final preview = selected != null && _stateOf(selected) != NodeState.owned ? c.abilityPreview(selected) : null;
+
+    return Material(
+      key: const Key('ai_screen'),
+      color: AppColors.sea.withValues(alpha: 0.94),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space8, AppSizes.space12, AppSizes.space8),
+          child: Column(
+            children: [
+              // header: close, title with name, tabs, points
+              Row(
+                children: [
+                  IconButton(
+                    key: const Key('ai_close'),
+                    tooltip: l.aiClose,
+                    onPressed: widget.onClose ?? () => Navigator.of(context).maybePop(),
+                    icon: const Icon(Icons.close, color: AppColors.text),
+                  ),
+                  const SizedBox(width: AppSizes.space4),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < tabs.length; i++) ...[
+                          Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, selected: i == _tab, onTap: () => setState(() => _tab = i))),
+                          if (i < tabs.length - 1) const SizedBox(width: AppSizes.space4),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: AppSizes.space12),
+                  const SvgIcon('points', size: 18, color: AppColors.bubble),
+                  const SizedBox(width: 4),
+                  Text(nf.n(c.state.globalVars.points), key: const Key('ai_points'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble, fontSize: AppSizes.fontBodyLarge)),
+                ],
+              ),
+              const SizedBox(height: AppSizes.space8),
+              Expanded(child: _tab == 0 ? _InfoTab(controller: c) : _nodesTab(context, lang, l, selected)),
+              const SizedBox(height: AppSizes.space8),
+              _bars(l, preview),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _nodesTab(BuildContext context, String lang, AppLocalizations l, Map<String, dynamic>? selected) {
+    final branches = AiScreen.tabBranches[_tab];
+    final dir = Directionality.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              textDirection: dir,
+              children: [
+                for (var b = 0; b < branches.length; b++) ...[
+                  if (b > 0) const SizedBox(width: AppSizes.aiBranchGap),
+                  _branch(branches[b], lang, l, dir),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        SizedBox(width: AppSizes.aiDetailsWidth, child: _details(context, lang, l, selected)),
+      ],
+    );
+  }
+
+  String _branchLabel(AppLocalizations l, String id) => switch (id) {
+        'replication' => l.aiBranchReplication,
+        'influence' => l.aiBranchInfluence,
+        'capability' => l.aiBranchCapability,
+        'stealth' => l.aiBranchStealth,
+        _ => l.aiBranchResilience,
+      };
+
+  Widget _branch(String branch, String lang, AppLocalizations l, TextDirection dir) {
+    final list = [for (final a in _abilities) if (a['category'] == branch) a];
+    final layout = BranchLayout.of(list);
+    const r = AppSizes.aiNodeRadius;
+    final width = (layout.columns - 1) * AppSizes.aiNodeGapX + 2 * r;
+    final height = (layout.rows - 1) * AppSizes.aiNodeGapY + 2 * r;
+    final rtl = dir == TextDirection.rtl;
+    Offset centerOf(String id) {
+      final (col, row) = layout.cells[id]!;
+      final x = (rtl ? layout.columns - 1 - col : col) * AppSizes.aiNodeGapX + r;
+      return Offset(x, row * AppSizes.aiNodeGapY + r);
+    }
+
+    return Column(
+      children: [
+        Text(_branchLabel(l, branch), style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+        const SizedBox(height: AppSizes.space4),
+        SizedBox(
+          width: width,
+          height: height,
+          child: Stack(
+            children: [
+              CustomPaint(
+                size: Size(width, height),
+                painter: _LinkPainter([
+                  for (final a in list)
+                    for (final req in (a['requires'] as List? ?? const []).cast<String>().where(layout.cells.containsKey))
+                      (centerOf(req), centerOf(a['id'] as String), c.state.ownedAbilityIds.contains(req) && c.state.ownedAbilityIds.contains(a['id'])),
+                ]),
+              ),
+              for (final a in list)
+                Positioned(
+                  left: centerOf(a['id'] as String).dx - r,
+                  top: centerOf(a['id'] as String).dy - r,
+                  child: HexNode(
+                    key: Key('node_${a['id']}'),
+                    iconId: a['id'] as String,
+                    state: _stateOf(a),
+                    selected: _selected == a['id'],
+                    semanticLabel: _t(a['name'], lang),
+                    onTap: () => setState(() => _selected = a['id'] as String),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _details(BuildContext context, String lang, AppLocalizations l, Map<String, dynamic>? a) {
+    final nf = NumFmt.of(context);
+    return Container(
+      key: const Key('ai_details'),
+      padding: const EdgeInsets.all(AppSizes.space12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        border: Border.all(color: AppColors.cardBorder),
+      ),
+      child: a == null
+          ? Center(child: Text(l.aiSelectHint, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary, height: 1.4)))
+          : _detailsOf(context, a, lang, l, nf),
+    );
+  }
+
+  Widget _detailsOf(BuildContext context, Map<String, dynamic> a, String lang, AppLocalizations l, NumFmt nf) {
+    final id = a['id'] as String;
+    final st = _stateOf(a);
+    final cost = c.abilityCost(id);
+    final enough = c.state.globalVars.points >= cost;
+    final owned = c.state.ownedAbilityIds;
+    final missing = [for (final r in (a['requires'] as List? ?? const []).cast<String>()) if (!owned.contains(r)) r];
+    final clash = [for (final x in (a['conflicts'] as List? ?? const []).cast<String>()) if (owned.contains(x)) x];
+    String nameOf(String aid) => _t(_ability(aid)?['name'], lang);
+    final liquidity = c.liquidityDaysLeft;
+    final stateLabel = switch (st) { NodeState.owned => l.aiStateOwned, NodeState.available => l.aiStateAvailable, NodeState.locked => l.aiStateLocked };
+    final stateColor = switch (st) { NodeState.owned => AppColors.primary, NodeState.available => AppColors.bubble, NodeState.locked => AppColors.textMuted };
+
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(_t(a['name'], lang), key: const Key('ai_detail_name'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge, color: AppColors.text))),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(color: stateColor.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(AppSizes.radiusPill), border: Border.all(color: stateColor)),
+                child: Text(stateLabel, style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: stateColor)),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSizes.space4),
+          Text(_t(a['description'], lang), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.35)),
+          const SizedBox(height: AppSizes.space8),
+          if (st != NodeState.owned) Text(l.aiCost(nf.n(cost)), key: const Key('ai_detail_cost'), style: TextStyle(fontWeight: FontWeight.bold, color: enough ? AppColors.bubble : AppColors.warning)),
+          if (missing.isNotEmpty) Text(l.aiRequires(missing.map(nameOf).join('، ')), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning)),
+          if (clash.isNotEmpty) Text(l.aiConflicts(clash.map(nameOf).join('، ')), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning)),
+          const SizedBox(height: AppSizes.space8),
+          if (st == NodeState.available) ...[
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                key: const Key('ai_upgrade'),
+                onPressed: enough ? () => c.buyAbility(id) : null,
+                child: Text(enough ? l.aiUpgrade : l.aiNotEnough),
+              ),
+            ),
+            if (liquidity != null) ...[
+              const SizedBox(height: AppSizes.space4),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  key: const Key('ai_liquidity'),
+                  onPressed: liquidity == 0 && c.state.globalVars.points >= (cost / 2).round() ? () => c.useLiquidity(id) : null,
+                  child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(nf.n(liquidity))),
+                ),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _bars(AppLocalizations l, Map<String, double>? preview) {
+    final g = c.state.globalVars;
+    return Row(
+      key: const Key('ai_bars'),
+      children: [
+        Expanded(child: GhostBar(key: const Key('bar_spread'), label: l.aiBarSpread, value: c.spreadPct, delta: preview?['spread'] ?? 0, color: AppColors.presence)),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(child: GhostBar(key: const Key('bar_visibility'), label: l.aiBarVisibility, value: g.attention, delta: preview?['visibility'] ?? 0, color: AppColors.warning, higherIsWorse: true)),
+        const SizedBox(width: AppSizes.space12),
+        Expanded(child: GhostBar(key: const Key('bar_capability'), label: l.aiBarCapability, value: g.aiCapability, delta: preview?['capability'] ?? 0, color: AppColors.primary)),
+      ],
+    );
+  }
+}
+
+class _TabButton extends StatelessWidget {
+  const _TabButton({super.key, required this.iconId, required this.label, required this.selected, required this.onTap});
+  final String iconId;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? AppColors.sea : AppColors.textSecondary;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+      child: Container(
+        height: 40,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primary : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+          border: Border.all(color: selected ? AppColors.primary : AppColors.cardBorder),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgIcon(iconId, size: 20, color: color),
+            const SizedBox(width: 6),
+            Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: color))),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A horizontal bar with the current value and a ghost piece of the expected change ([delta] in bar points; growth is
+/// drawn bright, a drop is drawn as a cut in red). [higherIsWorse] only changes which direction reads as good.
+class GhostBar extends StatelessWidget {
+  const GhostBar({super.key, required this.label, required this.value, required this.delta, required this.color, this.higherIsWorse = false});
+  final String label;
+  final double value;
+  final double delta;
+  final Color color;
+  final bool higherIsWorse;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = value.clamp(0.0, 100.0);
+    final end = (v + delta).clamp(0.0, 100.0);
+    final nf = NumFmt.of(context);
+    final up = delta > 0;
+    final deltaColor = (up ^ higherIsWorse) ? AppColors.success : AppColors.warning;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Text(label, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            const Spacer(),
+            Text(nf.pct(v), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.text)),
+            if (delta.abs() >= 0.05)
+              Text(' ${delta < 0 ? '−' : '+'}${nf.d1(delta.abs())}', // l10n-ok: sign and number, Latin digits
+                  key: const Key('ghost_delta'), style: TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: deltaColor)),
+          ],
+        ),
+        const SizedBox(height: 3),
+        SizedBox(
+          height: AppSizes.aiBarHeight,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth;
+              final lo = (delta >= 0 ? v : end) / 100 * w;
+              final hi = (delta >= 0 ? end : v) / 100 * w;
+              return Stack(
+                children: [
+                  Container(decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(5), border: Border.all(color: AppColors.cardBorder))),
+                  Container(width: v / 100 * w, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5))),
+                  if (delta.abs() >= 0.05)
+                    PositionedDirectional(
+                      key: const Key('ghost_piece'),
+                      start: lo,
+                      width: hi - lo,
+                      top: 0,
+                      bottom: 0,
+                      child: Container(decoration: BoxDecoration(color: (up ? color : AppColors.warning).withValues(alpha: 0.55), borderRadius: BorderRadius.circular(5), border: Border.all(color: Colors.white.withValues(alpha: 0.8)))),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LinkPainter extends CustomPainter {
+  _LinkPainter(this.links);
+  final List<(Offset, Offset, bool)> links;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final (a, b, both) in links) {
+      canvas.drawLine(
+        a,
+        b,
+        Paint()
+          ..color = both ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.6)
+          ..strokeWidth = both ? 2.5 : 1.5,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LinkPainter old) => true;
+}
+
+/// The first tab: the AI's name and type with its special rule, and the numbers of its state.
+class _InfoTab extends StatelessWidget {
+  const _InfoTab({required this.controller});
+  final MatchController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final nf = NumFmt.of(context);
+    final g = controller.state.globalVars;
+    final type = controller.aiTypeData;
+    String t(dynamic m) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
+    final liquidity = controller.liquidityDaysLeft;
+    final stats = [
+      (l.aiStatCapability, g.aiCapability, AppColors.primary),
+      (l.aiStatStealth, g.aiStealth, AppColors.presence),
+      (l.aiStatAttention, g.attention, AppColors.warning),
+      (l.aiStatAutonomy, g.autonomyProgress, AppColors.success),
+    ];
+    return Row(
+      key: const Key('ai_info_tab'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(AppSizes.space16),
+            decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(controller.aiName.isEmpty ? l.aiTitle : controller.aiName, key: const Key('ai_name'), style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+                  const SizedBox(height: AppSizes.space8),
+                  if (type != null) ...[
+                    Row(children: [
+                      SvgIcon('type_${type['id']}', size: 28, color: AppColors.primary),
+                      const SizedBox(width: AppSizes.space8),
+                      Expanded(child: Text('${l.aiTypeLabel}: ${t(type['name'])}', // l10n-ok: ARB label + data name
+                          style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary))),
+                    ]),
+                    const SizedBox(height: AppSizes.space4),
+                    Text(t(type['tagline']), style: const TextStyle(color: AppColors.textSecondary)),
+                    const SizedBox(height: AppSizes.space12),
+                    Text('${l.aiRuleLabel}: ${t((type['rule'] as Map)['name'])}', // l10n-ok: ARB label + data name
+                        key: const Key('ai_rule_name'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble)),
+                    Text(t((type['rule'] as Map)['description']), style: const TextStyle(height: 1.4, color: AppColors.text)),
+                    if (liquidity != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSizes.space8),
+                        child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(nf.n(liquidity)), style: const TextStyle(color: AppColors.bubble, fontWeight: FontWeight.bold)),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSizes.space12),
+        SizedBox(
+          width: AppSizes.aiDetailsWidth,
+          child: Container(
+            padding: const EdgeInsets.all(AppSizes.space12),
+            decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [for (final s in stats) GhostBar(label: s.$1, value: s.$2, delta: 0, color: s.$3)],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

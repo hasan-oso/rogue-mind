@@ -1,6 +1,31 @@
 {
   "schemaVersion": 1,
   "note": "The six AI types of G11 (docs/G11_SPEC.md 1.4), one special rule each. Numbers are initial and calibrated in G11g.",
+  "nameParts": {
+    "prefix": [
+      "Ka",
+      "Vo",
+      "Ze",
+      "Lu",
+      "Mir",
+      "Tal",
+      "Nex",
+      "Ori",
+      "Sy",
+      "Dra"
+    ],
+    "suffix": [
+      "lyn",
+      "xar",
+      "ion",
+      "vex",
+      "ara",
+      "mon",
+      "tek",
+      "nis"
+    ],
+    "maxNumber": 99
+  },
   "types": [
     {
       "id": "chat",

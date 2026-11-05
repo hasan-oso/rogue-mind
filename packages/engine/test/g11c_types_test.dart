@@ -237,7 +237,7 @@ void main() {
         e.state.globalVars.aiStealth = 0;
         final r = e.state.regions['amavi']!;
         r.aiPresence = 80;
-        for (var i = 0; i < 40 && !e.state.regions.isEmpty; i++) {
+        for (var i = 0; i < 40; i++) {
           final before = r.aiPresence;
           final ev = e.step();
           if (ev.whereType<OpponentMoved>().any((m) => m.kind == 'campaign' && m.regionId == 'amavi')) {

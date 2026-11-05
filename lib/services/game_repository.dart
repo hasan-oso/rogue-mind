@@ -17,6 +17,7 @@ class GameRepository {
   Map<String, dynamic>? _networkJson;
   Map<String, dynamic>? _aiTypesJson;
   Map<String, dynamic>? _freePlayJson;
+  Map<String, dynamic>? _labSlotsJson;
 
   bool _isLoaded = false;
   bool get isLoaded => _isLoaded;
@@ -39,14 +40,20 @@ class GameRepository {
     _aiTypesJson = jsonDecode(await rootBundle.loadString('data/ai_types.json')) as Map<String, dynamic>;
     _freePlayJson = jsonDecode(await rootBundle.loadString('data/free_play.json')) as Map<String, dynamic>;
 
+    _labSlotsJson = jsonDecode(await rootBundle.loadString('data/lab_slots.json')) as Map<String, dynamic>;
+
     _isLoaded = true;
   }
 
   List<Map<String, dynamic>> get scenarios =>
       (_scenariosJson?['scenarios'] as List? ?? []).cast<Map<String, dynamic>>();
 
-  Map<String, dynamic>? getScenario(String id) =>
-      scenarios.cast<Map<String, dynamic>?>().firstWhere((s) => s?['id'] == id, orElse: () => null);
+  /// A scenario of scenarios.json or a free-play pseudo scenario of free_play.json.
+  Map<String, dynamic>? getScenario(String id) => [...scenarios, ...freeScenarios]
+      .cast<Map<String, dynamic>?>()
+      .firstWhere((s) => s?['id'] == id, orElse: () => null);
+
+  List<Map<String, dynamic>> get freeScenarios => (_freePlayJson?['scenarios'] as List? ?? []).cast<Map<String, dynamic>>();
 
   /// Decoded data/regions.json as a whole (polygons, centroids, links, seaRoutes) for the world map.
   Map<String, dynamic> get regionsRaw => _regionsJson ?? const {};
@@ -86,6 +93,19 @@ class GameRepository {
 
   List<Map<String, dynamic>> get aiTypes => (_aiTypesJson?['types'] as List? ?? []).cast<Map<String, dynamic>>();
 
+  /// data/lab_slots.json: the mandatory lab step, 5 slots x 3 options (G11c).
+  Map<String, dynamic> get labSlotsRaw => _labSlotsJson ?? const {};
+
+  List<Map<String, dynamic>> get labSlots => (_labSlotsJson?['slots'] as List? ?? []).cast<Map<String, dynamic>>();
+
+  /// Every lab option of every slot, in slot order.
+  List<Map<String, dynamic>> get labOptions =>
+      [for (final s in labSlots) ...(s['options'] as List).cast<Map<String, dynamic>>()];
+
+  /// Research cost of an option: by its index in the slot (6 / 10 / 14).
+  int labOptionCost(Map<String, dynamic> option) =>
+      ((_labSlotsJson?['costsResearch'] as List)[option['index'] as int] as num).toInt();
+
   /// data/free_play.json: the free-play pseudo scenarios (G11c).
   Map<String, dynamic> get freePlayRaw => _freePlayJson ?? const {};
 
@@ -104,5 +124,6 @@ class GameRepository {
         'actions': _actionsJson ?? {},
         'ai_types': _aiTypesJson ?? {},
         'free_play': _freePlayJson ?? {},
+        'lab_slots': _labSlotsJson ?? {},
       };
 }

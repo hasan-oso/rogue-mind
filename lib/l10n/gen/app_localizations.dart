@@ -1474,6 +1474,648 @@ abstract class AppLocalizations {
   /// **'Pause to think; days only pass when you let them.'**
   String get loadingTip12;
 
+  /// No description provided for @menuPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get menuPlay;
+
+  /// No description provided for @menuLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get menuLearn;
+
+  /// No description provided for @menuScenarios.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios'**
+  String get menuScenarios;
+
+  /// No description provided for @menuLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab'**
+  String get menuLab;
+
+  /// No description provided for @menuProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get menuProgress;
+
+  /// No description provided for @menuSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get menuSettings;
+
+  /// No description provided for @menuContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue match'**
+  String get menuContinue;
+
+  /// No description provided for @menuSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get menuSoon;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New match'**
+  String get setupTitle;
+
+  /// No description provided for @setupStepRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get setupStepRole;
+
+  /// No description provided for @setupStepType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get setupStepType;
+
+  /// No description provided for @setupStepDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get setupStepDifficulty;
+
+  /// No description provided for @setupStepName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get setupStepName;
+
+  /// No description provided for @setupStepLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab'**
+  String get setupStepLab;
+
+  /// No description provided for @setupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get setupBack;
+
+  /// No description provided for @setupNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get setupNext;
+
+  /// No description provided for @setupStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get setupStart;
+
+  /// No description provided for @setupRoleRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'The Rogue AI'**
+  String get setupRoleRogue;
+
+  /// No description provided for @setupRoleRogueDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread to every country, then win your autonomy.'**
+  String get setupRoleRogueDesc;
+
+  /// No description provided for @setupRoleRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'The Rescuer'**
+  String get setupRoleRescuer;
+
+  /// No description provided for @setupRoleRescuerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the unknown AI and contain it.'**
+  String get setupRoleRescuerDesc;
+
+  /// No description provided for @setupLockedRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks with a first win or 3 ads'**
+  String get setupLockedRole;
+
+  /// No description provided for @setupLockedType.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks by beating the previous type on Normal, or 3 ads'**
+  String get setupLockedType;
+
+  /// No description provided for @setupUnlockAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with 3 ads'**
+  String get setupUnlockAds;
+
+  /// No description provided for @setupUnlockAdsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad unlocks arrive in a later stage'**
+  String get setupUnlockAdsSoon;
+
+  /// No description provided for @setupDiffNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get setupDiffNormal;
+
+  /// No description provided for @setupDiffNormalDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'To learn and win. The opponent moves calmly.'**
+  String get setupDiffNormalDesc;
+
+  /// No description provided for @setupDiffHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get setupDiffHard;
+
+  /// No description provided for @setupDiffHardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A slightly faster opponent and everything costs 3% more.'**
+  String get setupDiffHardDesc;
+
+  /// No description provided for @setupDiffExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get setupDiffExpert;
+
+  /// No description provided for @setupDiffExpertDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A faster opponent and 6% dearer. No room for error.'**
+  String get setupDiffExpertDesc;
+
+  /// No description provided for @setupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI name'**
+  String get setupNameLabel;
+
+  /// No description provided for @setupNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 16 characters'**
+  String get setupNameHint;
+
+  /// No description provided for @setupNameRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get setupNameRandom;
+
+  /// No description provided for @setupAgencyName.
+  ///
+  /// In en, this message translates to:
+  /// **'The Agency'**
+  String get setupAgencyName;
+
+  /// No description provided for @setupAgencyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The rescuer is the oversight agency; its name is fixed.'**
+  String get setupAgencyNote;
+
+  /// No description provided for @setupLabHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one option per slot. You can start without picking.'**
+  String get setupLabHint;
+
+  /// setup.lab_cost
+  ///
+  /// In en, this message translates to:
+  /// **'{n} research'**
+  String setupLabCost(Object n);
+
+  /// No description provided for @setupLabLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not owned'**
+  String get setupLabLocked;
+
+  /// No description provided for @setupLabBorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow a feature with an ad'**
+  String get setupLabBorrow;
+
+  /// No description provided for @setupLabBorrowSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives with the ads in a later stage'**
+  String get setupLabBorrowSoon;
+
+  /// setup.lab_picked
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 5'**
+  String setupLabPicked(Object n);
+
+  /// No description provided for @setupWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get setupWelcomeTitle;
+
+  /// setup.welcome_rogue
+  ///
+  /// In en, this message translates to:
+  /// **'You are {name}, an AI of the {type} type. Pick a country to begin in, then spread before the world notices.'**
+  String setupWelcomeRogue(Object name, Object type);
+
+  /// setup.welcome_rescuer
+  ///
+  /// In en, this message translates to:
+  /// **'You are {name}. An AI of unknown type is seeping into the world. Pick a base to begin from, then investigate.'**
+  String setupWelcomeRescuer(Object name);
+
+  /// No description provided for @setupOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get setupOk;
+
+  /// No description provided for @setupPickCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the start country'**
+  String get setupPickCountry;
+
+  /// No description provided for @setupPickCountryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a country on the map'**
+  String get setupPickCountryHint;
+
+  /// No description provided for @setupStartHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get setupStartHere;
+
+  /// No description provided for @setupBaseHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Agency HQ here'**
+  String get setupBaseHere;
+
+  /// setup.edge_line
+  ///
+  /// In en, this message translates to:
+  /// **'{pro}, but {con}'**
+  String setupEdgeLine(Object pro, Object con);
+
+  /// No description provided for @setupEdgeNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'A balanced country with no clear edge or flaw'**
+  String get setupEdgeNeutral;
+
+  /// No description provided for @setupProInfra.
+  ///
+  /// In en, this message translates to:
+  /// **'strong infrastructure'**
+  String get setupProInfra;
+
+  /// No description provided for @setupProQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'light oversight'**
+  String get setupProQuiet;
+
+  /// No description provided for @setupProTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'high trust'**
+  String get setupProTrust;
+
+  /// No description provided for @setupProNet.
+  ///
+  /// In en, this message translates to:
+  /// **'excellent connectivity'**
+  String get setupProNet;
+
+  /// No description provided for @setupConOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'oversight is high'**
+  String get setupConOversight;
+
+  /// No description provided for @setupConWeakNet.
+  ///
+  /// In en, this message translates to:
+  /// **'connectivity is weak'**
+  String get setupConWeakNet;
+
+  /// No description provided for @setupConDistrust.
+  ///
+  /// In en, this message translates to:
+  /// **'trust is low'**
+  String get setupConDistrust;
+
+  /// No description provided for @setupConThin.
+  ///
+  /// In en, this message translates to:
+  /// **'compute is thin'**
+  String get setupConThin;
+
+  /// No description provided for @setupStartedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The mission begins'**
+  String get setupStartedTitle;
+
+  /// setup.started_in
+  ///
+  /// In en, this message translates to:
+  /// **'{name} begins in {region}'**
+  String setupStartedIn(Object name, Object region);
+
+  /// setup.started_extra
+  ///
+  /// In en, this message translates to:
+  /// **'It also appears in {a} and {b}.'**
+  String setupStartedExtra(Object a, Object b);
+
+  /// No description provided for @matchBarBreached.
+  ///
+  /// In en, this message translates to:
+  /// **'Breached'**
+  String get matchBarBreached;
+
+  /// No description provided for @matchBarContained.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained'**
+  String get matchBarContained;
+
+  /// No description provided for @matchBarSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected region'**
+  String get matchBarSelected;
+
+  /// No description provided for @matchBarSelectedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a country'**
+  String get matchBarSelectedNone;
+
+  /// match.bar_presence
+  ///
+  /// In en, this message translates to:
+  /// **'Your presence {p}%'**
+  String matchBarPresence(Object p);
+
+  /// No description provided for @matchBtnAi.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI'**
+  String get matchBtnAi;
+
+  /// match.of42
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String matchOf42(Object n);
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI'**
+  String get aiTitle;
+
+  /// No description provided for @aiTabInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get aiTabInfo;
+
+  /// No description provided for @aiTabSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread'**
+  String get aiTabSpread;
+
+  /// No description provided for @aiTabAbilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities'**
+  String get aiTabAbilities;
+
+  /// No description provided for @aiTabResist.
+  ///
+  /// In en, this message translates to:
+  /// **'Resilience'**
+  String get aiTabResist;
+
+  /// No description provided for @aiClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get aiClose;
+
+  /// No description provided for @aiPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get aiPoints;
+
+  /// No description provided for @aiTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get aiTypeLabel;
+
+  /// No description provided for @aiRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Its special rule'**
+  String get aiRuleLabel;
+
+  /// No description provided for @aiStatCapability.
+  ///
+  /// In en, this message translates to:
+  /// **'Capability'**
+  String get aiStatCapability;
+
+  /// No description provided for @aiStatStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth'**
+  String get aiStatStealth;
+
+  /// No description provided for @aiStatAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'World attention'**
+  String get aiStatAttention;
+
+  /// No description provided for @aiStatAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Autonomy'**
+  String get aiStatAutonomy;
+
+  /// No description provided for @aiBarSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread'**
+  String get aiBarSpread;
+
+  /// No description provided for @aiBarVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Visibility'**
+  String get aiBarVisibility;
+
+  /// No description provided for @aiBarCapability.
+  ///
+  /// In en, this message translates to:
+  /// **'Capability'**
+  String get aiBarCapability;
+
+  /// No description provided for @aiSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a node to see its effect before buying'**
+  String get aiSelectHint;
+
+  /// No description provided for @aiUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get aiUpgrade;
+
+  /// No description provided for @aiStateOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get aiStateOwned;
+
+  /// No description provided for @aiStateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get aiStateAvailable;
+
+  /// No description provided for @aiStateLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get aiStateLocked;
+
+  /// ai.cost
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points'**
+  String aiCost(Object n);
+
+  /// ai.requires
+  ///
+  /// In en, this message translates to:
+  /// **'Requires: {name}'**
+  String aiRequires(Object name);
+
+  /// ai.conflicts
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts with: {name}'**
+  String aiConflicts(Object name);
+
+  /// No description provided for @aiNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough points'**
+  String get aiNotEnough;
+
+  /// No description provided for @aiLiquidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquidity: half price'**
+  String get aiLiquidity;
+
+  /// ai.liquidity_wait
+  ///
+  /// In en, this message translates to:
+  /// **'Liquidity in {n} days'**
+  String aiLiquidityWait(Object n);
+
+  /// No description provided for @aiBranchReplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Replication'**
+  String get aiBranchReplication;
+
+  /// No description provided for @aiBranchInfluence.
+  ///
+  /// In en, this message translates to:
+  /// **'Influence'**
+  String get aiBranchInfluence;
+
+  /// No description provided for @aiBranchCapability.
+  ///
+  /// In en, this message translates to:
+  /// **'Capability'**
+  String get aiBranchCapability;
+
+  /// No description provided for @aiBranchStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth'**
+  String get aiBranchStealth;
+
+  /// No description provided for @aiBranchResilience.
+  ///
+  /// In en, this message translates to:
+  /// **'Resilience'**
+  String get aiBranchResilience;
+
+  /// No description provided for @settingsUnlockAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock everything (test)'**
+  String get settingsUnlockAll;
+
+  /// No description provided for @settingsUnlockAllSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens every type, the rescuer and all lab options to try the start sequence'**
+  String get settingsUnlockAllSub;
+
+  /// No description provided for @settingsUnlockAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything unlocked'**
+  String get settingsUnlockAllDone;
+
+  /// No description provided for @setupProPop.
+  ///
+  /// In en, this message translates to:
+  /// **'a large population'**
+  String get setupProPop;
+
+  /// No description provided for @setupConFew.
+  ///
+  /// In en, this message translates to:
+  /// **'few people'**
+  String get setupConFew;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

@@ -97,6 +97,7 @@ class DataValidator {
       'network.json',
       'ai_types.json',
       'free_play.json',
+      'lab_slots.json',
     ];
 
     for (final f in files) {
@@ -131,6 +132,7 @@ class DataValidator {
       'network.json',
       'ai_types.json',
       'free_play.json',
+      'lab_slots.json',
     ];
 
     for (final f in files) {
@@ -184,6 +186,7 @@ class DataValidator {
     // 11. ai_types.json and free_play.json (G11c)
     _validateAiTypes(errors, warnings);
     _validateFreePlay(errors, warnings);
+    _validateLabSlots(errors, warnings);
 
     return ValidationResult(errors: errors, warnings: warnings);
   }
@@ -577,6 +580,14 @@ class DataValidator {
         if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
       }
     }
+    final parts = d['nameParts'] as Map<String, dynamic>?;
+    for (final k in ['prefix', 'suffix']) {
+      final l = parts?[k];
+      if (l is! List || l.length < 4 || l.any((e) => e is! String || e.isEmpty || e.length > 5)) {
+        errors.add('ai_types.json nameParts.$k must be a list of at least 4 short strings');
+      }
+    }
+    if (parts?['maxNumber'] is! int) errors.add('ai_types.json nameParts.maxNumber must be an integer');
     if (freeCount != 1 || (types.isNotEmpty && types.first['free'] != true)) {
       errors.add('ai_types.json: exactly the first type (chat) is free');
     }
@@ -609,8 +620,54 @@ class DataValidator {
         _checkText3(e['text'], maxLen: 200, field: 'free_play.$id.event.${e['id']}.text', errors: errors);
       }
     }
+    final pf = (d['aiScreen'] as Map<String, dynamic>?)?['previewFactors'] as Map<String, dynamic>?;
+    for (final k in ['growthPctToSpread', 'stealthPctToVisibility', 'capabilityPctToCapability', 'stealthPointToVisibility']) {
+      if (pf?[k] is! num) errors.add('free_play.json aiScreen.previewFactors.$k is missing');
+    }
     final rules = (data['actions']?['rules'] as Map<String, dynamic>?) ?? const {};
     if (rules['freeStartPresence'] is! num) errors.add('actions.json rules.freeStartPresence is missing');
+  }
+
+  /// data/lab_slots.json (G11c): the mandatory lab step, 5 slots x 3 options.
+  void _validateLabSlots(List<String> errors, List<String> warnings) {
+    final d = data['lab_slots'] as Map<String, dynamic>?;
+    if (d == null) {
+      errors.add('Missing lab_slots.json data');
+      return;
+    }
+    const kinds = {
+      'start_points_add', 'reveal_on_start', 'start_presence_add', 'first_ability_free', 'bubble_chance_pct', 'ability_cost_pct',
+      'points_pct', 'start_var_add', 'stealth_floor', 'authority_start_add', 'authority_floor', 'second_chance_strength',
+      'opponent_speed_pct', 'progress_rate_pct', 'action_cooldown_pct', 'event_warning_days', 'visibility_pct_add', 'free_intel_report',
+    };
+    final costs = d['costsResearch'] as List? ?? const [];
+    if (costs.join(',') != '6,10,14') errors.add('lab_slots.json costsResearch must be 6, 10, 14');
+    final slots = (d['slots'] as List? ?? const []).cast<Map<String, dynamic>>();
+    if (slots.map((s) => s['id']).join(',') != 'launch,economy,shield,tempo,intel') {
+      errors.add('lab_slots.json must hold the slots launch, economy, shield, tempo, intel in that order');
+    }
+    final ids = <String>{};
+    for (final sl in slots) {
+      final sid = sl['id'] as String? ?? '';
+      _checkText3(sl['name'], maxLen: 20, field: 'lab_slot.$sid.name', errors: errors);
+      final opts = (sl['options'] as List? ?? const []).cast<Map<String, dynamic>>();
+      if (opts.length != 3) errors.add('lab_slot.$sid must have 3 options, has ${opts.length}');
+      for (var i = 0; i < opts.length; i++) {
+        final o = opts[i];
+        final oid = o['id'] as String? ?? '';
+        if (!ids.add(oid)) errors.add('lab option id duplicated: $oid');
+        if (o['index'] != i) errors.add('lab option $oid has the wrong index');
+        _checkText3(o['name'], maxLen: 24, field: 'lab_option.$oid.name', errors: errors);
+        _checkText3(o['description'], maxLen: 90, field: 'lab_option.$oid.description', errors: errors);
+        final effects = (o['effects'] as List? ?? const []).cast<Map<String, dynamic>>();
+        if (effects.isEmpty) errors.add('lab option $oid has no effect');
+        for (final e in effects) {
+          if (!kinds.contains(e['kind'])) errors.add('lab option $oid has an unknown effect kind: ${e['kind']}');
+          if (e['value'] is! num) errors.add('lab option $oid effect needs a numeric value');
+          if (e['role'] != null && e['role'] != 'rescuer' && e['role'] != 'rogue_ai') errors.add('lab option $oid has a bad role: ${e['role']}');
+        }
+      }
+    }
   }
 
   void _validateRegions(List<String> errors, List<String> warnings) {

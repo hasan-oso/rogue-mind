@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "note": "G11c: main menu, the start sequence (role, type, difficulty, name, lab, welcome, country), the match bottom bar of the AI role and the AI screen. No real person, government or flag is named.",
+  "keys": {
+    "menu.play": {
+      "ar": "العب",
+      "tr": "Oyna",
+      "en": "Play"
+    },
+    "menu.learn": {
+      "ar": "تعلّم",
+      "tr": "Öğren",
+      "en": "Learn"
+    },
+    "menu.scenarios": {
+      "ar": "السيناريوهات",
+      "tr": "Senaryolar",
+      "en": "Scenarios"
+    },
+    "menu.lab": {
+      "ar": "المختبر",
+      "tr": "Laboratuvar",
+      "en": "Lab"
+    },
+    "menu.progress": {
+      "ar": "التقدم",
+      "tr": "İlerleme",
+      "en": "Progress"
+    },
+    "menu.settings": {
+      "ar": "الإعدادات",
+      "tr": "Ayarlar",
+      "en": "Settings"
+    },
+    "menu.continue": {
+      "ar": "متابعة المباراة",
+      "tr": "Maça devam et",
+      "en": "Continue match"
+    },
+    "menu.soon": {
+      "ar": "قريباً",
+      "tr": "Yakında",
+      "en": "Soon"
+    },
+    "setup.title": {
+      "ar": "مباراة جديدة",
+      "tr": "Yeni maç",
+      "en": "New match"
+    },
+    "setup.step_role": {
+      "ar": "الدور",
+      "tr": "Rol",
+      "en": "Role"
+    },
+    "setup.step_type": {
+      "ar": "النوع",
+      "tr": "Tür",
+      "en": "Type"
+    },
+    "setup.step_difficulty": {
+      "ar": "الصعوبة",
+      "tr": "Zorluk",
+      "en": "Difficulty"
+    },
+    "setup.step_name": {
+      "ar": "الاسم",
+      "tr": "Ad",
+      "en": "Name"
+    },
+    "setup.step_lab": {
+      "ar": "المختبر",
+      "tr": "Laboratuvar",
+      "en": "Lab"
+    },
+    "setup.back": {
+      "ar": "السابق",
+      "tr": "Geri",
+      "en": "Back"
+    },
+    "setup.next": {
+      "ar": "التالي",
+      "tr": "İleri",
+      "en": "Next"
+    },
+    "setup.start": {
+      "ar": "ابدأ",
+      "tr": "Başla",
+      "en": "Start"
+    },
+    "setup.role_rogue": {
+      "ar": "الذكاء الخارج عن السيطرة",
+      "tr": "Kontrolden Çıkan Yapay Zekâ",
+      "en": "The Rogue AI"
+    },
+    "setup.role_rogue_desc": {
+      "ar": "انتشر في كل بلد ثم اكتسب استقلالك.",
+      "tr": "Her ülkeye yayıl, sonra özerkliğini kazan.",
+      "en": "Spread to every country, then win your autonomy."
+    },
+    "setup.role_rescuer": {
+      "ar": "المنقذ",
+      "tr": "Kurtarıcı",
+      "en": "The Rescuer"
+    },
+    "setup.role_rescuer_desc": {
+      "ar": "اكتشف الذكاء المجهول واحتوِه.",
+      "tr": "Bilinmeyen yapay zekâyı bul ve sınırla.",
+      "en": "Find the unknown AI and contain it."
+    },
+    "setup.locked_role": {
+      "ar": "يُفتح بأول فوز أو 3 إعلانات",
+      "tr": "İlk zaferle ya da 3 reklamla açılır",
+      "en": "Unlocks with a first win or 3 ads"
+    },
+    "setup.locked_type": {
+      "ar": "يُفتح بالفوز بالنوع السابق على العادي أو 3 إعلانات",
+      "tr": "Önceki türle normalde kazanınca ya da 3 reklamla açılır",
+      "en": "Unlocks by beating the previous type on Normal, or 3 ads"
+    },
+    "setup.unlock_ads": {
+      "ar": "افتح بـ3 إعلانات",
+      "tr": "3 reklamla aç",
+      "en": "Unlock with 3 ads"
+    },
+    "setup.unlock_ads_soon": {
+      "ar": "الإعلانات تُفعَّل في مرحلة لاحقة",
+      "tr": "Reklamlar sonraki aşamada açılır",
+      "en": "Ad unlocks arrive in a later stage"
+    },
+    "setup.diff_normal": {
+      "ar": "عادي",
+      "tr": "Normal",
+      "en": "Normal"
+    },
+    "setup.diff_normal_desc": {
+      "ar": "لتتعلم وتفوز. الخصم يتحرك بهدوء.",
+      "tr": "Öğren ve kazan. Rakip sakin hareket eder.",
+      "en": "To learn and win. The opponent moves calmly."
+    },
+    "setup.diff_hard": {
+      "ar": "صعب",
+      "tr": "Zor",
+      "en": "Hard"
+    },
+    "setup.diff_hard_desc": {
+      "ar": "خصم أسرع بقليل وكل شيء أغلى 3%.",
+      "tr": "Biraz daha hızlı rakip, her şey %3 pahalı.",
+      "en": "A slightly faster opponent and everything costs 3% more."
+    },
+    "setup.diff_expert": {
+      "ar": "خبير",
+      "tr": "Uzman",
+      "en": "Expert"
+    },
+    "setup.diff_expert_desc": {
+      "ar": "خصم أسرع وأغلى 6%. لا مجال للخطأ.",
+      "tr": "Daha hızlı rakip, %6 daha pahalı. Hataya yer yok.",
+      "en": "A faster opponent and 6% dearer. No room for error."
+    },
+    "setup.name_label": {
+      "ar": "اسم الذكاء",
+      "tr": "Yapay zekânın adı",
+      "en": "AI name"
+    },
+    "setup.name_hint": {
+      "ar": "حتى 16 حرفاً",
+      "tr": "En çok 16 karakter",
+      "en": "Up to 16 characters"
+    },
+    "setup.name_random": {
+      "ar": "عشوائي",
+      "tr": "Rastgele",
+      "en": "Random"
+    },
+    "setup.agency_name": {
+      "ar": "الهيئة",
+      "tr": "Kurum",
+      "en": "The Agency"
+    },
+    "setup.agency_note": {
+      "ar": "المنقذ هو هيئة الرقابة؛ اسمها ثابت.",
+      "tr": "Kurtarıcı gözetim kurumudur; adı sabittir.",
+      "en": "The rescuer is the oversight agency; its name is fixed."
+    },
+    "setup.lab_hint": {
+      "ar": "اختر خياراً واحداً لكل خانة. يمكنك البدء بلا اختيار.",
+      "tr": "Her yuva için bir seçenek seç. Seçmeden de başlayabilirsin.",
+      "en": "Pick one option per slot. You can start without picking."
+    },
+    "setup.lab_cost": {
+      "ar": "{n} أبحاث",
+      "tr": "{n} araştırma",
+      "en": "{n} research"
+    },
+    "setup.lab_locked": {
+      "ar": "غير مملوك",
+      "tr": "Sahip değilsin",
+      "en": "Not owned"
+    },
+    "setup.lab_borrow": {
+      "ar": "استعر ميزة بإعلان",
+      "tr": "Reklamla özellik ödünç al",
+      "en": "Borrow a feature with an ad"
+    },
+    "setup.lab_borrow_soon": {
+      "ar": "تُفعَّل مع الإعلانات في مرحلة لاحقة",
+      "tr": "Reklamlarla birlikte sonraki aşamada açılır",
+      "en": "Arrives with the ads in a later stage"
+    },
+    "setup.lab_picked": {
+      "ar": "{n} من 5",
+      "tr": "5 içinden {n}",
+      "en": "{n} of 5"
+    },
+    "setup.welcome_title": {
+      "ar": "مرحباً",
+      "tr": "Hoş geldin",
+      "en": "Welcome"
+    },
+    "setup.welcome_rogue": {
+      "ar": "أنت {name}، ذكاء من نوع {type}. اختر بلداً تبدأ منه، ثم انتشر قبل أن يلتفت العالم.",
+      "tr": "Sen {name}, {type} türünde bir yapay zekâsın. Başlayacağın ülkeyi seç, dünya fark etmeden yayıl.",
+      "en": "You are {name}, an AI of the {type} type. Pick a country to begin in, then spread before the world notices."
+    },
+    "setup.welcome_rescuer": {
+      "ar": "أنت {name}. ذكاء مجهول النوع يتسلل إلى العالم. اختر مقراً تبدأ منه ثم حقّق.",
+      "tr": "Sen {name}. Türü bilinmeyen bir yapay zekâ dünyaya sızıyor. Başlayacağın merkezi seç, sonra araştır.",
+      "en": "You are {name}. An AI of unknown type is seeping into the world. Pick a base to begin from, then investigate."
+    },
+    "setup.ok": {
+      "ar": "حسناً",
+      "tr": "Tamam",
+      "en": "OK"
+    },
+    "setup.pick_country": {
+      "ar": "اختر بلد البداية",
+      "tr": "Başlangıç ülkesini seç",
+      "en": "Pick the start country"
+    },
+    "setup.pick_country_hint": {
+      "ar": "المس بلداً على الخريطة",
+      "tr": "Haritada bir ülkeye dokun",
+      "en": "Tap a country on the map"
+    },
+    "setup.start_here": {
+      "ar": "ابدأ هنا",
+      "tr": "Burada başla",
+      "en": "Start here"
+    },
+    "setup.base_here": {
+      "ar": "مقر الهيئة هنا",
+      "tr": "Kurum merkezi burada",
+      "en": "Agency HQ here"
+    },
+    "setup.edge_line": {
+      "ar": "{pro}، لكن {con}",
+      "tr": "{pro}, ama {con}",
+      "en": "{pro}, but {con}"
+    },
+    "setup.edge_neutral": {
+      "ar": "بلد متوازن بلا ميزة ولا عيب بارزين",
+      "tr": "Belirgin avantajı ya da dezavantajı olmayan dengeli bir ülke",
+      "en": "A balanced country with no clear edge or flaw"
+    },
+    "setup.pro_infra": {
+      "ar": "بنية قوية",
+      "tr": "güçlü altyapı",
+      "en": "strong infrastructure"
+    },
+    "setup.pro_quiet": {
+      "ar": "رقابة خفيفة",
+      "tr": "hafif gözetim",
+      "en": "light oversight"
+    },
+    "setup.pro_trust": {
+      "ar": "ثقة عالية",
+      "tr": "yüksek güven",
+      "en": "high trust"
+    },
+    "setup.pro_net": {
+      "ar": "اتصال ممتاز",
+      "tr": "mükemmel bağlantı",
+      "en": "excellent connectivity"
+    },
+    "setup.con_oversight": {
+      "ar": "رقابة عالية",
+      "tr": "gözetim yüksek",
+      "en": "oversight is high"
+    },
+    "setup.con_weak_net": {
+      "ar": "اتصال ضعيف",
+      "tr": "bağlantı zayıf",
+      "en": "connectivity is weak"
+    },
+    "setup.con_distrust": {
+      "ar": "ثقة متدنية",
+      "tr": "güven düşük",
+      "en": "trust is low"
+    },
+    "setup.con_thin": {
+      "ar": "حوسبة قليلة",
+      "tr": "hesaplama az",
+      "en": "compute is thin"
+    },
+    "setup.started_title": {
+      "ar": "بدأت المهمة",
+      "tr": "Görev başladı",
+      "en": "The mission begins"
+    },
+    "setup.started_in": {
+      "ar": "{name} يبدأ في {region}",
+      "tr": "{name}, {region} bölgesinde başlıyor",
+      "en": "{name} begins in {region}"
+    },
+    "setup.started_extra": {
+      "ar": "ويظهر أيضاً في {a} و{b}.",
+      "tr": "Ayrıca {a} ve {b} bölgelerinde de ortaya çıkıyor.",
+      "en": "It also appears in {a} and {b}."
+    },
+    "match.bar_breached": {
+      "ar": "مخترَق",
+      "tr": "Ele geçirilen",
+      "en": "Breached"
+    },
+    "match.bar_contained": {
+      "ar": "محتوى",
+      "tr": "Kontrol altında",
+      "en": "Contained"
+    },
+    "match.bar_selected": {
+      "ar": "المنطقة المحددة",
+      "tr": "Seçili bölge",
+      "en": "Selected region"
+    },
+    "match.bar_selected_none": {
+      "ar": "المس بلداً",
+      "tr": "Bir ülkeye dokun",
+      "en": "Tap a country"
+    },
+    "match.bar_presence": {
+      "ar": "حضورك {p}%",
+      "tr": "Varlığın %{p}",
+      "en": "Your presence {p}%"
+    },
+    "match.btn_ai": {
+      "ar": "الذكاء",
+      "tr": "Yapay zekâ",
+      "en": "The AI"
+    },
+    "match.of42": {
+      "ar": "من {n}",
+      "tr": "/ {n}",
+      "en": "of {n}"
+    },
+    "ai.title": {
+      "ar": "الذكاء",
+      "tr": "Yapay zekâ",
+      "en": "The AI"
+    },
+    "ai.tab_info": {
+      "ar": "الذكاء",
+      "tr": "Yapay zekâ",
+      "en": "AI"
+    },
+    "ai.tab_spread": {
+      "ar": "الانتشار",
+      "tr": "Yayılma",
+      "en": "Spread"
+    },
+    "ai.tab_abilities": {
+      "ar": "القدرات",
+      "tr": "Yetenekler",
+      "en": "Abilities"
+    },
+    "ai.tab_resist": {
+      "ar": "المقاومة",
+      "tr": "Direnç",
+      "en": "Resilience"
+    },
+    "ai.close": {
+      "ar": "إغلاق",
+      "tr": "Kapat",
+      "en": "Close"
+    },
+    "ai.points": {
+      "ar": "النقاط",
+      "tr": "Puan",
+      "en": "Points"
+    },
+    "ai.type_label": {
+      "ar": "النوع",
+      "tr": "Tür",
+      "en": "Type"
+    },
+    "ai.rule_label": {
+      "ar": "قاعدته الخاصة",
+      "tr": "Özel kuralı",
+      "en": "Its special rule"
+    },
+    "ai.stat_capability": {
+      "ar": "القدرة",
+      "tr": "Yetenek",
+      "en": "Capability"
+    },
+    "ai.stat_stealth": {
+      "ar": "التخفي",
+      "tr": "Gizlilik",
+      "en": "Stealth"
+    },
+    "ai.stat_attention": {
+      "ar": "انتباه العالم",
+      "tr": "Dünyanın dikkati",
+      "en": "World attention"
+    },
+    "ai.stat_autonomy": {
+      "ar": "الاستقلال",
+      "tr": "Özerklik",
+      "en": "Autonomy"
+    },
+    "ai.bar_spread": {
+      "ar": "الانتشار",
+      "tr": "Yayılma",
+      "en": "Spread"
+    },
+    "ai.bar_visibility": {
+      "ar": "الظهور",
+      "tr": "Görünürlük",
+      "en": "Visibility"
+    },
+    "ai.bar_capability": {
+      "ar": "القدرة",
+      "tr": "Yetenek",
+      "en": "Capability"
+    },
+    "ai.select_hint": {
+      "ar": "اختر عقدة لترى أثرها قبل الشراء",
+      "tr": "Satın almadan önce etkisini görmek için bir düğüm seç",
+      "en": "Pick a node to see its effect before buying"
+    },
+    "ai.upgrade": {
+      "ar": "طوّر",
+      "tr": "Geliştir",
+      "en": "Upgrade"
+    },
+    "ai.state_owned": {
+      "ar": "مملوكة",
+      "tr": "Sahipsin",
+      "en": "Owned"
+    },
+    "ai.state_available": {
+      "ar": "متاحة",
+      "tr": "Mevcut",
+      "en": "Available"
+    },
+    "ai.state_locked": {
+      "ar": "مقفلة",
+      "tr": "Kilitli",
+      "en": "Locked"
+    },
+    "ai.cost": {
+      "ar": "{n} نقطة",
+      "tr": "{n} puan",
+      "en": "{n} points"
+    },
+    "ai.requires": {
+      "ar": "يتطلب: {name}",
+      "tr": "Gerekir: {name}",
+      "en": "Requires: {name}"
+    },
+    "ai.conflicts": {
+      "ar": "يتعارض مع: {name}",
+      "tr": "Çakışır: {name}",
+      "en": "Conflicts with: {name}"
+    },
+    "ai.not_enough": {
+      "ar": "النقاط لا تكفي",
+      "tr": "Puan yetmiyor",
+      "en": "Not enough points"
+    },
+    "ai.liquidity": {
+      "ar": "السيولة: نصف السعر",
+      "tr": "Likidite: yarı fiyat",
+      "en": "Liquidity: half price"
+    },
+    "ai.liquidity_wait": {
+      "ar": "السيولة بعد {n} يوماً",
+      "tr": "Likidite {n} gün sonra",
+      "en": "Liquidity in {n} days"
+    },
+    "ai.branch_replication": {
+      "ar": "النسخ",
+      "tr": "Kopyalama",
+      "en": "Replication"
+    },
+    "ai.branch_influence": {
+      "ar": "التأثير",
+      "tr": "Etki",
+      "en": "Influence"
+    },
+    "ai.branch_capability": {
+      "ar": "القدرة",
+      "tr": "Yetenek",
+      "en": "Capability"
+    },
+    "ai.branch_stealth": {
+      "ar": "التخفي",
+      "tr": "Gizlilik",
+      "en": "Stealth"
+    },
+    "ai.branch_resilience": {
+      "ar": "الصمود",
+      "tr": "Dayanıklılık",
+      "en": "Resilience"
+    },
+    "settings.unlock_all": {
+      "ar": "فتح كل شيء (اختبار)",
+      "tr": "Her şeyi aç (test)",
+      "en": "Unlock everything (test)"
+    },
+    "settings.unlock_all_sub": {
+      "ar": "يفتح الأنواع والمنقذ وخيارات المختبر لتجربة تسلسل البداية",
+      "tr": "Başlangıç dizisini denemek için türleri, kurtarıcıyı ve laboratuvar seçeneklerini açar",
+      "en": "Opens every type, the rescuer and all lab options to try the start sequence"
+    },
+    "settings.unlock_all_done": {
+      "ar": "فُتح كل شيء",
+      "tr": "Her şey açıldı",
+      "en": "Everything unlocked"
+    },
+    "setup.pro_pop": {
+      "ar": "سكان كثر",
+      "tr": "kalabalık nüfus",
+      "en": "a large population"
+    },
+    "setup.con_few": {
+      "ar": "سكان قليلون",
+      "tr": "nüfus az",
+      "en": "few people"
+    }
+  }
+}

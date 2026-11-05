@@ -54,6 +54,9 @@ class ProgressService extends ChangeNotifier {
   String? _dailyLastDate;
   String? _languageCode;
   bool _tutorialDone = false;
+  final Set<String> _unlockedAiTypes = {'chat'};
+  bool _rescuerUnlocked = false;
+  final Set<String> _ownedLabOptions = {};
   String _rewardedDay = '';
   int _rewardedCount = 0;
 
@@ -66,6 +69,59 @@ class ProgressService extends ChangeNotifier {
   int get dailyStreak => _dailyStreak;
   String? get dailyLastDate => _dailyLastDate;
   String? get languageCode => _languageCode;
+
+  /// AI types the player can use (the first, "chat", is free) and whether the rescuer role is open (G11c).
+  /// A saved match to continue (docs/G11_SPEC.md 3.2). Saving and resuming arrive in a later stage: false until then.
+  bool get hasSavedMatch => false;
+
+  Set<String> get unlockedAiTypes => Set.unmodifiable(_unlockedAiTypes);
+  bool get rescuerUnlocked => _rescuerUnlocked;
+
+  /// Lab options (data/lab_slots.json) the player owns; one per slot can be taken into a match.
+  Set<String> get ownedLabOptions => Set.unmodifiable(_ownedLabOptions);
+
+  bool isAiTypeUnlocked(String id) => _unlockedAiTypes.contains(id);
+  bool isLabOptionOwned(String id) => _ownedLabOptions.contains(id);
+
+  Future<void> unlockAiType(String id) async {
+    if (_unlockedAiTypes.add(id)) {
+      await save();
+      notifyListeners();
+    }
+  }
+
+  Future<void> unlockRescuer() async {
+    if (_rescuerUnlocked) return;
+    _rescuerUnlocked = true;
+    await save();
+    notifyListeners();
+  }
+
+  Future<void> ownLabOption(String id) async {
+    if (_ownedLabOptions.add(id)) {
+      await save();
+      notifyListeners();
+    }
+  }
+
+  /// Tests: back to a new player's unlocks (first type only, no rescuer, no lab options).
+  @visibleForTesting
+  void resetUnlocksForTests() {
+    _unlockedAiTypes
+      ..clear()
+      ..add('chat');
+    _rescuerUnlocked = false;
+    _ownedLabOptions.clear();
+  }
+
+  /// Test builds only (Settings > diagnostics): opens every type, the rescuer and every lab option.
+  Future<void> unlockEverythingForTests(Iterable<String> aiTypeIds, Iterable<String> labOptionIds) async {
+    _unlockedAiTypes.addAll(aiTypeIds);
+    _rescuerUnlocked = true;
+    _ownedLabOptions.addAll(labOptionIds);
+    await save();
+    notifyListeners();
+  }
 
   /// The guided first match (G10c) has been shown or skipped: it never comes back.
   bool get tutorialDone => _tutorialDone;
@@ -126,6 +182,9 @@ class ProgressService extends ChangeNotifier {
         _dailyLastDate = map['dailyLastDate'] as String?;
         _languageCode = map['languageCode'] as String?;
         _tutorialDone = (map['tutorialDone'] as bool?) ?? false;
+        _unlockedAiTypes.addAll((map['unlockedAiTypes'] as List? ?? const []).cast<String>());
+        _rescuerUnlocked = (map['rescuerUnlocked'] as bool?) ?? false;
+        _ownedLabOptions.addAll((map['ownedLabOptions'] as List? ?? const []).cast<String>());
         _rewardedDay = (map['rewardedDay'] as String?) ?? '';
         _rewardedCount = (map['rewardedCount'] as int?) ?? 0;
 
@@ -166,6 +225,9 @@ class ProgressService extends ChangeNotifier {
         'dailyLastDate': _dailyLastDate,
         'languageCode': _languageCode,
         'tutorialDone': _tutorialDone,
+        'unlockedAiTypes': _unlockedAiTypes.toList(),
+        'rescuerUnlocked': _rescuerUnlocked,
+        'ownedLabOptions': _ownedLabOptions.toList(),
         'rewardedDay': _rewardedDay,
         'rewardedCount': _rewardedCount,
       };

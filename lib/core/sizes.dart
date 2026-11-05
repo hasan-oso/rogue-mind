@@ -51,5 +51,16 @@ abstract final class AppSizes {
   static const double abilityCardHeight = 90.0;
   static const double eventDialogMaxWidth = 420.0;
   static const double maxContentWidth = 600.0;
+
+  // AI screen (G11c): hexagonal ability nodes, details panel and ghost bars
+  static const double aiNodeRadius = 33.0;
+  static const double aiNodeGapX = 78.0;
+  static const double aiNodeGapY = 74.0;
+  static const double aiBranchGap = 28.0;
+  static const double aiDetailsWidth = 250.0;
+  static const double aiBarHeight = 10.0;
+
+  // Start sequence (G11c)
+  static const double setupCardWidth = 168.0;
 }
 
