@@ -151,6 +151,20 @@ class OpponentMoved extends EngineEvent {
   final String? regionId;
 }
 
+/// G11m: a big strike of the adversary is announced (it lands on [strikeDay]).
+class StrikeWarned extends EngineEvent {
+  const StrikeWarned(this.strikeId, this.strikeDay);
+  final String strikeId;
+  final int strikeDay;
+}
+
+/// G11m: a big strike landed; [regionIds] are the countries it hit (rings on the map).
+class StrikeHit extends EngineEvent {
+  const StrikeHit(this.strikeId, this.regionIds);
+  final String strikeId;
+  final List<String> regionIds;
+}
+
 class StartRegionChosen extends EngineEvent {
   const StartRegionChosen(this.regionId);
   final String regionId;

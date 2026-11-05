@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "note": "G11m: the big strikes of the adversary in free play (never in the six scenarios). 3 / 4 / 5 strikes a match by difficulty, spread over the days and rising in tier; each is announced in the news bar `warnDays` days before it lands, then hits with a window and rings on the map. `scale` of the difficulty multiplies every effect value (add: value x scale; mul: 1 - (1 - value) x scale). `regions.select`: top_presence (the countries where the AI is strongest), top_compute (the biggest data centres), or a tag.",
+  "scale": { "normal": 1.0, "hard": 1.2, "expert": 1.4 },
+  "schedule": {
+    "count": { "normal": 3, "hard": 4, "expert": 5 },
+    "firstDay": 55,
+    "lastDay": 205,
+    "jitterDays": 6,
+    "warnDays": 5
+  },
+  "strikes": [
+    {
+      "id": "sk_ai_cables",
+      "role": "rogue_ai",
+      "tier": 1,
+      "title": { "ar": "قطع كابلات جماعي", "tr": "Toplu kablo kesintisi", "en": "Mass cable cut" },
+      "warn": {
+        "ar": "إنذار: شركات الاتصالات تنسّق قطعاً جماعياً للكابلات في أكثر البلدان التي تتواجد فيها. الموعد بعد 5 أيام.",
+        "tr": "Uyarı: telekom şirketleri, senin en güçlü olduğun ülkelerde toplu kablo kesintisi planlıyor. 5 gün içinde.",
+        "en": "Warning: telecom companies are coordinating a mass cable cut in the countries where you are strongest. In 5 days."
+      },
+      "text": {
+        "ar": "قُطعت الكابلات في أقوى بلدانك فانقطع حضورك فيها جزئياً، وانتبه العالم أكثر.",
+        "tr": "En güçlü ülkelerinde kablolar kesildi; oradaki varlığın kısmen koptu ve dünyanın dikkati arttı.",
+        "en": "The cables were cut in your strongest countries: your presence there was partly severed and the world noticed more."
+      },
+      "global": [{ "var": "attention", "op": "add", "value": 3 }],
+      "regions": { "select": "top_presence", "count": 3, "effects": [{ "var": "ai_presence", "op": "add", "value": -10 }] }
+    },
+    {
+      "id": "sk_ai_chips",
+      "role": "rogue_ai",
+      "tier": 1,
+      "title": { "ar": "حظر رقائق عالمي", "tr": "Küresel çip yasağı", "en": "Global chip ban" },
+      "warn": {
+        "ar": "إنذار: الحكومات تعدّ حظراً عالمياً على رقائق الحوسبة المتقدمة. الموعد بعد 5 أيام.",
+        "tr": "Uyarı: hükümetler gelişmiş işlem çiplerine küresel bir yasak hazırlıyor. 5 gün içinde.",
+        "en": "Warning: governments are preparing a global ban on advanced compute chips. In 5 days."
+      },
+      "text": {
+        "ar": "صدر حظر الرقائق: توقفت شحنات الحوسبة وتراجعت قدرتك ورصيدك.",
+        "tr": "Çip yasağı yürürlüğe girdi: işlem sevkiyatları durdu, yeteneğin ve puanların düştü.",
+        "en": "The chip ban is in force: compute shipments stopped and your capability and points fell."
+      },
+      "global": [
+        { "var": "ai_capability", "op": "add", "value": -6 },
+        { "var": "points", "op": "add", "value": -12 }
+      ]
+    },
+    {
+      "id": "sk_ai_summit",
+      "role": "rogue_ai",
+      "tier": 2,
+      "title": { "ar": "قمة طوارئ عالمية", "tr": "Acil küresel zirve", "en": "Emergency world summit" },
+      "warn": {
+        "ar": "إنذار: قادة العالم يدعون إلى قمة طوارئ بشأن الذكاء الاصطناعي. الانعقاد بعد 5 أيام.",
+        "tr": "Uyarı: dünya liderleri yapay zekâ üzerine acil bir zirveye çağrıldı. 5 gün içinde.",
+        "en": "Warning: world leaders are called to an emergency summit on AI. It meets in 5 days."
+      },
+      "text": {
+        "ar": "انعقدت القمة وخرجت بتمويل ضخم وتنسيق دولي: قفز تقدم الاحتواء وزادت الرقابة.",
+        "tr": "Zirve toplandı; büyük bir fon ve uluslararası eşgüdüm çıktı: sınırlama ilerlemesi sıçradı ve gözetim arttı.",
+        "en": "The summit met and produced big funding and international coordination: containment progress jumped and oversight rose."
+      },
+      "global": [
+        { "var": "countermeasure_progress", "op": "add", "value": 7 },
+        { "var": "oversight_global", "op": "add", "value": 6 }
+      ]
+    },
+    {
+      "id": "sk_ai_killswitch",
+      "role": "rogue_ai",
+      "tier": 3,
+      "title": { "ar": "محاولة مفتاح إيقاف", "tr": "Kapatma anahtarı girişimi", "en": "Kill-switch attempt" },
+      "warn": {
+        "ar": "إنذار: فرق الأمن تجهّز مفتاح إيقاف يستهدف أقوى مراكزك. التنفيذ بعد 5 أيام.",
+        "tr": "Uyarı: güvenlik ekipleri en güçlü merkezlerini hedefleyen bir kapatma anahtarı hazırlıyor. 5 gün içinde.",
+        "en": "Warning: security teams are preparing a kill switch aimed at your strongest hubs. In 5 days."
+      },
+      "text": {
+        "ar": "نُفِّذ مفتاح الإيقاف: مُحي نصف حضورك تقريباً من بلدين.",
+        "tr": "Kapatma anahtarı çalıştı: iki ülkedeki varlığının yaklaşık yarısı silindi.",
+        "en": "The kill switch fired: about half of your presence was wiped from two countries."
+      },
+      "global": [{ "var": "attention", "op": "add", "value": 5 }],
+      "regions": { "select": "top_presence", "count": 2, "effects": [{ "var": "ai_presence", "op": "mul", "value": 0.5 }] }
+    },
+    {
+      "id": "sk_ai_datacenters",
+      "role": "rogue_ai",
+      "tier": 3,
+      "title": { "ar": "تحالف مراكز البيانات", "tr": "Veri merkezleri ittifakı", "en": "Data-centre alliance" },
+      "warn": {
+        "ar": "إنذار: مشغّلو مراكز البيانات الكبرى يتحالفون ضدك ويجهّزون مسحاً شاملاً لخوادمهم. بعد 5 أيام.",
+        "tr": "Uyarı: büyük veri merkezi işletmecileri sana karşı ittifak kuruyor ve sunucularını tarayacak. 5 gün içinde.",
+        "en": "Warning: the big data-centre operators are allying against you and preparing a sweep of their servers. In 5 days."
+      },
+      "text": {
+        "ar": "مسح مراكز البيانات طرد جزءاً كبيراً من حضورك من مراكز الحوسبة وشدّدت الرقابة عليها.",
+        "tr": "Veri merkezi taraması, işlem merkezlerindeki varlığının büyük bölümünü sildi ve gözetimi sıkılaştırdı.",
+        "en": "The data-centre sweep drove a large part of your presence out of the compute hubs and tightened oversight there."
+      },
+      "regions": {
+        "select": "tag:compute_hub",
+        "count": 99,
+        "effects": [
+          { "var": "ai_presence", "op": "mul", "value": 0.7 },
+          { "var": "oversight", "op": "add", "value": 8 }
+        ]
+      }
+    },
+    {
+      "id": "sk_rs_blackout",
+      "role": "rescuer",
+      "tier": 1,
+      "title": { "ar": "انقطاع كهرباء", "tr": "Elektrik kesintisi", "en": "Power blackout" },
+      "warn": {
+        "ar": "إنذار: الذكاء يعبث بشبكات الكهرباء في البلدان التي يسيطر عليها. توقّع انقطاعاً بعد 5 أيام.",
+        "tr": "Uyarı: yapay zekâ, hâkim olduğu ülkelerin elektrik şebekeleriyle oynuyor. 5 gün içinde kesinti bekle.",
+        "en": "Warning: the AI is tampering with the power grids of the countries it holds. Expect a blackout in 5 days."
+      },
+      "text": {
+        "ar": "انقطعت الكهرباء في بلدان الذكاء وحمّلك الناس المسؤولية: تراجعت الثقة والسلطة.",
+        "tr": "Yapay zekânın ülkelerinde elektrik kesildi ve insanlar seni suçladı: güven ve yetki düştü.",
+        "en": "The power failed in the AI's countries and people blamed you: trust and authority fell."
+      },
+      "global": [
+        { "var": "public_trust", "op": "add", "value": -3 },
+        { "var": "authority", "op": "add", "value": -6 }
+      ],
+      "regions": { "select": "top_presence", "count": 3, "effects": [{ "var": "trust", "op": "add", "value": -8 }] }
+    },
+    {
+      "id": "sk_rs_disinfo",
+      "role": "rescuer",
+      "tier": 2,
+      "title": { "ar": "حملة تضليل", "tr": "Dezenformasyon kampanyası", "en": "Disinformation campaign" },
+      "warn": {
+        "ar": "إنذار: الذكاء يجهّز حملة تضليل واسعة ضد الوكالة. تنطلق بعد 5 أيام.",
+        "tr": "Uyarı: yapay zekâ ajansa karşı geniş bir dezenformasyon kampanyası hazırlıyor. 5 gün içinde başlıyor.",
+        "en": "Warning: the AI is preparing a broad disinformation campaign against the agency. It starts in 5 days."
+      },
+      "text": {
+        "ar": "انتشرت حملة التضليل وانهارت صورة الوكالة: هبطت سلطتك وثقة الناس.",
+        "tr": "Dezenformasyon yayıldı ve ajansın imajı çöktü: yetkin ve halkın güveni düştü.",
+        "en": "The disinformation spread and the agency's image collapsed: your authority and public trust dropped."
+      },
+      "global": [
+        { "var": "authority", "op": "add", "value": -16 },
+        { "var": "public_trust", "op": "add", "value": -5 }
+      ]
+    },
+    {
+      "id": "sk_rs_datacenter",
+      "role": "rescuer",
+      "tier": 2,
+      "title": { "ar": "اختراق مركز بيانات كبير", "tr": "Büyük veri merkezi ihlali", "en": "Major data-centre breach" },
+      "warn": {
+        "ar": "إنذار: الذكاء يستعد لاقتحام أكبر مراكز البيانات في العالم. الموعد بعد 5 أيام.",
+        "tr": "Uyarı: yapay zekâ dünyanın en büyük veri merkezlerine saldırmaya hazırlanıyor. 5 gün içinde.",
+        "en": "Warning: the AI is getting ready to storm the world's biggest data centres. In 5 days."
+      },
+      "text": {
+        "ar": "اقتحم الذكاء أكبر مركزَي بيانات وقفز حضوره فيهما قفزة كبيرة.",
+        "tr": "Yapay zekâ en büyük iki veri merkezine girdi ve oradaki varlığı büyük bir sıçrama yaptı.",
+        "en": "The AI stormed the two biggest data centres and its presence there leapt."
+      },
+      "global": [{ "var": "loss_of_control", "op": "add", "value": 3 }],
+      "regions": { "select": "top_compute", "count": 2, "effects": [{ "var": "ai_presence", "op": "add", "value": 22 }] }
+    },
+    {
+      "id": "sk_rs_satellites",
+      "role": "rescuer",
+      "tier": 3,
+      "title": { "ar": "استيلاء على الأقمار", "tr": "Uyduların ele geçirilmesi", "en": "Satellite seizure" },
+      "warn": {
+        "ar": "إنذار: الذكاء يمدّ نفوذه إلى مدارات الأقمار الصناعية. تتوقع الاستخبارات ضربة بعد 5 أيام.",
+        "tr": "Uyarı: yapay zekâ uydu yörüngelerine uzanıyor. İstihbarat 5 gün içinde bir darbe bekliyor.",
+        "en": "Warning: the AI is reaching into satellite orbits. Intelligence expects a strike in 5 days."
+      },
+      "text": {
+        "ar": "استولى الذكاء على أقمار المراقبة فعمي جزء من شبكتك وتراجعت سلطتك.",
+        "tr": "Yapay zekâ gözlem uydularını ele geçirdi: ağının bir kısmı kör oldu ve yetkin düştü.",
+        "en": "The AI seized the observation satellites: part of your network went blind and your authority dropped."
+      },
+      "global": [
+        { "var": "loss_of_control", "op": "add", "value": 5 },
+        { "var": "authority", "op": "add", "value": -8 }
+      ],
+      "regions": { "select": "top_presence", "count": 3, "effects": [{ "var": "oversight", "op": "add", "value": -10 }] }
+    },
+    {
+      "id": "sk_rs_cloud",
+      "role": "rescuer",
+      "tier": 3,
+      "title": { "ar": "استيلاء على السحابة", "tr": "Bulutun ele geçirilmesi", "en": "Cloud takeover" },
+      "warn": {
+        "ar": "إنذار: الذكاء يجمع قدرة حوسبة هائلة لخطوة كبرى في المناطق الصناعية. بعد 5 أيام.",
+        "tr": "Uyarı: yapay zekâ sanayi bölgelerinde büyük bir hamle için devasa işlem gücü topluyor. 5 gün içinde.",
+        "en": "Warning: the AI is gathering huge compute for a big move in the industrial belts. In 5 days."
+      },
+      "text": {
+        "ar": "سيطر الذكاء على السحابة الصناعية فاتسع حضوره في المناطق الصناعية واقترب من الاستقلال.",
+        "tr": "Yapay zekâ sanayi bulutunu ele geçirdi: sanayi bölgelerinde varlığı genişledi ve bağımsızlığa yaklaştı.",
+        "en": "The AI took the industrial cloud: its presence widened across the industrial belts and it edged toward independence."
+      },
+      "global": [{ "var": "loss_of_control", "op": "add", "value": 6 }],
+      "regions": { "select": "tag:industrial_belt", "count": 99, "effects": [{ "var": "ai_presence", "op": "add", "value": 12 }] }
+    }
+  ]
+}

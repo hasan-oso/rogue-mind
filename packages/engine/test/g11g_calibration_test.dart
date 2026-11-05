@@ -9,7 +9,7 @@ void main() {
   Map<String, dynamic> load() {
     final names = [
       'scenarios', 'balance', 'regions', 'abilities_rescuer', 'abilities_rogue', 'ads_config', 'lab_features', 'economy',
-      'actions', 'ai_types', 'free_play', 'free_events', 'lab_slots', 'network', 'ui_strings',
+      'actions', 'ai_types', 'free_play', 'free_events', 'free_strikes', 'lab_slots', 'network', 'ui_strings',
     ];
     final root = Directory('../../data').existsSync() ? '../../data' : 'data';
     return {for (final n in names) n: jsonDecode(File('$root/$n.json').readAsStringSync()) as Map<String, dynamic>};

@@ -30,7 +30,11 @@ enum AdWatchOutcome {
 
 /// A window of free play that is not a decision (docs/G11_SPEC.md 3.4): [InfoWindow.firstBreach] and [InfoWindow.discovery].
 class InfoWindow {
-  const InfoWindow(this.id, this.body);
+  const InfoWindow(this.id, this.body, {this.title});
+  static const String strikePrefix = 'strike_'; // l10n-ok: window id prefix (G11m: a big strike of the adversary)
+
+  /// The title in the three languages (the strikes); the other windows have their own titles.
+  final Map<String, dynamic>? title;
   static const String firstBreach = 'first_breach'; // l10n-ok: window id
   static const String discovery = 'discovery'; // l10n-ok: window id
 
@@ -586,6 +590,20 @@ class MatchController extends ChangeNotifier {
           if (isFree && !_firstBreachDone) {
             _firstBreachDone = true;
             _infoQueue.add(InfoWindow(InfoWindow.firstBreach, t is Map ? _localizedNews(t.cast<String, dynamic>(), regionId) : null));
+          }
+        case StrikeWarned(:final strikeId):
+          // G11m: five days ahead, a headline in the news bar
+          final def = GameRepository.instance.strikeDef(strikeId);
+          if (def != null) _addNews('strike_warn', (def['warn'] as Map).cast<String, dynamic>(), id: 'strike_warn_$strikeId'); // l10n-ok: news kind
+        case StrikeHit(:final strikeId, :final regionIds):
+          // G11m: it landed: a window (important), the headline, rings on every country it hit
+          final def = GameRepository.instance.strikeDef(strikeId);
+          if (def != null) {
+            _addNews('strike', (def['text'] as Map).cast<String, dynamic>(), id: 'strike_$strikeId'); // l10n-ok: news kind
+            _infoQueue.add(InfoWindow('${InfoWindow.strikePrefix}$strikeId', (def['text'] as Map).cast<String, dynamic>(), title: (def['title'] as Map).cast<String, dynamic>()));
+          }
+          for (final id in regionIds) {
+            _flashes.add(MapFlash(id, 'strike', state.day)); // l10n-ok: kind code
           }
         default:
           break;

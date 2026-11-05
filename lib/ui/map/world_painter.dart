@@ -655,6 +655,7 @@ class WorldDynamicPainter extends CustomPainter {
         'campaign' => AppColors.oversight, // l10n-ok: kind code, not text
         'spread' => AppColors.presence, // l10n-ok: kind code, not text
         'breach' => AppColors.bubble, // l10n-ok: kind code, not text
+        'strike' => AppColors.presence, // l10n-ok: kind code, not text (G11m: a big strike of the adversary)
         _ => AppColors.primary,
       };
       final fade = (1.0 - ring.age / 3.0).clamp(0.0, 1.0);

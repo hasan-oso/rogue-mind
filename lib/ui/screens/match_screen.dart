@@ -203,14 +203,14 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     _infoPrevSpeed = prev; // kept across a queue of windows: the speed of before the first one comes back after the last
     _controller.setSpeed(0);
     final first = info.id == InfoWindow.firstBreach;
-    final body = first
-        ? (((info.body?[lang] ?? info.body?['en']) as String?) ?? '')
-        : (_controller.isRescuer ? l.windowDiscoveryRescuer : l.windowDiscoveryRogue);
+    final strike = info.id.startsWith(InfoWindow.strikePrefix);
+    String text(Map<String, dynamic>? m) => ((m?[lang] ?? m?['en']) as String?) ?? '';
+    final body = first || strike ? text(info.body) : (_controller.isRescuer ? l.windowDiscoveryRescuer : l.windowDiscoveryRogue);
     _openFullScreen(
       () => _WelcomeCard(
         cardKey: Key('info_window_${info.id}'),
         okKey: Key('info_ok_${info.id}'),
-        title: first ? l.windowFirstBreachTitle : l.windowDiscoveryTitle,
+        title: strike ? text(info.title) : (first ? l.windowFirstBreachTitle : l.windowDiscoveryTitle),
         body: body,
         okLabel: l.setupOk,
         onOk: () {

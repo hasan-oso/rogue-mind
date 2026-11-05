@@ -34,7 +34,7 @@ const _allBots = ['bot_idle', 'bot_none', 'bot_none20', 'bot_smart', 'bot_greedy
 Map<String, dynamic> loadData(String root) {
   final files = [
     'scenarios', 'balance', 'regions', 'abilities_rescuer', 'abilities_rogue', 'ads_config', 'lab_features', 'economy',
-    'actions', 'ai_types', 'free_play', 'free_events', 'lab_slots', 'network',
+    'actions', 'ai_types', 'free_play', 'free_events', 'free_strikes', 'lab_slots', 'network',
   ];
   return {for (final f in files) f: jsonDecode(File('$root/$f.json').readAsStringSync()) as Map<String, dynamic>};
 }
@@ -42,6 +42,42 @@ Map<String, dynamic> loadData(String root) {
 int _cost(Engine e, String id) => e.abilityCostOf(id) ?? 9999;
 
 bool _ok(List<EngineEvent> r) => r.every((e) => e is! CommandRejected);
+
+/// G11m: the price of the cheapest ability the player could buy now if the points allowed (requirements met, no conflict); null when none is left.
+int? _cheapestOpen(Engine e, List<Map<String, dynamic>> abilities) {
+  final owned = e.state.ownedAbilityIds;
+  int? best;
+  for (final a in abilities) {
+    if (owned.contains(a['id'])) continue;
+    final req = (a['requires'] as List? ?? const []).cast<String>();
+    final conf = (a['conflicts'] as List? ?? const []).cast<String>();
+    if (!req.every(owned.contains) || conf.any(owned.contains)) continue;
+    final c = _cost(e, a['id'] as String);
+    if (best == null || c < best) best = c;
+  }
+  return best;
+}
+
+/// G11m: what a good player reads in a decision: the value of a choice for [role] (points and what helps it, minus what the
+/// choice costs, minus what helps the opponent). A rough, honest weighing - the same for every choice of every event.
+double _choiceScore(Map<String, dynamic> choice, String role) {
+  const good = {
+    'rogue_ai': {'points': 1.0, 'ai_capability': 1.0, 'ai_stealth': 1.2, 'public_trust': 0.6, 'autonomy_progress': 4.0, 'ai_presence': 0.5, 'trust': 0.2},
+    'rescuer': {'points': 1.0, 'containment_progress': 4.0, 'public_trust': 0.6, 'authority': 0.5, 'oversight_global': 0.8, 'oversight': 0.3, 'trust': 0.3},
+  };
+  const bad = {
+    'rogue_ai': {'attention': 1.2, 'countermeasure_progress': 4.0, 'oversight_global': 1.0, 'oversight': 0.3},
+    'rescuer': {'loss_of_control': 4.0, 'ai_presence': 0.5, 'attention': 0.0},
+  };
+  var s = -((choice['costPoints'] as num?) ?? 0).toDouble();
+  for (final f in (choice['effects'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+    final v = f['var'] as String;
+    final value = (f['value'] as num).toDouble();
+    if (f['op'] == 'mul') continue;
+    s += value * (good[role]![v] ?? 0.0) - value * (bad[role]![v] ?? 0.0);
+  }
+  return s;
+}
 
 void _resolveEvent(Engine e, List<int> Function(int n) order) {
   final pending = e.state.pendingEvent;
@@ -70,9 +106,12 @@ class Cell {
   double days = 0;
   double winDays = 0;
   double points = 0;
+  int shortDays = 0; // G11m: days on which the points were below the cheapest ability that could be bought
+  int countedDays = 0;
   final Map<String, int> reasons = {};
   double get winRate => 100.0 * (wins + narrowWins) / matches;
   double get strictWinRate => 100.0 * wins / matches;
+  double get shortPct => countedDays == 0 ? 0 : 100.0 * shortDays / countedDays;
 }
 
 List<String> _categoryOrder(Engine e, String role) {
@@ -388,6 +427,10 @@ Cell runCell({
           final r = rnd.nextDouble();
           final first = r < 0.5 ? 0 : (r < 0.85 ? 1 : 2);
           _resolveEvent(e, (n) => [first >= n ? n - 1 : first, 0]);
+        } else if (bot == 'bot_smart') {
+          final choices = (e.state.pendingEvent!['choices'] as List? ?? const []).cast<Map<String, dynamic>>();
+          final order = [for (var i = 0; i < choices.length; i++) i]..sort((a, b) => _choiceScore(choices[b], role).compareTo(_choiceScore(choices[a], role)));
+          _resolveEvent(e, (n) => order);
         } else {
           _resolveEvent(e, (n) => [for (var i = 0; i < n; i++) i]);
         }
@@ -429,6 +472,13 @@ Cell runCell({
         final opp = role == 'rescuer' ? e.state.globalVars.lossOfControl : e.state.globalVars.countermeasureProgress;
         if (opp >= 50 && adHooks.contains('delay_opponent') && (used['delay_opponent'] ?? 0) < 2 && _ok(e.apply(const ApplyAdReward('delay_opponent')))) used['delay_opponent'] = (used['delay_opponent'] ?? 0) + 1;
         if (role == 'rescuer' && day % 30 == 0 && adHooks.contains('intel_report') && (used['intel_report'] ?? 0) < 2 && _ok(e.apply(const ApplyAdReward('intel_report')))) used['intel_report'] = (used['intel_report'] ?? 0) + 1;
+      }
+      if (bot != 'bot_idle') {
+        final cheapest = _cheapestOpen(e, abilities);
+        if (cheapest != null) {
+          cell.countedDays++;
+          if (e.state.globalVars.points < cheapest) cell.shortDays++;
+        }
       }
       e.step();
     }
@@ -498,6 +548,22 @@ void main(List<String> args) {
       params[parts[2]] = v; // a new key is allowed (the optional autonomyMult of any type)
       return;
     }
+    if (parts[0] == 'strikes') {
+      // strikes.<a>.<b>... : a dotted path into data/free_strikes.json (strikes.scale.expert=1.5, strikes.schedule.count.hard=4)
+      var node = data['free_strikes'] as Map<String, dynamic>;
+      for (var i = 1; i < parts.length - 1; i++) {
+        node = node[parts[i]] as Map<String, dynamic>;
+      }
+      node[parts.last] = v;
+      return;
+    }
+    if (parts[0] == 'sk') {
+      // sk.<strike id>.<effect index>.<global|regions>=value : the value of the n-th effect of one strike
+      final s = ((data['free_strikes'] as Map<String, dynamic>)['strikes'] as List).cast<Map<String, dynamic>>().firstWhere((x) => x['id'] == parts[1]);
+      final list = (parts[3] == 'global' ? s['global'] : (s['regions'] as Map<String, dynamic>)['effects']) as List;
+      (list[int.parse(parts[2])] as Map<String, dynamic>)['value'] = v;
+      return;
+    }
     if (parts[0] == 'ads') {
       // ads.<hook>.<effect value> : the value of a rewarded hook of data/ads_config.json
       final hook = ((data['ads_config'] as Map<String, dynamic>)['rewarded'] as Map<String, dynamic>)[parts[1]] as Map<String, dynamic>;
@@ -526,7 +592,7 @@ void main(List<String> args) {
     }
     node[parts.last] = v;
   });
-  print('role,bot,type,difficulty,winPct,strictWinPct,avgDays,avgWinDay,avgPoints,reasons');
+  print('role,bot,type,difficulty,winPct,strictWinPct,avgDays,avgWinDay,avgPoints,reasons,shortPct');
   for (final b in bots) {
     for (final t in types) {
       for (final d in diffs) {
@@ -534,7 +600,7 @@ void main(List<String> args) {
         final reasons = c.reasons.entries.map((e) => '${e.key}:${e.value}').join('|');
         final wins = c.wins + c.narrowWins;
         print('$role,$b,$t,$d,${c.winRate.toStringAsFixed(1)},${c.strictWinRate.toStringAsFixed(1)},${(c.days / matches).toStringAsFixed(1)},'
-            '${wins == 0 ? 0 : (c.winDays / wins).toStringAsFixed(1)},${(c.points / matches).toStringAsFixed(1)},$reasons');
+            '${wins == 0 ? 0 : (c.winDays / wins).toStringAsFixed(1)},${(c.points / matches).toStringAsFixed(1)},$reasons,${c.shortPct.toStringAsFixed(1)}');
       }
     }
   }

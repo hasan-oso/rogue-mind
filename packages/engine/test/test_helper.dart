@@ -15,6 +15,7 @@ Map<String, dynamic> loadTestData([String rootPath = '../../data']) {
     'ai_types',
     'free_play',
     'free_events',
+    'free_strikes',
     'lab_slots',
     'network',
   ];

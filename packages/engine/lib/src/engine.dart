@@ -19,6 +19,7 @@ import 'rules/opponent.dart';
 import 'rules/closures.dart';
 import 'rules/roles.dart';
 import 'rules/spread.dart';
+import 'rules/strikes.dart';
 
 class Engine {
   Engine({
@@ -65,6 +66,10 @@ class Engine {
   late RoleStepSimulator _roleSim;
   late OpponentSimulator _opponentSim;
   late EventSimulator _eventSim;
+
+  /// G11m: the adversary's big strikes (free play only; null in the six scenarios).
+  StrikeSimulator? _strikeSim;
+  List<StrikePlanItem> get strikePlan => _strikeSim?.plan ?? const [];
   late EndingEvaluator _endingEvaluator;
   AiTypeRules _type = AiTypeRules.none;
   NetworkChannels? _network;
@@ -169,7 +174,7 @@ class Engine {
       locMult: scenarioOverride('locMult'),
       cmMult: scenarioOverride('cmMult'),
       autonomyMult: _type.autonomyMult,
-      incomeMult: optionalOverride('incomeMult') ?? 1.0,
+      incomeMult: (optionalOverride('incomeMult') ?? 1.0) * (isFree ? ((_scarcity('incomeByDifficulty') as Map<String, dynamic>)[difficulty] as num).toDouble() : 1.0),
       bubbleChance: optionalOverride('bubbleChance'),
     );
     _opponentSim = OpponentSimulator(
@@ -185,6 +190,10 @@ class Engine {
       constants: balanceConstants,
       rules: rules,
     );
+    final strikes = data['free_strikes'] as Map<String, dynamic>?;
+    if (isFree && strikes != null && strikes.isNotEmpty) {
+      _strikeSim = StrikeSimulator(config: strikes, role: scenarioJson['role'] as String, difficulty: difficulty, seed: seed);
+    }
     _endingEvaluator = EndingEvaluator(balanceConstants, freeRuleset: isFree);
 
     _calcOpponentParams();
@@ -460,9 +469,22 @@ class Engine {
     if (labEffects.abilityCostPct != 0) {
       cost = (cost * (1.0 + labEffects.abilityCostPct / 100.0)).round();
     }
+    // G11m, scarcity (free play only): every ability already owned makes the next one dearer
+    if (isFree) {
+      final esc = (_scarcity('priceEscalationPerOwned') as Map<String, dynamic>)[difficulty] as num;
+      cost = (cost * (1.0 + esc.toDouble() * state.ownedAbilityIds.length)).round();
+    }
     if (priceFactor != 1.0) cost = (cost * priceFactor).round();
     if (cost < 1) cost = 1;
     return cost;
+  }
+
+  /// data/balance.json constants.scarcity (G11m): `priceEscalationPerOwned` and `incomeByDifficulty`, each by difficulty.
+  dynamic _scarcity(String key) {
+    final s = balanceConstants['scarcity'] as Map<String, dynamic>?;
+    final v = s?[key];
+    if (v == null) throw StateError('balance.json constants.scarcity.$key is missing');
+    return v;
   }
 
   /// What [abilityId] costs the player now (null for an unknown id): for the AI screen.
@@ -1058,6 +1080,10 @@ class Engine {
     // 1. Scripted events, Milestones, Tutorial, Random Event (D04)
     final eventEvents = _eventSim.step(state);
     emitted.addAll(eventEvents);
+
+    // G11m (before the check below: a decision window never delays a strike): the adversary's big strikes (announced, then landing)
+    final strikeSim = _strikeSim;
+    if (strikeSim != null) emitted.addAll(strikeSim.step(state, pointsMax: (balanceConstants['pointsMax'] as num).toDouble()));
 
     // If an event fired that requires player choice, pause day progression
     if (state.pendingEvent != null) {

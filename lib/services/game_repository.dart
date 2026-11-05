@@ -11,6 +11,7 @@ class GameRepository {
   Map<String, dynamic>? _abilitiesRescuerJson;
   Map<String, dynamic>? _abilitiesRogueJson;
   Map<String, dynamic>? _labFeaturesJson;
+  Map<String, dynamic>? _freeStrikesJson;
   Map<String, dynamic>? _economyJson;
   Map<String, dynamic>? _adsConfigJson;
   Map<String, dynamic>? _actionsJson;
@@ -43,6 +44,7 @@ class GameRepository {
 
     _labSlotsJson = jsonDecode(await rootBundle.loadString('data/lab_slots.json')) as Map<String, dynamic>;
     _freeEventsJson = jsonDecode(await rootBundle.loadString('data/free_events.json')) as Map<String, dynamic>;
+    _freeStrikesJson = jsonDecode(await rootBundle.loadString('data/free_strikes.json')) as Map<String, dynamic>;
 
     _isLoaded = true;
   }
@@ -127,6 +129,14 @@ class GameRepository {
   /// data/actions.json: strategic and local actions (D75) and the world rules (closures, economy, breach, status).
   Map<String, dynamic> get actionsRaw => _actionsJson ?? {};
 
+  /// G11m: the adversary's big strikes (data/free_strikes.json): the texts of the warnings and of the windows.
+  Map<String, dynamic>? strikeDef(String id) {
+    for (final s in (_freeStrikesJson?['strikes'] as List? ?? const [])) {
+      if ((s as Map)['id'] == id) return s.cast<String, dynamic>();
+    }
+    return null;
+  }
+
   Map<String, dynamic> get fullData => {
         'scenarios': _scenariosJson ?? {},
         'regions': _regionsJson ?? {},
@@ -140,6 +150,7 @@ class GameRepository {
         'ai_types': _aiTypesJson ?? {},
         'free_play': _freePlayJson ?? {},
         'free_events': _freeEventsJson ?? {},
+        'free_strikes': _freeStrikesJson ?? {},
         'lab_slots': _labSlotsJson ?? {},
         'network': _networkJson ?? {},
       };

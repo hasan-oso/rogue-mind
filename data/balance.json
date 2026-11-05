@@ -14,6 +14,10 @@
         "contBase": 1.0,
         "capBase": 0.9,
         "stealthCut": 0.4,
+        "scarcity": {
+            "priceEscalationPerOwned": { "normal": 0.02, "hard": 0.035, "expert": 0.05 },
+            "incomeByDifficulty": { "normal": 1.0, "hard": 0.92, "expert": 0.82 }
+        },
         "ptsBase": 0.75,
         "autBase": 0.5332,
         "cmBase": 1.12,

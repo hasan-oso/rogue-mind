@@ -98,6 +98,7 @@ class DataValidator {
       'ai_types.json',
       'free_play.json',
       'free_events.json',
+      'free_strikes.json',
       'lab_slots.json',
     ];
 
@@ -134,6 +135,7 @@ class DataValidator {
       'ai_types.json',
       'free_play.json',
       'free_events.json',
+      'free_strikes.json',
       'lab_slots.json',
     ];
 
@@ -189,9 +191,97 @@ class DataValidator {
     _validateAiTypes(errors, warnings);
     _validateFreePlay(errors, warnings);
     _validateFreeEvents(errors, warnings);
+    _validateFreeStrikes(errors, warnings);
     _validateLabSlots(errors, warnings);
 
     return ValidationResult(errors: errors, warnings: warnings);
+  }
+
+  /// data/free_strikes.json (G11m): the adversary's big strikes of free play - 5 or more per role in three tiers, each with a title,
+  /// a warning and a text in the three languages, known variables and a count of strikes per difficulty that the strikes can fill.
+  void _validateFreeStrikes(List<String> errors, List<String> warnings) {
+    final d = data['free_strikes'] as Map<String, dynamic>?;
+    if (d == null) {
+      errors.add('Missing free_strikes.json data');
+      return;
+    }
+    const globalVars = {
+      'points', 'attention', 'loss_of_control', 'public_trust', 'oversight_global', 'ai_capability', 'ai_stealth',
+      'containment_progress', 'autonomy_progress', 'countermeasure_progress', 'authority',
+    };
+    const regionVars = {'ai_presence', 'oversight', 'trust'};
+    const ops = {'add', 'mul'};
+    final scale = d['scale'] as Map<String, dynamic>? ?? const {};
+    final sched = d['schedule'] as Map<String, dynamic>? ?? const {};
+    final count = sched['count'] as Map<String, dynamic>? ?? const {};
+    for (final diff in ['normal', 'hard', 'expert']) {
+      final s = scale[diff];
+      if (s is! num || s <= 0) errors.add('free_strikes: scale.$diff must be a positive number');
+      final c = count[diff];
+      if (c is! num || c < 1 || c > 8) errors.add('free_strikes: schedule.count.$diff must be a number from 1 to 8');
+    }
+    for (final k in ['firstDay', 'lastDay', 'jitterDays', 'warnDays']) {
+      if (sched[k] is! num) errors.add('free_strikes: schedule.$k is missing');
+    }
+    final first = (sched['firstDay'] as num?)?.toInt() ?? 0;
+    final last = (sched['lastDay'] as num?)?.toInt() ?? 0;
+    final jitter = (sched['jitterDays'] as num?)?.toInt() ?? 0;
+    final warn = (sched['warnDays'] as num?)?.toInt() ?? 0;
+    if (first - jitter - warn < 1 || last + jitter >= 240 || first >= last) errors.add('free_strikes: the schedule must fit between day 1 and day 239 (first - jitter - warn >= 1, last + jitter < 240)');
+    final strikes = (d['strikes'] as List? ?? const []).cast<Map<String, dynamic>>();
+    final perRole = <String, int>{};
+    final ids = <String>{};
+    void langs(String where, dynamic m) {
+      if (m is! Map) {
+        errors.add('free_strikes $where: missing text');
+        return;
+      }
+      for (final l in ['ar', 'tr', 'en']) {
+        if ((m[l] as String? ?? '').trim().isEmpty) errors.add('free_strikes $where: missing $l');
+      }
+    }
+
+    void effects(String where, dynamic list, Set<String> vars) {
+      for (final e in (list as List? ?? const []).cast<Map<String, dynamic>>()) {
+        if (!vars.contains(e['var'])) errors.add('free_strikes $where: unknown variable ${e['var']}');
+        if (!ops.contains(e['op'])) errors.add('free_strikes $where: op must be add or mul');
+        final v = e['value'];
+        if (v is! num) {
+          errors.add('free_strikes $where: value must be a number');
+        } else if (e['op'] == 'mul' && (v <= 0 || v >= 1)) {
+          errors.add('free_strikes $where: a mul strike must shrink (0 < value < 1)');
+        }
+      }
+    }
+
+    for (final s in strikes) {
+      final id = s['id'] as String? ?? '?';
+      if (!ids.add(id)) errors.add('free_strikes: duplicate id $id');
+      final role = s['role'] as String?;
+      if (role != 'rogue_ai' && role != 'rescuer') {
+        errors.add('free_strikes $id: role must be rogue_ai or rescuer');
+      } else {
+        perRole[role!] = (perRole[role] ?? 0) + 1;
+      }
+      final tier = s['tier'];
+      if (tier is! num || tier < 1 || tier > 3) errors.add('free_strikes $id: tier must be 1, 2 or 3');
+      langs('$id title', s['title']);
+      langs('$id warn', s['warn']);
+      langs('$id text', s['text']);
+      effects('$id global', s['global'], globalVars);
+      final reg = s['regions'] as Map<String, dynamic>?;
+      if (reg != null) {
+        final sel = reg['select'] as String? ?? '';
+        if (sel != 'top_presence' && sel != 'top_compute' && !sel.startsWith('tag:')) errors.add('free_strikes $id: unknown region selector $sel');
+        if (reg['count'] is! num) errors.add('free_strikes $id: regions.count is missing');
+        effects('$id regions', reg['effects'], regionVars);
+      }
+      if (s['global'] == null && reg == null) errors.add('free_strikes $id: a strike with no effect');
+    }
+    final maxCount = [for (final diff in ['normal', 'hard', 'expert']) (count[diff] as num?)?.toInt() ?? 0].fold<int>(0, (a, b) => a > b ? a : b);
+    for (final role in ['rogue_ai', 'rescuer']) {
+      if ((perRole[role] ?? 0) < maxCount) errors.add('free_strikes: $role needs at least $maxCount strikes (it has ${perRole[role] ?? 0})');
+    }
   }
 
   /// data/free_events.json (G11i): the decision windows of free play - seven per role, each with 2-3 choices and a numeric effect
@@ -480,6 +570,25 @@ class DataValidator {
       for (final role in ['rescuer', 'rogue_ai']) {
         final v = scaleMap[role];
         if (v is! num || v < 1 || v > 100) errors.add('balance.json pointsDisplayScale.$role must be a number from 1 to 100');
+      }
+    }
+
+    // G11m: scarcity of free play (dearer abilities with every purchase, a smaller income on the harder levels)
+    final scarcity = c['scarcity'];
+    if (scarcity is! Map) {
+      errors.add('balance.json missing mandatory constant: scarcity');
+    } else {
+      for (final k in ['priceEscalationPerOwned', 'incomeByDifficulty']) {
+        final m = scarcity[k];
+        if (m is! Map) {
+          errors.add('balance.json scarcity.$k is missing');
+          continue;
+        }
+        for (final d in ['normal', 'hard', 'expert']) {
+          final v = m[d];
+          if (v is! num || v < 0 || v > 3) errors.add('balance.json scarcity.$k.$d must be a number from 0 to 3');
+          if (k == 'incomeByDifficulty' && v is num && v <= 0) errors.add('balance.json scarcity.$k.$d must be positive');
+        }
       }
     }
 
