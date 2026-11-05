@@ -89,15 +89,15 @@ void main() {
     await tester.pump();
     String count(int i) => tester.widget<Text>(find.descendant(of: find.byKey(Key('ai_tab_$i')), matching: find.byKey(const Key('tab_count')))).data!;
     expect(count(0), '0/11');
-    expect(count(1), '0/5');
-    expect(count(2), '0/10');
+    expect(find.descendant(of: find.byKey(const Key('ai_tab_1')), matching: find.byKey(const Key('tab_count'))), findsNothing, reason: 'the isolation tab is seven cards, not a tree');
+    expect(count(2), '0/15', reason: 'G11j: the infrastructure tree moved to the response tab (5 + 5 + 5)');
     expect(find.descendant(of: find.byKey(const Key('ai_tab_3')), matching: find.byKey(const Key('tab_count'))), findsNothing, reason: 'operations has no tree');
     c.state.globalVars.points = 500;
     c.buyAbility('r_res_1');
     c.buyAbility('r_inf_1');
     await tester.pump();
     expect(count(0), '1/11');
-    expect(count(1), '1/5');
+    expect(count(2), '1/15');
     expect(find.byKey(const Key('ai_authority')), findsOneWidget, reason: 'authority sits next to the points');
     expect(find.byKey(const Key('rescuer_bars')), findsOneWidget);
     for (final k in ['bar_points', 'bar_rate', 'bar_danger', 'bar_rebel']) {
@@ -137,7 +137,15 @@ void main() {
     await icons(tester);
     await tester.pumpWidget(host(c, tab: 1));
     await tester.pump();
-    expect(find.byKey(const Key('node_r_inf_1')), findsOneWidget, reason: 'the infrastructure tree sits in this tab');
+    // G11j: seven big cards, one per real continent, three switches in each
+    final continents = (GameRepository.instance.regionsRaw['continents'] as List).cast<Map<String, dynamic>>();
+    expect(continents.length, 7);
+    for (final k in continents) {
+      expect(find.byKey(Key('continent_${k['id']}')), findsOneWidget, reason: k['id'] as String);
+      for (final ch in ['fibre', 'cable', 'sat']) {
+        expect(find.byKey(Key('cut_${k['id']}_$ch')), findsOneWidget, reason: '${k['id']} $ch');
+      }
+    }
     final continent = c.state.regions['amavi']!.continent;
     final inside = c.state.regions.values.where((r) => r.continent == continent).map((r) => r.id).toList();
     expect(textOf(tester, const Key('isolation_upkeep')), 'لا عزل نشط');
@@ -147,6 +155,12 @@ void main() {
     expect(c.activeIsolationCount, inside.length);
     expect(c.state.isolations.keys.toSet(), inside.toSet());
     expect(textOf(tester, const Key('isolation_upkeep')), contains('نقطة'));
+    expect(textOf(tester, Key('cut_state_${continent}_cable')), contains('كل البلدان'), reason: 'the card says the whole continent is cut');
+    // a cut continent is tinted on the map with its own colour (an ARGB value above the three status indexes)
+    for (final id in inside) {
+      expect(c.regionStatusIndex[id]!, greaterThan(2), reason: id);
+    }
+    expect(c.regionStatusIndex.entries.where((e) => !inside.contains(e.key)).every((e) => e.value <= 2), isTrue);
     final upkeep = c.isolationUpkeep;
     expect(upkeep, closeTo(inside.length * c.isolationCostPerDay('cable'), 1e-9));
 
@@ -159,6 +173,7 @@ void main() {
     await tester.pump();
     expect(c.activeIsolationCount, 0);
     expect(textOf(tester, const Key('isolation_upkeep')), 'لا عزل نشط');
+    expect(c.regionStatusIndex.values.every((v) => v <= 2), isTrue, reason: 'cancelled: the tint goes away');
   });
 
   testWidgets('operations tab: two idle teams; sending one shows its trip; a third trip waits for a free team', (tester) async {

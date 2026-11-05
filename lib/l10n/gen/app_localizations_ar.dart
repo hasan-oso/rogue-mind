@@ -1610,6 +1610,110 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resultTitleCountermeasuresCompleted => 'احتواك البشر';
 
   @override
+  String get aiworldBreached => 'مناطق مخترَقة';
+
+  @override
+  String get aiworldContained => 'مناطق مُحتواة';
+
+  @override
+  String get aiworldDaysLeft => 'أيام متبقية';
+
+  @override
+  String get aiworldHealthy => 'عالم سليم';
+
+  @override
+  String get aiworldHealthyNote =>
+      'الجزء غير المخترَق من العالم، موزوناً بالسكان';
+
+  @override
+  String get aiworldContainmentTitle => 'الاحتواء البشري';
+
+  @override
+  String get aiworldContainNone => 'لم يُكتشف بعد';
+
+  @override
+  String get aiworldContainPreparing => 'يُحضَّر';
+
+  @override
+  String get aiworldContainFar => '> 10 سنوات';
+
+  @override
+  String aiworldContainEta(Object n) {
+    return 'الزمن المتوقع: $n يوماً';
+  }
+
+  @override
+  String get aiworldOpponentTitle => 'تقدم الذكاء المارق';
+
+  @override
+  String get windowFirstBreachTitle => 'أول اختراق';
+
+  @override
+  String get windowDiscoveryTitle => 'تم الاكتشاف';
+
+  @override
+  String get windowDiscoveryRogue =>
+      'العالم لاحظ وجودك. من الآن يطاردك البشر؛ اخفِ آثارك أو أسرع.';
+
+  @override
+  String get windowDiscoveryRescuer =>
+      'جرى التعرف على النظام. صار تحت المراقبة؛ احتوِه قبل أن يبلغ الاستقلال.';
+
+  @override
+  String get isolateStateAll => 'كل البلدان';
+
+  @override
+  String isolateStateSome(Object n, Object m) {
+    return '$n من $m بلداً';
+  }
+
+  @override
+  String get isolateStateOff => 'مفتوح';
+
+  @override
+  String get intelTitle => 'تقرير استخباراتي';
+
+  @override
+  String intelLine(Object region, Object p, Object o) {
+    return '$region: حضور الذكاء $p%، الرقابة $o';
+  }
+
+  @override
+  String intelClean(Object region) {
+    return '$region: لا أثر للذكاء';
+  }
+
+  @override
+  String get setupDiffNormalL1 => 'الخصم يتحرك بسرعته المعتادة';
+
+  @override
+  String get setupDiffNormalL2 => 'أسعار القدرات عادية';
+
+  @override
+  String get setupDiffNormalL3 => 'بداية عادلة لأول تجربة';
+
+  @override
+  String get setupDiffHardL1 => 'الخصم أسرع وأقوى';
+
+  @override
+  String get setupDiffHardL2 => 'الأسعار أعلى بـ3%';
+
+  @override
+  String get setupDiffHardL3 => 'يتكيّف مع حركتك أبكر';
+
+  @override
+  String get setupDiffExpertL1 => 'الخصم في أقصى قوته';
+
+  @override
+  String get setupDiffExpertL2 => 'الأسعار أعلى بـ6%';
+
+  @override
+  String get setupDiffExpertL3 => 'الخطأ يُعاقَب سريعاً';
+
+  @override
+  String get labDiscovered => 'المختبر المكتشف';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

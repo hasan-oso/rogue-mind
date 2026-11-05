@@ -3,6 +3,7 @@ import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
 import '../../ads/result_leave.dart';
 import '../widgets/hook_ad_button.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/num_format.dart';
@@ -113,6 +114,10 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           learn: widget.learn,
         );
     _controller.addListener(_onControllerUpdate);
+    // a decision or a window that was already pending when the screen opened (a resumed match) shows without waiting for a tick
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _onControllerUpdate();
+    });
     AudioService.instance.startMusic(); // the danger follows once the controller notifies (it may not be initialised yet)
     if (_ownsController) _controller.init();
 
@@ -143,6 +148,90 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
         WidgetsBinding.instance.addPostFrameCallback((_) => _startTour());
       }
     }
+  }
+
+  bool _infoOpen = false;
+  bool _reportOpen = false;
+
+  /// The intelligence report window (G11j): the countries the ad uncovered and what was found in each; closing it takes the
+  /// player back to the map, which zooms on them.
+  void _showReport(RewardReport report) {
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final lines = <String>[];
+    for (final id in report.regionIds) {
+      final r = _controller.state.regions[id];
+      if (r == null) continue;
+      final name = MatchController.regionNameFor(id, lang);
+      lines.add(r.aiPresence > 0 ? l.intelLine(name, nf.n(r.aiPresence), nf.n(r.oversight)) : l.intelClean(name));
+    }
+    final prev = _controller.speed == 0 ? 1 : _controller.speed;
+    _controller.setSpeed(0);
+    _openFullScreen(
+      () => _ReportCard(
+        title: l.intelTitle,
+        lines: lines,
+        okLabel: l.setupOk,
+        onOk: () {
+          // back to the map: every window over it closes, then the map zooms on the uncovered countries
+          Navigator.of(context).popUntil((r) => r is PageRoute);
+          _controller.dismissReport();
+          _controller.focusOn(report.regionIds);
+        },
+      ),
+      onClosed: () {
+        _reportOpen = false;
+        if (!mounted) return;
+        if (_controller.pendingReport != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _onControllerUpdate();
+          });
+        } else if (!_controller.isFinished && !_choosingStart && !_sequence) {
+          _controller.setSpeed(prev);
+        }
+      },
+    );
+  }
+  int? _infoPrevSpeed;
+
+  /// The first-breach and discovery windows (windows 2 and 3 of docs/G11_SPEC.md 3.4), opened with the same helper as the others.
+  void _showInfoWindow(InfoWindow info) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final prev = _infoPrevSpeed ?? (_controller.speed == 0 ? 1 : _controller.speed);
+    _infoPrevSpeed = prev; // kept across a queue of windows: the speed of before the first one comes back after the last
+    _controller.setSpeed(0);
+    final first = info.id == InfoWindow.firstBreach;
+    final body = first
+        ? (((info.body?[lang] ?? info.body?['en']) as String?) ?? '')
+        : (_controller.isRescuer ? l.windowDiscoveryRescuer : l.windowDiscoveryRogue);
+    _openFullScreen(
+      () => _WelcomeCard(
+        cardKey: Key('info_window_${info.id}'),
+        okKey: Key('info_ok_${info.id}'),
+        title: first ? l.windowFirstBreachTitle : l.windowDiscoveryTitle,
+        body: body,
+        okLabel: l.setupOk,
+        onOk: () {
+          Navigator.of(context).pop();
+          _controller.dismissInfo();
+        },
+      ),
+      onClosed: () {
+        _infoOpen = false;
+        if (!mounted) return;
+        if (_controller.pendingInfo != null) {
+          // the next window of the queue (the discovery after the first breach) opens now, without the clock running in between
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _onControllerUpdate();
+          });
+        } else if (!_controller.isFinished && !_choosingStart && !_sequence) {
+          _controller.setSpeed(_infoPrevSpeed ?? prev);
+          _infoPrevSpeed = null;
+        }
+      },
+    );
   }
 
   /// The welcome window (the first of the five windows of docs/G11_SPEC.md 3.4): one sentence about the mission by role and
@@ -287,6 +376,26 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
       });
     }
 
+    // G11i: the info windows of free play (first breach, discovery): one at a time, the clock waits for the answer
+    final info = _controller.pendingInfo;
+    if (info != null && !_infoOpen && !_dialogOpen && !_controller.isFinished && !_sequence && !_choosingStart) {
+      _infoOpen = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _showInfoWindow(info);
+      });
+    }
+
+    // G11j: the report of a paid reward (the intelligence report lists the countries it uncovered)
+    final report = _controller.pendingReport;
+    if (report != null && !_reportOpen && !_dialogOpen && !_controller.isFinished) {
+      _reportOpen = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _showReport(report);
+      });
+    }
+
     // Check for match finish: the result is pushed over the match, so a second chance can resume the same match
     if (_controller.isFinished && !_resultShown) {
       _resultShown = true;
@@ -323,13 +432,16 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           _resultShown = false; // the engine reopened the match: keep playing
         } else if (_replayPending) {
           unawaited(MatchSaveStore.clear());
-          Navigator.of(context).pushReplacement(
+          // G11i: the stack is emptied down to the menu (a window left open under the result must not stay behind)
+          Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute<void>(
               builder: (_) => MatchScreen(scenarioId: widget.scenarioId, difficulty: widget.difficulty, setup: _controller.config),
             ),
+            (r) => r.isFirst,
           );
         } else {
-          Navigator.of(context).pop();
+          // G11i: Home goes straight to the menu: every route above it (the match, an open decision window) is removed
+          Navigator.of(context).popUntil((r) => r.isFirst);
           if (_continuePressed && !widget.learn) unawaited(ResultLeaveAds.afterResult()); // D33: the interstitial, if allowed
         }
       });
@@ -399,12 +511,12 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
             // a new match costs energy like any other (Learn is free)
             if (!widget.learn && !ProgressService.instance.consumeEnergy()) return;
             final nav = Navigator.of(context);
-            nav.pop();
             unawaited(MatchSaveStore.clear());
-            nav.pushReplacement(
+            nav.pushAndRemoveUntil(
               MaterialPageRoute<void>(
                 builder: (_) => MatchScreen(scenarioId: widget.scenarioId, difficulty: widget.difficulty, setup: _controller.config, learn: widget.learn),
               ),
+              (r) => r.isFirst,
             );
           },
           onHome: () {
@@ -651,6 +763,13 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     final inset = MediaQuery.paddingOf(context);
     final aiBar = _controller.isFreeRogue || _controller.isFreeRescuer;
     final barHeight = aiBar ? 56.0 + 44.0 : 56.0; // the AI role has a row of three counters above its two buttons
+    // G11i: from the bottom: the two big buttons, the banner strip (>= 8 dp from any button), the news ticker, then the map
+    // between the top bar and the ticker (nothing of the map is ever under a bar or the banner)
+    const tickerHeight = 26.0;
+    final bannerBottom = barHeight + inset.bottom;
+    final tickerBottom = bannerBottom + BannerSlot.height;
+    final mapTop = inset.top + 44.0;
+    final mapBottom = tickerBottom + tickerHeight;
 
     return PopScope(
       canPop: false,
@@ -667,8 +786,12 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
             return Stack(
               children: [
-                // Layer 1: the world map, always on screen
-                Positioned.fill(
+                // Layer 1: the world map, always on screen: the area between the top bar and the news ticker
+                Positioned(
+                  top: mapTop,
+                  left: 0,
+                  right: 0,
+                  bottom: mapBottom,
                   child: WorldMapWidget(
                     regions: _mapRegions(state),
                     worldData: repo.regionsRaw,
@@ -679,6 +802,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                     onRegionSelected: (reg) => _openRegionSheet(reg.id),
                     onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
                     focusRegionId: (widget.introZoom ?? _ownsController) ? _controller.focus?.regionId : null,
+                    focusRegionIds: (widget.introZoom ?? _ownsController) ? (_controller.focus?.regionIds ?? const []) : const [],
                     focusToken: (widget.introZoom ?? _ownsController) ? (_controller.focus?.token ?? 0) : 0,
                     statuses: _controller.regionStatusIndex,
                     rings: [
@@ -743,11 +867,22 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                 PositionedDirectional(
                   start: 0,
                   end: 0,
-                  bottom: barHeight + inset.bottom,
+                  bottom: tickerBottom,
                   child: SafeArea(
                     top: false,
                     bottom: false,
                     child: NewsTickerBar(key: const Key('btn_newslog'), controller: _controller, onTap: _openNewsLog),
+                  ),
+                ),
+
+                // The banner strip (G11i): reserved in every match; hidden in windows, the pause menu and "Learn"
+                PositionedDirectional(
+                  start: 0,
+                  end: 0,
+                  bottom: bannerBottom,
+                  child: Container(
+                    color: AppColors.surface.withValues(alpha: 0.6),
+                    child: BannerSlot(hidden: widget.learn || _tour != null),
                   ),
                 ),
 
@@ -869,7 +1004,9 @@ class _StartChoiceCard extends StatelessWidget {
 
 /// The welcome window of a free-play match: one sentence about the mission and one button.
 class _WelcomeCard extends StatelessWidget {
-  const _WelcomeCard({required this.title, required this.body, required this.okLabel, required this.onOk});
+  const _WelcomeCard({required this.title, required this.body, required this.okLabel, required this.onOk, this.cardKey = const Key('welcome_card'), this.okKey = const Key('welcome_ok')});
+  final Key cardKey;
+  final Key okKey;
   final String title;
   final String body;
   final String okLabel;
@@ -879,7 +1016,7 @@ class _WelcomeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Material(
-        key: const Key('welcome_card'),
+        key: cardKey,
         color: AppColors.surfaceElevated,
         elevation: 10,
         borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
@@ -895,7 +1032,48 @@ class _WelcomeCard extends StatelessWidget {
               const SizedBox(height: AppSizes.space8),
               Text(body, style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary, height: 1.45)),
               const SizedBox(height: AppSizes.space12),
-              Align(alignment: AlignmentDirectional.centerEnd, child: FilledButton(key: const Key('welcome_ok'), onPressed: onOk, child: Text(okLabel))),
+              Align(alignment: AlignmentDirectional.centerEnd, child: FilledButton(key: okKey, onPressed: onOk, child: Text(okLabel))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The report window of a paid reward: a title, one line per uncovered country, one button.
+class _ReportCard extends StatelessWidget {
+  const _ReportCard({required this.title, required this.lines, required this.okLabel, required this.onOk});
+  final String title;
+  final List<String> lines;
+  final String okLabel;
+  final VoidCallback onOk;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Material(
+        key: const Key('reward_window_intel'),
+        color: AppColors.surfaceElevated,
+        elevation: 10,
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: AppSizes.eventDialogMaxWidth),
+          padding: const EdgeInsets.all(AppSizes.space16),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.primary.withValues(alpha: 0.7))),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(title, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+              const SizedBox(height: AppSizes.space8),
+              for (var i = 0; i < lines.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSizes.space4),
+                  child: Text(lines[i], key: Key('intel_line_$i'), style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary, height: 1.35)),
+                ),
+              const SizedBox(height: AppSizes.space8),
+              Align(alignment: AlignmentDirectional.centerEnd, child: FilledButton(key: const Key('report_ok'), onPressed: onOk, child: Text(okLabel))),
             ],
           ),
         ),

@@ -2,9 +2,9 @@
 Usage: python -I tool/sim/free_table.py <csv> [<csv> ...]    (one csv per role)
 Targets (D101, decided automatically from docs/BALANCE_PLAN.md section 3):
   bot_idle  <= 3% everywhere (the game is not automatic)
-  bot_none  Normal 40-65% for every type (an ordinary player wins about half)
+  bot_none  Normal 50-60% for every type (an ordinary player wins about half)  [G11i, owner]
+  Hard      bot_none 30-40 %; Expert 15-25 %                                   [G11i, owner]
   bot_smart >= bot_none + 8 points (skill matters)
-  Hard      bot_none 8-17 points under Normal; Expert 17-31 under Normal (10-15 and 20-28 with a 3 point margin)
   spread    no type further than 15 points from the mean of the six at bot_none Normal
 """
 import csv, sys
@@ -41,12 +41,12 @@ for role in roles:
         h = cells.get((role, 'bot_none', t, 'hard'))
         e = cells.get((role, 'bot_none', t, 'expert'))
         s = cells.get((role, 'bot_smart', t, 'normal'))
-        if n is not None and not (40 <= n <= 65):
-            problems.append(f'{role} {t}: bot_none Normal {n} outside 40-65')
-        if n is not None and h is not None and not (8 <= n - h <= 17) and n > 17:
-            problems.append(f'{role} {t}: Hard drop {n - h:.1f} outside 8-17')
-        if n is not None and e is not None and not (17 <= n - e <= 31) and n > 31:
-            problems.append(f'{role} {t}: Expert drop {n - e:.1f} outside 17-31')
+        if n is not None and not (50 <= n <= 60):
+            problems.append(f'{role} {t}: bot_none Normal {n} outside 50-60')
+        if h is not None and not (30 <= h <= 40):
+            problems.append(f'{role} {t}: bot_none Hard {h} outside 30-40')
+        if e is not None and not (15 <= e <= 25):
+            problems.append(f'{role} {t}: bot_none Expert {e} outside 15-25')
         if n is not None and s is not None and s < n + 8:
             problems.append(f'{role} {t}: smart {s} < none {n} + 8')
     ns = [cells[(role, 'bot_none', t, 'normal')] for t in types if (role, 'bot_none', t, 'normal') in cells]

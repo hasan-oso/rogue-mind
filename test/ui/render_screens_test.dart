@@ -110,7 +110,7 @@ void main() {
     final region = RegionState(
       id: 'oskary',
       name: 'أوسكاري',
-      continent: 'auren',
+      continent: 'africa',
       tags: ['research_cluster'],
       compute: 72,
       connectivity: 82,
@@ -145,7 +145,7 @@ void main() {
                       status: 'alert',
                       actions: const [],
                       neighbors: [
-                        RegionState(id: 'veldra', name: 'فيلدرا', continent: 'auren', tags: ['compute_hub'], compute: 92, connectivity: 88, pop: 5, col: 0, row: 0, isRevealed: true),
+                        RegionState(id: 'veldra', name: 'فيلدرا', continent: 'africa', tags: ['compute_hub'], compute: 92, connectivity: 88, pop: 5, col: 0, row: 0, isRevealed: true),
                       ],
                       airClosed: false,
                       seaClosed: true,

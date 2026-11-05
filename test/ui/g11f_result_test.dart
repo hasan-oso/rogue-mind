@@ -130,8 +130,8 @@ void main() {
   group('the numbers and the reason', () {
     testWidgets('days, countries reached and points, and the reason sentence', (tester) async {
       final c = rogue();
-      c.state.globalVars.points = 321;
       winAsRogue(c);
+      c.state.globalVars.points = 321; // after the days of the win: the income of a day must not change the figure
       await pumpResult(tester, c);
       expect(find.byKey(const Key('result_regions')), findsOneWidget);
       expect(find.byKey(const Key('result_points')), findsOneWidget);

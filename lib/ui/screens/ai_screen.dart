@@ -201,19 +201,24 @@ class _AiScreenState extends State<AiScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              textDirection: dir,
-              children: [
-                for (var b = 0; b < branches.length; b++) ...[
-                  if (b > 0) const SizedBox(width: AppSizes.aiBranchGap),
-                  _branch(branches[b], lang, l, dir),
+          // G11i/G11j: the radius of the nodes and the gaps are computed from the area this tab really has (not a picture
+          // scaled down afterwards): the tree always fits, and no node touches another or the details panel
+          child: LayoutBuilder(builder: (context, box) {
+            final s = treeScale(box.maxWidth, box.maxHeight, [for (final b in branches) BranchLayout.of([for (final a in _abilities) if (a['category'] == b) a])]);
+            return Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                textDirection: dir,
+                children: [
+                  for (var b = 0; b < branches.length; b++) ...[
+                    if (b > 0) SizedBox(width: AppSizes.aiBranchGap * s),
+                    _branch(branches[b], lang, l, dir, s),
+                  ],
                 ],
-              ],
-            ),
-          ),
+              ),
+            );
+          }),
         ),
         const SizedBox(width: AppSizes.space12),
         SizedBox(width: AppSizes.aiDetailsWidth, child: _details(context, lang, l, selected)),
@@ -242,22 +247,45 @@ class _AiScreenState extends State<AiScreen> {
         _ => l.aiBranchResilience,
       };
 
-  Widget _branch(String branch, String lang, AppLocalizations l, TextDirection dir) {
+  /// The label above a branch.
+  static const double branchLabelHeight = 24.0;
+
+  /// The factor (at most 1) that makes the branches fit [width] x [height]: every length of the tree (radius, gaps between
+  /// nodes and between branches) is multiplied by it, so the proportions - and the absence of overlap - never change.
+  static double treeScale(double width, double height, List<BranchLayout> layouts) {
+    if (layouts.isEmpty || !width.isFinite || !height.isFinite) return 1.0;
+    var natW = AppSizes.aiBranchGap * (layouts.length - 1);
+    var natH = 0.0;
+    for (final b in layouts) {
+      natW += (b.columns - 1) * AppSizes.aiNodeGapX + 2 * AppSizes.aiNodeRadius;
+      final h = (b.rows - 1) * AppSizes.aiNodeGapY + 2 * AppSizes.aiNodeRadius;
+      if (h > natH) natH = h;
+    }
+    final sw = width / natW;
+    final sh = (height - branchLabelHeight - AppSizes.space4) / natH;
+    final s = sw < sh ? sw : sh;
+    return s.clamp(0.25, 1.0);
+  }
+
+  Widget _branch(String branch, String lang, AppLocalizations l, TextDirection dir, double s) {
     final list = [for (final a in _abilities) if (a['category'] == branch) a];
     final layout = BranchLayout.of(list);
-    const r = AppSizes.aiNodeRadius;
-    final width = (layout.columns - 1) * AppSizes.aiNodeGapX + 2 * r;
-    final height = (layout.rows - 1) * AppSizes.aiNodeGapY + 2 * r;
+    final r = AppSizes.aiNodeRadius * s;
+    final gapX = AppSizes.aiNodeGapX * s;
+    final gapY = AppSizes.aiNodeGapY * s;
+    final width = (layout.columns - 1) * gapX + 2 * r;
+    final height = (layout.rows - 1) * gapY + 2 * r;
     final rtl = dir == TextDirection.rtl;
     Offset centerOf(String id) {
       final (col, row) = layout.cells[id]!;
-      final x = (rtl ? layout.columns - 1 - col : col) * AppSizes.aiNodeGapX + r;
-      return Offset(x, row * AppSizes.aiNodeGapY + r);
+      final x = (rtl ? layout.columns - 1 - col : col) * gapX + r;
+      return Offset(x, row * gapY + r);
     }
 
     return Column(
       children: [
-        Text(_branchLabel(l, branch), style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+        // the label never makes the branch wider than its nodes (a small area shrinks the nodes, not the text)
+        SizedBox(width: width, child: Text(_branchLabel(l, branch), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.textSecondary))),
         const SizedBox(height: AppSizes.space4),
         SizedBox(
           width: width,
@@ -278,6 +306,7 @@ class _AiScreenState extends State<AiScreen> {
                   top: centerOf(a['id'] as String).dy - r,
                   child: HexNode(
                     key: Key('node_${a['id']}'),
+                    radius: r,
                     iconId: a['id'] as String,
                     state: _stateOf(a),
                     pulse: _stateOf(a) == NodeState.available && c.state.globalVars.points >= c.abilityCost(a['id'] as String),

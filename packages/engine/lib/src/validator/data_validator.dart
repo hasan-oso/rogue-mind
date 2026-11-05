@@ -97,6 +97,7 @@ class DataValidator {
       'network.json',
       'ai_types.json',
       'free_play.json',
+      'free_events.json',
       'lab_slots.json',
     ];
 
@@ -132,6 +133,7 @@ class DataValidator {
       'network.json',
       'ai_types.json',
       'free_play.json',
+      'free_events.json',
       'lab_slots.json',
     ];
 
@@ -186,9 +188,55 @@ class DataValidator {
     // 11. ai_types.json and free_play.json (G11c)
     _validateAiTypes(errors, warnings);
     _validateFreePlay(errors, warnings);
+    _validateFreeEvents(errors, warnings);
     _validateLabSlots(errors, warnings);
 
     return ValidationResult(errors: errors, warnings: warnings);
+  }
+
+  /// data/free_events.json (G11i): the decision windows of free play - seven per role, each with 2-3 choices and a numeric effect
+  /// under every choice, shown once per match from day `decisionMinDay` (the engine enforces the gap of D81).
+  void _validateFreeEvents(List<String> errors, List<String> warnings) {
+    final d = data['free_events'] as Map<String, dynamic>?;
+    if (d == null) {
+      errors.add('Missing free_events.json data');
+      return;
+    }
+    final minDay = ((data['actions']?['rules'] as Map<String, dynamic>?)?['decisionMinDay'] as num?)?.toInt() ?? 10;
+    const vars = {
+      'points', 'attention', 'loss_of_control', 'public_trust', 'oversight_global', 'ai_capability', 'ai_stealth',
+      'containment_progress', 'autonomy_progress', 'countermeasure_progress',
+    };
+    final events = (d['events'] as List? ?? const []).cast<Map<String, dynamic>>();
+    final perRole = <String, int>{};
+    final ids = <String>{};
+    for (final e in events) {
+      final id = e['id'] as String? ?? '?';
+      if (!ids.add(id)) errors.add('free_events: duplicate id $id');
+      final role = e['role'];
+      if (role != 'rogue_ai' && role != 'rescuer') errors.add('free_events $id: role must be rogue_ai or rescuer');
+      perRole[role as String? ?? '?'] = (perRole[role] ?? 0) + 1;
+      if (!const {'decision', 'crisis', 'opportunity'}.contains(e['kind'])) errors.add('free_events $id: kind must be decision, crisis or opportunity');
+      final trig = e['trigger'] as Map<String, dynamic>?;
+      if (trig == null || trig['type'] != 'random') {
+        errors.add('free_events $id: the trigger must be random (the engine applies the decision gate to it)');
+      } else if ((trig['minDay'] as num? ?? 0) < minDay) {
+        errors.add('free_events $id: minDay must be at least $minDay (D81)');
+      }
+      _checkText3(e['text'], maxLen: 110, field: 'free_events.$id.text', errors: errors);
+      final choices = (e['choices'] as List? ?? const []).cast<Map<String, dynamic>>();
+      if (choices.length < 2 || choices.length > 3) errors.add('free_events $id: choices count must be 2..3, got ${choices.length}');
+      for (var i = 0; i < choices.length; i++) {
+        _checkText3(choices[i]['label'], maxLen: 40, field: 'free_events.$id.choice$i.label', errors: errors);
+        if (choices[i]['costPoints'] is! num) errors.add('free_events $id.choice$i: costPoints must be a number');
+        final fx = (choices[i]['effects'] as List? ?? const []).cast<Map<String, dynamic>>();
+        if (fx.isEmpty) errors.add('free_events $id.choice$i: every choice needs a numeric effect to show under it');
+        for (final f in fx) {
+          if (f['value'] is! num || f['op'] != 'add' || !vars.contains(f['var'])) errors.add('free_events $id.choice$i: bad effect ${f['var']} ${f['op']}');
+        }
+      }
+    }
+    if (perRole['rogue_ai'] != 7 || perRole['rescuer'] != 7) errors.add('free_events.json must hold 7 events per role, got $perRole');
   }
 
   void _validateScenarios(
@@ -289,7 +337,7 @@ class DataValidator {
       'closeAirAttention', 'closeAirContainment', 'closeAirOversight', 'closeSeaAttention', 'closeSeaContainment',
       'closeSeaOversight', 'closeBorderOversight', 'closeBorderContainment', 'economyStart', 'economyRecover',
       'economyPointsWeight', 'harshTrustGate', 'breachPresence', 'breachBubbleValue', 'statusAlertOversight',
-      'maxLocalActions', 'decisionMinDay', 'decisionGapDays', 'startBaseOversight', 'startBaseTrust',
+      'maxLocalActions', 'campaignBubbleValue', 'discoveryBubbleValue', 'decisionMinDay', 'decisionGapDays', 'startBaseOversight', 'startBaseTrust',
       'undetectedBelowPct',
     ];
     final rules = act['rules'] as Map<String, dynamic>? ?? const {};
@@ -301,9 +349,10 @@ class DataValidator {
     final templates = act['templates'] as Map<String, dynamic>? ?? const {};
     for (final k in const [
       'campaign', 'spread', 'stealth', 'capability', 'breach_rogue', 'breach_rescuer', 'start_rescuer', 'start_rogue', 'base',
+      'reward_points', 'reward_delay', 'reward_speed', 'reward_team', 'reward_undo', 'reward_reveal', 'reward_intel',
     ]) {
       _checkText3(templates[k], maxLen: 110, field: 'actions.templates.$k', errors: errors);
-      final needsRegion = k != 'stealth' && k != 'capability';
+      final needsRegion = k != 'stealth' && k != 'capability' && !(k.startsWith('reward_') && k != 'reward_reveal');
       final t = templates[k];
       if (t is Map) {
         for (final lang in const ['ar', 'tr', 'en']) {
@@ -409,6 +458,17 @@ class DataValidator {
     for (final k in requiredKeys) {
       if (!c.containsKey(k)) {
         errors.add('balance.json missing mandatory constant: $k');
+      }
+    }
+
+    // G11i: the numbers of the AI's World screen (the containment estimate)
+    final ws = c['worldScreen'];
+    if (ws is! Map) {
+      errors.add('balance.json missing mandatory constant: worldScreen');
+    } else {
+      for (final k in ['rateWindowDays', 'preparingBelowRate', 'farHorizonDays']) {
+        final v = ws[k];
+        if (v is! num || v <= 0) errors.add('balance.json worldScreen.$k must be a positive number');
       }
     }
 
@@ -633,6 +693,11 @@ class DataValidator {
       _checkText3(sc['briefing'], maxLen: 280, field: 'free_play.$id.briefing', errors: errors);
       if (overrides[id] == null) errors.add('balance.json scenarioOverrides missing free scenario $id');
       final ov = overrides[id] as Map<String, dynamic>?;
+      // G11i: the optional income multiplier and the scenario's own bubble chance (free play only)
+      final income = ov?['incomeMult'];
+      if (income != null && (income is! num || income < 0.2 || income > 5.0)) errors.add('balance.json scenarioOverrides.$id incomeMult must be a number from 0.2 to 5');
+      final bch = ov?['bubbleChance'];
+      if (bch != null && (bch is! num || bch < 0 || bch > 1)) errors.add('balance.json scenarioOverrides.$id bubbleChance must be a number from 0 to 1');
       final hard = ov?['difficultyHardMult'];
       final expert = ov?['difficultyExpertMult'];
       if (hard != null || expert != null) {
@@ -722,6 +787,34 @@ class DataValidator {
 
     // Continent colors uniqueness
     final continents = regData['continents'] as List? ?? [];
+    // G11j: the seven real continents, by id and by name in the three languages; an invented name is refused
+    const realContinents = <String, List<String>>{
+      'north_america': ['أمريكا الشمالية', 'Kuzey Amerika', 'North America'],
+      'south_america': ['أمريكا الجنوبية', 'Güney Amerika', 'South America'],
+      'europe': ['أوروبا', 'Avrupa', 'Europe'],
+      'africa': ['أفريقيا', 'Afrika', 'Africa'],
+      'middle_east': ['الشرق الأوسط', 'Orta Doğu', 'Middle East'],
+      'asia': ['آسيا', 'Asya', 'Asia'],
+      'oceania': ['أوقيانوسيا', 'Okyanusya', 'Oceania'],
+    };
+    if (continents.length != realContinents.length) errors.add('regions.json must have the seven real continents, got ${continents.length}');
+    for (final c in continents) {
+      final cid = (c as Map)['id'] as String? ?? '?';
+      final real = realContinents[cid];
+      if (real == null) {
+        errors.add('continent $cid is not one of the seven real continents (${realContinents.keys.join(', ')})');
+        continue;
+      }
+      final nm = c['name'] as Map? ?? const {};
+      for (var i = 0; i < 3; i++) {
+        final lang = const ['ar', 'tr', 'en'][i];
+        if (nm[lang] != real[i]) errors.add('continent $cid name.$lang must be "${real[i]}", got "${nm[lang]}"');
+      }
+    }
+    final continentIds = {for (final c in continents) (c as Map)['id']};
+    for (final r in regions) {
+      if (!continentIds.contains((r as Map)['continent'])) errors.add('region ${r['id']} belongs to an unknown continent ${r['continent']}');
+    }
     final continentColors = <String>{};
     for (final c in continents) {
       final color = c['color'] as String? ?? '';

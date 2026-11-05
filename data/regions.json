@@ -3,65 +3,65 @@
     "hexLayout": "odd-q",
     "continents": [
         {
-            "id": "auren",
+            "id": "north_america",
             "name": {
-                "ar": "أورين",
-                "tr": "Auren",
-                "en": "Auren"
+                "ar": "أمريكا الشمالية",
+                "tr": "Kuzey Amerika",
+                "en": "North America"
             },
             "color": "#3F6F8E"
         },
         {
-            "id": "vesk",
+            "id": "south_america",
             "name": {
-                "ar": "فيسك",
-                "tr": "Vesk",
-                "en": "Vesk"
+                "ar": "أمريكا الجنوبية",
+                "tr": "Güney Amerika",
+                "en": "South America"
             },
             "color": "#5B8A5A"
         },
         {
-            "id": "taranne",
+            "id": "europe",
             "name": {
-                "ar": "تارانّ",
-                "tr": "Taranne",
-                "en": "Taranne"
-            },
-            "color": "#B07A3C"
-        },
-        {
-            "id": "hollin",
-            "name": {
-                "ar": "هولين",
-                "tr": "Hollin",
-                "en": "Hollin"
+                "ar": "أوروبا",
+                "tr": "Avrupa",
+                "en": "Europe"
             },
             "color": "#7A5C9E"
         },
         {
-            "id": "kareth",
+            "id": "africa",
             "name": {
-                "ar": "كاريث",
-                "tr": "Kareth",
-                "en": "Kareth"
+                "ar": "أفريقيا",
+                "tr": "Afrika",
+                "en": "Africa"
+            },
+            "color": "#B07A3C"
+        },
+        {
+            "id": "middle_east",
+            "name": {
+                "ar": "الشرق الأوسط",
+                "tr": "Orta Doğu",
+                "en": "Middle East"
             },
             "color": "#A8553F"
         },
         {
-            "id": "mirova",
+            "id": "asia",
             "name": {
-                "ar": "ميروفا",
-                "tr": "Mirova",
-                "en": "Mirova"
+                "ar": "آسيا",
+                "tr": "Asya",
+                "en": "Asia"
             },
             "color": "#4F8F8C"
         },
         {
-            "id": "sulane",
+            "id": "oceania",
             "name": {
-                "ar": "سولان",
-                "tr": "Sulane",
-                "en": "Sulane"
+                "ar": "أوقيانوسيا",
+                "tr": "Okyanusya",
+                "en": "Oceania"
             },
             "color": "#8E8A3F"
         }
@@ -74,7 +74,7 @@
                 "tr": "Mısır",
                 "en": "Egypt"
             },
-            "continent": "auren",
+            "continent": "africa",
             "tags": [
                 "financial_center"
             ],
@@ -115,7 +115,7 @@
                 "tr": "Levant ve Irak",
                 "en": "Levant & Iraq"
             },
-            "continent": "auren",
+            "continent": "middle_east",
             "tags": [
                 "energy_rich",
                 "low_connectivity"
@@ -174,7 +174,7 @@
                 "tr": "Türkiye ve Kafkasya",
                 "en": "Turkey & Caucasus"
             },
-            "continent": "auren",
+            "continent": "middle_east",
             "tags": [
                 "industrial_belt"
             ],
@@ -259,7 +259,7 @@
                 "tr": "Suudi Arabistan",
                 "en": "Saudi Arabia"
             },
-            "continent": "auren",
+            "continent": "middle_east",
             "tags": [
                 "energy_rich"
             ],
@@ -321,7 +321,7 @@
                 "tr": "Arap Yarımadası",
                 "en": "Arabian Peninsula"
             },
-            "continent": "auren",
+            "continent": "middle_east",
             "tags": [
                 "compute_hub"
             ],
@@ -397,7 +397,7 @@
                 "tr": "İran",
                 "en": "Iran"
             },
-            "continent": "auren",
+            "continent": "middle_east",
             "tags": [
                 "energy_rich"
             ],
@@ -467,7 +467,7 @@
                 "tr": "Papua ve Pasifik Adaları",
                 "en": "Papua & Pacific Islands"
             },
-            "continent": "vesk",
+            "continent": "oceania",
             "tags": [
                 "island_network"
             ],
@@ -563,7 +563,7 @@
                 "tr": "Filipinler",
                 "en": "Philippines"
             },
-            "continent": "vesk",
+            "continent": "asia",
             "tags": [
                 "emerging_market"
             ],
@@ -653,7 +653,7 @@
                 "tr": "Malezya ve Singapur",
                 "en": "Malaysia & Singapore"
             },
-            "continent": "vesk",
+            "continent": "asia",
             "tags": [
                 "island_network",
                 "compute_hub"
@@ -712,7 +712,7 @@
                 "tr": "Avustralya ve Yeni Zelanda",
                 "en": "Australia & New Zealand"
             },
-            "continent": "vesk",
+            "continent": "oceania",
             "tags": [
                 "remote_area"
             ],
@@ -878,7 +878,7 @@
                 "tr": "Endonezya",
                 "en": "Indonesia"
             },
-            "continent": "vesk",
+            "continent": "asia",
             "tags": [
                 "dense_megacity"
             ],
@@ -1080,7 +1080,7 @@
                 "tr": "Kıta Güneydoğu Asyası",
                 "en": "Mainland Southeast Asia"
             },
-            "continent": "vesk",
+            "continent": "asia",
             "tags": [
                 "industrial_belt"
             ],
@@ -1174,7 +1174,7 @@
                 "tr": "Venezuela ve Guyana",
                 "en": "Venezuela & Guyana"
             },
-            "continent": "taranne",
+            "continent": "south_america",
             "tags": [
                 "remote_area"
             ],
@@ -1259,7 +1259,7 @@
                 "tr": "Brezilya",
                 "en": "Brazil"
             },
-            "continent": "taranne",
+            "continent": "south_america",
             "tags": [
                 "emerging_market"
             ],
@@ -1382,7 +1382,7 @@
                 "tr": "Bolivya ve Paraguay",
                 "en": "Bolivia & Paraguay"
             },
-            "continent": "taranne",
+            "continent": "south_america",
             "tags": [
                 "remote_area"
             ],
@@ -1454,7 +1454,7 @@
                 "tr": "Kolombiya ve Ekvador",
                 "en": "Colombia & Ecuador"
             },
-            "continent": "taranne",
+            "continent": "south_america",
             "tags": [
                 "low_connectivity"
             ],
@@ -1535,7 +1535,7 @@
                 "tr": "Peru",
                 "en": "Peru"
             },
-            "continent": "taranne",
+            "continent": "south_america",
             "tags": [
                 "remote_area"
             ],
@@ -1597,7 +1597,7 @@
                 "tr": "Arjantin, Şili ve Uruguay",
                 "en": "Argentina, Chile & Uruguay"
             },
-            "continent": "taranne",
+            "continent": "south_america",
             "tags": [
                 "research_cluster"
             ],
@@ -1739,7 +1739,7 @@
                 "tr": "Doğu Avrupa",
                 "en": "Eastern Europe"
             },
-            "continent": "hollin",
+            "continent": "europe",
             "tags": [
                 "industrial_belt"
             ],
@@ -1829,7 +1829,7 @@
                 "tr": "İtalya ve Yunanistan",
                 "en": "Italy & Greece"
             },
-            "continent": "hollin",
+            "continent": "europe",
             "tags": [
                 "island_network"
             ],
@@ -1941,7 +1941,7 @@
                 "tr": "Fransa ve İber Yarımadası",
                 "en": "France & Iberia"
             },
-            "continent": "hollin",
+            "continent": "europe",
             "tags": [
                 "financial_center"
             ],
@@ -2032,7 +2032,7 @@
                 "tr": "Kuzey Ülkeleri",
                 "en": "Nordic Countries"
             },
-            "continent": "hollin",
+            "continent": "europe",
             "tags": [
                 "research_cluster"
             ],
@@ -2301,7 +2301,7 @@
                 "tr": "Almanya ve Orta Avrupa",
                 "en": "Germany & Central Europe"
             },
-            "continent": "hollin",
+            "continent": "europe",
             "tags": [
                 "research_cluster"
             ],
@@ -2362,7 +2362,7 @@
                 "tr": "Birleşik Krallık ve İrlanda",
                 "en": "UK & Ireland"
             },
-            "continent": "hollin",
+            "continent": "europe",
             "tags": [
                 "compute_hub"
             ],
@@ -2436,7 +2436,7 @@
                 "tr": "Japonya",
                 "en": "Japan"
             },
-            "continent": "kareth",
+            "continent": "asia",
             "tags": [
                 "compute_hub"
             ],
@@ -2516,7 +2516,7 @@
                 "tr": "Çin",
                 "en": "China"
             },
-            "continent": "kareth",
+            "continent": "asia",
             "tags": [
                 "compute_hub"
             ],
@@ -2706,7 +2706,7 @@
                 "tr": "Güney Asya",
                 "en": "South Asia"
             },
-            "continent": "kareth",
+            "continent": "asia",
             "tags": [
                 "dense_megacity"
             ],
@@ -2825,7 +2825,7 @@
                 "tr": "Kore Yarımadası",
                 "en": "Korean Peninsula"
             },
-            "continent": "kareth",
+            "continent": "asia",
             "tags": [
                 "research_cluster"
             ],
@@ -2877,7 +2877,7 @@
                 "tr": "Rusya",
                 "en": "Russia"
             },
-            "continent": "kareth",
+            "continent": "asia",
             "tags": [
                 "industrial_belt"
             ],
@@ -3398,7 +3398,7 @@
                 "tr": "Orta Asya",
                 "en": "Central Asia"
             },
-            "continent": "kareth",
+            "continent": "asia",
             "tags": [
                 "low_connectivity"
             ],
@@ -3523,7 +3523,7 @@
                 "tr": "Batı Afrika ve Sahel",
                 "en": "West Africa & Sahel"
             },
-            "continent": "mirova",
+            "continent": "africa",
             "tags": [
                 "emerging_market"
             ],
@@ -3618,7 +3618,7 @@
                 "tr": "Kuzey Afrika",
                 "en": "North Africa"
             },
-            "continent": "mirova",
+            "continent": "africa",
             "tags": [
                 "energy_rich"
             ],
@@ -3708,7 +3708,7 @@
                 "tr": "Doğu Afrika",
                 "en": "East Africa"
             },
-            "continent": "mirova",
+            "continent": "africa",
             "tags": [
                 "dense_megacity"
             ],
@@ -3789,7 +3789,7 @@
                 "tr": "Nijerya ve Gine Körfezi",
                 "en": "Nigeria & Gulf of Guinea"
             },
-            "continent": "mirova",
+            "continent": "africa",
             "tags": [
                 "dense_megacity"
             ],
@@ -3862,7 +3862,7 @@
                 "tr": "Orta Afrika",
                 "en": "Central Africa"
             },
-            "continent": "mirova",
+            "continent": "africa",
             "tags": [
                 "emerging_market"
             ],
@@ -3959,7 +3959,7 @@
                 "tr": "Güney Afrika Bölgesi",
                 "en": "Southern Africa"
             },
-            "continent": "mirova",
+            "continent": "africa",
             "tags": [
                 "financial_center"
             ],
@@ -4073,7 +4073,7 @@
                 "tr": "Kanada",
                 "en": "Canada"
             },
-            "continent": "sulane",
+            "continent": "north_america",
             "tags": [
                 "research_cluster"
             ],
@@ -4667,7 +4667,7 @@
                 "tr": "Amerika Birleşik Devletleri",
                 "en": "United States"
             },
-            "continent": "sulane",
+            "continent": "north_america",
             "tags": [
                 "financial_center",
                 "dense_megacity"
@@ -4883,7 +4883,7 @@
                 "tr": "Karayipler",
                 "en": "Caribbean"
             },
-            "continent": "sulane",
+            "continent": "north_america",
             "tags": [
                 "island_network"
             ],
@@ -4967,7 +4967,7 @@
                 "tr": "Moğolistan",
                 "en": "Mongolia"
             },
-            "continent": "sulane",
+            "continent": "asia",
             "tags": [
                 "remote_area",
                 "low_connectivity"
@@ -5043,7 +5043,7 @@
                 "tr": "Meksika",
                 "en": "Mexico"
             },
-            "continent": "sulane",
+            "continent": "north_america",
             "tags": [
                 "industrial_belt"
             ],
@@ -5132,7 +5132,7 @@
                 "tr": "Orta Amerika",
                 "en": "Central America"
             },
-            "continent": "sulane",
+            "continent": "north_america",
             "tags": [
                 "low_connectivity",
                 "emerging_market"

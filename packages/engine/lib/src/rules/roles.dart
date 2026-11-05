@@ -6,7 +6,12 @@ import '../model/match_state.dart';
 import 'effects.dart';
 
 class RoleStepSimulator {
-  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0, this.autonomyMult = 1.0, required this.rules});
+  RoleStepSimulator(this.constants, {this.locMult = 1.0, this.cmMult = 1.0, this.autonomyMult = 1.0, this.incomeMult = 1.0, this.bubbleChance, required this.rules});
+
+  /// G11i (free play): a multiplier of the daily points income (replaces what the bubbles of every day used to give) and the
+  /// scenario's own chance of a bubble per day (null = the global constant).
+  final double incomeMult;
+  final double? bubbleChance;
 
   /// Research type: the AI gains autonomy faster (data/ai_types.json).
   final double autonomyMult;
@@ -131,7 +136,7 @@ class RoleStepSimulator {
     state.globalVars.aiStealth += deltaS;
 
     // Daily Points update
-    final deltaPts = ptsBase * (0.6 + T / 250.0) * R_pts * _incomeFactor(state);
+    final deltaPts = ptsBase * (0.6 + T / 250.0) * R_pts * _incomeFactor(state) * incomeMult;
     state.globalVars.points += deltaPts;
 
     // Regen rates
@@ -219,7 +224,7 @@ class RoleStepSimulator {
     state.globalVars.lossOfControl += deltaLoC;
 
     // Points
-    final deltaPts = ptsBaseR * (0.4 + P_c) * (1.0 + R_pts) * _incomeFactor(state);
+    final deltaPts = ptsBaseR * (0.4 + P_c) * (1.0 + R_pts) * _incomeFactor(state) * incomeMult;
     state.globalVars.points += deltaPts;
   }
 
@@ -249,7 +254,7 @@ class RoleStepSimulator {
     final bubbleMax = constants['bubbleMax'] as int;
     if (state.bubbles.length >= bubbleMax) return;
 
-    var bubbleChance = (constants['bubbleChance'] as num).toDouble();
+    var bubbleChance = this.bubbleChance ?? (constants['bubbleChance'] as num).toDouble();
     if (state.labEffects.bubbleChancePct > 0) {
       bubbleChance *= (1.0 + state.labEffects.bubbleChancePct / 100.0);
     }

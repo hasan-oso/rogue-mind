@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "note": "G11i: the AI's World screen (ring, three numbers, human containment), the setup screens and the lab drawing.",
+  "keys": {
+    "aiworld.breached": {
+      "ar": "مناطق مخترَقة",
+      "tr": "Ele geçirilen bölge",
+      "en": "Regions breached"
+    },
+    "aiworld.contained": {
+      "ar": "مناطق مُحتواة",
+      "tr": "Kuşatılan bölge",
+      "en": "Regions contained"
+    },
+    "aiworld.days_left": {
+      "ar": "أيام متبقية",
+      "tr": "Kalan gün",
+      "en": "Days left"
+    },
+    "aiworld.healthy": {
+      "ar": "عالم سليم",
+      "tr": "Sağlam dünya",
+      "en": "Healthy world"
+    },
+    "aiworld.healthy_note": {
+      "ar": "الجزء غير المخترَق من العالم، موزوناً بالسكان",
+      "tr": "Dünyanın ele geçirilmemiş kısmı, nüfusa göre",
+      "en": "The part of the world you have not breached, by population"
+    },
+    "aiworld.containment_title": {
+      "ar": "الاحتواء البشري",
+      "tr": "İnsan kuşatması",
+      "en": "Human containment"
+    },
+    "aiworld.contain_none": {
+      "ar": "لم يُكتشف بعد",
+      "tr": "Henüz keşfedilmedi",
+      "en": "Not discovered yet"
+    },
+    "aiworld.contain_preparing": {
+      "ar": "يُحضَّر",
+      "tr": "Hazırlanıyor",
+      "en": "Being prepared"
+    },
+    "aiworld.contain_far": {
+      "ar": "> 10 سنوات",
+      "tr": "> 10 yıl",
+      "en": "> 10 years"
+    },
+    "aiworld.contain_eta": {
+      "ar": "الزمن المتوقع: {n} يوماً",
+      "tr": "Tahmini süre: {n} gün",
+      "en": "Expected time: {n} days"
+    },
+    "aiworld.opponent_title": {
+      "ar": "تقدم الذكاء المارق",
+      "tr": "Başıboş zekânın ilerlemesi",
+      "en": "Rogue AI progress"
+    },
+    "window.first_breach_title": {
+      "ar": "أول اختراق",
+      "tr": "İlk ihlal",
+      "en": "First breach"
+    },
+    "window.discovery_title": {
+      "ar": "تم الاكتشاف",
+      "tr": "Keşfedildi",
+      "en": "Discovered"
+    },
+    "window.discovery_rogue": {
+      "ar": "العالم لاحظ وجودك. من الآن يطاردك البشر؛ اخفِ آثارك أو أسرع.",
+      "tr": "Dünya seni fark etti. Artık insanlar peşinde: izlerini sil ya da hızlan.",
+      "en": "The world has noticed you. From now on humans hunt you: hide your tracks or move faster."
+    },
+    "window.discovery_rescuer": {
+      "ar": "جرى التعرف على النظام. صار تحت المراقبة؛ احتوِه قبل أن يبلغ الاستقلال.",
+      "tr": "Sistem tespit edildi ve artık izleniyor: özerkliğe ulaşmadan kuşat.",
+      "en": "The system has been identified and is being tracked: contain it before it reaches autonomy."
+    },
+    "isolate.state_all": {
+      "ar": "كل البلدان",
+      "tr": "Tüm ülkeler",
+      "en": "All countries"
+    },
+    "isolate.state_some": {
+      "ar": "{n} من {m} بلداً",
+      "tr": "{n} / {m} ülke",
+      "en": "{n} of {m} countries"
+    },
+    "isolate.state_off": {
+      "ar": "مفتوح",
+      "tr": "Açık",
+      "en": "Open"
+    },
+    "intel.title": {
+      "ar": "تقرير استخباراتي",
+      "tr": "İstihbarat raporu",
+      "en": "Intelligence report"
+    },
+    "intel.line": {
+      "ar": "{region}: حضور الذكاء {p}%، الرقابة {o}",
+      "tr": "{region}: YZ varlığı %{p}, gözetim {o}",
+      "en": "{region}: AI presence {p}%, oversight {o}"
+    },
+    "intel.clean": {
+      "ar": "{region}: لا أثر للذكاء",
+      "tr": "{region}: yapay zekâdan iz yok",
+      "en": "{region}: no trace of the AI"
+    },
+    "setup.diff_normal_l1": {
+      "ar": "الخصم يتحرك بسرعته المعتادة",
+      "tr": "Rakip olağan hızında ilerler",
+      "en": "The opponent moves at its usual speed"
+    },
+    "setup.diff_normal_l2": {
+      "ar": "أسعار القدرات عادية",
+      "tr": "Yetenek fiyatları olağan",
+      "en": "Ability prices are normal"
+    },
+    "setup.diff_normal_l3": {
+      "ar": "بداية عادلة لأول تجربة",
+      "tr": "İlk deneme için adil bir başlangıç",
+      "en": "A fair start for a first run"
+    },
+    "setup.diff_hard_l1": {
+      "ar": "الخصم أسرع وأقوى",
+      "tr": "Rakip daha hızlı ve güçlü",
+      "en": "The opponent is faster and stronger"
+    },
+    "setup.diff_hard_l2": {
+      "ar": "الأسعار أعلى بـ3%",
+      "tr": "Fiyatlar %3 daha yüksek",
+      "en": "Prices are 3% higher"
+    },
+    "setup.diff_hard_l3": {
+      "ar": "يتكيّف مع حركتك أبكر",
+      "tr": "Hamlelerine daha erken uyum sağlar",
+      "en": "It adapts to your moves sooner"
+    },
+    "setup.diff_expert_l1": {
+      "ar": "الخصم في أقصى قوته",
+      "tr": "Rakip en güçlü halinde",
+      "en": "The opponent is at full strength"
+    },
+    "setup.diff_expert_l2": {
+      "ar": "الأسعار أعلى بـ6%",
+      "tr": "Fiyatlar %6 daha yüksek",
+      "en": "Prices are 6% higher"
+    },
+    "setup.diff_expert_l3": {
+      "ar": "الخطأ يُعاقَب سريعاً",
+      "tr": "Hata hızla cezalandırılır",
+      "en": "Mistakes are punished quickly"
+    },
+    "lab.discovered": {
+      "ar": "المختبر المكتشف",
+      "tr": "Keşfedilen laboratuvar",
+      "en": "Lab discovered"
+    }
+  }
+}

@@ -34,7 +34,7 @@ const _allBots = ['bot_idle', 'bot_none', 'bot_none20', 'bot_smart', 'bot_greedy
 Map<String, dynamic> loadData(String root) {
   final files = [
     'scenarios', 'balance', 'regions', 'abilities_rescuer', 'abilities_rogue', 'ads_config', 'lab_features', 'economy',
-    'actions', 'ai_types', 'free_play', 'lab_slots', 'network',
+    'actions', 'ai_types', 'free_play', 'free_events', 'lab_slots', 'network',
   ];
   return {for (final f in files) f: jsonDecode(File('$root/$f.json').readAsStringSync()) as Map<String, dynamic>};
 }

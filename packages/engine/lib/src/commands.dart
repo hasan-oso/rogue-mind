@@ -133,6 +133,16 @@ class RegionBreached extends EngineEvent {
   final String regionId;
 }
 
+/// A rewarded ad was paid (G11j): what the player got, so the screen can say it. [kind] is the effect kind of data/ads_config.json;
+/// [value] its amount (points, days, speed, the refund of an undo), [regionIds] the countries an intelligence reward revealed.
+class AdRewardApplied extends EngineEvent {
+  const AdRewardApplied({required this.hookId, required this.kind, this.value = 0, this.regionIds = const []});
+  final String hookId;
+  final String kind;
+  final double value;
+  final List<String> regionIds;
+}
+
 /// A move of the adversary: kind = campaign (humans cut presence in [regionId]), spread (the AI jumped to [regionId]),
 /// stealth, capability.
 class OpponentMoved extends EngineEvent {

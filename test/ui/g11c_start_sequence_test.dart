@@ -1,5 +1,6 @@
 import 'package:engine/engine.dart';
 import 'package:flutter/material.dart';
+import 'lab_test_util.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zerooversight/core/svg_icon.dart';
@@ -164,7 +165,7 @@ void main() {
         await next(tester); // -> lab
         expect(find.byKey(const Key('lab_slot_launch')), findsOneWidget);
         expect(find.byKey(const Key('lab_borrow')), findsOneWidget);
-        await tester.tap(find.byKey(const Key('lab_opt_lab_l1')));
+        await tapLabOption(tester, 'lab_l1');
         await tester.pump();
         expect(find.byKey(const Key('setup_start')), findsOneWidget);
         await tester.tap(find.byKey(const Key('setup_start')));
@@ -193,14 +194,14 @@ void main() {
         await tester.pump();
         expect((tester.widget<TextField>(find.byKey(const Key('name_field')))).controller!.text, 'Nova 9');
         await next(tester);
-        await tester.tap(find.byKey(const Key('lab_opt_lab_l1')));
+        await tapLabOption(tester, 'lab_l1');
         await tester.pump();
-        await tester.tap(find.byKey(const Key('lab_opt_lab_l3')));
+        await tapLabOption(tester, 'lab_l3');
         await tester.pump();
-        await tester.tap(find.byKey(const Key('lab_opt_lab_e2')));
+        await tapLabOption(tester, 'lab_e2');
         await tester.pump();
         expect(find.text('2 من 5'), findsOneWidget);
-        await tester.tap(find.byKey(const Key('lab_opt_lab_e2')));
+        await tapLabOption(tester, 'lab_e2');
         await tester.pump();
         expect(find.text('1 من 5'), findsOneWidget, reason: 'a second tap takes the pick back');
         await tester.tap(find.byKey(const Key('setup_start')));

@@ -64,6 +64,7 @@ void main() {
         'freeCoinsId': AdsConfig.freeCoinsId,
         'rewardedInterstitialId': AdsConfig.rewardedInterstitialId,
         'interstitialId': AdsConfig.interstitialId,
+        'bannerId': AdsConfig.bannerId,
       };
       for (final entry in allUnits.entries) {
         expect(entry.value.startsWith(googleTestPrefix), isTrue,

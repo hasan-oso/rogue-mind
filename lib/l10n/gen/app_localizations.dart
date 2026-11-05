@@ -2980,6 +2980,192 @@ abstract class AppLocalizations {
   /// **'HUMANS CONTAINED YOU'**
   String get resultTitleCountermeasuresCompleted;
 
+  /// No description provided for @aiworldBreached.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions breached'**
+  String get aiworldBreached;
+
+  /// No description provided for @aiworldContained.
+  ///
+  /// In en, this message translates to:
+  /// **'Regions contained'**
+  String get aiworldContained;
+
+  /// No description provided for @aiworldDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Days left'**
+  String get aiworldDaysLeft;
+
+  /// No description provided for @aiworldHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy world'**
+  String get aiworldHealthy;
+
+  /// No description provided for @aiworldHealthyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The part of the world you have not breached, by population'**
+  String get aiworldHealthyNote;
+
+  /// No description provided for @aiworldContainmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Human containment'**
+  String get aiworldContainmentTitle;
+
+  /// No description provided for @aiworldContainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not discovered yet'**
+  String get aiworldContainNone;
+
+  /// No description provided for @aiworldContainPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being prepared'**
+  String get aiworldContainPreparing;
+
+  /// No description provided for @aiworldContainFar.
+  ///
+  /// In en, this message translates to:
+  /// **'> 10 years'**
+  String get aiworldContainFar;
+
+  /// aiworld.contain_eta
+  ///
+  /// In en, this message translates to:
+  /// **'Expected time: {n} days'**
+  String aiworldContainEta(Object n);
+
+  /// No description provided for @aiworldOpponentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rogue AI progress'**
+  String get aiworldOpponentTitle;
+
+  /// No description provided for @windowFirstBreachTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'First breach'**
+  String get windowFirstBreachTitle;
+
+  /// No description provided for @windowDiscoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovered'**
+  String get windowDiscoveryTitle;
+
+  /// No description provided for @windowDiscoveryRogue.
+  ///
+  /// In en, this message translates to:
+  /// **'The world has noticed you. From now on humans hunt you: hide your tracks or move faster.'**
+  String get windowDiscoveryRogue;
+
+  /// No description provided for @windowDiscoveryRescuer.
+  ///
+  /// In en, this message translates to:
+  /// **'The system has been identified and is being tracked: contain it before it reaches autonomy.'**
+  String get windowDiscoveryRescuer;
+
+  /// No description provided for @isolateStateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All countries'**
+  String get isolateStateAll;
+
+  /// isolate.state_some
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {m} countries'**
+  String isolateStateSome(Object n, Object m);
+
+  /// No description provided for @isolateStateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get isolateStateOff;
+
+  /// No description provided for @intelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Intelligence report'**
+  String get intelTitle;
+
+  /// intel.line
+  ///
+  /// In en, this message translates to:
+  /// **'{region}: AI presence {p}%, oversight {o}'**
+  String intelLine(Object region, Object p, Object o);
+
+  /// intel.clean
+  ///
+  /// In en, this message translates to:
+  /// **'{region}: no trace of the AI'**
+  String intelClean(Object region);
+
+  /// No description provided for @setupDiffNormalL1.
+  ///
+  /// In en, this message translates to:
+  /// **'The opponent moves at its usual speed'**
+  String get setupDiffNormalL1;
+
+  /// No description provided for @setupDiffNormalL2.
+  ///
+  /// In en, this message translates to:
+  /// **'Ability prices are normal'**
+  String get setupDiffNormalL2;
+
+  /// No description provided for @setupDiffNormalL3.
+  ///
+  /// In en, this message translates to:
+  /// **'A fair start for a first run'**
+  String get setupDiffNormalL3;
+
+  /// No description provided for @setupDiffHardL1.
+  ///
+  /// In en, this message translates to:
+  /// **'The opponent is faster and stronger'**
+  String get setupDiffHardL1;
+
+  /// No description provided for @setupDiffHardL2.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are 3% higher'**
+  String get setupDiffHardL2;
+
+  /// No description provided for @setupDiffHardL3.
+  ///
+  /// In en, this message translates to:
+  /// **'It adapts to your moves sooner'**
+  String get setupDiffHardL3;
+
+  /// No description provided for @setupDiffExpertL1.
+  ///
+  /// In en, this message translates to:
+  /// **'The opponent is at full strength'**
+  String get setupDiffExpertL1;
+
+  /// No description provided for @setupDiffExpertL2.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are 6% higher'**
+  String get setupDiffExpertL2;
+
+  /// No description provided for @setupDiffExpertL3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes are punished quickly'**
+  String get setupDiffExpertL3;
+
+  /// No description provided for @labDiscovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab discovered'**
+  String get labDiscovered;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

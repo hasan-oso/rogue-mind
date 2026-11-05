@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../ads/ad_director.dart';
 import '../../ads/ads_hub.dart';
 import '../../core/num_format.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
@@ -44,6 +45,7 @@ class HomeScreen extends StatelessWidget {
     final subtitle = l.homeSubtitle;
 
     return _ForcedAdHost(child: Scaffold(
+      bottomNavigationBar: const SafeArea(top: false, child: BannerSlot()), // G11i: the banner strip
       body: Stack(
         fit: StackFit.expand,
         children: [

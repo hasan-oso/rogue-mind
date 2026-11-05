@@ -1624,6 +1624,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultTitleCountermeasuresCompleted => 'HUMANS CONTAINED YOU';
 
   @override
+  String get aiworldBreached => 'Regions breached';
+
+  @override
+  String get aiworldContained => 'Regions contained';
+
+  @override
+  String get aiworldDaysLeft => 'Days left';
+
+  @override
+  String get aiworldHealthy => 'Healthy world';
+
+  @override
+  String get aiworldHealthyNote =>
+      'The part of the world you have not breached, by population';
+
+  @override
+  String get aiworldContainmentTitle => 'Human containment';
+
+  @override
+  String get aiworldContainNone => 'Not discovered yet';
+
+  @override
+  String get aiworldContainPreparing => 'Being prepared';
+
+  @override
+  String get aiworldContainFar => '> 10 years';
+
+  @override
+  String aiworldContainEta(Object n) {
+    return 'Expected time: $n days';
+  }
+
+  @override
+  String get aiworldOpponentTitle => 'Rogue AI progress';
+
+  @override
+  String get windowFirstBreachTitle => 'First breach';
+
+  @override
+  String get windowDiscoveryTitle => 'Discovered';
+
+  @override
+  String get windowDiscoveryRogue =>
+      'The world has noticed you. From now on humans hunt you: hide your tracks or move faster.';
+
+  @override
+  String get windowDiscoveryRescuer =>
+      'The system has been identified and is being tracked: contain it before it reaches autonomy.';
+
+  @override
+  String get isolateStateAll => 'All countries';
+
+  @override
+  String isolateStateSome(Object n, Object m) {
+    return '$n of $m countries';
+  }
+
+  @override
+  String get isolateStateOff => 'Open';
+
+  @override
+  String get intelTitle => 'Intelligence report';
+
+  @override
+  String intelLine(Object region, Object p, Object o) {
+    return '$region: AI presence $p%, oversight $o';
+  }
+
+  @override
+  String intelClean(Object region) {
+    return '$region: no trace of the AI';
+  }
+
+  @override
+  String get setupDiffNormalL1 => 'The opponent moves at its usual speed';
+
+  @override
+  String get setupDiffNormalL2 => 'Ability prices are normal';
+
+  @override
+  String get setupDiffNormalL3 => 'A fair start for a first run';
+
+  @override
+  String get setupDiffHardL1 => 'The opponent is faster and stronger';
+
+  @override
+  String get setupDiffHardL2 => 'Prices are 3% higher';
+
+  @override
+  String get setupDiffHardL3 => 'It adapts to your moves sooner';
+
+  @override
+  String get setupDiffExpertL1 => 'The opponent is at full strength';
+
+  @override
+  String get setupDiffExpertL2 => 'Prices are 6% higher';
+
+  @override
+  String get setupDiffExpertL3 => 'Mistakes are punished quickly';
+
+  @override
+  String get labDiscovered => 'Lab discovered';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

@@ -16,6 +16,8 @@
         "harshTrustGate": 25,
         "breachPresence": 5,
         "breachBubbleValue": 1,
+        "campaignBubbleValue": 3,
+        "discoveryBubbleValue": 4,
         "statusAlertOversight": 40,
         "maxLocalActions": 5,
         "decisionMinDay": 10,
@@ -1022,6 +1024,41 @@
             "ar": "{name} يظهر أيضاً في {region}",
             "tr": "{name} ayrıca {region} bölgesinde ortaya çıkıyor",
             "en": "{name} also appears in {region}"
+        },
+        "reward_points": {
+            "ar": "حصلتَ على +{n} نقطة",
+            "tr": "+{n} puan kazandın",
+            "en": "You got +{n} points"
+        },
+        "reward_delay": {
+            "ar": "الخصم متوقف {n} أيام",
+            "tr": "Rakip {n} gün duraklatıldı",
+            "en": "The opponent is held back for {n} days"
+        },
+        "reward_speed": {
+            "ar": "فُتحت السرعة ×{n} لهذه المباراة",
+            "tr": "×{n} hızı bu maç için açıldı",
+            "en": "Speed x{n} is open for this match"
+        },
+        "reward_team": {
+            "ar": "انضم فريق إضافي إلى عملياتك",
+            "tr": "Operasyonlarına fazladan bir ekip katıldı",
+            "en": "An extra team joined your operations"
+        },
+        "reward_undo": {
+            "ar": "استرجعتَ القدرة وعاد إليك {n} نقطة",
+            "tr": "Yetenek geri alındı, {n} puan döndü",
+            "en": "Ability taken back, {n} points returned"
+        },
+        "reward_reveal": {
+            "ar": "كُشف بلد جديد: {region}",
+            "tr": "Yeni bir ülke ortaya çıktı: {region}",
+            "en": "A new country is known: {region}"
+        },
+        "reward_intel": {
+            "ar": "وصل تقرير استخباراتي عن {n} بلدان",
+            "tr": "{n} ülke hakkında istihbarat raporu geldi",
+            "en": "An intelligence report arrived on {n} countries"
         },
         "base": {
             "ar": "قاعدتك الأولى: {region}",

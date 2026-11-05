@@ -8,6 +8,63 @@ import 'package:flutter/widgets.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// One audio channel as the service uses it (G11j): the real one wraps `audioplayers`, a test records what it is told.
+abstract class AudioChannel {
+  /// Plays [asset] (under assets/) once at [volume], from the start.
+  Future<void> playOnce(String asset, double volume);
+
+  /// Plays [asset] in a loop at [volume].
+  Future<void> playLoop(String asset, double volume);
+  Future<void> setVolume(double volume);
+  Future<void> pause();
+  Future<void> resume();
+  Future<void> stop();
+}
+
+/// Why the music was silent (G11j): on Android every `AudioPlayer` asks for audio focus by default, and the focus goes to the
+/// last one that asked - so the tense loop (volume 0 at the start) took it from the calm loop and the first effect took it
+/// from both. A game that mixes its own channels asks for no focus at all: no player ever pauses another.
+final AudioContext mixingContext = AudioContext(
+  android: const AudioContextAndroid(
+    audioFocus: AndroidAudioFocus.none,
+    contentType: AndroidContentType.music,
+    usageType: AndroidUsageType.game,
+    isSpeakerphoneOn: false,
+    stayAwake: false,
+  ),
+  iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+);
+
+class _RealChannel implements AudioChannel {
+  _RealChannel() {
+    unawaited(_player.setAudioContext(mixingContext).catchError((Object _) {}));
+  }
+
+  final AudioPlayer _player = AudioPlayer();
+
+  @override
+  Future<void> playOnce(String asset, double volume) async {
+    await _player.stop();
+    await _player.setReleaseMode(ReleaseMode.release);
+    await _player.play(AssetSource(asset), volume: volume);
+  }
+
+  @override
+  Future<void> playLoop(String asset, double volume) async {
+    await _player.setReleaseMode(ReleaseMode.loop);
+    await _player.play(AssetSource(asset), volume: volume);
+  }
+
+  @override
+  Future<void> setVolume(double volume) => _player.setVolume(volume);
+  @override
+  Future<void> pause() => _player.pause();
+  @override
+  Future<void> resume() => _player.resume();
+  @override
+  Future<void> stop() => _player.stop();
+}
+
 /// Sound effects and the two-layer music (G11b): a calm loop and a tense loop play together and cross-fade by the
 /// danger of the match (0 calm .. 1 tense). Music and effects have separate volumes; haptics can be switched off.
 class AudioService with WidgetsBindingObserver {
@@ -29,8 +86,12 @@ class AudioService with WidgetsBindingObserver {
   static bool allowMusicInTests = false;
   static bool get _inTest => !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
 
-  AudioPlayer? _player;
-  AudioPlayer get _audioPlayer => _player ??= AudioPlayer();
+  /// Makes the channels (a test replaces it with a recorder).
+  @visibleForTesting
+  static AudioChannel Function() channelFactory = _RealChannel.new;
+
+  AudioChannel? _player;
+  AudioChannel get _audioPlayer => _player ??= channelFactory();
 
   // ----- settings -----
 
@@ -85,8 +146,7 @@ class AudioService with WidgetsBindingObserver {
     if (!sfxEnabled) return;
 
     try {
-      await _audioPlayer.stop();
-      await _audioPlayer.play(AssetSource('audio/$assetName'), volume: sfxVolume);
+      await _audioPlayer.playOnce('audio/$assetName', sfxVolume);
     } catch (e) {
       debugPrint('AudioService play error ($assetName): $e');
     }
@@ -103,8 +163,8 @@ class AudioService with WidgetsBindingObserver {
 
   // ----- music -----
 
-  AudioPlayer? _calm;
-  AudioPlayer? _tense;
+  AudioChannel? _calm;
+  AudioChannel? _tense;
   bool _musicOn = false;
   bool _musicPlaying = false;
   double _danger = 0.0;
@@ -126,19 +186,23 @@ class AudioService with WidgetsBindingObserver {
   double get danger => _danger;
   bool get musicRunning => _musicOn;
 
+  /// How many match screens want the music now: a replay opens the new match before the old one closes, and the old one's
+  /// stop must not silence the new one (G11j).
+  int _users = 0;
+
   Future<void> startMusic() async {
+    _users++;
     if (_musicOn || musicVolume <= 0) return;
     if (_inTest && !allowMusicInTests) return;
     try {
       final (calmGain, tenseGain) = layerGains(_danger);
-      _calm ??= AudioPlayer();
-      _tense ??= AudioPlayer();
-      await _calm!.setReleaseMode(ReleaseMode.loop);
-      await _tense!.setReleaseMode(ReleaseMode.loop);
-      await _calm!.play(AssetSource('music/calm.ogg'), volume: musicVolume * calmGain);
-      await _tense!.play(AssetSource('music/tense.ogg'), volume: musicVolume * tenseGain);
+      _calm ??= channelFactory();
+      _tense ??= channelFactory();
+      // the calm layer is audible from the first second: a failure of the tense one must not take it away
+      await _calm!.playLoop('music/calm.ogg', musicVolume * calmGain);
       _musicOn = true;
       _musicPlaying = true;
+      await _tense!.playLoop('music/tense.ogg', musicVolume * tenseGain);
       WidgetsBinding.instance.addObserver(this);
       _ensureRamp();
     } catch (e) {
@@ -147,6 +211,8 @@ class AudioService with WidgetsBindingObserver {
   }
 
   Future<void> stopMusic() async {
+    if (_users > 0) _users--;
+    if (_users > 0) return; // another match screen still plays it
     final wasOn = _musicOn;
     _musicOn = false;
     _musicPlaying = false;
@@ -206,6 +272,21 @@ class AudioService with WidgetsBindingObserver {
       _musicPlaying = true;
       _applyVolumes();
     } catch (_) {}
+  }
+
+  /// Test hook: forgets the channels and the state of an earlier test.
+  @visibleForTesting
+  void resetForTests() {
+    _ramp?.cancel();
+    _ramp = null;
+    _calm = null;
+    _tense = null;
+    _player = null;
+    _musicOn = false;
+    _musicPlaying = false;
+    _users = 0;
+    _danger = 0;
+    _dangerTarget = 0;
   }
 
   @override

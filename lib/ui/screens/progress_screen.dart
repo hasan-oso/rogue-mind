@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/num_format.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -31,6 +32,7 @@ class ProgressScreen extends StatelessWidget {
         );
 
     return Scaffold(
+      bottomNavigationBar: const SafeArea(top: false, child: BannerSlot()), // G11i: the banner strip
       appBar: AppBar(
         title: Text(l.progressTitle),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),

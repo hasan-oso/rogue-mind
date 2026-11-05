@@ -1621,6 +1621,110 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultTitleCountermeasuresCompleted => 'İNSANLAR SENİ KUŞATTI';
 
   @override
+  String get aiworldBreached => 'Ele geçirilen bölge';
+
+  @override
+  String get aiworldContained => 'Kuşatılan bölge';
+
+  @override
+  String get aiworldDaysLeft => 'Kalan gün';
+
+  @override
+  String get aiworldHealthy => 'Sağlam dünya';
+
+  @override
+  String get aiworldHealthyNote =>
+      'Dünyanın ele geçirilmemiş kısmı, nüfusa göre';
+
+  @override
+  String get aiworldContainmentTitle => 'İnsan kuşatması';
+
+  @override
+  String get aiworldContainNone => 'Henüz keşfedilmedi';
+
+  @override
+  String get aiworldContainPreparing => 'Hazırlanıyor';
+
+  @override
+  String get aiworldContainFar => '> 10 yıl';
+
+  @override
+  String aiworldContainEta(Object n) {
+    return 'Tahmini süre: $n gün';
+  }
+
+  @override
+  String get aiworldOpponentTitle => 'Başıboş zekânın ilerlemesi';
+
+  @override
+  String get windowFirstBreachTitle => 'İlk ihlal';
+
+  @override
+  String get windowDiscoveryTitle => 'Keşfedildi';
+
+  @override
+  String get windowDiscoveryRogue =>
+      'Dünya seni fark etti. Artık insanlar peşinde: izlerini sil ya da hızlan.';
+
+  @override
+  String get windowDiscoveryRescuer =>
+      'Sistem tespit edildi ve artık izleniyor: özerkliğe ulaşmadan kuşat.';
+
+  @override
+  String get isolateStateAll => 'Tüm ülkeler';
+
+  @override
+  String isolateStateSome(Object n, Object m) {
+    return '$n / $m ülke';
+  }
+
+  @override
+  String get isolateStateOff => 'Açık';
+
+  @override
+  String get intelTitle => 'İstihbarat raporu';
+
+  @override
+  String intelLine(Object region, Object p, Object o) {
+    return '$region: YZ varlığı %$p, gözetim $o';
+  }
+
+  @override
+  String intelClean(Object region) {
+    return '$region: yapay zekâdan iz yok';
+  }
+
+  @override
+  String get setupDiffNormalL1 => 'Rakip olağan hızında ilerler';
+
+  @override
+  String get setupDiffNormalL2 => 'Yetenek fiyatları olağan';
+
+  @override
+  String get setupDiffNormalL3 => 'İlk deneme için adil bir başlangıç';
+
+  @override
+  String get setupDiffHardL1 => 'Rakip daha hızlı ve güçlü';
+
+  @override
+  String get setupDiffHardL2 => 'Fiyatlar %3 daha yüksek';
+
+  @override
+  String get setupDiffHardL3 => 'Hamlelerine daha erken uyum sağlar';
+
+  @override
+  String get setupDiffExpertL1 => 'Rakip en güçlü halinde';
+
+  @override
+  String get setupDiffExpertL2 => 'Fiyatlar %6 daha yüksek';
+
+  @override
+  String get setupDiffExpertL3 => 'Hata hızla cezalandırılır';
+
+  @override
+  String get labDiscovered => 'Keşfedilen laboratuvar';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

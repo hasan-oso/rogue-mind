@@ -172,7 +172,8 @@ void main() {
     final target = regionsList.first;
     final anchor = geo.regions[target.id]!.centroid;
     final origin = tester.getTopLeft(find.byType(WorldMapWidget));
-    final fit = (1280 / WorldGeometry.size.width) < (720 / WorldGeometry.size.height)
+    // G11i: the smallest zoom covers the whole area (the larger of the two ratios)
+    final fit = (1280 / WorldGeometry.size.width) > (720 / WorldGeometry.size.height)
         ? 1280 / WorldGeometry.size.width
         : 720 / WorldGeometry.size.height;
     final dy = (720 - WorldGeometry.size.height * fit) / 2;

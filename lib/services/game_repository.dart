@@ -18,6 +18,7 @@ class GameRepository {
   Map<String, dynamic>? _aiTypesJson;
   Map<String, dynamic>? _freePlayJson;
   Map<String, dynamic>? _labSlotsJson;
+  Map<String, dynamic>? _freeEventsJson;
 
   bool _isLoaded = false;
   bool get isLoaded => _isLoaded;
@@ -41,6 +42,7 @@ class GameRepository {
     _freePlayJson = jsonDecode(await rootBundle.loadString('data/free_play.json')) as Map<String, dynamic>;
 
     _labSlotsJson = jsonDecode(await rootBundle.loadString('data/lab_slots.json')) as Map<String, dynamic>;
+    _freeEventsJson = jsonDecode(await rootBundle.loadString('data/free_events.json')) as Map<String, dynamic>;
 
     _isLoaded = true;
   }
@@ -49,9 +51,22 @@ class GameRepository {
       (_scenariosJson?['scenarios'] as List? ?? []).cast<Map<String, dynamic>>();
 
   /// A scenario of scenarios.json or a free-play pseudo scenario of free_play.json.
-  Map<String, dynamic>? getScenario(String id) => [...scenarios, ...freeScenarios]
-      .cast<Map<String, dynamic>?>()
-      .firstWhere((s) => s?['id'] == id, orElse: () => null);
+  Map<String, dynamic>? getScenario(String id) {
+    final plain = scenarios.cast<Map<String, dynamic>?>().firstWhere((s) => s?['id'] == id, orElse: () => null);
+    if (plain != null) return plain;
+    return _freeMemo[id] ??= _withFreeEvents(freeScenarios.cast<Map<String, dynamic>?>().firstWhere((s) => s?['id'] == id, orElse: () => null));
+  }
+
+  final Map<String, Map<String, dynamic>?> _freeMemo = {};
+
+  /// A free scenario with the decision events of data/free_events.json for its role (the same merge the engine makes), so the
+  /// match screen finds the text of every event the engine fires (G11i).
+  Map<String, dynamic>? _withFreeEvents(Map<String, dynamic>? sc) {
+    if (sc == null) return null;
+    final extra = (_freeEventsJson?['events'] as List?)?.where((e) => (e as Map)['role'] == sc['role']).toList() ?? const [];
+    if (extra.isEmpty) return sc;
+    return {...sc, 'events': [...(sc['events'] as List), ...extra]};
+  }
 
   List<Map<String, dynamic>> get freeScenarios => (_freePlayJson?['scenarios'] as List? ?? []).cast<Map<String, dynamic>>();
 
@@ -124,6 +139,7 @@ class GameRepository {
         'actions': _actionsJson ?? {},
         'ai_types': _aiTypesJson ?? {},
         'free_play': _freePlayJson ?? {},
+        'free_events': _freeEventsJson ?? {},
         'lab_slots': _labSlotsJson ?? {},
         'network': _networkJson ?? {},
       };

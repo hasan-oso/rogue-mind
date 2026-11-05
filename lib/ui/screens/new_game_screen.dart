@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
 import '../../core/theme.dart';
@@ -8,11 +9,15 @@ import '../../services/menu_ads.dart';
 import '../../services/new_game_config.dart';
 import '../../services/progress_service.dart';
 import '../widgets/energy_bar.dart';
+import '../widgets/glass_panel.dart';
+import '../widgets/lab_board.dart';
+import '../widgets/setup_widgets.dart';
 import '../widgets/unlock_row.dart';
 import 'match_screen.dart';
 
 /// The start sequence before a free-play match (docs/G11_SPEC.md section 2): role, type (AI role only), difficulty, the AI's
 /// name, and the mandatory lab step. The empty map, the welcome window and the country choice follow inside the match.
+/// G11i: glass panels drawn in code - big equal cards that fill the width, a big name field, and the lab as a drawing.
 class NewGameScreen extends StatefulWidget {
   const NewGameScreen({super.key, this.seed, this.openMatch});
 
@@ -109,56 +114,58 @@ class _NewGameScreenState extends State<NewGameScreen> {
     };
     final last = _step == steps.last;
     return Scaffold(
-      appBar: AppBar(title: Text(l.setupTitle), leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => _go(-1), key: const Key('setup_back_icon'))),
-      body: SafeArea(
-        child: ListenableBuilder(
-          listenable: progress,
-          builder: (context, _) => Padding(
-            padding: const EdgeInsets.all(AppSizes.space12),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    for (var i = 0; i < steps.length; i++) ...[
-                      Expanded(
-                        child: Container(
-                          key: Key('step_${steps[i].name}'),
-                          padding: const EdgeInsets.symmetric(vertical: 6),
-                          decoration: BoxDecoration(
-                            color: steps[i] == _step ? AppColors.primary : AppColors.surface,
-                            borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-                          ),
-                          child: Text(
-                            labels[steps[i]]!,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: steps[i] == _step ? AppColors.sea : AppColors.textSecondary),
+      body: SetupBackdrop(
+        child: SafeArea(
+          child: ListenableBuilder(
+            listenable: progress,
+            builder: (context, _) => Padding(
+              padding: const EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space8, AppSizes.space16, 0),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      IconButton(key: const Key('setup_back_icon'), icon: const Icon(Icons.arrow_back, color: AppColors.text), onPressed: () => _go(-1)),
+                      Text(l.setupTitle, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+                      const SizedBox(width: AppSizes.space16),
+                      for (var i = 0; i < steps.length; i++) ...[
+                        Expanded(
+                          child: Container(
+                            key: Key('step_${steps[i].name}'),
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            decoration: BoxDecoration(
+                              color: steps[i] == _step ? AppColors.primary : Colors.white.withValues(alpha: 0.06),
+                              borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+                              border: Border.all(color: steps[i] == _step ? AppColors.primary : Colors.white.withValues(alpha: 0.15)),
+                            ),
+                            child: Text(
+                              labels[steps[i]]!,
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: steps[i] == _step ? AppColors.sea : AppColors.textSecondary),
+                            ),
                           ),
                         ),
-                      ),
-                      if (i < steps.length - 1) const SizedBox(width: AppSizes.space4),
+                        if (i < steps.length - 1) const SizedBox(width: AppSizes.space4),
+                      ],
                     ],
-                  ],
-                ),
-                const SizedBox(height: AppSizes.space12),
-                Expanded(child: SingleChildScrollView(child: Center(child: _content(context, l)))),
-                const SizedBox(height: AppSizes.space8),
-                if (last && !progress.energy.canStart(DateTime.now()))
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSizes.space4),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(l.setupEnergyNeeded, key: const Key('setup_no_energy'), style: const TextStyle(color: AppColors.warning, fontWeight: FontWeight.bold)),
-                      const SizedBox(width: AppSizes.space8),
-                      const EnergyBar(compact: true),
-                    ]),
                   ),
-                Row(
-                  children: [
-                    OutlinedButton(key: const Key('setup_back'), onPressed: () => _go(-1), child: Text(l.setupBack)),
-                    const Spacer(),
-                    FilledButton(key: Key(last ? 'setup_start' : 'setup_next'), onPressed: last && !progress.energy.canStart(DateTime.now()) ? null : () => _go(1), child: Text(last ? l.setupStart : l.setupNext)), // l10n-ok: test keys
-                  ],
-                ),
-              ],
+                  const SizedBox(height: AppSizes.space8),
+                  Expanded(child: _content(context, l)),
+                  if (!last || _step != _Step.lab) const SizedBox(height: AppSizes.space8),
+                  if (_step != _Step.lab)
+                    Row(
+                      children: [
+                        OutlinedButton(key: const Key('setup_back'), onPressed: () => _go(-1), child: Text(l.setupBack)),
+                        const Spacer(),
+                        FilledButton(key: const Key('setup_next'), onPressed: () => _go(1), child: Text(l.setupNext)),
+                      ],
+                    )
+                  else
+                    Align(alignment: AlignmentDirectional.centerStart, child: OutlinedButton(key: const Key('setup_back'), onPressed: () => _go(-1), child: Text(l.setupBack))),
+                  const BannerSlot(),
+                ],
+              ),
             ),
           ),
         ),
@@ -166,109 +173,153 @@ class _NewGameScreenState extends State<NewGameScreen> {
     );
   }
 
+  /// Equal cards that fill the width (a row), as tall as the screen allows up to [maxHeight].
+  Widget _row(List<Widget> cards, {double maxHeight = 360}) => Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxHeight),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < cards.length; i++) ...[
+                if (i > 0) const SizedBox(width: AppSizes.space12),
+                Expanded(child: cards[i]),
+              ],
+            ],
+          ),
+        ),
+      );
+
   Widget _content(BuildContext context, AppLocalizations l) {
     final lang = Localizations.localeOf(context).languageCode;
     switch (_step) {
       case _Step.role:
-        return Wrap(
-          spacing: AppSizes.space12,
-          runSpacing: AppSizes.space12,
-          alignment: WrapAlignment.center,
-          children: [
-            _card(
-              key: const Key('role_rogue'),
-              iconId: 'tab_ai',
-              title: l.setupRoleRogue,
-              body: l.setupRoleRogueDesc,
-              selected: !_config.isRescuer,
-              onTap: () => setState(() => _config.role = 'rogue_ai'),
-            ),
-            _card(
-              key: const Key('role_rescuer'),
-              iconId: 'tab_control',
-              title: l.setupRoleRescuer,
-              body: l.setupRoleRescuerDesc,
-              selected: _config.isRescuer,
-              lockText: progress.rescuerUnlocked ? null : l.setupLockedRole,
-              unlockKey: 'role:rescuer',
-              onTap: () => setState(() => _config.role = 'rescuer'),
-            ),
-          ],
-        );
+        return _row([
+          SetupCard(
+            key: const Key('role_rogue'),
+            iconId: 'tab_ai',
+            title: l.setupRoleRogue,
+            body: l.setupRoleRogueDesc,
+            selected: !_config.isRescuer,
+            accent: AppColors.secondary,
+            onTap: () => setState(() => _config.role = 'rogue_ai'),
+          ),
+          SetupCard(
+            key: const Key('role_rescuer'),
+            iconId: 'tab_control',
+            title: l.setupRoleRescuer,
+            body: l.setupRoleRescuerDesc,
+            selected: _config.isRescuer,
+            lockText: progress.rescuerUnlocked ? null : l.setupLockedRole,
+            footer: progress.rescuerUnlocked ? null : const AdUnlockStrip(unlockKey: 'role:rescuer'),
+            onTap: () => setState(() => _config.role = 'rescuer'),
+          ),
+        ]);
       case _Step.type:
         final types = repo.aiTypes;
-        return Wrap(
-          spacing: AppSizes.space8,
-          runSpacing: AppSizes.space8,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final t in types)
-              _card(
-                key: Key('type_${t['id']}'),
-                iconId: 'type_${t['id']}',
-                title: _t(t['name'], lang),
-                body: '${_t(t['tagline'], lang)}\n${_t((t['rule'] as Map)['name'], lang)}: ${_t((t['rule'] as Map)['description'], lang)}', // l10n-ok: data text
-                selected: _config.aiTypeId == t['id'],
-                lockText: progress.isAiTypeUnlocked(t['id'] as String) || _config.trialTypeId == t['id'] ? null : l.setupLockedType,
-                info: _config.trialTypeId == t['id'] && !progress.isAiTypeUnlocked(t['id'] as String) ? l.setupTrialOn : null,
-                unlockKey: 'type:${t['id']}',
-                trialTypeId: t['id'] as String,
-                onTap: () => setState(() => _config.aiTypeId = t['id'] as String),
-              ),
-          ],
-        );
-      case _Step.difficulty:
-        return Wrap(
-          spacing: AppSizes.space12,
-          runSpacing: AppSizes.space12,
-          alignment: WrapAlignment.center,
-          children: [
-            for (final d in [
-              ('normal', l.setupDiffNormal, l.setupDiffNormalDesc),
-              ('hard', l.setupDiffHard, l.setupDiffHardDesc),
-              ('expert', l.setupDiffExpert, l.setupDiffExpertDesc),
-            ])
-              _card(
-                key: Key('diff_${d.$1}'),
-                iconId: d.$1 == 'normal' ? 'research' : (d.$1 == 'hard' ? 'fast_forward' : 'energy'), // l10n-ok: icon ids
-                title: d.$2,
-                body: d.$3,
-                selected: _config.difficulty == d.$1,
-                onTap: () => setState(() => _config.difficulty = d.$1),
-              ),
-          ],
-        );
-      case _Step.name:
-        if (_config.isRescuer) {
-          return Column(
-            children: [
-              Text(l.setupAgencyName, key: const Key('agency_name'), style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold)),
-              const SizedBox(height: AppSizes.space8),
-              Text(l.setupAgencyNote, style: const TextStyle(color: AppColors.textSecondary)),
-            ],
+        Widget card(Map<String, dynamic> t, bool compact) {
+          final id = t['id'] as String;
+          final locked = !(progress.isAiTypeUnlocked(id) || _config.trialTypeId == id);
+          return SetupCard(
+            key: Key('type_$id'),
+            iconId: 'type_$id',
+            title: _t(t['name'], lang),
+            body: _t(t['tagline'], lang),
+            compact: compact,
+            selected: _config.aiTypeId == id,
+            lockText: locked ? l.setupLockedType : null,
+            info: _config.trialTypeId == id && !progress.isAiTypeUnlocked(id) ? l.setupTrialOn : null,
+            footer: locked ? _typeFooter(id) : null,
+            onTap: () => setState(() => _config.aiTypeId = id),
           );
         }
-        return ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  key: const Key('name_field'),
-                  controller: _name,
-                  maxLength: AiNames.maxLength,
-                  decoration: InputDecoration(labelText: l.setupNameLabel, hintText: l.setupNameHint, border: const OutlineInputBorder()),
-                  onChanged: (v) {
-                    final s = AiNames.sanitize(v);
-                    if (s != v) {
-                      _name.value = TextEditingValue(text: s, selection: TextSelection.collapsed(offset: s.length));
-                    }
-                  },
-                ),
+        return LayoutBuilder(builder: (context, box) {
+          if (box.maxWidth >= 900) {
+            return _row([for (final t in types) card(t, true)], maxHeight: 400);
+          }
+          final half = (types.length / 2).ceil();
+          return Column(children: [
+            Expanded(child: _row([for (final t in types.take(half)) card(t, true)], maxHeight: 400)),
+            const SizedBox(height: AppSizes.space8),
+            Expanded(child: _row([for (final t in types.skip(half)) card(t, true)], maxHeight: 400)),
+          ]);
+        });
+      case _Step.difficulty:
+        final diffs = [
+          ('normal', l.setupDiffNormal, l.setupDiffNormalDesc, [l.setupDiffNormalL1, l.setupDiffNormalL2, l.setupDiffNormalL3], 'research'),
+          ('hard', l.setupDiffHard, l.setupDiffHardDesc, [l.setupDiffHardL1, l.setupDiffHardL2, l.setupDiffHardL3], 'fast_forward'),
+          ('expert', l.setupDiffExpert, l.setupDiffExpertDesc, [l.setupDiffExpertL1, l.setupDiffExpertL2, l.setupDiffExpertL3], 'energy'),
+        ];
+        return _row([
+          for (final d in diffs)
+            SetupCard(
+              key: Key('diff_${d.$1}'),
+              iconId: d.$5,
+              title: d.$2,
+              body: d.$3,
+              lines: d.$4,
+              selected: _config.difficulty == d.$1,
+              accent: d.$1 == 'normal' ? AppColors.success : (d.$1 == 'hard' ? AppColors.bubble : AppColors.warning),
+              onTap: () => setState(() => _config.difficulty = d.$1),
+            ),
+        ]);
+      case _Step.name:
+        if (_config.isRescuer) {
+          return Center(
+            child: GlassPanel(
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space32, vertical: AppSizes.space24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l.setupAgencyName, key: const Key('agency_name'), style: const TextStyle(fontSize: AppSizes.fontDisplay, fontWeight: FontWeight.bold, color: AppColors.text)),
+                  const SizedBox(height: AppSizes.space8),
+                  Text(l.setupAgencyNote, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary)),
+                ],
               ),
-              const SizedBox(width: AppSizes.space8),
-              OutlinedButton.icon(key: const Key('name_random'), onPressed: _randomName, icon: const SvgIcon('bubble', size: 18, color: AppColors.primary), label: Text(l.setupNameRandom)),
-            ],
+            ),
+          );
+        }
+        return Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: GlassPanel(
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space24, vertical: AppSizes.space16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l.setupNameLabel, style: const TextStyle(fontSize: AppSizes.fontBody, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                  const SizedBox(height: AppSizes.space8),
+                  TextField(
+                    key: const Key('name_field'),
+                    controller: _name,
+                    maxLength: AiNames.maxLength,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: AppColors.text),
+                    decoration: InputDecoration(
+                      hintText: l.setupNameHint,
+                      hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 24),
+                      filled: true,
+                      fillColor: Colors.black.withValues(alpha: 0.25),
+                      counterText: '',
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), borderSide: const BorderSide(color: AppColors.primary)),
+                    ),
+                    onChanged: (v) {
+                      final s = AiNames.sanitize(v);
+                      if (s != v) {
+                        _name.value = TextEditingValue(text: s, selection: TextSelection.collapsed(offset: s.length));
+                      }
+                    },
+                  ),
+                  const SizedBox(height: AppSizes.space12),
+                  OutlinedButton.icon(
+                    key: const Key('name_random'),
+                    onPressed: _randomName,
+                    icon: const SvgIcon('bubble', size: 20, color: AppColors.bubble),
+                    label: Text(l.setupNameRandom),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(220, 48), foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
+                  ),
+                ],
+              ),
+            ),
           ),
         );
       case _Step.lab:
@@ -276,103 +327,106 @@ class _NewGameScreenState extends State<NewGameScreen> {
     }
   }
 
+  /// The footer of a locked type card: unlock by ads, or a trial by one ad.
+  Widget _typeFooter(String typeId) {
+    final l = AppLocalizations.of(context);
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      AdUnlockStrip(unlockKey: 'type:$typeId'),
+      Padding(
+        padding: const EdgeInsets.only(top: AppSizes.space4),
+        child: OutlinedButton(
+          key: Key('trial_$typeId'),
+          style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble), visualDensity: VisualDensity.compact),
+          onPressed: _adBusy || !MenuAds.available ? null : () => _trialAd(typeId),
+          child: Text(l.setupTrial, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
+        ),
+      ),
+    ]);
+  }
+
   Widget _lab(BuildContext context, AppLocalizations l, String lang) {
-    final nf = '${_config.labPicks.length}';
-    return Column(
-      children: [
-        Text(l.setupLabHint, style: const TextStyle(color: AppColors.textSecondary)),
-        const SizedBox(height: AppSizes.space4),
-        Text(l.setupLabPicked(nf), key: const Key('lab_picked'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble)),
-        const SizedBox(height: AppSizes.space8),
-        for (final slot in repo.labSlots)
-          Padding(
-            key: Key('lab_slot_${slot['id']}'),
-            padding: const EdgeInsets.only(bottom: AppSizes.space8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 88,
-                  child: Row(children: [
-                    SvgIcon(slot['icon'] as String, size: 18, color: AppColors.primary),
-                    const SizedBox(width: 4),
-                    Expanded(child: Text(_t(slot['name'], lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall))),
-                  ]),
-                ),
-                for (final o in (slot['options'] as List).cast<Map<String, dynamic>>())
-                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 3), child: _labOption(l, lang, slot['id'] as String, o))),
-              ],
-            ),
-          ),
-        Row(key: const Key('lab_borrow'), children: [
-          const SvgIcon('bubble', size: 18, color: AppColors.bubble),
-          const SizedBox(width: 6),
-          if (_config.borrowedOptionId == null && !_borrowArmed)
-            OutlinedButton(
+    final all = [for (final s in repo.labSlots) ...(s['options'] as List).cast<Map<String, dynamic>>()];
+    final owned = all.where((o) => progress.isLabOptionOwned(o['id'] as String)).length;
+    final canStart = progress.energy.canStart(DateTime.now());
+    return LabBoard(
+      slots: repo.labSlots,
+      lang: lang,
+      picks: _config.labPicks,
+      isOwned: progress.isLabOptionOwned,
+      costOf: repo.labOptionCost,
+      borrowArmed: _borrowArmed,
+      discovered: all.isEmpty ? 0 : 100.0 * owned / all.length,
+      onPick: _pickOption,
+      borrowStrip: Row(key: const Key('lab_borrow'), children: [
+        const SvgIcon('bubble', size: 18, color: AppColors.bubble),
+        const SizedBox(width: 6),
+        if (_config.borrowedOptionId == null && !_borrowArmed)
+          Expanded(
+            child: OutlinedButton(
               key: const Key('lab_borrow_ad'),
               style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
               onPressed: _adBusy || !MenuAds.available ? null : _borrowAd,
-              child: Text(l.setupLabBorrow, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
-            )
-          else
-            Expanded(
-              child: Text(
-                _config.borrowedOptionId != null ? l.setupBorrowUsed : l.setupBorrowPick,
-                key: const Key('lab_borrow_state'),
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: AppColors.bubble),
-              ),
+              child: Text(l.setupLabBorrow, maxLines: 2, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
             ),
-        ]),
-      ],
+          )
+        else
+          Expanded(
+            child: Text(
+              _config.borrowedOptionId != null ? l.setupBorrowUsed : l.setupBorrowPick,
+              key: const Key('lab_borrow_state'),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: AppColors.bubble),
+            ),
+          ),
+      ]),
+      startButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!canStart)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSizes.space4),
+              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Flexible(child: Text(l.setupEnergyNeeded, key: const Key('setup_no_energy'), style: const TextStyle(color: AppColors.warning, fontWeight: FontWeight.bold, fontSize: AppSizes.fontCaption))),
+                const SizedBox(width: AppSizes.space8),
+                const EnergyBar(compact: true),
+              ]),
+            ),
+          FilledButton(
+            key: const Key('setup_start'),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), textStyle: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold)),
+            onPressed: canStart ? () => _go(1) : null,
+            child: Text(l.setupStart),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _labOption(AppLocalizations l, String lang, String slotId, Map<String, dynamic> o) {
+  /// A tap on an option in a slot: pick it, give it back, or borrow it (a feature the player does not own, after the ad).
+  void _pickOption(String slotId, Map<String, dynamic> o) {
     final id = o['id'] as String;
     final owned = progress.isLabOptionOwned(id);
     final picked = _config.labPicks[slotId] == id;
-    return InkWell(
-      key: Key('lab_opt_$id'),
-      borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-      onTap: (!owned && !_borrowArmed && !picked)
-          ? null
-          : () => setState(() {
-                if (picked) {
-                  _config.labPicks.remove(slotId);
-                  if (_config.borrowedOptionId == id) {
-                    _config.borrowedOptionId = null; // giving the borrowed feature back keeps the watched ad usable
-                    _borrowArmed = true;
-                  }
-                } else {
-                  _config.labPicks[slotId] = id;
-                  if (!owned) {
-                    _config.borrowedOptionId = id;
-                    _borrowArmed = false;
-                  }
-                }
-              }),
-      child: Container(
-        padding: const EdgeInsets.all(AppSizes.space8),
-        decoration: BoxDecoration(
-          color: picked ? AppColors.primary.withValues(alpha: 0.2) : AppColors.surface,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-          border: Border.all(color: picked ? AppColors.primary : AppColors.cardBorder, width: picked ? 2 : 1),
-        ),
-        child: Opacity(
-          opacity: owned || _borrowArmed || picked ? 1 : 0.5,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_t(o['name'], lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall)),
-              Text(_t(o['description'], lang), maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
-              const SizedBox(height: 2),
-              Text(owned ? (picked ? '✓' : '') : '${l.setupLabLocked} · ${l.setupLabCost('${repo.labOptionCost(o)}')}', // l10n-ok: mark and ARB texts
-                  style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.bubble)),
-            ],
-          ),
-        ),
-      ),
-    );
+    setState(() {
+      if (picked) {
+        _config.labPicks.remove(slotId);
+        if (_config.borrowedOptionId == id) {
+          _config.borrowedOptionId = null; // giving the borrowed feature back keeps the watched ad usable
+          _borrowArmed = true;
+        }
+      } else {
+        final before = _config.labPicks[slotId];
+        if (before != null && before == _config.borrowedOptionId) {
+          _config.borrowedOptionId = null; // the borrowed one was replaced: the ad is usable again
+          _borrowArmed = true;
+        }
+        _config.labPicks[slotId] = id;
+        if (!owned) {
+          _config.borrowedOptionId = id;
+          _borrowArmed = false;
+        }
+      }
+    });
   }
 
   Future<void> _trialAd(String typeId) async {
@@ -398,80 +452,5 @@ class _NewGameScreenState extends State<NewGameScreen> {
       _adBusy = false;
       if (r == MenuAdResult.granted) _borrowArmed = true;
     });
-  }
-
-  Widget _card({
-    required Key key,
-    required String iconId,
-    required String title,
-    required String body,
-    required bool selected,
-    required VoidCallback onTap,
-    String? lockText,
-    String? info,
-    String? unlockKey,
-    String? trialTypeId,
-  }) {
-    final l = AppLocalizations.of(context);
-    final locked = lockText != null;
-    return SizedBox(
-      width: AppSizes.setupCardWidth,
-      child: Container(
-        padding: const EdgeInsets.all(AppSizes.space12),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primary.withValues(alpha: 0.18) : AppColors.surface,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-          border: Border.all(color: selected ? AppColors.primary : AppColors.cardBorder, width: selected ? 2 : 1),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              key: key,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-              onTap: locked ? null : onTap,
-              child: Opacity(
-                opacity: locked ? 0.6 : 1,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      SvgIcon(iconId, size: 30, color: selected ? AppColors.primary : AppColors.text),
-                      const SizedBox(width: AppSizes.space8),
-                      Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBody))),
-                      if (locked) const SvgIcon('lock', size: 18, color: AppColors.textMuted),
-                    ]),
-                    const SizedBox(height: AppSizes.space8),
-                    Text(body, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.35)),
-                    if (locked) ...[
-                      const SizedBox(height: AppSizes.space8),
-                      Text(lockText, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning, fontWeight: FontWeight.bold)),
-                    ],
-                    if (info != null) ...[
-                      const SizedBox(height: AppSizes.space8),
-                      Text(info, key: const Key('trial_on'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.bubble, fontWeight: FontWeight.bold)),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-            if (locked && unlockKey != null) ...[
-              const SizedBox(height: AppSizes.space8),
-              AdUnlockStrip(unlockKey: unlockKey),
-              if (trialTypeId != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSizes.space4),
-                  child: OutlinedButton(
-                    key: Key('trial_$trialTypeId'),
-                    style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
-                    onPressed: _adBusy || !MenuAds.available ? null : () => _trialAd(trialTypeId),
-                    child: Text(l.setupTrial, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
-                  ),
-                ),
-            ],
-          ],
-        ),
-      ),
-    );
   }
 }

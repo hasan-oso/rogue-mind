@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../config/ads_config.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
@@ -22,6 +23,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
+      bottomNavigationBar: const SafeArea(top: false, child: BannerSlot()), // G11i: the banner strip
       appBar: AppBar(
         title: Text(l10n.settingsTitle),
         leading: IconButton(

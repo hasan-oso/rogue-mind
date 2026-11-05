@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import '../config/ads_config.dart';
 import 'ad_director.dart' show AdForcedHooks;
@@ -151,6 +151,9 @@ abstract class AdService extends ChangeNotifier {
     onPlayTick(0, secondsSinceLastTap: secondsSinceLastTap, dialogOpen: dialogOpen);
     return false;
   }
+
+  /// The banner strip (G11i, `BannerSlot`): the ad view, or nothing while ads cannot run. The slot reserves the space.
+  Widget buildBanner(BuildContext context) => const SizedBox.shrink();
 
   /// UMP privacy options entry (Settings screen shows it only when required).
   bool get privacyOptionsRequired;

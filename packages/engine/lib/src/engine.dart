@@ -80,12 +80,22 @@ class Engine {
   double _oppParam3 = 1.0;
   double _oppParam4 = 1.0;
 
-  Map<String, dynamic> get scenarioJson {
+  Map<String, dynamic>? _scenarioMemo;
+
+  /// The scenario of this match. A free-play scenario carries the decision events of data/free_events.json for its role too
+  /// (G11i): they join its own events; the six scenarios of scenarios.json are never touched.
+  Map<String, dynamic> get scenarioJson => _scenarioMemo ??= _buildScenario();
+
+  Map<String, dynamic> _buildScenario() {
     final list = [
       ...(data['scenarios']['scenarios'] as List),
       ...((data['free_play'] as Map<String, dynamic>?)?['scenarios'] as List? ?? const []),
     ];
-    return list.firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
+    final sc = list.firstWhere((s) => s['id'] == scenarioId) as Map<String, dynamic>;
+    final extra = (data['free_events'] as Map<String, dynamic>?)?['events'] as List?;
+    if (!isFree || extra == null) return sc;
+    final mine = extra.where((e) => (e as Map)['role'] == sc['role']);
+    return {...sc, 'events': [...(sc['events'] as List), ...mine]};
   }
 
   Map<String, dynamic> get balanceConstants =>
@@ -116,6 +126,13 @@ class Engine {
       throw StateError('balance.json scenarioOverrides.$scenarioId.$key is missing');
     }
     return (v as num).toDouble();
+  }
+
+  /// G11i: an optional key of the scenario's overrides (null when it has none): `incomeMult` (the daily points income) and
+  /// `bubbleChance` (the chance of a bubble every day, instead of the global one) - only the free-play scenarios carry them.
+  double? optionalOverride(String key) {
+    final mine = (data['balance']['scenarioOverrides'] as Map<String, dynamic>?)?[scenarioId] as Map<String, dynamic>?;
+    return (mine?[key] as num?)?.toDouble();
   }
 
   /// g9f: which opponent parameters the Hard/Expert multiplier scales (balance.json `difficultyScope`, per role).
@@ -152,6 +169,8 @@ class Engine {
       locMult: scenarioOverride('locMult'),
       cmMult: scenarioOverride('cmMult'),
       autonomyMult: _type.autonomyMult,
+      incomeMult: optionalOverride('incomeMult') ?? 1.0,
+      bubbleChance: optionalOverride('bubbleChance'),
     );
     _opponentSim = OpponentSimulator(
       constants: balanceConstants,
@@ -753,6 +772,8 @@ class Engine {
     final kind = eff['kind'] as String;
     // G11g: the rescuer's points are on a much smaller scale (its prices are 3-20), so a hook may carry its own `rescuerValue`
     final double val = (((state.role == 'rescuer' ? eff['rescuerValue'] : null) ?? eff['value']) as num).toDouble();
+    final revealed = <String>[];
+    var amount = val;
 
     switch (kind) {
       case 'points_add':
@@ -766,6 +787,7 @@ class Engine {
         final unrev = state.regions.values.where((r) => !r.isRevealed).toList();
         for (var i = 0; i < math.min(val.toInt(), unrev.length); i++) {
           unrev[i].isRevealed = true;
+          revealed.add(unrev[i].id);
         }
         break;
       case 'presence_shift_best_region':
@@ -787,12 +809,13 @@ class Engine {
         break;
       case 'reveal_region':
         state.regions[payload!['regionId'] as String]!.isRevealed = true;
+        revealed.add(payload['regionId'] as String);
         break;
       case 'extra_team':
         state.teams.add(TeamState(id: state.teams.length));
         break;
       case 'undo_half':
-        _undoAbility(payload!['abilityId'] as String, val / 100.0);
+        amount = _undoAbility(payload!['abilityId'] as String, val / 100.0).toDouble();
         break;
       case 'points_pct':
         // Advisor
@@ -812,7 +835,7 @@ class Engine {
         break;
     }
 
-    return [];
+    return [AdRewardApplied(hookId: hookId, kind: kind, value: amount, regionIds: revealed)];
   }
 
   /// Why a G11e ad reward cannot be given now (null when it can).
@@ -843,14 +866,16 @@ class Engine {
 
   /// "Undo at half price" (placement 10): the ability is taken back, its rates removed, [refund] of its price returned.
   /// One-off immediate effects it already applied stay (they cannot be unwound).
-  void _undoAbility(String abilityId, double refund) {
+  int _undoAbility(String abilityId, double refund) {
     final list = (state.role == 'rescuer' ? data['abilities_rescuer']['abilities'] : data['abilities_rogue']['abilities']) as List;
     final ab = list.cast<Map<String, dynamic>>().firstWhere((a) => a['id'] == abilityId);
     state.ownedAbilityIds.remove(abilityId);
     for (final e in ((ab['rates'] as Map?) ?? const {}).entries) {
       state.rates[e.key as String] = (state.rates[e.key] ?? 0.0) - (e.value as num).toDouble();
     }
-    state.globalVars.points += (_costOf(ab) * refund).round();
+    final back = (_costOf(ab) * refund).round();
+    state.globalVars.points += back;
+    return back;
   }
 
   /// Rescuer only, day 0, once: the first base. The region is revealed and gets a little oversight and trust.
@@ -978,15 +1003,22 @@ class Engine {
     return left < 0 ? 0 : left;
   }
 
+  /// A bubble of a special moment (G11i; the bubbles of every day are gone): the lab's bubble gains apply to it as to any bubble.
+  void _addEventBubble(String id, String regionId, int baseValue) {
+    if (state.bubbles.any((b) => b.id == id)) return;
+    final life = (balanceConstants['bubbleLifeDays'] as num).toInt();
+    final value = (baseValue * (1.0 + state.labEffects.bubbleChancePct / 100.0)).round() + state.labEffects.bubbleValueAdd;
+    state.bubbles.add(Bubble(id: id, regionId: regionId, isAlert: false, value: value, remainingDays: life));
+  }
+
   List<EngineEvent> _scanBreaches() {
     final out = <EngineEvent>[];
     final threshold = (rules['breachPresence'] as num).toDouble();
     final value = (rules['breachBubbleValue'] as num).toInt();
-    final life = (balanceConstants['bubbleLifeDays'] as num).toInt();
     for (final r in state.regions.values) {
       if (r.aiPresence < threshold || state.breachedRegionIds.contains(r.id)) continue;
       state.breachedRegionIds.add(r.id);
-      state.bubbles.add(Bubble(id: 'breach_${r.id}', regionId: r.id, isAlert: false, value: value, remainingDays: life));
+      _addEventBubble('breach_${r.id}', r.id, value); // entering a new country: a bubble over it
       out.add(RegionBreached(r.id));
     }
     return out;
@@ -1033,11 +1065,18 @@ class Engine {
     }
 
     // 3. Opponent move (D04)
-    emitted.addAll(_opponentSim.step(
+    final opponentMoves = _opponentSim.step(
       state,
       aiAdaptation: _oppParam3,
       humanResponseRate: _oppParam1,
-    ));
+    );
+    emitted.addAll(opponentMoves);
+    // G11i: a human campaign in a country the AI holds is a special moment: a bubble over that country
+    for (final m in opponentMoves) {
+      if (isFree && m is OpponentMoved && m.kind == 'campaign' && m.regionId != null) { // l10n-ok: event kind (free play only: the six scenarios keep their calibration)
+        _addEventBubble('campaign_${m.regionId}_${state.day}', m.regionId!, (rules['campaignBubbleValue'] as num).toInt());
+      }
+    }
 
     // 4. Spread simulation step (D04)
     _spreadSim.step(
@@ -1077,6 +1116,17 @@ class Engine {
     state.globalVars.clampAll(pointsMax);
     for (final r in state.regions.values) {
       r.clampAll();
+    }
+
+    // 6b. G11i: the day the AI is discovered (the adversary starts to move) is a special moment: a bubble over its strongest country
+    if (isFree && !state.discoveryDone) {
+      final progress = state.role == 'rescuer' ? state.globalVars.lossOfControl : state.globalVars.countermeasureProgress;
+      if (progress >= (rules['undetectedBelowPct'] as num).toDouble()) {
+        state.discoveryDone = true;
+        final held = state.regions.values.where((r) => state.breachedRegionIds.contains(r.id) && (state.role != 'rescuer' || r.isRevealed)).toList()
+          ..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
+        if (held.isNotEmpty) _addEventBubble('discovery', held.first.id, (rules['discoveryBubbleValue'] as num).toInt());
+      }
     }
 
     // 7. Tick active effects (D03/D04)

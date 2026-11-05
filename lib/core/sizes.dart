@@ -17,6 +17,11 @@ abstract final class AppSizes {
   static const double adButtonSeparation = 16.0;
   static const double minTouch = 48.0;
 
+  // Banner strip (G11i): a reserved band of the standard 320x50 banner, and the gap kept from any button.
+  static const double bannerHeight = 50.0;
+  static const double bannerWidth = 320.0;
+  static const double bannerGap = 8.0;
+
   // Icon Sizes (GAME_DESIGN §14: 20dp, 24dp, 32dp only)
   static const double iconSmall = 20.0;
   static const double iconMedium = 24.0;

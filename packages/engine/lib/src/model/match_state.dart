@@ -41,6 +41,7 @@ class MatchState {
     this.ended = false,
     this.endResult,
     this.endReason,
+    this.discoveryDone = false,
     this.lastEventDay = 0,
     this.adsUsedThisMatch = 0,
     this.secondChanceUsed = false,
@@ -74,6 +75,9 @@ class MatchState {
   final Map<String, double> rates;
   final Map<String, int> cooldowns;
   final Set<String> firedEventIds;
+
+  /// The discovery of the AI (the adversary started to move) already gave its bubble (G11i).
+  bool discoveryDone = false;
 
   /// Regions where the AI has already got a foothold (a first-breach bubble was offered once for each, D75).
   final Set<String> breachedRegionIds;
@@ -136,6 +140,7 @@ class MatchState {
         'day': day,
         'active_effects': activeEffects.map((e) => e.toJson()).toList(),
         'bubbles': bubbles.map((e) => e.toJson()).toList(),
+        'discovery_done': discoveryDone,
         'owned_ability_ids': ownedAbilityIds.toList(),
         'rates': rates,
         'cooldowns': cooldowns,
@@ -208,6 +213,7 @@ class MatchState {
         adsUsedThisMatch: json['ads_used_this_match'] as int? ?? 0,
         secondChanceUsed: json['second_chance_used'] as bool? ?? false,
         opponentTimer: json['opponent_timer'] as int? ?? 0,
+        discoveryDone: json['discovery_done'] as bool? ?? false,
       );
 }
 

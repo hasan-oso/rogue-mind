@@ -327,6 +327,16 @@ void paintWorldTerrain(
     }
     // D75: the region's status is drawn on its outline: calm = normal, alert = amber, closed = red
     final status = statuses[wr.id] ?? 0;
+    if (status > 2) {
+      // G11j: a country with a cut channel takes the colour of its continent (the value is its ARGB)
+      final tint = Color(status);
+      canvas.drawPath(path, _Brushes.tint..color = tint.withValues(alpha: 0.42));
+      canvas.drawPath(path, Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..color = tint);
+      continue;
+    }
     canvas.drawPath(
       path,
       status == 2 ? _Brushes.closedBorder : (status == 1 ? _Brushes.alertBorder : (withImage ? _Brushes.faintBorder : _Brushes.border)),

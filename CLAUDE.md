@@ -9,7 +9,7 @@
 - ويندوز + PowerShell 5.1: لا `&&`؛ `;` ثم `if ($LASTEXITCODE -ne 0) { exit 1 }`.
 
 ## القواعد الثابتة (مختصر)
-1. إعلانات تجريبية فقط (appId ca-app-pub-3940256099942544~3347511713 والوحدات في data/ads_config.json). live فقط إن كتب المالك «افتح الإعلانات الحية» + ADS_MODE=live + ALLOW_LIVE=YES. لا معرّف حي في المستودع. لا نقر على إعلان حي.
+1. إعلانات تجريبية فقط (وبانر تجريبي محجوز في كل الشاشات: `lib/ads/banner_slot.dart`، يُخفى في النوافذ و«تعلّم») (appId ca-app-pub-3940256099942544~3347511713 والوحدات في data/ads_config.json). live فقط إن كتب المالك «افتح الإعلانات الحية» + ADS_MODE=live + ALLOW_LIVE=YES. لا معرّف حي في المستودع. لا نقر على إعلان حي.
 2. رقم الناشر الحي لا يظهر إلا في tool/verify_apk_ads.py وtool/ads_guard.json (D31/D43). فحص آلي في test/ads/ad_security_test.dart وtool/build_release.ps1.
 3. data/scenarios.json لا يُعدَّل ولا يُعاد تنسيقه. SHA-256 = `73dd317ef4babc0fa3bd76d6e24f7722baa7ff862c9e782a7101bb9704b792a4`.
 4. كل رقم توازن/سعر/حد إعلانات في data/*.json؛ لا ثوابت في الكود (المحرك يرفض مفتاحاً ناقصاً).
@@ -22,6 +22,7 @@
 
 ## القاموس (من scenarios.json)
 - السيناريوهات: s1_first_signal (rescuer, free) · s2_open_weights (rogue_ai, 8) · s3_brownout (rescuer, 12) · s4_silent_partner (rogue_ai, 16) · s5_broken_trust (rescuer, 20) · s6_the_leap (rogue_ai, 24).
+- القارات السبع الحقيقية: north_america, south_america, europe, africa, middle_east, asia, oceania (المدقّق يرفض غيرها؛ لا أسماء قارات خيالية).
 - متغيرات عامة: loss_of_control, public_trust, oversight_global, ai_capability, ai_stealth, attention, containment_progress, autonomy_progress, countermeasure_progress, points. منطقة: ai_presence, oversight, trust (+ compute, connectivity ثابتان).
 - الوسوم: compute_hub, research_cluster, industrial_belt, emerging_market, island_network, remote_area, financial_center, dense_megacity, energy_rich, low_connectivity.
 - العمليات add/mul/set؛ durationDays 40/45/60/90/120. الأحداث news/crisis/opportunity/decision؛ scripted{day} وrandom{weight,minDay,maxDay,conditions,cooldownDays,once}.

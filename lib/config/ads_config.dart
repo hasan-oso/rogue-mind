@@ -39,12 +39,15 @@ class AdsConfig {
   static const String _testRewarded = 'ca-app-pub-3940256099942544/5224354917';
   static const String _testRewardedInterstitial = 'ca-app-pub-3940256099942544/5354046379';
   static const String _testInterstitial = 'ca-app-pub-3940256099942544/1033173712';
+  static const String _testBanner = 'ca-app-pub-3940256099942544/6300978111';
 
   // Live units are ONLY embedded inside the conditional branch when live == true.
   // When live == false, constant folding and tree-shaking drop these strings entirely.
   static const String rewardedId = live ? 'ca-app-pub-3940256099942544/5224354917' : _testRewarded;
   static const String freeCoinsId = live ? 'ca-app-pub-3940256099942544/5224354917' : _testRewarded;
   static const String rewardedInterstitialId = live ? 'ca-app-pub-3940256099942544/5354046379' : _testRewardedInterstitial;
+  /// The adaptive-size banner strip (G11i): Google's test banner unit in every build but the explicit live one.
+  static const String bannerId = live ? 'ca-app-pub-3940256099942544/6300978111' : _testBanner;
   static const String interstitialId = live ? 'ca-app-pub-3940256099942544/1033173712' : _testInterstitial;
 
   // --- Consent (UMP) test switches: both stay off in every normal and store build ---

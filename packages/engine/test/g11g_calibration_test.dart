@@ -9,7 +9,7 @@ void main() {
   Map<String, dynamic> load() {
     final names = [
       'scenarios', 'balance', 'regions', 'abilities_rescuer', 'abilities_rogue', 'ads_config', 'lab_features', 'economy',
-      'actions', 'ai_types', 'free_play', 'lab_slots', 'network', 'ui_strings',
+      'actions', 'ai_types', 'free_play', 'free_events', 'lab_slots', 'network', 'ui_strings',
     ];
     final root = Directory('../../data').existsSync() ? '../../data' : 'data';
     return {for (final n in names) n: jsonDecode(File('$root/$n.json').readAsStringSync()) as Map<String, dynamic>};
@@ -23,22 +23,25 @@ void main() {
 
   group('type pace knobs', () {
     test('autonomyMult of any type comes from the data; neutral when absent', () {
-      for (final t in ['finance', 'swarm', 'military', 'research', 'network']) {
+      for (final t in ['chat', 'finance', 'swarm', 'military', 'research', 'network']) {
         final r = AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>, t, role: 'rogue_ai');
         expect(r.autonomyMult, (params(t)['autonomyMult'] as num).toDouble(), reason: t);
       }
+      // G11i: every type has its pace now; a type with none stays neutral
+      (((data['ai_types'] as Map)['types'] as List).firstWhere((t) => t['id'] == 'chat')['params'] as Map).remove('autonomyMult');
       expect(AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>, 'chat', role: 'rogue_ai').autonomyMult, 1.0);
     });
 
     test('rescuerSpreadMult scales the spread of the AI only when the player is the rescuer', () {
       final ai = data['ai_types'] as Map<String, dynamic>;
-      for (final t in ['finance', 'swarm', 'military', 'research', 'network']) {
+      for (final t in ['chat', 'finance', 'swarm', 'military', 'research', 'network']) {
         final side = (params(t)['rescuerSpreadMult'] as num).toDouble();
         final rogue = AiTypeRules.fromData(ai, t, role: 'rogue_ai');
         final rescuer = AiTypeRules.fromData(ai, t, role: 'rescuer');
         expect(rescuer.linkMult(sea: false), closeTo(rogue.linkMult(sea: false) * side, 1e-9), reason: t);
         expect(rescuer.linkMult(sea: true), closeTo(rogue.linkMult(sea: true) * side, 1e-9), reason: t);
       }
+      (((ai['types'] as List).firstWhere((t) => t['id'] == 'chat')['params']) as Map).remove('rescuerSpreadMult');
       expect(AiTypeRules.fromData(ai, 'chat', role: 'rescuer').linkMult(sea: false), 1.0);
     });
 

@@ -28,6 +28,18 @@ enum AdWatchOutcome {
   rejected,
 }
 
+/// A window of free play that is not a decision (docs/G11_SPEC.md 3.4): [InfoWindow.firstBreach] and [InfoWindow.discovery].
+class InfoWindow {
+  const InfoWindow(this.id, this.body);
+  static const String firstBreach = 'first_breach'; // l10n-ok: window id
+  static const String discovery = 'discovery'; // l10n-ok: window id
+
+  final String id;
+
+  /// The sentence of the window in the three languages when the data has it (the first breach uses the headline of the breach).
+  final Map<String, dynamic>? body;
+}
+
 /// One day of the two sides' progress (0..100), for the world chart (A13 item 6).
 class ProgressPoint {
   const ProgressPoint({required this.day, required this.own, required this.opponent});
@@ -112,9 +124,20 @@ class MapFlash {
 
 /// A request to zoom briefly on [regionId]; a new [token] means a new request.
 class MapFocus {
-  const MapFocus(this.regionId, this.token);
+  const MapFocus(this.regionId, this.token, {this.regionIds = const []});
   final String regionId;
   final int token;
+
+  /// Several countries to bring into view together (an intelligence report, G11j); empty = just [regionId].
+  final List<String> regionIds;
+}
+
+/// What a paid reward shows the player in a window (G11j): the intelligence report lists the countries it uncovered.
+class RewardReport {
+  const RewardReport(this.kind, this.regionIds);
+  static const String intel = 'intel'; // l10n-ok: report kind
+  final String kind;
+  final List<String> regionIds;
 }
 
 class MatchController extends ChangeNotifier {
@@ -367,10 +390,17 @@ class MatchController extends ChangeNotifier {
   /// calm / alert / closed (D75): drawn on the map in colour and written on the region sheet.
   String regionStatus(RegionState r) => _engine.regionStatus(r);
 
-  /// Status per region as the index the map painter uses: 0 calm, 1 alert, 2 closed.
-  Map<String, int> get regionStatusIndex => {
-        for (final r in state.regions.values) r.id: const {'calm': 0, 'alert': 1, 'closed': 2}[_engine.regionStatus(r)]!,
-      };
+  /// Status per region as the index the map painter uses: 0 calm, 1 alert, 2 closed - and, for a country with a channel cut
+  /// (G11j), the ARGB colour of its continent (a value above 2), so that an isolated continent is tinted on the map.
+  Map<String, int> get regionStatusIndex {
+    final colors = <String, int>{
+      for (final k in GameRepository.instance.continentsData) k['id'] as String: 0xFF000000 | int.parse((k['color'] as String).substring(1), radix: 16),
+    };
+    return {
+      for (final r in state.regions.values)
+        r.id: (state.isolations[r.id]?.isNotEmpty ?? false) ? (colors[r.continent] ?? 0xFFFFFFFF) : const {'calm': 0, 'alert': 1, 'closed': 2}[_engine.regionStatus(r)]!,
+    };
+  }
 
   final List<MapFlash> _flashes = [];
 
@@ -425,6 +455,33 @@ class MatchController extends ChangeNotifier {
     return ok;
   }
 
+  // ---- info windows of free play (G11i): the first breach and the discovery, each once per match --------------------------
+  final List<InfoWindow> _infoQueue = [];
+  bool _firstBreachDone = false;
+  bool _discoveryDone = false;
+
+  /// The window the screen should show now (it holds the clock while it is open), or null.
+  InfoWindow? get pendingInfo => _infoQueue.isEmpty ? null : _infoQueue.first;
+
+  void dismissInfo() {
+    if (_infoQueue.isEmpty) return;
+    _infoQueue.removeAt(0);
+    notifyListeners();
+  }
+
+  /// A resumed match has already had the windows its state shows.
+  void _syncInfoFlags() {
+    _firstBreachDone = state.breachedRegionIds.length > (isRescuer ? 0 : 1);
+    _discoveryDone = !adversaryUndetected;
+  }
+
+  /// After each day of a free match: the discovery window (the adversary stops being undetected: the hunt begins).
+  void _checkDiscovery() {
+    if (!isFree || _discoveryDone || adversaryUndetected) return;
+    _discoveryDone = true;
+    _infoQueue.add(const InfoWindow(InfoWindow.discovery, null));
+  }
+
   /// Rings still shown on the map (adversary moves and first breaches of the last two days).
   List<MapFlash> get activeFlashes => [for (final f in _flashes) if (state.day - f.day <= 2) f];
 
@@ -439,13 +496,67 @@ class MatchController extends ChangeNotifier {
     return id;
   }
 
-  /// News text for every language from a {ar,tr,en} template with an optional {region}.
-  Map<String, dynamic> _localizedNews(Map<String, dynamic> template, String? regionId) => {
+  /// News text for every language from a {ar,tr,en} template with an optional {region} and {n}.
+  Map<String, dynamic> _localizedNews(Map<String, dynamic> template, String? regionId, {String? n}) => {
         for (final lang in const ['ar', 'tr', 'en'])
           lang: ((template[lang] ?? template['en']) as String)
               .replaceAll('{region}', regionId == null ? '' : regionNameFor(regionId, lang))
-              .replaceAll('{name}', aiName),
+              .replaceAll('{name}', aiName)
+              .replaceAll('{n}', n ?? ''),
       };
+
+  // ---- what a paid reward tells the player (G11j) ---------------------------------------------------------------------
+  final List<RewardReport> _reports = [];
+
+  /// The report window to show now (an intelligence report), or null.
+  RewardReport? get pendingReport => _reports.isEmpty ? null : _reports.first;
+
+  void dismissReport() {
+    if (_reports.isEmpty) return;
+    _reports.removeAt(0);
+    notifyListeners();
+  }
+
+  /// Brings several countries into view (the map zooms on them and goes back).
+  void focusOn(List<String> regionIds) {
+    if (regionIds.isEmpty) return;
+    _focus = MapFocus(regionIds.first, (_focus?.token ?? 0) + 1, regionIds: regionIds);
+    notifyListeners();
+  }
+
+  /// A headline in the news bar for every reward, so the player always sees what the ad gave (and the report window for
+  /// intelligence).
+  void _noteReward(AdRewardApplied r) {
+    final templates = (GameRepository.instance.actionsRaw['templates'] as Map?)?.cast<String, dynamic>() ?? const {};
+    String? key;
+    String? n;
+    String? region;
+    switch (r.kind) {
+      case 'points_add':
+        key = 'reward_points';
+        n = (r.value * pointsScale).round().toString();
+      case 'opponent_pause_days':
+        key = 'reward_delay';
+        n = r.value.round().toString();
+      case 'speed_unlock':
+        key = 'reward_speed';
+        n = r.value.round().toString();
+      case 'extra_team':
+        key = 'reward_team';
+      case 'undo_half':
+        key = 'reward_undo';
+        n = (r.value * pointsScale).round().toString();
+      case 'reveal_region':
+        key = 'reward_reveal';
+        region = r.regionIds.isEmpty ? null : r.regionIds.first;
+      case 'reveal_regions_and_next_event':
+        key = 'reward_intel';
+        n = r.regionIds.length.toString();
+        if (r.regionIds.isNotEmpty) _reports.add(RewardReport(RewardReport.intel, r.regionIds));
+    }
+    final t = key == null ? null : templates[key];
+    if (t is Map) _addNews('reward', _localizedNews(t.cast<String, dynamic>(), region, n: n), id: 'reward_${r.hookId}_${state.day}');
+  }
 
   void _addNews(String kind, Map<String, dynamic> text, {String id = ''}) {
     _newsHistory.add(NewsItem(day: state.day, eventId: id, kind: kind, text: text, isDecision: false));
@@ -472,6 +583,10 @@ class MatchController extends ChangeNotifier {
           final t = templates[isRescuer ? 'breach_rescuer' : 'breach_rogue']; // l10n-ok: data key
           if (t is Map) _addNews('breach', _localizedNews(t.cast<String, dynamic>(), regionId), id: 'breach_$regionId');
           _flashes.add(MapFlash(regionId, 'breach', state.day));
+          if (isFree && !_firstBreachDone) {
+            _firstBreachDone = true;
+            _infoQueue.add(InfoWindow(InfoWindow.firstBreach, t is Map ? _localizedNews(t.cast<String, dynamic>(), regionId) : null));
+          }
         default:
           break;
       }
@@ -595,6 +710,7 @@ class MatchController extends ChangeNotifier {
       _focus = null;
       _pendingEvent = _engine.state.pendingEvent;
       _recordProgress();
+      _syncInfoFlags();
       _speed = 0; // a resumed match waits for the player
       return;
     }
@@ -744,6 +860,9 @@ class MatchController extends ChangeNotifier {
         notifyListeners();
         return AdWatchOutcome.rejected;
       }
+      for (final applied in res.whereType<AdRewardApplied>()) {
+        _noteReward(applied);
+      }
     }
     _gate.recordEarned(hookId);
     if (!_gate.isEndOfMatch(hookId)) ProgressService.instance.countRewardedToday();
@@ -820,6 +939,7 @@ class MatchController extends ChangeNotifier {
     final emitted = _engine.apply(const AdvanceDay());
     _recordProgress();
     _handleEngineEvents(emitted);
+    _checkDiscovery();
     _surfaceTodaysEvent(emitted);
     notifyListeners();
     if (isFinished || state.day % autosaveEveryDays == 0) unawaited(saveNow()); // D24: every 10 days; the end removes the save

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'lab_test_util.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zerooversight/ads/ad_service.dart';
@@ -70,6 +71,7 @@ void main() {
   group('scenario list', () {
     testWidgets('the first scenario is open, the rest are locked with an unlock-by-ads button', (tester) async {
       phone(tester);
+      tester.view.physicalSize = const Size(1280, 1100); // G11i: the banner strip takes some height; all six cards must be on screen
       await tester.pumpWidget(app(const ScenarioSelectScreen()));
       await frames(tester);
       expect(find.byKey(const Key('play_s1_first_signal')), findsOneWidget);
@@ -363,18 +365,14 @@ void main() {
         await next(tester);
         await next(tester); // lab
         final opt = GameRepository.instance.labOptions.first['id'] as String;
-        await tester.ensureVisible(find.byKey(Key('lab_opt_$opt')));
-        await tester.tap(find.byKey(Key('lab_opt_$opt')));
-        await tester.pump();
+        await tapLabOption(tester, opt);
         expect(find.byKey(const Key('lab_picked')), findsOneWidget);
         expect(find.byKey(const Key('lab_borrow_ad')), findsOneWidget);
         await tester.ensureVisible(find.byKey(const Key('lab_borrow_ad')));
         await tester.tap(find.byKey(const Key('lab_borrow_ad')));
         await frames(tester);
         expect(find.byKey(const Key('lab_borrow_state')), findsOneWidget);
-        await tester.ensureVisible(find.byKey(Key('lab_opt_$opt')));
-        await tester.tap(find.byKey(Key('lab_opt_$opt')));
-        await tester.pump();
+        await tapLabOption(tester, opt);
         expect(find.byKey(const Key('lab_borrow_ad')), findsNothing, reason: 'one borrow per match');
         await tester.ensureVisible(find.byKey(const Key('setup_start')));
         await tester.tap(find.byKey(const Key('setup_start')));
@@ -394,9 +392,7 @@ void main() {
         await next(tester);
         await next(tester);
         final opt = GameRepository.instance.labOptions.first['id'] as String;
-        await tester.ensureVisible(find.byKey(Key('lab_opt_$opt')));
-        await tester.tap(find.byKey(Key('lab_opt_$opt')));
-        await tester.pump();
+        await tapLabOption(tester, opt);
         await tester.ensureVisible(find.byKey(const Key('setup_start')));
         await tester.tap(find.byKey(const Key('setup_start')));
         await tester.pump();

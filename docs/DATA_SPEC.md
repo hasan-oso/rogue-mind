@@ -130,7 +130,7 @@ Kind = start_points_add | points_pct | bubble_chance_pct | bubble_value_add | vi
 ## 10. أمثلة قصيرة
 ~~~
 // منطقة
-{ "id":"veldra", "name":{"ar":"فيلدرا","tr":"Veldra","en":"Veldra"}, "continent":"auren", "tags":["compute_hub"], "compute":92, "connectivity":88, "pop":5, "col":0, "row":0 }
+{ "id":"veldra", "name":{"ar":"فيلدرا","tr":"Veldra","en":"Veldra"}, "continent":"africa", "tags":["compute_hub"], "compute":92, "connectivity":88, "pop":5, "col":0, "row":0 }
 // قدرة
 { "id":"r_research_1", "category":"research", "tier":1, "name":{...}, "description":{...}, "baseCost":10, "requires":[], "conflicts":[],
   "effects":[ {"target":"global","var":"ai_stealth","op":"add","value":-3} ], "rates":{ "containment_progress":0.25, "reveal":2 } }

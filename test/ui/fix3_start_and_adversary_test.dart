@@ -6,6 +6,7 @@ import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/services/match_controller.dart';
 import 'package:zerooversight/ui/map/world_geometry.dart';
+import 'package:zerooversight/ui/map/world_map.dart';
 import 'package:zerooversight/ui/map/world_painter.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
 import 'package:zerooversight/ui/widgets/region_sheet.dart';
@@ -209,9 +210,11 @@ void main() {
       final c = make('s2_open_weights');
       await pump(tester, c, zoom: true);
       InteractiveViewer viewer() => tester.widget<InteractiveViewer>(find.byType(InteractiveViewer));
-      final fit = (1280 / WorldGeometry.size.width) < (720 / WorldGeometry.size.height)
-          ? 1280 / WorldGeometry.size.width
-          : 720 / WorldGeometry.size.height;
+      // G11i: the smallest zoom covers the whole area the map has (it sits between the bars now)
+      final area = tester.getSize(find.byType(WorldMapWidget));
+      final fit = (area.width / WorldGeometry.size.width) > (area.height / WorldGeometry.size.height)
+          ? area.width / WorldGeometry.size.width
+          : area.height / WorldGeometry.size.height;
       // somewhere inside the animation the view is zoomed well beyond the fitted scale
       var maxScale = 0.0;
       for (var i = 0; i < 12; i++) {

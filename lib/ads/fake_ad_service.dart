@@ -1,6 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+
+import '../core/sizes.dart';
+import '../l10n/gen/app_localizations.dart';
 
 import 'ad_director.dart';
 import 'ad_flow.dart';
@@ -491,6 +494,17 @@ class FakeAdService extends AdService {
     refresh();
     return out.earned;
   }
+
+  /// The test banner of the fake: a labelled strip (tests and the desktop run look for the key).
+  @override
+  Widget buildBanner(BuildContext context) => Container(
+        key: const Key('test_banner'),
+        width: AppSizes.bannerWidth,
+        height: AppSizes.bannerHeight,
+        alignment: Alignment.center,
+        color: const Color(0xFF26364F),
+        child: Text(AppLocalizations.of(context).adsTestBanner, style: const TextStyle(color: Color(0xFFB7C4D8), fontSize: 11)),
+      );
 
   @override
   bool get privacyOptionsRequired => false;

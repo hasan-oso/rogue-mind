@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
+import '../widgets/glass_panel.dart';
 import 'ai_screen.dart';
 
 /// The rescuer's control screen (docs/G11_SPEC.md 4.2), over the map. It is the [AiScreen] with other tabs: Control (what
@@ -35,13 +36,8 @@ class ControlScreen extends StatelessWidget {
           branches: const ['research', 'governance'],
           header: (context, c) => DiscoveredInfoStrip(controller: c),
         ),
-        AiTabSpec(
-          iconId: 'tab_isolate',
-          label: l.controlTabIsolate,
-          branches: const ['infrastructure'],
-          header: (context, c) => ContinentCuts(controller: c),
-        ),
-        AiTabSpec(iconId: 'tab_response', label: l.controlTabResponse, branches: const ['society', 'response']),
+        AiTabSpec(iconId: 'tab_isolate', label: l.controlTabIsolate, builder: (context, c) => ContinentCuts(controller: c)),
+        AiTabSpec(iconId: 'tab_response', label: l.controlTabResponse, branches: const ['infrastructure', 'society', 'response']),
         AiTabSpec(iconId: 'tab_ops', label: l.controlTabOps, builder: (context, c) => OperationsTab(controller: c)),
       ],
       barsBuilder: (l, c) => RescuerBars(controller: c),
@@ -122,8 +118,9 @@ class DiscoveredInfoStrip extends StatelessWidget {
   MatchState state(MatchController c) => c.state;
 }
 
-/// Continent-wide cuts: for every continent the three channels (cut the internet, cut the cables, jam the satellites) as
-/// toggles that show whether none / some / all countries of the continent have it on, and what they cost per day.
+/// The isolation tab (G11j): seven big cards, one per continent, each with three clear switches (cut the internet / cut the
+/// cables / jam the satellites) showing their daily cost and state - all the countries of the continent, some of them, or
+/// open. A continent that is cut is tinted on the map. Cuts of one country stay on its own sheet.
 class ContinentCuts extends StatelessWidget {
   const ContinentCuts({super.key, required this.controller});
   final MatchController controller;
@@ -137,80 +134,132 @@ class ContinentCuts extends StatelessWidget {
     final nf = NumFmt.of(context);
     final c = controller;
     final continents = (GameRepository.instance.regionsRaw['continents'] as List).cast<Map<String, dynamic>>();
+
+    return Column(
+      key: const Key('continent_cuts'),
+      children: [
+        Row(children: [
+          Expanded(child: Text(l.isolateHint, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3))),
+          const SizedBox(width: AppSizes.space8),
+          Text(
+            c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.d1(c.isolationUpkeep * c.pointsScale)),
+            key: const Key('isolation_upkeep'),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: c.activeIsolationCount == 0 ? AppColors.textSecondary : AppColors.warning),
+          ),
+        ]),
+        const SizedBox(height: AppSizes.space8),
+        Expanded(
+          child: LayoutBuilder(builder: (context, box) {
+            // wide area: 4 cards over 3; narrow: 2 per row (the page scrolls when the cards need more height than there is)
+            final cols = box.maxWidth >= 760 ? 4 : 2;
+            final rows = (continents.length / cols).ceil();
+            const gap = AppSizes.space8;
+            final cardW = (box.maxWidth - gap * (cols - 1)) / cols;
+            final cardH = ((box.maxHeight - gap * (rows - 1)) / rows).clamp(IsolationCard.minHeight, 400.0);
+            return SingleChildScrollView(
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final k in continents) SizedBox(width: cardW, height: cardH, child: IsolationCard(controller: c, continent: k, lang: lang)),
+                ],
+              ),
+            );
+          }),
+        ),
+      ],
+    );
+  }
+}
+
+/// One continent: its name and colour, how many of its countries are cut at all, and the three switches.
+class IsolationCard extends StatelessWidget {
+  const IsolationCard({super.key, required this.controller, required this.continent, required this.lang});
+  final MatchController controller;
+  final Map<String, dynamic> continent;
+  final String lang;
+
+  static const double minHeight = 158.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final nf = NumFmt.of(context);
+    final c = controller;
+    final id = continent['id'] as String;
+    final color = Color(int.parse((continent['color'] as String).substring(1), radix: 16) | 0xFF000000);
+    final inside = c.state.regions.values.where((r) => r.continent == id).toList();
+    final cutAny = inside.where((r) => c.isolationsOf(r.id).isNotEmpty).length;
     String label(String ch) => switch (ch) { 'fibre' => l.isolateFibre, 'cable' => l.isolateCable, _ => l.isolateSat };
 
-    return Container(
-      key: const Key('continent_cuts'),
-      padding: const EdgeInsets.all(AppSizes.space8),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
+    return GlassPanel(
+      key: Key('continent_$id'),
+      accent: color,
+      selected: cutAny > 0,
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: AppSizes.space8),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(children: [
-            Expanded(child: Text(l.isolateHint, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3))),
+            Container(width: 12, height: 12, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
             const SizedBox(width: AppSizes.space8),
-            Text(
-              c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.d1(c.isolationUpkeep * c.pointsScale)),
-              key: const Key('isolation_upkeep'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: c.activeIsolationCount == 0 ? AppColors.textSecondary : AppColors.warning),
-            ),
+            Expanded(child: Text(_t(continent['name'], lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge, color: AppColors.text))),
+            Text('${nf.n(cutAny)}/${nf.n(inside.length)}', key: Key('continent_count_$id'), style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: cutAny > 0 ? AppColors.warning : AppColors.textMuted)), // l10n-ok: numbers
           ]),
           const SizedBox(height: AppSizes.space4),
-          Wrap(
-            spacing: AppSizes.space8,
-            runSpacing: AppSizes.space4,
-            children: [
-              for (final k in continents)
-                _continent(context, l, lang, nf, k['id'] as String, _t(k['name'], lang), label),
-            ],
-          ),
+          for (final (ch, _) in ContinentCuts.channels)
+            Expanded(
+              child: Builder(builder: (context) {
+                final on = inside.where((r) => c.isolationsOf(r.id).contains(ch)).length;
+                final all = on == inside.length;
+                final some = on > 0 && !all;
+                final cost = c.isolationCostPerDay(ch) * inside.length * c.pointsScale;
+                final stateText = all ? l.isolateStateAll : (some ? l.isolateStateSome(nf.n(on), nf.n(inside.length)) : l.isolateStateOff);
+                final active = all || some;
+                return InkWell(
+                  key: Key('cut_${id}_$ch'),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                  onTap: () => c.setIsolation(continent: id, channel: ch, on: !all),
+                  child: Row(children: [
+                    SvgIcon(_channelIcon(ch), size: 18, color: active ? AppColors.warning : AppColors.textSecondary),
+                    const SizedBox(width: AppSizes.space8),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(label(ch), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.text)),
+                          Text('${l.isolateCostDay(nf.d1(cost))} · $stateText', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
+                        ],
+                      ),
+                    ),
+                    _Pill(on: all, partial: some),
+                  ]),
+                );
+              }),
+            ),
         ],
       ),
     );
   }
+}
 
-  Widget _continent(BuildContext context, AppLocalizations l, String lang, NumFmt nf, String id, String name, String Function(String) label) {
-    final c = controller;
-    final inside = c.state.regions.values.where((r) => r.continent == id).toList();
+/// A switch drawn in code: off (grey), some countries (half, amber), all (on, red).
+class _Pill extends StatelessWidget {
+  const _Pill({required this.on, required this.partial});
+  final bool on;
+  final bool partial;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = on ? AppColors.warning : (partial ? AppColors.bubble : AppColors.textMuted);
     return Container(
-      key: Key('continent_$id'),
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(color: AppColors.surfaceElevated, borderRadius: BorderRadius.circular(AppSizes.radiusSmall)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontCaption)),
-          const SizedBox(width: 6),
-          for (final (ch, _) in channels)
-            Builder(builder: (context) {
-              final on = inside.where((r) => c.isolationsOf(r.id).contains(ch)).length;
-              final all = on == inside.length;
-              final some = on > 0 && !all;
-              return Padding(
-                padding: const EdgeInsets.only(left: 3),
-                child: Tooltip(
-                  message: '${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch) * c.pointsScale))}', // l10n-ok: ARB texts
-                  child: InkWell(
-                    key: Key('cut_${id}_$ch'),
-                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                    onTap: () => c.setIsolation(continent: id, channel: ch, on: !all),
-                    child: Container(
-                      width: 30,
-                      height: 26,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: all ? AppColors.warning.withValues(alpha: 0.35) : (some ? AppColors.warning.withValues(alpha: 0.15) : Colors.transparent),
-                        borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                        border: Border.all(color: all || some ? AppColors.warning : AppColors.cardBorder),
-                      ),
-                      child: SvgIcon(_channelIcon(ch), size: 16, color: all || some ? AppColors.warning : AppColors.textSecondary),
-                    ),
-                  ),
-                ),
-              );
-            }),
-        ],
-      ),
+      width: 40,
+      height: 22,
+      padding: const EdgeInsets.all(2),
+      alignment: on ? AlignmentDirectional.centerEnd : (partial ? Alignment.center : AlignmentDirectional.centerStart),
+      decoration: BoxDecoration(color: color.withValues(alpha: on || partial ? 0.35 : 0.15), borderRadius: BorderRadius.circular(AppSizes.radiusPill), border: Border.all(color: color)),
+      child: Container(width: 16, height: 16, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
     );
   }
 }

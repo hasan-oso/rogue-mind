@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
 import '../../core/svg_icon.dart';
+import '../../core/theme.dart';
 import 'world_geometry.dart';
 import 'world_image.dart';
 import 'world_network.dart';
@@ -27,6 +28,7 @@ class WorldMapWidget extends StatefulWidget {
     this.statuses = const {},
     this.rings = const [],
     this.focusRegionId,
+    this.focusRegionIds = const [],
     this.focusToken = 0,
     this.networkData,
   });
@@ -34,6 +36,9 @@ class WorldMapWidget extends StatefulWidget {
   /// Brief zoom on a region (the start of the match): when [focusToken] changes the view zooms on [focusRegionId], holds
   /// a moment and returns to the whole world. A touch on the map cancels it.
   final String? focusRegionId;
+
+  /// Several countries to bring into view together (an intelligence report); empty = only [focusRegionId].
+  final List<String> focusRegionIds;
   final int focusToken;
 
   /// Decoded data/network.json (fibre, cables, satellites, G11b); null draws the older route lines.
@@ -158,11 +163,13 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
     super.dispose();
   }
 
+  /// The smallest zoom (G11i): the map fills the whole area it is given - its width at least, and its height too when the area is
+  /// taller than the map - so there is never an empty band around it and nothing is left outside; a wider zoom-out is not offered.
   static double _fitScale(Size viewport) {
     final map = WorldGeometry.size;
     final sx = viewport.width / map.width;
     final sy = viewport.height / map.height;
-    return sx < sy ? sx : sy;
+    return sx > sy ? sx : sy;
   }
 
   /// Initial view: the whole world fitted to the viewport and centred.
@@ -199,9 +206,28 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
     if (region == null) return;
     final map = WorldGeometry.size;
     final fit = _fitScale(_viewport);
-    final zoom = fit * 2.6;
-    var tx = _viewport.width / 2 - region.centroid.dx * zoom;
-    var ty = _viewport.height / 2 - region.centroid.dy * zoom;
+    // one country: the usual 2.6x; several: the zoom that brings all of them in with a margin, centred between them
+    var zoom = fit * 2.6;
+    var cx = region.centroid.dx;
+    var cy = region.centroid.dy;
+    final many = [for (final rid in widget.focusRegionIds) if (geo.regions[rid] != null) geo.regions[rid]!.centroid];
+    if (many.length > 1) {
+      var minX = many.first.dx, maxX = minX, minY = many.first.dy, maxY = minY;
+      for (final c in many) {
+        minX = c.dx < minX ? c.dx : minX;
+        maxX = c.dx > maxX ? c.dx : maxX;
+        minY = c.dy < minY ? c.dy : minY;
+        maxY = c.dy > maxY ? c.dy : maxY;
+      }
+      cx = (minX + maxX) / 2;
+      cy = (minY + maxY) / 2;
+      final w = (maxX - minX) + 120.0; // a margin around the outer countries (map units)
+      final h = (maxY - minY) + 120.0;
+      final fitAll = (_viewport.width / w) < (_viewport.height / h) ? _viewport.width / w : _viewport.height / h;
+      zoom = fitAll.clamp(fit * 1.1, fit * 2.6);
+    }
+    var tx = _viewport.width / 2 - cx * zoom;
+    var ty = _viewport.height / 2 - cy * zoom;
     tx = tx.clamp(_viewport.width - map.width * zoom, 0.0);
     ty = ty.clamp(_viewport.height - map.height * zoom, 0.0);
     final fx = (_viewport.width - map.width * fit) / 2;
@@ -326,17 +352,14 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
         final useBackdrop = _interacting && _backdrop != null && _backdropSignature == coarseTerrain.signature;
         final mapSize = WorldGeometry.size;
 
-        return InteractiveViewer(
+        return ColoredBox(color: AppColors.sea, child: InteractiveViewer(
           transformationController: _transform,
           constrained: false,
           minScale: fit,
           maxScale: fit * 6,
           onInteractionStart: _onInteractionStart,
           onInteractionEnd: _onInteractionEnd,
-          boundaryMargin: EdgeInsets.symmetric(
-            horizontal: (viewport.width / fit) * 0.15,
-            vertical: (viewport.height / fit) * 0.15,
-          ),
+          boundaryMargin: EdgeInsets.zero, // G11i: the view never leaves the map
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => _onTapUp(d, geo),
@@ -411,7 +434,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
               ),
             ),
           ),
-        );
+        ));
       },
     );
   }

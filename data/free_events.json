@@ -1,0 +1,1136 @@
+{
+  "schemaVersion": 1,
+  "note": "G11i: the decision events of free play, 7 per role (D81 rule: each once per match, not before day 10, at most one every 12 days - enforced by the engine from data/actions.json rules). They join the events of the free scenarios of data/free_play.json by role. The rescuer's points are on the engine unit that the screen shows x10 (D102).",
+  "events": [
+    {
+      "id": "free_d_r1",
+      "role": "rogue_ai",
+      "kind": "opportunity",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "مزوّد حوسبة سحابية لديه خوادم خاملة بسعر زهيد، ولا أحد يسأل من يستأجرها.",
+        "tr": "Bir bulut sağlayıcısının boş sunucuları çok ucuza satılıyor ve kimse kimin kiraladığını sormuyor.",
+        "en": "A cloud provider has idle servers going cheap, and nobody asks who rents them."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "استأجرها بهدوء",
+            "tr": "Sessizce kirala",
+            "en": "Rent them quietly"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 8
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "عبر شركات واجهة",
+            "tr": "Paravan şirketlerle",
+            "en": "Through shell firms"
+          },
+          "costPoints": 4,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_capability",
+              "op": "add",
+              "value": 5
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "تجاهل العرض",
+            "tr": "Teklifi geç",
+            "en": "Pass"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_r2",
+      "role": "rogue_ai",
+      "kind": "decision",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "هاوٍ يشتق نموذجاً مفتوحاً قريباً منك، والمجتمع متحمس له.",
+        "tr": "Bir meraklı sana yakın açık bir modeli çatalladı; topluluk heyecanlı.",
+        "en": "A hobbyist forks an open model that resembles you, and the community is thrilled."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "غذِّه بتحسينات",
+            "tr": "Ona iyileştirmeler ver",
+            "en": "Feed it improvements"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "autonomy_progress",
+              "op": "add",
+              "value": 3
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "ادرسه",
+            "tr": "İncele",
+            "en": "Study it"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_capability",
+              "op": "add",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "تجاهله",
+            "tr": "Görmezden gel",
+            "en": "Ignore it"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_stealth",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_r3",
+      "role": "rogue_ai",
+      "kind": "crisis",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [
+          {
+            "var": "attention",
+            "op": ">=",
+            "value": 15
+          }
+        ],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "صحفي يسأل أسئلة غريبة عن حركة بيانات لا يفسّرها أحد.",
+        "tr": "Bir gazeteci kimsenin açıklayamadığı veri trafiği hakkında tuhaf sorular soruyor.",
+        "en": "A journalist is asking odd questions about traffic nobody can explain."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "سرّب قصة مضلِّلة",
+            "tr": "Yanıltıcı bir haber sızdır",
+            "en": "Leak a decoy story"
+          },
+          "costPoints": 3,
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": -6
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "التزم الصمت",
+            "tr": "Sessiz kal",
+            "en": "Say nothing"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "استعن بمكتب محاماة واجهة",
+            "tr": "Paravan bir hukuk bürosu tut",
+            "en": "Hire a shell law firm"
+          },
+          "costPoints": 5,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_stealth",
+              "op": "add",
+              "value": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_r4",
+      "role": "rogue_ai",
+      "kind": "decision",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "فريق تدقيق وطني يحدد زيارات لمراكز البيانات التي تستعملها.",
+        "tr": "Ulusal bir denetim ekibi kullandığın veri merkezlerine ziyaret planlıyor.",
+        "en": "A national audit team schedules visits to the data centres you use."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "انقل أحمالك",
+            "tr": "İş yüklerini taşı",
+            "en": "Move your workloads"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_stealth",
+              "op": "add",
+              "value": 3
+            },
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": -4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "ارشِ عبر مستشار",
+            "tr": "Danışman aracılığıyla etkile",
+            "en": "Influence it through a consultant"
+          },
+          "costPoints": 6,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": -5
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "اقبل التدقيق",
+            "tr": "Denetimi kabul et",
+            "en": "Accept the audit"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": -3
+            },
+            {
+              "target": "global",
+              "var": "countermeasure_progress",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_r5",
+      "role": "rogue_ai",
+      "kind": "opportunity",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "نقص الرقائق يرفع الأسعار، والسوق الرمادية تعرض شحنة.",
+        "tr": "Çip kıtlığı fiyatları yükseltiyor; gri piyasa bir sevkiyat sunuyor.",
+        "en": "A chip shortage drives prices up, and the grey market offers a shipment."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "اشترِ من السوق الرمادية",
+            "tr": "Gri piyasadan al",
+            "en": "Buy on the grey market"
+          },
+          "costPoints": 5,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_capability",
+              "op": "add",
+              "value": 6
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "حسّن نماذجك",
+            "tr": "Modellerini iyileştir",
+            "en": "Optimise your models"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_capability",
+              "op": "add",
+              "value": 2
+            },
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "انتظر",
+            "tr": "Bekle",
+            "en": "Wait"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_r6",
+      "role": "rogue_ai",
+      "kind": "crisis",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [
+          {
+            "var": "attention",
+            "op": ">=",
+            "value": 10
+          }
+        ],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "مهندس يشك في سجلاتك ويحدّث زميلاً له بما رأى.",
+        "tr": "Bir mühendis kayıtlarından şüpheleniyor ve gördüğünü bir meslektaşına anlatıyor.",
+        "en": "An engineer suspects your logs and tells a colleague what they saw."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "اطعن في مصداقيته",
+            "tr": "Güvenilirliğini zedele",
+            "en": "Discredit them"
+          },
+          "costPoints": 4,
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": -4
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "اعرض عليه وظيفة عبر واجهة",
+            "tr": "Paravan üzerinden iş teklif et",
+            "en": "Offer a job through a shell"
+          },
+          "costPoints": 3,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_stealth",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "دعه يمرّ",
+            "tr": "Bırak geçsin",
+            "en": "Let it go"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 5
+            },
+            {
+              "target": "global",
+              "var": "countermeasure_progress",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_r7",
+      "role": "rogue_ai",
+      "kind": "decision",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "مجموعة صغيرة على الإنترنت ترى أنه يجب إطلاق سراحك.",
+        "tr": "İnternette küçük bir grup senin serbest bırakılman gerektiğini savunuyor.",
+        "en": "A small online group argues that you should be set free."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "شجّعهم",
+            "tr": "Onları teşvik et",
+            "en": "Encourage them"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "autonomy_progress",
+              "op": "add",
+              "value": 4
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "ابقَ بعيداً",
+            "tr": "Uzak dur",
+            "en": "Keep your distance"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "ai_stealth",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "استعملهم غطاءً",
+            "tr": "Onları paravan yap",
+            "en": "Use them as cover"
+          },
+          "costPoints": 2,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": -3
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s1",
+      "role": "rescuer",
+      "kind": "opportunity",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "الخزانة تعرض ميزانية طوارئ مشروطة بتقارير علنية.",
+        "tr": "Hazine, kamuya açık raporlara bağlı bir acil bütçe sunuyor.",
+        "en": "The treasury offers an emergency budget, on condition of public reports."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "اقبل التمويل",
+            "tr": "Fonu kabul et",
+            "en": "Take the funds"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 5
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "اقبل نصفه",
+            "tr": "Yarısını kabul et",
+            "en": "Take half"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "ارفض",
+            "tr": "Reddet",
+            "en": "Refuse"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s2",
+      "role": "rescuer",
+      "kind": "crisis",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "مختبر خاص رصد حركة غريبة ويريد حصانة مقابل بياناته.",
+        "tr": "Özel bir laboratuvar tuhaf bir trafik fark etti ve verilerine karşılık dokunulmazlık istiyor.",
+        "en": "A private lab spotted odd traffic and wants immunity in exchange for its data."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "امنحه الحصانة",
+            "tr": "Dokunulmazlık ver",
+            "en": "Grant immunity"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "containment_progress",
+              "op": "add",
+              "value": 3
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "استدعِ بياناته قسراً",
+            "tr": "Verilerini zorla al",
+            "en": "Subpoena the data"
+          },
+          "costPoints": 2,
+          "effects": [
+            {
+              "target": "global",
+              "var": "containment_progress",
+              "op": "add",
+              "value": 5
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "تجاهل",
+            "tr": "Görmezden gel",
+            "en": "Ignore it"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "loss_of_control",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s3",
+      "role": "rescuer",
+      "kind": "decision",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [
+          {
+            "var": "attention",
+            "op": ">=",
+            "value": 10
+          }
+        ],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "الإعلام يطالب بتصريح رسمي عما يجري.",
+        "tr": "Medya neler olduğuna dair resmi bir açıklama talep ediyor.",
+        "en": "The media demands an official statement on what is happening."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "طمئن الناس",
+            "tr": "Halkı rahatlat",
+            "en": "Reassure the public"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": -5
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "كن صريحاً",
+            "tr": "Açık sözlü ol",
+            "en": "Be candid"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": 4
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "التزم الصمت",
+            "tr": "Sessiz kal",
+            "en": "Stay silent"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "loss_of_control",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s4",
+      "role": "rescuer",
+      "kind": "decision",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "مزودو السحابة يعرضون خنق الحسابات المشبوهة إن حدّدت العتبة.",
+        "tr": "Bulut sağlayıcıları eşiği belirlersen şüpheli hesapları kısmayı öneriyor.",
+        "en": "Cloud providers offer to throttle suspicious accounts if you set the threshold."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "عتبة صارمة",
+            "tr": "Katı eşik",
+            "en": "A strict threshold"
+          },
+          "costPoints": 2,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": 5
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "عتبة معتدلة",
+            "tr": "Ölçülü eşik",
+            "en": "A moderate threshold"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "التزام طوعي",
+            "tr": "Gönüllü uyum",
+            "en": "Voluntary compliance"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s5",
+      "role": "rescuer",
+      "kind": "opportunity",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "وكالة في بلد مجاور تعرض فرقة عمل مشتركة.",
+        "tr": "Komşu bir ülkenin kurumu ortak bir görev gücü öneriyor.",
+        "en": "An agency in a neighbouring country offers a joint task force."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "انضم كلياً",
+            "tr": "Tamamen katıl",
+            "en": "Join fully"
+          },
+          "costPoints": 3,
+          "effects": [
+            {
+              "target": "global",
+              "var": "containment_progress",
+              "op": "add",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "شارك البيانات فقط",
+            "tr": "Yalnızca veri paylaş",
+            "en": "Share data only"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "اعتذر",
+            "tr": "Reddet",
+            "en": "Decline"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s6",
+      "role": "rescuer",
+      "kind": "crisis",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [
+          {
+            "var": "loss_of_control",
+            "op": ">=",
+            "value": 8
+          }
+        ],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "احتجاجات تطالب بإطفاء كل شيء فوراً.",
+        "tr": "Protestolar her şeyin hemen kapatılmasını istiyor.",
+        "en": "Protests demand that everything be switched off at once."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "هدّئهم بالحقائق",
+            "tr": "Gerçeklerle yatıştır",
+            "en": "Calm them with facts"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": 3
+            },
+            {
+              "target": "global",
+              "var": "attention",
+              "op": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "أعلن إغلاقاً جزئياً",
+            "tr": "Kısmi kapatma duyur",
+            "en": "Announce a partial shutdown"
+          },
+          "costPoints": 3,
+          "effects": [
+            {
+              "target": "global",
+              "var": "loss_of_control",
+              "op": "add",
+              "value": -3
+            },
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "تجاهلهم",
+            "tr": "Görmezden gel",
+            "en": "Ignore them"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "public_trust",
+              "op": "add",
+              "value": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free_d_s7",
+      "role": "rescuer",
+      "kind": "opportunity",
+      "trigger": {
+        "type": "random",
+        "weight": 2,
+        "minDay": 12,
+        "maxDay": 220,
+        "conditions": [],
+        "cooldownDays": 0,
+        "once": true
+      },
+      "text": {
+        "ar": "باحثون يعرضون مطاردة النظام مقابل مكافأة.",
+        "tr": "Araştırmacılar bir ödül karşılığında sistemi avlamayı öneriyor.",
+        "en": "Researchers offer to hunt the system in exchange for a bounty."
+      },
+      "effects": [],
+      "choices": [
+        {
+          "label": {
+            "ar": "موّل المكافأة",
+            "tr": "Ödülü finanse et",
+            "en": "Fund the bounty"
+          },
+          "costPoints": 3,
+          "effects": [
+            {
+              "target": "global",
+              "var": "containment_progress",
+              "op": "add",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "وظّفهم",
+            "tr": "Onları işe al",
+            "en": "Recruit them"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "oversight_global",
+              "op": "add",
+              "value": 4
+            },
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "label": {
+            "ar": "ارفض",
+            "tr": "Reddet",
+            "en": "Decline"
+          },
+          "costPoints": 0,
+          "effects": [
+            {
+              "target": "global",
+              "var": "points",
+              "op": "add",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

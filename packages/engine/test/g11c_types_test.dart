@@ -44,6 +44,8 @@ void main() {
       expect(e.apply(const ChooseStartRegion('haldis')).whereType<CommandRejected>(), isNotEmpty, reason: 'only once');
       for (var i = 0; i < 30; i++) {
         e.step();
+        final p = e.state.pendingEvent; // G11i: free play has decision windows now
+        if (p != null) e.apply(ChooseEvent(p['id'] as String, 0));
       }
       expect(e.state.day, 30);
       expect(totalPresence(e), greaterThan(rules.toDouble()));

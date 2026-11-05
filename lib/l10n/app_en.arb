@@ -1017,6 +1017,78 @@
   "resultTitleTimeExpired": "TIME RAN OUT",
   "resultTitleAutonomyAchieved": "AUTONOMY ACHIEVED",
   "resultTitleCountermeasuresCompleted": "HUMANS CONTAINED YOU",
+  "aiworldBreached": "Regions breached",
+  "aiworldContained": "Regions contained",
+  "aiworldDaysLeft": "Days left",
+  "aiworldHealthy": "Healthy world",
+  "aiworldHealthyNote": "The part of the world you have not breached, by population",
+  "aiworldContainmentTitle": "Human containment",
+  "aiworldContainNone": "Not discovered yet",
+  "aiworldContainPreparing": "Being prepared",
+  "aiworldContainFar": "> 10 years",
+  "aiworldContainEta": "Expected time: {n} days",
+  "@aiworldContainEta": {
+    "description": "aiworld.contain_eta",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "aiworldOpponentTitle": "Rogue AI progress",
+  "windowFirstBreachTitle": "First breach",
+  "windowDiscoveryTitle": "Discovered",
+  "windowDiscoveryRogue": "The world has noticed you. From now on humans hunt you: hide your tracks or move faster.",
+  "windowDiscoveryRescuer": "The system has been identified and is being tracked: contain it before it reaches autonomy.",
+  "isolateStateAll": "All countries",
+  "isolateStateSome": "{n} of {m} countries",
+  "@isolateStateSome": {
+    "description": "isolate.state_some",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "m": {
+        "type": "Object"
+      }
+    }
+  },
+  "isolateStateOff": "Open",
+  "intelTitle": "Intelligence report",
+  "intelLine": "{region}: AI presence {p}%, oversight {o}",
+  "@intelLine": {
+    "description": "intel.line",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      },
+      "p": {
+        "type": "Object"
+      },
+      "o": {
+        "type": "Object"
+      }
+    }
+  },
+  "intelClean": "{region}: no trace of the AI",
+  "@intelClean": {
+    "description": "intel.clean",
+    "placeholders": {
+      "region": {
+        "type": "Object"
+      }
+    }
+  },
+  "setupDiffNormalL1": "The opponent moves at its usual speed",
+  "setupDiffNormalL2": "Ability prices are normal",
+  "setupDiffNormalL3": "A fair start for a first run",
+  "setupDiffHardL1": "The opponent is faster and stronger",
+  "setupDiffHardL2": "Prices are 3% higher",
+  "setupDiffHardL3": "It adapts to your moves sooner",
+  "setupDiffExpertL1": "The opponent is at full strength",
+  "setupDiffExpertL2": "Prices are 6% higher",
+  "setupDiffExpertL3": "Mistakes are punished quickly",
+  "labDiscovered": "Lab discovered",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

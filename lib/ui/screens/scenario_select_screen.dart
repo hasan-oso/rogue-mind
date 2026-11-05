@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -46,6 +47,7 @@ class _ScenarioSelectScreenState extends State<ScenarioSelectScreen> {
     final repo = GameRepository.instance;
     final p = ProgressService.instance;
     return Scaffold(
+      bottomNavigationBar: const SafeArea(top: false, child: BannerSlot()), // G11i: the banner strip
       appBar: AppBar(
         title: Text(l.scenTitle),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),

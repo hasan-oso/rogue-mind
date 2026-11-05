@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ads_config.dart';
@@ -216,6 +216,9 @@ class AdMobAdService extends AdService {
     _rewardedInterstitial.load();
     _notify();
   }
+
+  @override
+  Widget buildBanner(BuildContext context) => _AdMobBanner(service: this);
 
   // ---------------------------------------------------------------- session / availability
 
@@ -576,5 +579,70 @@ class _AdSlot<T extends Ad> {
   void close() {
     _closed = true;
     clear();
+  }
+}
+
+/// The banner view (G11i): one 320x50 test banner per visible [BannerSlot]. It loads when ads can run (consent given, SDK ready,
+/// first-session grace over), retries after a failed load, and disposes its ad with the screen.
+class _AdMobBanner extends StatefulWidget {
+  const _AdMobBanner({required this.service});
+  final AdMobAdService service;
+
+  @override
+  State<_AdMobBanner> createState() => _AdMobBannerState();
+}
+
+class _AdMobBannerState extends State<_AdMobBanner> {
+  BannerAd? _ad;
+  bool _loaded = false;
+  Timer? _retry;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.service.addListener(_maybeLoad);
+    _maybeLoad();
+  }
+
+  void _maybeLoad() {
+    final s = widget.service;
+    if (!mounted || _ad != null || !s._adsReady || s._policy.inGrace) return;
+    final ad = BannerAd(
+      adUnitId: AdsConfig.bannerId,
+      size: AdSize.banner,
+      request: const AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (_) {
+          if (mounted) setState(() => _loaded = true);
+        },
+        onAdFailedToLoad: (failed, _) {
+          failed.dispose();
+          if (_ad == failed) _ad = null;
+          _retry?.cancel();
+          _retry = Timer(const Duration(seconds: AdsConfig.loadFailurePostponeSec), _maybeLoad);
+        },
+      ),
+    );
+    _ad = ad;
+    try {
+      ad.load();
+    } catch (_) {
+      _ad = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.service.removeListener(_maybeLoad);
+    _retry?.cancel();
+    _ad?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ad = _ad;
+    if (!_loaded || ad == null) return const SizedBox.shrink();
+    return SizedBox(width: ad.size.width.toDouble(), height: ad.size.height.toDouble(), child: AdWidget(ad: ad));
   }
 }

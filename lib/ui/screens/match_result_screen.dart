@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
+import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
@@ -274,6 +275,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
         if (!didPop) Navigator.of(context).pop(false);
       },
       child: Scaffold(
+        bottomNavigationBar: const SafeArea(top: false, child: BannerSlot()), // G11i: the banner strip
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(AppSizes.space16),
