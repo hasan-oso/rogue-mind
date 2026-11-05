@@ -212,9 +212,9 @@ void main() {
       final geo = WorldGeometry.fromJson(GameRepository.instance.regionsRaw);
       for (final rtl in [true, false]) {
         final data = ShareCardData(
-          appName: rtl ? 'انعدام الرقابة' : 'Zero Oversight',
+          appName: rtl ? 'عقل متمرد' : 'Rogue Mind',
           aiName: 'Zevex-42',
-          outcome: rtl ? 'انتصار' : 'Victory',
+          outcome: rtl ? 'بلغتَ الاستقلال' : 'AUTONOMY ACHIEVED',
           reason: rtl ? 'بلغ الذكاء الاستقلال' : 'The AI reached autonomy',
           stats: [(rtl ? 'الأيام' : 'Days', '120 / 240'), (rtl ? 'البلدان' : 'Countries', '17'), (rtl ? 'النقاط' : 'Points', '321')],
           win: true,

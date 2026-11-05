@@ -4,6 +4,7 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../core/num_format.dart';
+import '../../core/points_scale.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
@@ -272,7 +273,7 @@ class RegionSheet extends StatelessWidget {
                                 key: const Key('region_actions_none'),
                                 style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
                               ),
-                            for (final o in actions) ActionTile(option: o, onTap: () => onPerform(o)),
+                            for (final o in actions) ActionTile(option: o, pointsScale: PointsScale.of(role), onTap: () => onPerform(o)),
                           ],
                         ),
                       ),

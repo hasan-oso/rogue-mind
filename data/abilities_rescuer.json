@@ -659,9 +659,9 @@
                 "en": "Send a response team"
             },
             "description": {
-                "ar": "في منطقة واحدة: ينقص حضور الذكاء 10 مقابل 4 نقاط، وانتظار 15 يوماً.",
-                "tr": "Tek bölgede: AI varlığı -10, 4 puan, 15 gün bekleme.",
-                "en": "On one region: AI presence -10 (4 points, 15-day wait)."
+                "ar": "في منطقة واحدة: ينقص حضور الذكاء 10 مقابل 40 نقطة، وانتظار 15 يوماً.",
+                "tr": "Tek bölgede: AI varlığı -10, 40 puan, 15 gün bekleme.",
+                "en": "On one region: AI presence -10 (40 points, 15-day wait)."
             },
             "baseCost": 12,
             "requires": [],
@@ -745,9 +745,9 @@
                 "en": "Rush teams in faster"
             },
             "description": {
-                "ar": "في منطقة واحدة: ينقص الحضور 16 مقابل 5 نقاط، وانتظار 10 أيام.",
-                "tr": "Tek bölgede: AI varlığı -16, 5 puan, 10 gün bekleme.",
-                "en": "On one region: AI presence -16 (5 points, 10-day wait)."
+                "ar": "في منطقة واحدة: ينقص الحضور 16 مقابل 50 نقطة، وانتظار 10 أيام.",
+                "tr": "Tek bölgede: AI varlığı -16, 50 puan, 10 gün bekleme.",
+                "en": "On one region: AI presence -16 (50 points, 10-day wait)."
             },
             "baseCost": 30,
             "requires": [

@@ -12,6 +12,7 @@ class EventDialog extends StatelessWidget {
     super.key,
     required this.eventData,
     required this.points,
+    this.pointsScale = 1.0,
     required this.onChoose,
     this.onAdHook,
     this.adHookEnabled = true,
@@ -19,6 +20,9 @@ class EventDialog extends StatelessWidget {
 
   final Map<String, dynamic> eventData;
   final double points;
+
+  /// How the role reads points (G11h, data/balance.json pointsDisplayScale): prices and effects are shown times this.
+  final double pointsScale;
   final ValueChanged<int> onChoose;
   final VoidCallback? onAdHook;
 
@@ -169,7 +173,7 @@ class EventDialog extends StatelessWidget {
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
-                                        summarizeEffects(l10n, choice['effects'] as List? ?? const []),
+                                        summarizeEffects(l10n, choice['effects'] as List? ?? const [], pointsScale: pointsScale),
                                         key: Key('event_choice_effects_$idx'),
                                         style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
                                       ),
@@ -185,7 +189,7 @@ class EventDialog extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                                     ),
                                     child: Text(
-                                      l10n.eventPtsCost(nf.n(cost)),
+                                      l10n.eventPtsCost(nf.n(cost * pointsScale)),
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,

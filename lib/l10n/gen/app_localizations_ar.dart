@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'انعدام الرقابة';
+  String get appName => 'عقل متمرد';
 
   @override
   String get commonOkBtn => 'حسناً';
@@ -1589,6 +1589,27 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get resultTitleContainmentAchieved => 'احتُوي الذكاء';
+
+  @override
+  String get resultTitleWorldHeld => 'صمد العالم';
+
+  @override
+  String get resultTitleAuthorityLost => 'فُقدت السلطة';
+
+  @override
+  String get resultTitleLossOfControl => 'خرجت السيطرة';
+
+  @override
+  String get resultTitleTimeExpired => 'انتهى الوقت';
+
+  @override
+  String get resultTitleAutonomyAchieved => 'بلغتَ الاستقلال';
+
+  @override
+  String get resultTitleCountermeasuresCompleted => 'احتواك البشر';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -1985,7 +2006,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeTitle => 'انعدام الرقابة';
+  String get homeTitle => 'عقل متمرد';
 
   @override
   String get homeSubtitle =>
@@ -2011,15 +2032,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsFooterTest =>
-      'انعدام الرقابة v0.0.1 (الإصدار 4)\nوضع الإعلانات التجريبية مفعّل';
+      'عقل متمرد v0.0.1 (الإصدار 4)\nوضع الإعلانات التجريبية مفعّل';
 
   @override
   String get settingsPrivacyBody =>
-      'انعدام الرقابة لعبة صُمّمت لتُلعب دون اتصال بالإنترنت بالكامل.\n\nلا تُجري اللعبة أي طلبات شبكة مباشرة من شيفرتها. قد تجمع حزم AdMob وGoogle UMP الموقع التقريبي وتفاعلات التطبيق والتشخيصات ومعرّفات الجهاز، حصراً لأغراض الإعلانات والتشخيص ومنع الاحتيال، وفق سياسات أمان البيانات في Google Play.';
+      'عقل متمرد لعبة صُمّمت لتُلعب دون اتصال بالإنترنت بالكامل.\n\nلا تُجري اللعبة أي طلبات شبكة مباشرة من شيفرتها. قد تجمع حزم AdMob وGoogle UMP الموقع التقريبي وتفاعلات التطبيق والتشخيصات ومعرّفات الجهاز، حصراً لأغراض الإعلانات والتشخيص ومنع الاحتيال، وفق سياسات أمان البيانات في Google Play.';
 
   @override
   String get settingsCreditsBody =>
-      'انعدام الرقابة\n\nصورة الأرض:\n• NASA Earth Observatory، Blue Marble: Next Generation (Reto Stöckli)\n\nالأيقونات:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nالموسيقى:\n• «Deep Humidity» (TinyWorlds) و«EmptyCity» (yd) — OpenGameArt.org (CC0 1.0)\n\nالصوت:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nالخطوط:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nمحرك اللعبة:\n• محرك انعدام الرقابة بلغة Dart الخالصة (مولّد أرقام عشوائية حتمي)';
+      'عقل متمرد\n\nصورة الأرض:\n• NASA Earth Observatory، Blue Marble: Next Generation (Reto Stöckli)\n\nالأيقونات:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nالموسيقى:\n• «Deep Humidity» (TinyWorlds) و«EmptyCity» (yd) — OpenGameArt.org (CC0 1.0)\n\nالصوت:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nالخطوط:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nمحرك اللعبة:\n• محرك عقل متمرد بلغة Dart الخالصة (مولّد أرقام عشوائية حتمي)';
 
   @override
   String get economyTitle => 'سجل الاقتصاد (وضع الاختبار)';
@@ -2039,12 +2060,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String economyAmountLine(Object amount, Object currency) {
     return '$amount $currency';
   }
-
-  @override
-  String get resultTitleWin => 'اكتملت مهمة الاحتواء';
-
-  @override
-  String get resultTitleLose => 'فشل بروتوكول الأمان';
 
   @override
   String get resultDaysElapsed => 'الأيام المنقضية';

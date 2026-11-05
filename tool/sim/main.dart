@@ -419,7 +419,7 @@ void main(List<String> args) {
   }
 
   if (runAll) {
-    print('Zero Oversight balance suite: bot $bot, $matches matches per cell');
+    print('Rogue Mind balance suite: bot $bot, $matches matches per cell');
     for (final sc in _scenarioIds) {
       for (final d in _difficulties) {
         final res = runSimulation(data: data, scenarioId: sc, difficulty: d, bot: bot, matches: matches, startSeed: seed);

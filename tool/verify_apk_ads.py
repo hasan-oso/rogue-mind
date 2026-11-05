@@ -5,7 +5,7 @@ Checks:
 1. No kernel_blob.bin (ensures strictly --release build, never debug).
 2. Scans all files in APK (libapp.so, classes.dex, assets, etc.) for ca-app-pub-<16 digits>/<10 digits>.
 3. For mode=test: fails if ANY live publisher unit (<live pub>/) or the live app id (<live pub>~) is found,
-   in UTF-8 or UTF-16LE (binary AndroidManifest) form. Zero Oversight: works for APK and AAB (both are zip).
+   in UTF-8 or UTF-16LE (binary AndroidManifest) form. Rogue Mind: works for APK and AAB (both are zip).
 4. Prints a detailed Markdown report table.
 """
 
@@ -40,7 +40,7 @@ def verify_apk(apk_path, mode="test"):
             data = z.read(entry)
             matches = UNIT_REGEX.findall(data)
             direct_live = data.count(LIVE_PUB + b"/")
-            # Zero Oversight (D31): live app id and UTF-16LE forms (binary XML) also count as live.
+            # Rogue Mind (D31): live app id and UTF-16LE forms (binary XML) also count as live.
             direct_live += data.count(LIVE_PUB + b"~")
             direct_live += data.count(LIVE_PUB_U16 + "/".encode("utf-16-le"))
             direct_live += data.count(LIVE_PUB_U16 + "~".encode("utf-16-le"))

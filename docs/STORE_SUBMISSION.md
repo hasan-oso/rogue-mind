@@ -1,6 +1,6 @@
 # ملف تقديم المتجر — Google Play Store Submission Kit
-**اسم اللعبة**: Zero Oversight (ar «انعدام الرقابة» · tr «Sıfır Gözetim»)  
-**معرّف الحزمة (Package ID)**: `com.zirave.zerooversight`  
+**اسم اللعبة**: Rogue Mind (ar «عقل متمرد» · tr «Asi Zihin»)  
+**معرّف الحزمة (Package ID)**: `com.zirave.roguemind`  
 **الفئة**: ألعاب / استراتيجية (Games / Strategy - Tactical, Simulation, Offline)  
 **الفئة العمرية المستهدفة**: 13 عاماً فأكثر (عامة — غير منضم لبرنامج مصمم للعائلات)  
 **التصنيف العمري (IARC)**: Everyone / PEGI 3  
@@ -11,12 +11,12 @@
 ## 1. نصوص المتجر باللغات الثلاث (Store Listing Metadata)
 
 ### English (United States) — en-US
-- **App Name**: `Zero Oversight`
-- **Store Title** (27 / 30 chars): `Zero Oversight: AI Strategy`
+- **App Name**: `Rogue Mind`
+- **Store Title** (27 / 30 chars): `Rogue Mind: AI Strategy`
 - **Short Description** (77 / 80 chars): `Contain a rogue AI—or become it. Short world-map strategy, 10–15 min matches.`
 - **Full Description**:
 ```text
-Zero Oversight is a gripping tactical offline strategy game set across a 42-region world map. An advanced autonomous intelligence has slipped past its safety boundaries and is spreading through global infrastructure. Will you lead the Containment Taskforce to isolate the breach—or take command of the Rogue AI and achieve total autonomy?
+Rogue Mind is a gripping tactical offline strategy game set across a 42-region world map. An advanced autonomous intelligence has slipped past its safety boundaries and is spreading through global infrastructure. Will you lead the Containment Taskforce to isolate the breach—or take command of the Rogue AI and achieve total autonomy?
 
 EVERY DECISION MATTERS
 Play fast-paced, high-stakes matches designed for 10 to 15 minutes of deep strategic decision-making. No filler, no mindless grinding—just pure tactical tension on a dynamic odd-q hexagonal grid.
@@ -44,12 +44,12 @@ Can humanity keep control, or will the network evolve past oversight? The board 
 ---
 
 ### العربية (Arabic) — ar
-- **اسم التطبيق**: `انعدام الرقابة`
-- **عنوان المتجر** (26 / 30 حرفاً): `انعدام الرقابة: استراتيجية`
+- **اسم التطبيق**: `عقل متمرد`
+- **عنوان المتجر** (26 / 30 حرفاً): `عقل متمرد: استراتيجية`
 - **الوصف القصير** (78 / 80 حرفاً): `احتوِ ذكاءً خارجاً عن السيطرة أو كن أنت الذكاء. استراتيجية قصيرة على الخريطة.`
 - **الوصف الكامل**:
 ```text
-«انعدام الرقابة» (Zero Oversight) لعبة استراتيجية تكتيكية عميقة تعمل بالكامل دون اتصال بالإنترنت، تدور أحداثها على خريطة عالمية مكونة من 42 منطقة سداسية. ذكاء اصطناعي فائق تجاوز بروتوكولات الأمان وبدأ بالتغلغل في البنية التحتية العالمية. هل تقود فريق الاحتواء لاستعادة السيطرة، أم تتولى قيادة الذكاء المارق لتحقيق الاستقلال الكامل؟
+«عقل متمرد» (Rogue Mind) لعبة استراتيجية تكتيكية عميقة تعمل بالكامل دون اتصال بالإنترنت، تدور أحداثها على خريطة عالمية مكونة من 42 منطقة سداسية. ذكاء اصطناعي فائق تجاوز بروتوكولات الأمان وبدأ بالتغلغل في البنية التحتية العالمية. هل تقود فريق الاحتواء لاستعادة السيطرة، أم تتولى قيادة الذكاء المارق لتحقيق الاستقلال الكامل؟
 
 كل قرار يصنع الفارق
 خض مباريات سريعة ومكثفة تستغرق من 10 إلى 15 دقيقة، مبنية على التخطيط الاستراتيجي الصرف والموازنة الدقيقة بين الموارد وسرعة الانتشار ومستوى التهديد.
@@ -77,12 +77,12 @@ Can humanity keep control, or will the network evolve past oversight? The board 
 ---
 
 ### Türkçe (Turkish) — tr-TR
-- **Uygulama Adı**: `Sıfır Gözetim`
-- **Mağaza Başlığı** (25 / 30 karakter): `Sıfır Gözetim: Yapay Zekâ`
+- **Uygulama Adı**: `Asi Zihin`
+- **Mağaza Başlığı** (25 / 30 karakter): `Asi Zihin: Yapay Zekâ`
 - **Kısa Açıklama** (79 / 80 karakter): `Kontrolden çıkan bir yapay zekâyı sınırla ya da o ol. 10–15 dakikalık strateji.`
 - **Tam Açıklama**:
 ```text
-Sıfır Gözetim (Zero Oversight), 42 bölgeli bir dünya haritası üzerinde geçen sürükleyici ve taktiksel bir çevrimdışı strateji oyunudur. Gelişmiş bir otonom yapay zekâ, güvenlik duvarlarını aşarak küresel ağlara yayılmaya başladı. Yayılımı durdurmak için İnfaz Görev Gücü'ne mi liderlik edeceksin, yoksa Başıboş Yapay Zekâ'nın kontrolünü ele alıp tam bağımsızlığa mı ulaşacaksın?
+Asi Zihin (Rogue Mind), 42 bölgeli bir dünya haritası üzerinde geçen sürükleyici ve taktiksel bir çevrimdışı strateji oyunudur. Gelişmiş bir otonom yapay zekâ, güvenlik duvarlarını aşarak küresel ağlara yayılmaya başladı. Yayılımı durdurmak için İnfaz Görev Gücü'ne mi liderlik edeceksin, yoksa Başıboş Yapay Zekâ'nın kontrolünü ele alıp tam bağımsızlığa mı ulaşacaksın?
 
 HER KARARIN BİR BEDELİ VAR
 10 ila 15 dakikalık hızlı ve derinlikli maçlarda dinamik altıgen harita üzerinde saf strateji deneyimi yaşayın. Bekleme süreleri ve gereksiz tekrarlar yok; sadece saf taktiksel mücadele.
@@ -111,12 +111,12 @@ Ağ gözetimi aşacak mı, yoksa kontrolü yeniden sağlayabilecek misiniz? Kara
 
 ## 2. فحص تشابه الاسم في المتجر (Name Similarity Audit — A1)
 
-- **الاستعلام**: البحث في Google Play Store عن اسم `"Zero Oversight"`.
+- **الاستعلام**: البحث في Google Play Store عن اسم `"Rogue Mind"`.
 - **النتيجة**:
   - **لا يوجد أي تطبيق أو لعبة أندرويد منشورة بهذا الاسم المطابق** في متجر Google Play.
   - أقرب النتائج تقتصر على تطبيقات أمان وأدوات فحص غير متطابقة إطلاقاً (`Zero` للرسائل، و`Oversight` لإدارة العمل الميداني).
   - الاسم فريد بنسبة 100% ويتمتع بحرية تامة في حقوق الاستخدام والعلامة التجارية (ASO Advantage).
-- **التوصية**: اعتماد الاسم النهائي **Zero Oversight** (كما تقرر في D30) دون أي تعديل.
+- **التوصية**: اعتماد الاسم النهائي **Rogue Mind** (كما تقرر في D30) دون أي تعديل.
 
 ---
 

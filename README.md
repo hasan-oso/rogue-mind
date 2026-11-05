@@ -1,6 +1,6 @@
 # zerooversight
 
-Zero Oversight - AI strategy
+Rogue Mind - AI strategy
 
 ## Getting Started
 

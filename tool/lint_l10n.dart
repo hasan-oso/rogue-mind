@@ -148,7 +148,8 @@ final List<String> _appNames = () {
   final f = File('tool/app_name.json');
   if (!f.existsSync()) return <String>[];
   final m = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-  return [for (final v in m.values) (v as String).toLowerCase()];
+  // only the three names (ar / tr / en); the store listing text beside them is not a name
+  return [for (final l in ['ar', 'tr', 'en']) (m[l] as String).toLowerCase()];
 }();
 
 void main() {

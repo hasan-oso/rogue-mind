@@ -24,6 +24,18 @@ void main() {
     }
   }
 
+  // The store listing text lives beside the name (G11h): title <= 30, short description <= 80 (Google Play limits).
+  for (final e in {'storeTitle': 30, 'shortDescription': 80}.entries) {
+    final m = names[e.key] as Map<String, dynamic>?;
+    for (final l in ['ar', 'tr', 'en']) {
+      final v = m?[l];
+      if (v is! String || v.trim().isEmpty || v.length > e.value) {
+        stderr.writeln('tool/app_name.json: ${e.key}.$l must be non-empty and at most ${e.value} characters');
+        exit(1);
+      }
+    }
+  }
+
   // 1. string overrides (merged; every other override is kept)
   final ovFile = File('tool/strings_overrides.json');
   final ov = jsonDecode(ovFile.readAsStringSync()) as Map<String, dynamic>;

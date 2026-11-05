@@ -8,8 +8,10 @@ import '../../services/match_controller.dart';
 /// One action row (D75): name, one plain sentence, the cost, a "harsh" mark, and why it is unavailable when it is.
 /// Used by the region sheet (local actions) and the adversary screen (strategic actions).
 class ActionTile extends StatelessWidget {
-  const ActionTile({super.key, required this.option, required this.onTap});
+  const ActionTile({super.key, required this.option, required this.onTap, this.pointsScale = 1.0});
 
+  /// How the role reads points (G11h): the price is shown times this.
+  final double pointsScale;
   final ActionOption option;
   final VoidCallback onTap;
 
@@ -99,7 +101,7 @@ class ActionTile extends StatelessWidget {
                           borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                         ),
                         child: Text(
-                          l.actionCost(nf.n(option.cost)),
+                          l.actionCost(nf.n(option.cost * pointsScale)),
                           style: const TextStyle(
                             fontSize: AppSizes.fontCaption,
                             fontWeight: FontWeight.bold,

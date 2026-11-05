@@ -412,6 +412,17 @@ class DataValidator {
       }
     }
 
+    // G11h: how the points are READ by each role (the engine's unit never changes): both roles need a positive factor.
+    final scaleMap = c['pointsDisplayScale'];
+    if (scaleMap is! Map) {
+      errors.add('balance.json missing mandatory constant: pointsDisplayScale');
+    } else {
+      for (final role in ['rescuer', 'rogue_ai']) {
+        final v = scaleMap[role];
+        if (v is! num || v < 1 || v > 100) errors.add('balance.json pointsDisplayScale.$role must be a number from 1 to 100');
+      }
+    }
+
     // g9f: per-scenario calibration knobs and the difficulty scope are mandatory data, not code.
     final overrides = bal['scenarioOverrides'] as Map<String, dynamic>?;
     final scenarioList = (data['scenarios'] as Map<String, dynamic>?)?['scenarios'] as List? ?? const [];

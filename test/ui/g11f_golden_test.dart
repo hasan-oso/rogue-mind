@@ -120,9 +120,9 @@ void main() {
     final geo = WorldGeometry.fromJson(GameRepository.instance.regionsRaw);
     final ids = geo.regions.keys.toList();
     final data = ShareCardData(
-      appName: 'انعدام الرقابة',
+      appName: 'عقل متمرد',
       aiName: 'Zevex-42',
-      outcome: 'انتصار',
+      outcome: 'بلغتَ الاستقلال',
       reason: 'بلغ الذكاء الاستقلال: اكتمل تقدم الاستقلال 100%.',
       stats: const [('الأيام', '131 من 240'), ('البلدان التي وصلتَ إليها', '17'), ('النقاط', '412')],
       win: true,

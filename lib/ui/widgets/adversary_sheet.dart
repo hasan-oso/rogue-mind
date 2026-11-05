@@ -132,7 +132,7 @@ class _StrategicCard extends StatelessWidget {
                 l10n.adversaryStrategicNone,
                 style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted),
               ),
-            for (final o in options) ActionTile(option: o, onTap: () => controller.performOption(o)),
+            for (final o in options) ActionTile(option: o, pointsScale: controller.pointsScale, onTap: () => controller.performOption(o)),
           ],
         ),
       ),

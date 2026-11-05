@@ -2,9 +2,9 @@
     "schemaVersion": 1,
     "keys": {
         "app.name": {
-            "ar": "انعدام الرقابة",
-            "tr": "Sıfır Gözetim",
-            "en": "Zero Oversight"
+            "ar": "عقل متمرد",
+            "tr": "Asi Zihin",
+            "en": "Rogue Mind"
         },
         "common.ok.btn": {
             "ar": "حسناً",

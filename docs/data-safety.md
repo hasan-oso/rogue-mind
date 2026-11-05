@@ -1,6 +1,6 @@
-# Google Play Console — Data Safety Answers (Zero Oversight)
+# Google Play Console — Data Safety Answers (Rogue Mind)
 
-**Application**: Zero Oversight (`com.zirave.zerooversight`)  
+**Application**: Rogue Mind (`com.zirave.roguemind`)  
 **AdMob SDK Version**: `google_mobile_ads: ^5.1.0`  
 **Official SDK Reference**: Google's [Play data disclosure for the Google Mobile Ads SDK](https://developers.google.com/admob/android/privacy/play-data-disclosure).  
 **Core Rule**: The game itself collects and transmits **nothing** to our own servers. All data disclosed below originates strictly from the integrated Google Mobile Ads SDK.
@@ -27,7 +27,7 @@
 | **App info and performance** | Diagnostics (crash logs, performance vitals) | **Yes** | **Yes** (Google) | No | Analytics; Fraud prevention |
 | **Device or other IDs** | Device identifiers (Android advertising ID, app set ID) | **Yes** | **Yes** (Google) | No | Advertising or marketing; Analytics; Fraud prevention |
 
-### Data Types NOT Collected by Zero Oversight or SDK:
+### Data Types NOT Collected by Rogue Mind or SDK:
 - **Personal info**: Name, email address, user IDs, address, phone number, race, political/religious beliefs, sexual orientation.
 - **Financial info**: Credit/debit card numbers, purchase history, bank info.
 - **Health & Fitness**: Health or fitness info.

@@ -4,13 +4,40 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// G11c: the game's name has one source, tool/app_name.json; everything else is generated from it.
 void main() {
-  final names = (jsonDecode(File('tool/app_name.json').readAsStringSync()) as Map<String, dynamic>).cast<String, String>();
+  final source = jsonDecode(File('tool/app_name.json').readAsStringSync()) as Map<String, dynamic>;
+  final names = {for (final l in ['ar', 'tr', 'en']) l: source[l] as String};
 
   test('the three names are present and short', () {
     for (final l in ['ar', 'tr', 'en']) {
       expect(names[l], isNotNull);
       expect(names[l]!.length, inInclusiveRange(3, 24));
     }
+  });
+
+  test('the final name is Rogue Mind / عقل متمرد / Asi Zihin (G11h)', () {
+    expect(names, {'ar': 'عقل متمرد', 'tr': 'Asi Zihin', 'en': 'Rogue Mind'});
+  });
+
+  test('the store title fits 30 characters and the short description 80, in all three languages (G11h)', () {
+    final title = source['storeTitle'] as Map<String, dynamic>;
+    final short = source['shortDescription'] as Map<String, dynamic>;
+    for (final l in ['ar', 'tr', 'en']) {
+      expect((title[l] as String).length, lessThanOrEqualTo(30), reason: 'title $l');
+      expect((title[l] as String).startsWith(names[l]!), isTrue, reason: 'the title starts with the name ($l)');
+      expect((short[l] as String).length, lessThanOrEqualTo(80), reason: 'short description $l');
+    }
+    expect(short['ar'], 'كن ذكاءً خرج عن السيطرة واستولِ على العالم، أو احتوِه قبل أن يستقل.');
+    expect(title['en'], 'Rogue Mind: AI Strategy');
+    expect(title['ar'], 'عقل متمرد: استراتيجية ذكاء');
+  });
+
+  test('the Android package is com.zirave.roguemind (gradle and MainActivity)', () {
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    expect(gradle, contains('applicationId = "com.zirave.roguemind"'));
+    expect(gradle, contains('namespace = "com.zirave.roguemind"'));
+    expect(gradle, isNot(contains('com.zirave.zerooversight')));
+    expect(File('android/app/src/main/kotlin/com/zirave/roguemind/MainActivity.kt').readAsStringSync(), contains('package com.zirave.roguemind'));
+    expect(Directory('android/app/src/main/kotlin/com/zirave/zerooversight').existsSync(), isFalse);
   });
 
   test('the ARB appName and the launcher names (strings.xml) equal the source', () {

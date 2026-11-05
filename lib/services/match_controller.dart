@@ -5,6 +5,7 @@ import 'package:engine/engine.dart';
 import '../ads/ad_service.dart';
 import '../ads/ads_hub.dart';
 import '../ads/match_ad_gate.dart';
+import '../core/points_scale.dart';
 import 'ability_preview.dart';
 import 'audio_service.dart';
 import 'game_repository.dart';
@@ -229,6 +230,12 @@ class MatchController extends ChangeNotifier {
 
   /// The "extra team" ad (placement 8) makes sense: every team is busy and the maximum is not reached.
   bool get canBuyExtraTeam => isFreeRescuer && state.teams.length < _engine.teamsMax && state.teams.every((t) => !t.isIdle);
+
+  /// How this role reads points (G11h, data/balance.json pointsDisplayScale): everything a player reads about points is shown times this.
+  double get pointsScale => PointsScale.of(state.role);
+
+  /// What the "+points" button shows: the internal value read on the role's scale, so it is +10 for both roles.
+  int get shownPointsBoost => (pointsBoostValue * pointsScale).round();
 
   /// What the "+points" button gives in this match (data/ads_config.json; the rescuer's points are on a smaller scale).
   int get pointsBoostValue {

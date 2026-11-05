@@ -98,6 +98,20 @@ void main() {
     });
   });
 
+  group('G11h points reading scale', () {
+    test('the data carries x10 for the rescuer and x1 for the AI, and the validator requires both', () {
+      final scale = ((data['balance'] as Map)['constants'] as Map)['pointsDisplayScale'] as Map;
+      expect(scale['rescuer'], 10);
+      expect(scale['rogue_ai'], 1);
+      final bad = load();
+      (((bad['balance'] as Map)['constants'] as Map)).remove('pointsDisplayScale');
+      expect(DataValidator(bad).validateAll().errors.any((e) => e.contains('pointsDisplayScale')), isTrue);
+      final bad2 = load();
+      ((((bad2['balance'] as Map)['constants'] as Map)['pointsDisplayScale']) as Map)['rescuer'] = 0;
+      expect(DataValidator(bad2).validateAll().errors.any((e) => e.contains('pointsDisplayScale.rescuer')), isTrue);
+    });
+  });
+
   group('the scenarios are untouched by the free-play calibration', () {
     test('scenarios.json hash and the six scenario overrides of G10d', () {
       final ov = ((data['balance'] as Map)['scenarioOverrides'] as Map);

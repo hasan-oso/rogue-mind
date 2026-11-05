@@ -16,7 +16,7 @@ if (-not $devs) { Write-Host 'No device in adb devices.'; exit 3 }
 if (-not $Device) { $Device = ($devs[0].ToString() -split '\s+')[0] }
 New-Item -ItemType Directory -Force build | Out-Null
 $build = [int]((Get-Content tool\version.txt | Select-Object -First 1).Trim())
-$pkg = 'com.zirave.zerooversight'
+$pkg = 'com.zirave.roguemind'
 if (-not $SkipBuild) {
     $bn = if ($BuildNumber -gt 0) { $BuildNumber } else { $build + 100 }
     & flutter build apk --profile "--build-number=$bn" --dart-define=PERF_PROBE=true

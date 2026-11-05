@@ -1,4 +1,4 @@
-# Zero Oversight release build (adapted from game-classic/tool/build_release.ps1).
+# Rogue Mind release build (adapted from game-classic/tool/build_release.ps1).
 # Always --release. Mode test by default. Live needs -Mode live AND env ADS_MODE=live AND env ALLOW_LIVE=YES.
 # Usage: powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 -Mode test [-Target appbundle|apk|both] [-VersionCode N]
 param (
@@ -20,7 +20,7 @@ param (
 $ErrorActionPreference = "Stop"
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  Zero Oversight Release Build Script" -ForegroundColor Cyan
+Write-Host "  Rogue Mind Release Build Script" -ForegroundColor Cyan
 Write-Host "  Target: $Target | Mode: $Mode" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 

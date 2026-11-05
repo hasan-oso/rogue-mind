@@ -8,14 +8,14 @@
 | Signal Grid | عام جداً وشائع في التطبيقات التقنية | ضعيف التمييز |
 | Quiet Takeover | يوحي بعنف خفيف | جيد لدور الذكاء فقط |
 | Oversight Protocol | طويل، صعب بالعربية | متخصص |
-القرار (D30، يلغي ما سبق): **Zero Oversight** (ar «انعدام الرقابة» · tr «Sıfır Gözetim»)؛ الحزمة com.zirave.zerooversight. فحص التشابه في G8 يُسجَّل ولا يغيّر الاسم دون إذن المالك.
+القرار النهائي (G11h، يلغي D30): **Rogue Mind** (ar «عقل متمرد» · tr «Asi Zihin»)؛ الحزمة com.zirave.roguemind. المصدر الوحيد للاسم وعناوين المتجر: tool/app_name.json.
 
 ## 2. العنوان والوصف
-- العنوان (≤ 30): en «Zero Oversight: AI Strategy» · ar «انعدام الرقابة: استراتيجية» · tr «Sıfır Gözetim: Yapay Zekâ».
+- العنوان (≤ 30): en «Rogue Mind: AI Strategy» (23) · ar «عقل متمرد: استراتيجية ذكاء» (26) · tr «Asi Zihin: Yapay Zekâ Strateji» (30؛ «Stratejisi» كانت 32 فقُصِّرت).
 - الوصف القصير (≤ 80):
-  - en: Contain a rogue AI—or become it. Short world-map strategy, 10–15 min matches.
-  - ar: احتوِ ذكاءً خارجاً عن السيطرة أو كن أنت الذكاء. استراتيجية قصيرة على الخريطة.
-  - tr: Kontrolden çıkan bir yapay zekâyı sınırla ya da o ol. 10–15 dakikalık strateji.
+  - en: Be a rogue AI and take over the world, or contain it before it goes free.
+  - ar: كن ذكاءً خرج عن السيطرة واستولِ على العالم، أو احتوِه قبل أن يستقل.
+  - tr: Kontrolden çıkan zekâ ol, dünyayı ele geçir; ya da özgürleşmeden önce kuşat.
 - الوصف الكامل (هيكل موحد، يُترجم بالثلاث): فقرة افتتاحية (الفكرة: دوران، 6 سيناريوهات، خريطة خيالية)، قائمة ميزات (مباريات 10–15 دقيقة؛ دور المنقذ: بحث وحوكمة وبنية ومجتمع واستجابة؛ دور الذكاء: تكرار وتخفٍّ وقدرة وتأثير وصمود؛ مختبر بميزات دائمة؛ تحدٍّ يومي بسلسلة؛ ثلاث لغات؛ بلا حساب؛ يعمل دون اتصال)، فقرة الإعلانات (مجانية، إعلانات اختيارية للمكافآت وإعلان قصير بين المباريات فقط)، فقرة السلامة (قصة خيالية، لا جهات حقيقية، لا عنف؛ 13+). ≤ 4000 حرف. يُكتب في G8 من هذا الهيكل.
 - الكلمات المفتاحية المدمجة في النص: strategy, AI, simulation, world map, offline, Arabic / استراتيجية، ذكاء اصطناعي، محاكاة / strateji, yapay zekâ, simülasyon.
 
@@ -36,7 +36,7 @@
 
 ## 5. سياسة الخصوصية (مخطط الصفحة)
 صفحة GitHub Pages بنفس قالب game-classic (الرابط يُضاف في Play Console):
-1. من نحن والتطبيق (Zirave، com.zirave.zerooversight).
+1. من نحن والتطبيق (Zirave، com.zirave.roguemind).
 2. ما لا نجمعه: لا حساب، لا بريد، لا خادم، لا تحليلات.
 3. الإعلانات: Google AdMob يعرض إعلانات؛ قد يجمع معرّف الإعلان وبيانات الجهاز وفق سياسة Google (رابط)؛ خيارات الخصوصية/الموافقة متاحة في الإعدادات (UMP).
 4. البيانات المحلية: التقدم يُحفظ على الجهاز فقط؛ حذفه بمسح بيانات التطبيق أو زر «مسح التقدم».

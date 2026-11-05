@@ -3,6 +3,7 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../core/num_format.dart';
+import '../../core/points_scale.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'effect_summary.dart';
 
@@ -117,6 +118,9 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
   }
 
   List<String> _idList(dynamic raw) => ((raw as List?) ?? const []).cast<String>();
+
+  /// How this role reads points (G11h): every amount shown here is times this.
+  double get _pts => PointsScale.of(widget.role);
 
   int _costOf(Map<String, dynamic> a) => ((a['baseCost'] ?? a['cost']) as num?)?.round() ?? 0;
 
@@ -312,7 +316,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                 const Icon(Icons.flash_on, size: AppSizes.iconSmall, color: AppColors.bubble),
                 const SizedBox(width: AppSizes.space4),
                 Text(
-                  nf.n(widget.points),
+                  nf.n(widget.points * _pts),
                   style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble),
                 ),
               ],
@@ -514,7 +518,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                 )
               else
                 Text(
-                  l10n.abilitiesPts(nf.n(cost)),
+                  l10n.abilitiesPts(nf.n(cost * _pts)),
                   style: TextStyle(
                     fontSize: AppSizes.fontCaption,
                     fontWeight: FontWeight.bold,
@@ -592,7 +596,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
       final value = (action['value'] as num?) ?? 0;
       final label = effectVarLabel(l10n, (action['var'] as String?) ?? '', regional: true);
       final x = '${nf.signed(value)} $label';
-      final c = nf.n((action['costPoints'] as num?) ?? 0);
+      final c = nf.n(((action['costPoints'] as num?) ?? 0) * _pts);
       final d = nf.n((action['cooldownDays'] as num?) ?? 0);
       actionLine = action['adjacencyRequired'] == true
           ? l10n.abilitiesActionLineAdjacent(x, c, d)
@@ -644,7 +648,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                       ),
                       const Spacer(),
                       Text(
-                        l10n.abilitiesPts(nf.n(cost)),
+                        l10n.abilitiesPts(nf.n(cost * _pts)),
                         style: const TextStyle(
                           fontSize: AppSizes.fontTitle,
                           fontWeight: FontWeight.bold,
@@ -692,7 +696,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                   ],
                   if (effects.isNotEmpty) ...[
                     _sectionTitle(_upper(l10n.abilitiesSectionEffects, langCode)),
-                    _bodyLine(summarizeEffects(l10n, effects)),
+                    _bodyLine(summarizeEffects(l10n, effects, pointsScale: _pts)),
                   ],
                   if (rateLines.isNotEmpty) ...[
                     _sectionTitle(_upper(l10n.abilitiesSectionRates, langCode)),
@@ -740,9 +744,9 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
         break;
       case _NodeState.available:
         if (widget.points < cost) {
-          label = l10n.abilitiesBtnNeedMore(nf.n((cost - widget.points).ceil()));
+          label = l10n.abilitiesBtnNeedMore(nf.n(((cost - widget.points) * _pts).ceil()));
         } else {
-          label = l10n.abilitiesBtnActivate(nf.n(cost));
+          label = l10n.abilitiesBtnActivate(nf.n(cost * _pts));
           enabled = true;
         }
         break;

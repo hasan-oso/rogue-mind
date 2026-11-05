@@ -274,6 +274,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           builder: (ctx) => EventDialog(
             eventData: ev,
             points: _controller.state.globalVars.points,
+            pointsScale: _controller.pointsScale,
             onChoose: (idx) {
               Navigator.of(ctx).pop();
               _dialogOpen = false;
@@ -621,7 +622,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                 icon: Icons.psychology,
                 color: AppColors.secondary,
                 title: _controller.isFreeRescuer ? l.matchBtnControl : l.matchBtnAi,
-                subtitle: nf.n(state.globalVars.points),
+                subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
                 onTap: _controller.isFreeRescuer ? _openControlScreen : _openAiScreen,
               ),
               const SizedBox(width: AppSizes.space12),
@@ -773,7 +774,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                           icon: Icons.hub,
                           color: themeAccent,
                           title: l.matchBtnAbilities(nf.n(state.ownedAbilityIds.length)),
-                          subtitle: nf.n(state.globalVars.points),
+                          subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
                           onTap: _openAbilitiesSheet,
                         ),
                         const SizedBox(width: AppSizes.space12),

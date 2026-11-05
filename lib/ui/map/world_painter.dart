@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
 import '../../core/sizes.dart';
+import '../../core/points_scale.dart';
 import '../../core/theme.dart';
 import 'world_geometry.dart';
 import 'world_network.dart';
@@ -656,6 +657,7 @@ class WorldDynamicPainter extends CustomPainter {
     }
 
     final pulse = math.sin(t * 2 * math.pi) * 3.0;
+    final scale = PointsScale.of(role);
     for (final b in bubbles) {
       final wr = geometry.regions[b.regionId];
       if (wr == null) continue;
@@ -668,7 +670,7 @@ class WorldDynamicPainter extends CustomPainter {
       canvas.drawCircle(center, r + 2, _Brushes.bubbleRing);
       canvas.drawCircle(center, r, b.isBreach ? _Brushes.breachFill : _Brushes.bubbleFill);
       canvas.drawCircle(center, r, _Brushes.bubbleStroke);
-      final tp = _bubbleLabel(b.value);
+      final tp = _bubbleLabel((b.value * scale).round()); // G11h: read on the role's points scale
       tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
     }
   }

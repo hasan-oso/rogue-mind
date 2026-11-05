@@ -9,7 +9,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appName => 'Sıfır Gözetim';
+  String get appName => 'Asi Zihin';
 
   @override
   String get commonOkBtn => 'Tamam';
@@ -1600,6 +1600,27 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get resultTitleContainmentAchieved => 'YAPAY ZEKÂ KUŞATILDI';
+
+  @override
+  String get resultTitleWorldHeld => 'DÜNYA AYAKTA KALDI';
+
+  @override
+  String get resultTitleAuthorityLost => 'YETKİ KAYBEDİLDİ';
+
+  @override
+  String get resultTitleLossOfControl => 'KONTROL KAYBEDİLDİ';
+
+  @override
+  String get resultTitleTimeExpired => 'SÜRE DOLDU';
+
+  @override
+  String get resultTitleAutonomyAchieved => 'BAĞIMSIZLIĞA ULAŞTIN';
+
+  @override
+  String get resultTitleCountermeasuresCompleted => 'İNSANLAR SENİ KUŞATTI';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -1997,7 +2018,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeTitle => 'SIFIR GÖZETİM';
+  String get homeTitle => 'ASİ ZİHİN';
 
   @override
   String get homeSubtitle =>
@@ -2023,15 +2044,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsFooterTest =>
-      'Sıfır Gözetim v0.0.1 (Yapı 4)\nTest Reklamları Modu Etkin';
+      'Asi Zihin v0.0.1 (Yapı 4)\nTest Reklamları Modu Etkin';
 
   @override
   String get settingsPrivacyBody =>
-      'Sıfır Gözetim tamamen çevrimdışı oynanmak üzere tasarlanmıştır.\n\nOyun, kendi kodundan doğrudan hiçbir ağ isteği yapmaz. AdMob ve Google UMP bileşenleri; yaklaşık konumu, uygulama etkileşimlerini, tanılama verilerini ve cihaz tanımlayıcılarını yalnızca reklam, tanılama ve dolandırıcılığı önleme amacıyla, Google Play Veri Güvenliği politikalarına uygun olarak toplayabilir.';
+      'Asi Zihin tamamen çevrimdışı oynanmak üzere tasarlanmıştır.\n\nOyun, kendi kodundan doğrudan hiçbir ağ isteği yapmaz. AdMob ve Google UMP bileşenleri; yaklaşık konumu, uygulama etkileşimlerini, tanılama verilerini ve cihaz tanımlayıcılarını yalnızca reklam, tanılama ve dolandırıcılığı önleme amacıyla, Google Play Veri Güvenliği politikalarına uygun olarak toplayabilir.';
 
   @override
   String get settingsCreditsBody =>
-      'Sıfır Gözetim\n\nDünya görüntüsü:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nSimgeler:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMüzik:\n• \"Deep Humidity\" (TinyWorlds) ve \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nSes:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nYazı Tipleri:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nOyun Motoru:\n• Sıfır Gözetim Saf Dart Motoru (Deterministik PRNG)';
+      'Asi Zihin\n\nDünya görüntüsü:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nSimgeler:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMüzik:\n• \"Deep Humidity\" (TinyWorlds) ve \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nSes:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nYazı Tipleri:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nOyun Motoru:\n• Asi Zihin Saf Dart Motoru (Deterministik PRNG)';
 
   @override
   String get economyTitle => 'Ekonomi Günlüğü (Test Modu)';
@@ -2051,12 +2072,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String economyAmountLine(Object amount, Object currency) {
     return '$amount $currency';
   }
-
-  @override
-  String get resultTitleWin => 'GÖREV BAŞARILI';
-
-  @override
-  String get resultTitleLose => 'GÜVENLİK İHLALİ';
 
   @override
   String get resultDaysElapsed => 'Geçen Gün';

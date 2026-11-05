@@ -1,4 +1,4 @@
-package com.zirave.zerooversight
+package com.zirave.roguemind
 
 import io.flutter.embedding.android.FlutterActivity
 

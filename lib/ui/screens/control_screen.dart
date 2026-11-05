@@ -150,7 +150,7 @@ class ContinentCuts extends StatelessWidget {
             Expanded(child: Text(l.isolateHint, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3))),
             const SizedBox(width: AppSizes.space8),
             Text(
-              c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.d1(c.isolationUpkeep)),
+              c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.d1(c.isolationUpkeep * c.pointsScale)),
               key: const Key('isolation_upkeep'),
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: c.activeIsolationCount == 0 ? AppColors.textSecondary : AppColors.warning),
             ),
@@ -189,7 +189,7 @@ class ContinentCuts extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsets.only(left: 3),
                 child: Tooltip(
-                  message: '${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch)))}', // l10n-ok: ARB texts
+                  message: '${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch) * c.pointsScale))}', // l10n-ok: ARB texts
                   child: InkWell(
                     key: Key('cut_${id}_$ch'),
                     borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
@@ -238,7 +238,7 @@ class CountryCuts extends StatelessWidget {
             key: Key('country_cut_$ch'),
             selected: cuts.contains(ch),
             avatar: SvgIcon(_channelIcon(ch), size: 16, color: cuts.contains(ch) ? AppColors.sea : AppColors.textSecondary),
-            label: Text('${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch)))}'), // l10n-ok: ARB texts
+            label: Text('${label(ch)} · ${l.isolateCostDay(nf.d1(c.isolationCostPerDay(ch) * c.pointsScale))}'), // l10n-ok: ARB texts
             onSelected: (v) => c.setIsolation(regionId: regionId, channel: ch, on: v),
           ),
       ],

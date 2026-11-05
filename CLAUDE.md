@@ -1,10 +1,10 @@
-# CLAUDE.md — Zero Oversight (com.zirave.zerooversight)
+# CLAUDE.md — Rogue Mind (com.zirave.roguemind)
 
 ارجع إلى هذا الملف وإلى الجزء المطلوب من docs/ فقط؛ لا تعد قراءة الوثائق كاملة.
 عند الاستئناف: هذا الملف ← docs/resume-from-here.md (إن وُجد).
 
 ## الهوية
-- الاسم: en «Zero Oversight» · ar «انعدام الرقابة» · tr «Sıfır Gözetim» (D30). الحزمة com.zirave.zerooversight.
+- الاسم: en «Rogue Mind» · ar «عقل متمرد» · tr «Asi Zihin» (D102، يلغي D30؛ المصدر tool/app_name.json). مفتاح الرفع القديم zerooversight-upload.jks يبقى. الحزمة com.zirave.roguemind.
 - لعبة استراتيجية خريطة سداسية: دوران (rescuer / rogue_ai)، 6 سيناريوهات، 240 يوماً، مختبر، تحدٍّ يومي.
 - ويندوز + PowerShell 5.1: لا `&&`؛ `;` ثم `if ($LASTEXITCODE -ne 0) { exit 1 }`.
 

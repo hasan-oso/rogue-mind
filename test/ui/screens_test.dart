@@ -70,7 +70,7 @@ void main() {
 
     final l = AppLocalizations.of(tester.element(find.byType(MatchTopBar)));
     expect(find.text(l.matchDayof(12, 240)), findsOneWidget);
-    expect(find.text('88'), findsOneWidget);
+    expect(find.text('880'), findsOneWidget, reason: 'G11h: the rescuer reads its points x10 (88 internal)');
     // rescuer: own goal = containment, adversary = the AI's loss of control (autonomy only exists in the rogue simulation)
     expect(find.text(l.topbarContainment), findsOneWidget);
     expect(find.text('45.0%'), findsOneWidget);
@@ -237,7 +237,7 @@ void main() {
     );
 
     final l = AppLocalizations.of(tester.element(find.byType(MatchResultScreen)));
-    expect(find.text(l.resultTitleWin), findsOneWidget);
+    expect(find.text(l.resultTitleContainmentAchieved), findsOneWidget, reason: 'a rescuer win without a recorded reason reads as containment');
     // g9e: the ad buttons need the finished match's controller (AdFlow); without one they are not offered at all
     expect(find.text(l.resultDoubleBtn), findsNothing);
     expect(find.text(l.resultContinueBtn), findsOneWidget);

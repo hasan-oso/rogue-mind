@@ -1,5 +1,5 @@
 """
-Zero Oversight — Store Graphics & Screenshot Generator.
+Rogue Mind — Store Graphics & Screenshot Generator.
 Generates:
 1. 512x512 App Icon (store/icon-512.png)
 2. 1024x500 Feature Graphic (store/feature-graphic-1024x500.png)
@@ -137,7 +137,7 @@ def generate_feature_graphic():
     font_tag = get_font("segoeui.ttf", 22)
 
     tx = 430
-    draw.text((tx, 140), "ZERO OVERSIGHT", fill=TEXT_WHITE, font=font_title)
+    draw.text((tx, 140), "ROGUE MIND", fill=TEXT_WHITE, font=font_title)
     draw.text((tx, 225), "TACTICAL AI STRATEGY", fill=ACCENT_CYAN, font=font_sub)
     
     # Feature pill badges
@@ -397,7 +397,7 @@ def generate_screenshots():
         print(f"Generated 6 screenshots for language: {lang}")
 
 if __name__ == "__main__":
-    print("=== Generating Zero Oversight Store Graphics & Screenshots ===")
+    print("=== Generating Rogue Mind Store Graphics & Screenshots ===")
     generate_icon_512()
     generate_feature_graphic()
     generate_screenshots()

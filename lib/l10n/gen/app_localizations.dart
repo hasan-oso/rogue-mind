@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Zero Oversight'**
+  /// **'Rogue Mind'**
   String get appName;
 
   /// No description provided for @commonOkBtn.
@@ -2938,6 +2938,48 @@ abstract class AppLocalizations {
   /// **'+{n} points'**
   String adPlusPoints(Object n);
 
+  /// No description provided for @resultTitleContainmentAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'AI CONTAINED'**
+  String get resultTitleContainmentAchieved;
+
+  /// No description provided for @resultTitleWorldHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'THE WORLD HELD'**
+  String get resultTitleWorldHeld;
+
+  /// No description provided for @resultTitleAuthorityLost.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTHORITY LOST'**
+  String get resultTitleAuthorityLost;
+
+  /// No description provided for @resultTitleLossOfControl.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTROL LOST'**
+  String get resultTitleLossOfControl;
+
+  /// No description provided for @resultTitleTimeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME RAN OUT'**
+  String get resultTitleTimeExpired;
+
+  /// No description provided for @resultTitleAutonomyAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTONOMY ACHIEVED'**
+  String get resultTitleAutonomyAchieved;
+
+  /// No description provided for @resultTitleCountermeasuresCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'HUMANS CONTAINED YOU'**
+  String get resultTitleCountermeasuresCompleted;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:
@@ -3547,7 +3589,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
-  /// **'ZERO OVERSIGHT'**
+  /// **'ROGUE MIND'**
   String get homeTitle;
 
   /// No description provided for @homeSubtitle.
@@ -3589,19 +3631,19 @@ abstract class AppLocalizations {
   /// No description provided for @settingsFooterTest.
   ///
   /// In en, this message translates to:
-  /// **'Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active'**
+  /// **'Rogue Mind v0.0.1 (Build 4)\nTest Ads Mode Active'**
   String get settingsFooterTest;
 
   /// No description provided for @settingsPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Zero Oversight is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.'**
+  /// **'Rogue Mind is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.'**
   String get settingsPrivacyBody;
 
   /// No description provided for @settingsCreditsBody.
   ///
   /// In en, this message translates to:
-  /// **'Zero Oversight\n\nEarth imagery:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nIcons:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMusic:\n• \"Deep Humidity\" (TinyWorlds) and \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)'**
+  /// **'Rogue Mind\n\nEarth imagery:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nIcons:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMusic:\n• \"Deep Humidity\" (TinyWorlds) and \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nGame Engine:\n• Rogue Mind Pure Dart Engine (Deterministic PRNG)'**
   String get settingsCreditsBody;
 
   /// No description provided for @economyTitle.
@@ -3633,18 +3675,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} {currency}'**
   String economyAmountLine(Object amount, Object currency);
-
-  /// No description provided for @resultTitleWin.
-  ///
-  /// In en, this message translates to:
-  /// **'MISSION ACCOMPLISHED'**
-  String get resultTitleWin;
-
-  /// No description provided for @resultTitleLose.
-  ///
-  /// In en, this message translates to:
-  /// **'SECURITY BREACH'**
-  String get resultTitleLose;
 
   /// No description provided for @resultDaysElapsed.
   ///

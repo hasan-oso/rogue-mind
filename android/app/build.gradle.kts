@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.zirave.zerooversight"
+    namespace = "com.zirave.roguemind"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zirave.zerooversight"
+        applicationId = "com.zirave.roguemind"
         minSdk = 26
         targetSdk = 36
         versionCode = flutter.versionCode

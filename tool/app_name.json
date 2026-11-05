@@ -1,5 +1,15 @@
 {
-  "ar": "انعدام الرقابة",
-  "tr": "Sıfır Gözetim",
-  "en": "Zero Oversight"
+  "ar": "عقل متمرد",
+  "tr": "Asi Zihin",
+  "en": "Rogue Mind",
+  "storeTitle": {
+    "ar": "عقل متمرد: استراتيجية ذكاء",
+    "tr": "Asi Zihin: Yapay Zekâ Strateji",
+    "en": "Rogue Mind: AI Strategy"
+  },
+  "shortDescription": {
+    "ar": "كن ذكاءً خرج عن السيطرة واستولِ على العالم، أو احتوِه قبل أن يستقل.",
+    "tr": "Kontrolden çıkan zekâ ol, dünyayı ele geçir; ya da özgürleşmeden önce kuşat.",
+    "en": "Be a rogue AI and take over the world, or contain it before it goes free."
+  }
 }

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "note": "G11h: the headline of the end screen follows the role and the reason of the ending.",
+  "keys": {
+    "result.title.containment_achieved": {
+      "ar": "احتُوي الذكاء",
+      "tr": "YAPAY ZEKÂ KUŞATILDI",
+      "en": "AI CONTAINED"
+    },
+    "result.title.world_held": {
+      "ar": "صمد العالم",
+      "tr": "DÜNYA AYAKTA KALDI",
+      "en": "THE WORLD HELD"
+    },
+    "result.title.authority_lost": {
+      "ar": "فُقدت السلطة",
+      "tr": "YETKİ KAYBEDİLDİ",
+      "en": "AUTHORITY LOST"
+    },
+    "result.title.loss_of_control": {
+      "ar": "خرجت السيطرة",
+      "tr": "KONTROL KAYBEDİLDİ",
+      "en": "CONTROL LOST"
+    },
+    "result.title.time_expired": {
+      "ar": "انتهى الوقت",
+      "tr": "SÜRE DOLDU",
+      "en": "TIME RAN OUT"
+    },
+    "result.title.autonomy_achieved": {
+      "ar": "بلغتَ الاستقلال",
+      "tr": "BAĞIMSIZLIĞA ULAŞTIN",
+      "en": "AUTONOMY ACHIEVED"
+    },
+    "result.title.countermeasures_completed": {
+      "ar": "احتواك البشر",
+      "tr": "İNSANLAR SENİ KUŞATTI",
+      "en": "HUMANS CONTAINED YOU"
+    }
+  }
+}

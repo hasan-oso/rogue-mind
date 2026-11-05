@@ -4,6 +4,7 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../core/num_format.dart';
+import '../../core/points_scale.dart';
 import '../../core/svg_icon.dart';
 import '../../l10n/gen/app_localizations.dart';
 
@@ -84,7 +85,7 @@ class MatchTopBar extends StatelessWidget {
                 const Icon(Icons.flash_on, size: 14, color: AppColors.bubble),
                 const SizedBox(width: AppSizes.space2),
                 Text(
-                  nf.n(vars.points),
+                  nf.n(vars.points * PointsScale.of(state.role)),
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.bubble),
                 ),
                 const SizedBox(width: AppSizes.space2),

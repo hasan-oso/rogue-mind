@@ -72,6 +72,10 @@
         "narrowLoseProgressMin": 70,
         "lossWarningPct": 90,
         "pointsMax": 999,
+        "pointsDisplayScale": {
+            "rescuer": 10,
+            "rogue_ai": 1
+        },
         "tierCostMin": [
             8,
             16,

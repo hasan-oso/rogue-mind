@@ -1,5 +1,5 @@
-# دليل الاختبار الداخلي والمغلق — Zero Oversight
-**حزمة التطبيق**: `com.zirave.zerooversight`  
+# دليل الاختبار الداخلي والمغلق — Rogue Mind
+**حزمة التطبيق**: `com.zirave.roguemind`  
 **الإصدار**: `versionName: 0.5.0-test` | `versionCode: 9` (أو أحدث من `tool/version.txt`)  
 **الملف المستهدف**: `build/app/outputs/bundle/release/app-release.aab`  
 **وضع الإعلانات**: `TEST` حصراً (وحدات Google التجريبية فقط — لا إعلانات حية).
@@ -17,9 +17,9 @@
    - افتح المتصفح وتوجه إلى [Google Play Console](https://play.google.com/console).
    - سجّل الدخول بحساب المطور المعتمد الخاص بك.
 2. **اختيار التطبيق أو إنشاؤه**:
-   - إذا كان التطبيق موجوداً، اختر **Zero Oversight**.
+   - إذا كان التطبيق موجوداً، اختر **Rogue Mind**.
    - إذا كان أول رفع: اضغط **Create app** (إنشاء تطبيق):
-     - **App name**: `Zero Oversight`
+     - **App name**: `Rogue Mind`
      - **Default language**: `English (United States) - en-US`
      - **App or game**: `Game`
      - **Free or paid**: `Free`
@@ -33,7 +33,7 @@
 5. **رفع ملف الحزمة (AAB)**:
    - اسحب الملف `build/app/outputs/bundle/release/app-release.aab` من جهازك وأفلته في منطقة التحميل.
    - انتظر اكتمال التحميل؛ ستظهر تفاصيل الحزمة:
-     - Package name: `com.zirave.zerooversight`
+     - Package name: `com.zirave.roguemind`
      - Version code: `9` (أو الرقم المعروض في الطرفية)
      - Version name: `0.5.0-test`
 6. **ملاحظات الإصدار (Release Notes)**:
@@ -92,7 +92,7 @@
 انسخ هذا النموذج وشاركه مع المختبرين (عبر Google Forms أو رسالة مباشرة):
 
 ```markdown
-### استبيان تجربة لعبة Zero Oversight (الإصدار 0.5.0)
+### استبيان تجربة لعبة Rogue Mind (الإصدار 0.5.0)
 
 1. نوع الجهاز وإصدار أندرويد:
    [مثال: Samsung Galaxy A52 - Android 13]

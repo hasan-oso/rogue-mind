@@ -1,4 +1,4 @@
-// Adapted from game-classic/test/ads/ad_security_test.dart for Zero Oversight (D31, D34, D43).
+// Adapted from game-classic/test/ads/ad_security_test.dart for Rogue Mind (D31, D34, D43).
 // The live publisher id is NEVER written here: it is read from tool/ads_guard.json.
 import 'dart:convert';
 import 'dart:io';

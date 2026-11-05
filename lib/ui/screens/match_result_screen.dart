@@ -4,12 +4,14 @@ import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../core/icons.dart';
 import '../../core/num_format.dart';
+import '../../core/points_scale.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../../services/progress_service.dart';
 import '../map/world_geometry.dart';
 import '../share/share_card.dart';
+import 'result_headline.dart';
 import '../widgets/energy_bar.dart';
 
 class MatchResultScreen extends StatefulWidget {
@@ -102,6 +104,9 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     }
   }
 
+  /// The headline: words, icon and reason come from the role and the reason together (G11h).
+  ResultHeadline get _headline => resultHeadlineFor(role: widget.finalState.role, endReason: widget.finalState.endReason, endingId: widget.endingId);
+
   /// The reason of the ending in one sentence (docs/G11_SPEC.md 3.6).
   String? _reasonText(AppLocalizations l) {
     final rescuer = widget.finalState.role == 'rescuer';
@@ -147,12 +152,12 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     final data = ShareCardData(
       appName: l.appName,
       aiName: widget.aiName.isEmpty ? l.aiTitle : widget.aiName,
-      outcome: isWin ? l.resultTitleWin : l.resultTitleLose,
+      outcome: _headline.title(l),
       reason: _reasonText(l) ?? '',
       stats: [
         (l.resultDaysElapsed, l.resultDayOf(nf.n(st.day), nf.n(240))),
         (rescuer ? l.resultRegionsContained : l.resultRegionsReached, nf.n(_regionsValue)),
-        (l.resultPoints, nf.n(st.globalVars.points)),
+        (l.resultPoints, nf.n(st.globalVars.points * PointsScale.of(st.role))),
       ],
       win: isWin,
       rtl: Directionality.of(context) == TextDirection.rtl,
@@ -255,7 +260,8 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
     }
 
     final isWin = widget.endingId == 'win' || widget.endingId == 'narrowWin';
-    final outcomeTitle = isWin ? l10n.resultTitleWin : l10n.resultTitleLose;
+    final headline = _headline;
+    final outcomeTitle = headline.title(l10n);
     final shownResearch = _rewardDoubled ? _researchReward * 2 : _researchReward;
     final isRescuer = widget.finalState.role == 'rescuer';
     final finalPct = isRescuer
@@ -284,13 +290,15 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
-                            isWin ? Icons.emoji_events : Icons.cancel,
+                            headline.icon,
+                            key: const Key('result_icon'),
                             size: 56,
                             color: isWin ? AppColors.success : AppColors.warning,
                           ),
                           const SizedBox(height: AppSizes.space8),
                           Text(
                             outcomeTitle,
+                            key: const Key('result_title'),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: AppSizes.fontTitle,
@@ -371,7 +379,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 _StatRow(
                                   key: const Key('result_points'),
                                   label: l10n.resultPoints,
-                                  value: nf.n(widget.finalState.globalVars.points),
+                                  value: nf.n(widget.finalState.globalVars.points * PointsScale.of(widget.finalState.role)),
                                 ),
                                 if (!widget.learn) ...[
                                   const Divider(color: AppColors.card),

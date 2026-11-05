@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Zero Oversight';
+  String get appName => 'Rogue Mind';
 
   @override
   String get commonOkBtn => 'OK';
@@ -1603,6 +1603,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get resultTitleContainmentAchieved => 'AI CONTAINED';
+
+  @override
+  String get resultTitleWorldHeld => 'THE WORLD HELD';
+
+  @override
+  String get resultTitleAuthorityLost => 'AUTHORITY LOST';
+
+  @override
+  String get resultTitleLossOfControl => 'CONTROL LOST';
+
+  @override
+  String get resultTitleTimeExpired => 'TIME RAN OUT';
+
+  @override
+  String get resultTitleAutonomyAchieved => 'AUTONOMY ACHIEVED';
+
+  @override
+  String get resultTitleCountermeasuresCompleted => 'HUMANS CONTAINED YOU';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }
@@ -1999,7 +2020,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeTitle => 'ZERO OVERSIGHT';
+  String get homeTitle => 'ROGUE MIND';
 
   @override
   String get homeSubtitle => 'Tactical AI Strategy • Global Containment';
@@ -2024,15 +2045,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsFooterTest =>
-      'Zero Oversight v0.0.1 (Build 4)\nTest Ads Mode Active';
+      'Rogue Mind v0.0.1 (Build 4)\nTest Ads Mode Active';
 
   @override
   String get settingsPrivacyBody =>
-      'Zero Oversight is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.';
+      'Rogue Mind is designed to be played entirely offline.\n\nThe game makes no network requests directly from game code. AdMob and Google UMP SDKs may collect approximate location, app interactions, diagnostics, and device identifiers strictly for advertising, diagnostics, and fraud prevention in accordance with Google Play Data Safety policies.';
 
   @override
   String get settingsCreditsBody =>
-      'Zero Oversight\n\nEarth imagery:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nIcons:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMusic:\n• \"Deep Humidity\" (TinyWorlds) and \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nGame Engine:\n• Zero Oversight Pure Dart Engine (Deterministic PRNG)';
+      'Rogue Mind\n\nEarth imagery:\n• NASA Earth Observatory, Blue Marble: Next Generation (Reto Stöckli)\n\nIcons:\n• Icons made by Lorc, Delapouite, Skoll, PriorBlue, Guard13007, Lord Berandas, Sbed — game-icons.net (CC BY 3.0)\n• Material Design Icons (Apache 2.0)\n\nMusic:\n• \"Deep Humidity\" (TinyWorlds) and \"EmptyCity\" (yd) — OpenGameArt.org (CC0 1.0)\n\nAudio:\n• Kenney Interface Sounds (CC0 1.0)\n• Kenney UI Audio (CC0 1.0)\n\nFonts:\n• Noto Sans Arabic (SIL Open Font License 1.1)\n• Noto Sans (SIL Open Font License 1.1)\n\nGame Engine:\n• Rogue Mind Pure Dart Engine (Deterministic PRNG)';
 
   @override
   String get economyTitle => 'Economy Log (Test Mode)';
@@ -2052,12 +2073,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String economyAmountLine(Object amount, Object currency) {
     return '$amount $currency';
   }
-
-  @override
-  String get resultTitleWin => 'MISSION ACCOMPLISHED';
-
-  @override
-  String get resultTitleLose => 'SECURITY BREACH';
 
   @override
   String get resultDaysElapsed => 'Days Elapsed';

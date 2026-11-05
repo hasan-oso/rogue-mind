@@ -48,10 +48,11 @@ String _num(num v) {
   return d == d.roundToDouble() ? d.round().toString() : d.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '');
 }
 
-String _term(AppLocalizations l, Map<String, dynamic> fx) {
+String _term(AppLocalizations l, Map<String, dynamic> fx, double pointsScale) {
   final op = fx['op'] as String;
-  final value = fx['value'] as num;
   final regional = fx['target'] is Map;
+  // G11h: an amount of points is read on the role's scale (a multiplier is not an amount)
+  final num value = (fx['var'] == 'points' && !regional && op != 'mul') ? (fx['value'] as num) * pointsScale : fx['value'] as num;
   var label = effectVarLabel(l, fx['var'] as String, regional: regional);
   if (regional) label = l.effectRegional(label);
 
@@ -73,7 +74,7 @@ String _term(AppLocalizations l, Map<String, dynamic> fx) {
 }
 
 /// Numeric effect line shown under an event choice, e.g. "+5 Points · −3 Public Trust".
-String summarizeEffects(AppLocalizations l, List<dynamic> effects) {
+String summarizeEffects(AppLocalizations l, List<dynamic> effects, {double pointsScale = 1.0}) {
   if (effects.isEmpty) return l.eventEffectsNone;
-  return effects.map((e) => _term(l, (e as Map).cast<String, dynamic>())).join(' · ');
+  return effects.map((e) => _term(l, (e as Map).cast<String, dynamic>(), pointsScale)).join(' · ');
 }
