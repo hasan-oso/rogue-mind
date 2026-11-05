@@ -15,6 +15,12 @@
             "jamFactor": 0.7
         }
     },
+    "crossing": {
+        "threshold": 15,
+        "fibreDays": 3,
+        "cableDays": 5,
+        "warnFrom": 10
+    },
     "fibre": [
         [
             "alvessa",

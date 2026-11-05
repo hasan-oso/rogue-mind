@@ -91,7 +91,10 @@ class SetupCard extends StatelessWidget {
               onTap: locked ? null : onTap,
               child: Opacity(
                 opacity: locked ? 0.65 : 1,
-                child: Column(
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
@@ -124,6 +127,7 @@ class SetupCard extends StatelessWidget {
                       Text(info!, key: const Key('trial_on'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.bubble, fontWeight: FontWeight.bold)),
                     ],
                   ],
+                  ),
                 ),
               ),
             ),

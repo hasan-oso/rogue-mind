@@ -264,6 +264,16 @@ class MatchController extends ChangeNotifier {
 
   double isolationCostPerDay(String channel) => _engine.isolationCostPerDay(channel) ?? 0;
 
+  /// G11o: the days a continent's isolation of [channel] is still committed (the longest of its countries).
+  int isolationLockedDays(String continent, String channel) {
+    var most = 0;
+    for (final r in state.regions.values.where((r) => r.continent == continent)) {
+      final d = _engine.isolationLockedDaysLeft(r.id, channel);
+      if (d > most) most = d;
+    }
+    return most;
+  }
+
   bool setIsolation({String? regionId, String? continent, required String channel, required bool on}) {
     final ev = _engine.apply(SetIsolation(regionId: regionId, continent: continent, channel: channel, on: on));
     final ok = ev.every((e) => e is! CommandRejected);
@@ -632,6 +642,11 @@ class MatchController extends ChangeNotifier {
             _firstBreachDone = true;
             _infoQueue.add(InfoWindow(InfoWindow.firstBreach, t is Map ? _localizedNews(t.cast<String, dynamic>(), regionId) : null));
           }
+        case SpreadWarning(:final regionId):
+          // G11o: a country the rescuer knows nears the presence at which the AI starts to cross its links
+          final t = templates['spread_warn']; // l10n-ok: data key
+          if (t is Map) _addNews('spread_warn', _localizedNews(t.cast<String, dynamic>(), regionId), id: 'spread_warn_$regionId'); // l10n-ok: news kind
+          _flashes.add(MapFlash(regionId, 'spread', state.day)); // l10n-ok: kind code
         case StrikeWarned(:final strikeId):
           // G11m: five days ahead, a headline in the news bar
           final def = GameRepository.instance.strikeDef(strikeId);

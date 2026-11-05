@@ -1178,6 +1178,15 @@
   "learnOpenBody": "The agency advises a short lesson first.",
   "learnOpenLearn": "Learn",
   "learnOpenPlay": "Play directly",
+  "isolateLocked": "committed {n} d",
+  "@isolateLocked": {
+    "description": "isolate.locked",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

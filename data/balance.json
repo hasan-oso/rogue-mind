@@ -164,8 +164,8 @@
             "incomeMult": 1.3,
             "locMult": 1.0,
             "cmMult": 0.6,
-            "difficultyHardMult": 1.38,
-            "difficultyExpertMult": 1.4,
+            "difficultyHardMult": 1.07,
+            "difficultyExpertMult": 1.09,
             "difficultyScope": [
                 "cost",
                 "ai_adaptation",

@@ -1938,6 +1938,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnOpenPlay => 'Play directly';
 
   @override
+  String isolateLocked(Object n) {
+    return 'committed $n d';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

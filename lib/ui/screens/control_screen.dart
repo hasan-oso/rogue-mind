@@ -220,10 +220,13 @@ class IsolationCard extends StatelessWidget {
                 final cost = c.isolationCostPerDay(ch) * inside.length * c.pointsScale;
                 final stateText = all ? l.isolateStateAll : (some ? l.isolateStateSome(nf.n(on), nf.n(inside.length)) : l.isolateStateOff);
                 final active = all || some;
+                final locked = active ? c.isolationLockedDays(id, ch) : 0; // G11o: committed for a week
+                var lockNote = '';
+                if (locked > 0) lockNote = ' · ${l.isolateLocked(nf.n(locked))}'; // l10n-ok: separator and ARB text
                 return InkWell(
                   key: Key('cut_${id}_$ch'),
                   borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                  onTap: () => c.setIsolation(continent: id, channel: ch, on: !all),
+                  onTap: all && locked > 0 ? null : () => c.setIsolation(continent: id, channel: ch, on: !all),
                   child: Row(children: [
                     SvgIcon(_channelIcon(ch), size: 18, color: active ? AppColors.warning : AppColors.textSecondary),
                     const SizedBox(width: AppSizes.space8),
@@ -233,7 +236,7 @@ class IsolationCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(label(ch), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.text)),
-                          Text('${l.isolateCostDay(nf.n(cost))} · $stateText', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
+                          Text('${l.isolateCostDay(nf.n(cost))} · $stateText$lockNote', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
                         ],
                       ),
                     ),

@@ -3538,6 +3538,12 @@ abstract class AppLocalizations {
   /// **'Play directly'**
   String get learnOpenPlay;
 
+  /// isolate.locked
+  ///
+  /// In en, this message translates to:
+  /// **'committed {n} d'**
+  String isolateLocked(Object n);
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

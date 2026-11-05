@@ -158,7 +158,7 @@ class Engine {
       data['regions']['links'] as List,
     );
 
-    _type = AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>?, state.aiTypeId, role: state.role);
+    _type = AiTypeRules.fromData(data['ai_types'] as Map<String, dynamic>?, state.aiTypeId, role: state.role, difficulty: difficulty);
     for (final r in (data['regions']['regions'] as List).cast<Map<String, dynamic>>()) {
       final c = (r['centroid'] as List).cast<num>();
       _centroids[r['id'] as String] = [c[0].toDouble(), c[1].toDouble()];
@@ -166,6 +166,7 @@ class Engine {
     _closures = Closures(rules);
     final net = data['network'] as Map<String, dynamic>?;
     _network = isFree && net != null ? NetworkChannels.fromData(net) : null;
+    _network?.isolationDelay = (((data['free_play'] as Map<String, dynamic>)['rescuerRules'] as Map)['isolationDelayDays'] as num).toInt();
     _rescuer = isFree && state.role == 'rescuer' ? RescuerRules.fromData(data['free_play'] as Map<String, dynamic>, _centroids, difficulty) : null;
     _spreadSim = SpreadSimulator(links: links, constants: balanceConstants, closures: _closures, network: _network);
     _roleSim = RoleStepSimulator(
@@ -1007,6 +1008,9 @@ class Engine {
   /// Days a team needs to reach [regionId] (null outside the free-play rescuer).
   int? teamTravelDays(String regionId) => _rescuer?.travelDays(state, regionId);
 
+  /// G11o: days left before the isolation of [channel] in [regionId] may be cancelled (0 when it can).
+  int isolationLockedDaysLeft(String regionId, String channel) => _rescuer?.lockedDaysLeft(state, regionId, channel) ?? 0;
+
   /// Points per day an isolation of [channel] costs in one country (null outside the free-play rescuer).
   double? isolationCostPerDay(String channel) => _rescuer?.isolationCost(channel);
 
@@ -1031,6 +1035,19 @@ class Engine {
     final life = (balanceConstants['bubbleLifeDays'] as num).toInt();
     final value = (baseValue * (1.0 + state.labEffects.bubbleChancePct / 100.0)).round() + state.labEffects.bubbleValueAdd;
     state.bubbles.add(Bubble(id: id, regionId: regionId, isAlert: false, value: value, remainingDays: life));
+  }
+
+  /// G11o: a country the rescuer has investigated whose AI presence reaches `warnFrom` is announced once (it is about to open its links).
+  List<EngineEvent> _spreadWarnings(NetworkChannels net) {
+    if (state.role != 'rescuer') return const [];
+    final out = <EngineEvent>[];
+    for (final r in state.regions.values) {
+      final key = 'spreadwarn_${r.id}';
+      if (!r.isRevealed || r.aiPresence < net.warnFrom || state.firedEventIds.contains(key)) continue;
+      state.firedEventIds.add(key);
+      out.add(SpreadWarning(r.id));
+    }
+    return out;
   }
 
   List<EngineEvent> _scanBreaches() {
@@ -1114,6 +1131,10 @@ class Engine {
       regulationSpeed: state.role == 'rogue_ai' ? _oppParam3 : 1.0,
       type: _type,
     );
+
+    // 4a. G11o: count how long each country holds the crossing threshold, and announce the ones that near it
+    _network?.ageSources(state);
+    if (_network != null) emitted.addAll(_spreadWarnings(_network!));
 
     // 4b. First foothold in a region: a one-time bubble (D75)
     emitted.addAll(_scanBreaches());

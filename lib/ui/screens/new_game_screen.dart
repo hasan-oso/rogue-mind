@@ -314,6 +314,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
           );
         }
         return Center(
+          child: SingleChildScrollView(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
             child: GlassPanel(
@@ -355,6 +356,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
                 ],
               ),
             ),
+          ),
           ),
         );
       case _Step.lab:

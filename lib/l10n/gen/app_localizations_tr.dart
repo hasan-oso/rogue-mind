@@ -1935,6 +1935,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get learnOpenPlay => 'Doğrudan oyna';
 
   @override
+  String isolateLocked(Object n) {
+    return '$n gün bağlı';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

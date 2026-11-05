@@ -4,23 +4,24 @@ import '../model/region_state.dart';
 /// only answers questions ("how much faster does the AI grow here?") and keeps no state of its own. A match without a
 /// type (the six scenarios) uses [AiTypeRules.none] and every answer is neutral.
 class AiTypeRules {
-  const AiTypeRules._(this.id, this._p, [this._role]);
+  const AiTypeRules._(this.id, this._p, [this._role, this._difficulty = 'normal']);
 
   /// No type: all multipliers 1, no caps, no periodic rules.
   static const AiTypeRules none = AiTypeRules._(null, {});
 
   /// Rules of [typeId] from the decoded data/ai_types.json; [none] when [typeId] is null. An unknown id is an error.
-  factory AiTypeRules.fromData(Map<String, dynamic>? aiTypes, String? typeId, {String? role}) {
+  factory AiTypeRules.fromData(Map<String, dynamic>? aiTypes, String? typeId, {String? role, String difficulty = 'normal'}) {
     if (typeId == null) return none;
     final list = (aiTypes?['types'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
     final t = list.cast<Map<String, dynamic>?>().firstWhere((x) => x?['id'] == typeId, orElse: () => null);
     if (t == null) throw StateError('data/ai_types.json has no type "$typeId"');
-    return AiTypeRules._(typeId, (t['params'] as Map).cast<String, dynamic>(), role);
+    return AiTypeRules._(typeId, (t['params'] as Map).cast<String, dynamic>(), role, difficulty);
   }
 
   final String? id;
   final Map<String, dynamic> _p;
   final String? _role;
+  final String _difficulty;
 
   double _d(String k) {
     final v = _p[k];
@@ -48,7 +49,8 @@ class AiTypeRules {
     };
     // G11g: the optional `rescuerSpreadMult` of any type sets how fast the AI of the type spreads when the player is the rescuer
     // (the type's slowness is an advantage for the rescuer, so it is calibrated apart from the AI role)
-    final side = _role == 'rescuer' ? ((_p['rescuerSpreadMult'] as num?)?.toDouble() ?? 1.0) : 1.0;
+    // G11o: `rescuerNormalMult` (default 1) is the per-type knob of the Normal level only, set on the beginner
+    final side = _role == 'rescuer' ? ((_p['rescuerSpreadMult'] as num?)?.toDouble() ?? 1.0) * (_difficulty == 'normal' ? ((_p['rescuerNormalMult'] as num?)?.toDouble() ?? 1.0) : 1.0) : 1.0;
     return base * side;
   }
 
@@ -76,9 +78,10 @@ class AiTypeRules {
 
   /// Research: the AI gains autonomy faster. G11g: any type may carry an `autonomyMult` of its own (the calibration knob that
   /// sets the overall pace of a type); without one it is neutral.
-  /// G11n: the optional per-type knobs of the harder levels (`hardMult`, `expertMult`, default 1.0): the AI's autonomy pace is multiplied by
+  /// G11n/G11o: the optional per-type knobs of one level (`normalMult`, `hardMult`, `expertMult`, default 1.0): the AI's autonomy pace is multiplied by
   /// the one of the match's difficulty, so one type that is too hard (or too easy) on Hard / Expert can be set right alone.
   double difficultyMult(String difficulty) => switch (difficulty) {
+        'normal' => (_p['normalMult'] as num?)?.toDouble() ?? 1.0,
         'hard' => (_p['hardMult'] as num?)?.toDouble() ?? 1.0,
         'expert' => (_p['expertMult'] as num?)?.toDouble() ?? 1.0,
         _ => 1.0,

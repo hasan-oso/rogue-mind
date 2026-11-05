@@ -975,6 +975,11 @@
         }
     ],
     "templates": {
+        "spread_warn": {
+            "ar": "{region}: الذكاء يقترب من فتح روابطه نحو الجيران",
+            "tr": "{region}: yapay zekâ komşulara açılan bağlantılarını açmak üzere",
+            "en": "{region}: the AI is about to open its links to the neighbours"
+        },
         "campaign": {
             "ar": "حملة بشرية تضرب الذكاء في {region}",
             "tr": "İnsan kampanyası {region} bölgesinde yapay zekâya vuruyor",

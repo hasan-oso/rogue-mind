@@ -31,6 +31,8 @@
     "investigateDays": 4,
     "secondChanceAuthority": 40,
     "typeRevealInvestigations": 2,
+    "isolationDelayDays": 1,
+    "isolationMinDays": 7,
     "normalEase": {
       "panicMult": 0.7,
       "days": 60,

@@ -96,13 +96,23 @@ void main() {
 
     test('the rescuer of the free mode is harder on Expert than on Normal through its own scope', () {
       double loss(String difficulty) {
-        final e = Engine(data: data, scenarioId: 'free_rescuer', difficulty: difficulty, seed: 4, aiTypeId: 'chat');
-        e.apply(const ChooseStartRegion('amavi'));
-        for (var i = 0; i < 80 && !e.state.ended; i++) {
-          if (e.state.pendingEvent != null) e.apply(ChooseEvent(e.state.pendingEvent!['id'] as String, 0));
-          e.step();
+        // G11o: the strikes (3 / 4 / 5, each with its own luck) are left out so that only the AI's own multiplier of the level is
+        // measured, and three matches are summed (the crossing delay makes one match noisy)
+        var total = 0.0;
+        for (final seed in [4, 5, 6]) {
+          final d = load();
+          for (final k in ['normal', 'hard', 'expert']) {
+            (((d['free_strikes'] as Map)['schedule'] as Map)['count'] as Map)[k] = 0;
+          }
+          final e = Engine(data: d, scenarioId: 'free_rescuer', difficulty: difficulty, seed: seed, aiTypeId: 'chat');
+          e.apply(const ChooseStartRegion('amavi'));
+          for (var i = 0; i < 120 && !e.state.ended; i++) {
+            if (e.state.pendingEvent != null) e.apply(ChooseEvent(e.state.pendingEvent!['id'] as String, 0));
+            e.step();
+            total += e.state.regions.values.fold(0.0, (a, r) => a + r.aiPresence);
+          }
         }
-        return e.state.regions.values.fold(0.0, (a, r) => a + r.aiPresence); // how far the AI got
+        return total;
       }
 
       expect(loss('expert'), greaterThan(loss('normal')));

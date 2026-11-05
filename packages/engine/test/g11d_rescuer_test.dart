@@ -106,6 +106,7 @@ void main() {
         final e = rescuer(seed: 7);
         e.state.regions['amavi']!.aiPresence = 60;
         e.state.regions['lirren']!.aiPresence = 0; // lirren is a fibre neighbour of amavi
+        e.state.sourceAge['amavi'] = 10; // G11o: the AI has held amavi long enough to cross its links
         setup(e);
         for (var i = 0; i < 6; i++) {
           e.state.globalVars.points = 200;
@@ -120,7 +121,9 @@ void main() {
       });
       final released = presenceAfter((e) {
         e.apply(const SetIsolation(regionId: 'lirren', channel: 'fibre', on: true));
+        e.state.day += 7; // G11o: a cut is committed for a week before it can be released
         e.apply(const SetIsolation(regionId: 'lirren', channel: 'fibre', on: false));
+        e.state.day -= 7;
       });
       expect(cut, lessThan(open));
       expect(released, closeTo(open, 1e-9));
@@ -156,6 +159,10 @@ void main() {
       final on = e.apply(SetIsolation(continent: continent, channel: 'cable', on: true));
       expect(on.whereType<IsolationChanged>().map((x) => x.regionId).toSet(), inContinent);
       expect(e.state.isolations.keys.toSet(), inContinent);
+      // G11o: a cut is a decision: it cannot be cancelled before the minimum days have passed
+      expect(e.apply(SetIsolation(continent: continent, channel: 'cable', on: false)).whereType<CommandRejected>(), isNotEmpty);
+      expect(e.state.isolations.keys.toSet(), inContinent);
+      e.state.day += 7;
       e.apply(SetIsolation(continent: continent, channel: 'cable', on: false));
       expect(e.state.isolations, isEmpty);
     });

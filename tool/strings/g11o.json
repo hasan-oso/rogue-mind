@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "note": "G11o: an isolation is a commitment (one day to start, seven days before it can be cancelled).",
+  "keys": {
+    "isolate.locked": {
+      "ar": "ملتزم {n} أيام",
+      "tr": "{n} gün bağlı",
+      "en": "committed {n} d"
+    }
+  }
+}

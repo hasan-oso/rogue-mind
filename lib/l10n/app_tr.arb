@@ -573,6 +573,7 @@
   "learnOpenBody": "Ajans önce kısa bir ders öneriyor.",
   "learnOpenLearn": "Öğren",
   "learnOpenPlay": "Doğrudan oyna",
+  "isolateLocked": "{n} gün bağlı",
   "abilitiesTabCount": "{a}/{b}",
   "abilitiesStateLocked": "Kilitli",
   "abilitiesStateAvailable": "Uygun",

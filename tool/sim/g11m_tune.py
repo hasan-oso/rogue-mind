@@ -7,13 +7,26 @@ import subprocess, sys, concurrent.futures as cf
 role, diff, target, seeds, matches, base = sys.argv[1:7]
 target = float(target)
 types = ['chat', 'finance', 'swarm', 'military', 'research', 'network']
+bot = 'bot_smart'
+force_knob = None
+smart_opts = ''
 for i, a in enumerate(sys.argv[7:]):
+    nxt = sys.argv[8 + i] if 8 + i < len(sys.argv) else ''
     if a == '--types':
-        types = sys.argv[8 + i].split(',')
+        types = nxt.split(',')
+    if a == '--bot':
+        bot = nxt
+    if a == '--knob':
+        force_knob = nxt
+    if a == '--smart':
+        smart_opts = nxt
 knob = 'autonomyMult' if role == 'rogue_ai' else 'rescuerSpreadMult'
 if role == 'rogue_ai' and diff in ('hard', 'expert'):
     knob = diff + 'Mult'  # G11n: the per-type knob of the harder level (data/ai_types.json hardMult / expertMult)
+if force_knob:
+    knob = force_knob
 lo, hi = (0.3, 2.5) if role == 'rogue_ai' else (0.4, 2.6)
+# rogue: a higher knob is easier for the AI player; rescuer: a higher spread knob is harder for the rescuer
 easier_with_higher = role == 'rogue_ai'
 
 
@@ -21,7 +34,7 @@ def win(t, value):
     sets = f'{base},type.{t}.{knob}={value:.4f}'
 
     def one(seed):
-        cmd = f'dart run tool/sim/free.dart --role {role} --matches {matches} --difficulties {diff} --bots bot_smart --types {t} --seed {seed} --set "{sets}"'
+        cmd = f'dart run tool/sim/free.dart --role {role} --matches {matches} --difficulties {diff} --bots {bot} --types {t} --seed {seed} --set "{sets}"' + (f' --smart {smart_opts}' if smart_opts else '')
         out = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', shell=True).stdout
         for l in out.splitlines():
             p = l.split(',')

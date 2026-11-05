@@ -27,7 +27,14 @@ Set<String> adHooks = {'research_boost', 'delay_opponent', 'intel_report'};
 int adBoostCap = 3;
 bool simAds = false; // --ads: the bots also use the in-match rewarded buttons (+10 points, delay the opponent, intelligence report)
 
-final Map<String, int> smartOpts = {'nb_top': 6, 'nb_every': 3, 'nb_iso': 75, 'nb_best': 50, 'nb_bubbles': 75, 'actions': 1, 'ability_actions': 0, 'ops': 1, 'value': 1, 'order': 0, 'no_hack_datacenter': 1}; // hacking a data centre costs more than it gives; targeted ability actions raise attention more than they give
+/// G11o: the beginner is one person with two habits: as the AI he picks a good country to start in and looks at the shop every day, as
+/// the rescuer he looks at the shop every third day, answers fewer things well and isolates a country on 50% of the days. Options
+/// `--smart anb_top=..` (AI) / `rnb_top=..` (rescuer) override these.
+const Map<String, int> _nbAi = {'top': 3, 'every': 1, 'best': 50, 'bubbles': 75, 'act_every': 3, 'start': 1};
+const Map<String, int> _nbRescuer = {'top': 6, 'every': 3, 'best': 50, 'bubbles': 75, 'act_every': 6, 'start': 0, 'ops_every': 3, 'iso': 50};
+int _nb(String role, String k) => smartOpts['${role == 'rescuer' ? 'r' : 'a'}nb_$k'] ?? (role == 'rescuer' ? _nbRescuer : _nbAi)[k] ?? 0;
+
+final Map<String, int> smartOpts = {'actions': 1, 'ability_actions': 0, 'ops': 1, 'value': 1, 'order': 0, 'no_hack_datacenter': 1}; // hacking a data centre costs more than it gives; targeted ability actions raise attention more than they give
 
 const _allBots = ['bot_idle', 'bot_none', 'bot_smart', 'bot_greedy'];
 
@@ -172,6 +179,10 @@ void _smartCheapest(Engine e, List<Map<String, dynamic>> abilities) {
 /// free-play AI needs - spread (growth), autonomy, less visibility, fewer countermeasures, income; when the world is looking
 /// (attention) the quiet abilities count triple. The rescuer keeps the category priorities of the plan.
 void _smartBuy(Engine e, List<Map<String, dynamic>> abilities, String role) {
+  if (role == 'rescuer' && (smartOpts['rcat'] ?? 0) == 0) {
+    _beginnerBuy(e, abilities, role, math.Random(e.state.day), best: true); // G11o: the rescuer shops by value too (the category order lost to it)
+    return;
+  }
   if (role == 'rescuer' || (smartOpts['value'] ?? 1) == 0) {
     _smartBuyByCategory(e, abilities, role);
     return;
@@ -240,7 +251,7 @@ void _smartBuyByCategory(Engine e, List<Map<String, dynamic>> abilities, String 
 /// G11m: the BEGINNER (bot_none): looks at the shop every few days, reads what an ability does and
 /// picks one of the four best-looking ones at random (not always the best), takes 80% of the bubbles, answers a decision well
 /// 6 times out of 10.
-void _beginnerBuy(Engine e, List<Map<String, dynamic>> abilities, String role, math.Random rnd) {
+void _beginnerBuy(Engine e, List<Map<String, dynamic>> abilities, String role, math.Random rnd, {bool best = false}) {
   if (role == 'rescuer' && (smartOpts['nb_cat'] ?? 0) == 1) {
     _smartBuyByCategory(e, abilities, role); // the rescuer's tree has an order that a beginner follows when he reads it
     return;
@@ -262,7 +273,8 @@ void _beginnerBuy(Engine e, List<Map<String, dynamic>> abilities, String role, m
   }
 
   open.sort((a, b) => score(b).compareTo(score(a)));
-  final top = open.take(smartOpts['nb_top'] ?? 4).toList()..shuffle(rnd);
+  // the good player (best: true) takes the best-looking affordable one of the first four; the beginner picks at random among the first few
+  final top = best ? open.take(4).toList() : (open.take(_nb(role, 'top')).toList()..shuffle(rnd));
   for (final a in top) {
     if (_ok(e.apply(BuyAbility(a['id'] as String)))) return;
   }
@@ -396,14 +408,21 @@ void _rescuerOps(Engine e, String bot, math.Random rnd) {
   }
   // G11m: the beginner also cuts the fibre and the cables of the countries he knows are infected, but only every tenth day
   // G11n: the beginner looks at the isolation of a country on a given day with the chance `nb_iso` percent (a person who is watching, not a clock)
-  if (bot != 'bot_smart' && !(bot == 'bot_none' && rnd.nextDouble() * 100 < (smartOpts['nb_iso'] ?? 50))) return;
+  if (bot != 'bot_smart' && !(bot == 'bot_none' && rnd.nextDouble() * 100 < _nb('rescuer', 'iso'))) return;
+  // G11o: an isolation is a decision (a day to start, a week before it can be cancelled): the good player decides every few days
+  if (bot == 'bot_smart' && e.state.day % (smartOpts['iso_every'] ?? 3) != 0) return;
   final authority = e.state.globalVars.authority;
-  for (final r in e.state.regions.values.where((r) => r.isRevealed)) {
+  // G11o: at most `iso_max` countries are cut at once (a cut costs points, economy and panic every day, for at least a week): the
+  // strongest known ones that have not been cut yet come first
+  final known = e.state.regions.values.where((r) => r.isRevealed).toList()..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
+  var cutNow = known.where((r) => (e.state.isolations[r.id] ?? const <String>{}).isNotEmpty).length;
+  for (final r in known) {
     final cut = e.state.isolations[r.id] ?? const <String>{};
-    if (r.aiPresence >= 25 && authority > 60 && cut.isEmpty) {
+    if (cut.isEmpty && r.aiPresence >= (smartOpts['iso_at'] ?? 35) && authority > 60 && cutNow < (smartOpts['iso_max'] ?? 4)) {
       e.apply(SetIsolation(regionId: r.id, channel: 'fibre', on: true));
-      e.apply(SetIsolation(regionId: r.id, channel: 'cable', on: true));
-    } else if (r.aiPresence < 8 && cut.isNotEmpty) {
+      if ((smartOpts['iso_cable'] ?? 1) == 1) e.apply(SetIsolation(regionId: r.id, channel: 'cable', on: true));
+      cutNow++;
+    } else if (r.aiPresence < (smartOpts['iso_off'] ?? 6) && cut.isNotEmpty) {
       for (final ch in cut.toList()) {
         e.apply(SetIsolation(regionId: r.id, channel: ch, on: false));
       }
@@ -432,7 +451,7 @@ Cell runCell({
 
     if (bot != 'bot_idle') {
       final ids = e.state.regions.keys.toList();
-      final pick = bot == 'bot_none' && (smartOpts['nb_start'] ?? 0) == 0
+      final pick = bot == 'bot_none' && _nb(role, 'start') == 0
           ? ids[rnd.nextInt(ids.length)]
           : (e.state.startRegionIds.isNotEmpty ? e.state.startRegionIds.first : _best(e.state.regions.values.toList(), (r) => r.compute.toDouble())!);
       e.apply(ChooseStartRegion(pick));
@@ -442,13 +461,13 @@ Cell runCell({
     final adUse = <String, int>{};
     while (!e.state.ended && e.state.day < 240 && guard++ < 1000) {
       if (bot != 'bot_idle') {
-        final ratio = bot == 'bot_none' ? (smartOpts['nb_bubbles'] ?? 75) / 100.0 : 1.0;
+        final ratio = bot == 'bot_none' ? _nb(role, 'bubbles') / 100.0 : 1.0;
         for (final id in e.state.bubbles.map((b) => b.id).toList()) {
           if (ratio >= 1.0 || rnd.nextDouble() < ratio) e.apply(CollectBubble(id));
         }
       }
       if (e.state.pendingEvent != null) {
-        if (bot == 'bot_none' && rnd.nextDouble() < (smartOpts['nb_best'] ?? 60) / 100.0) {
+        if (bot == 'bot_none' && rnd.nextDouble() < _nb(role, 'best') / 100.0) {
           final choices = (e.state.pendingEvent!['choices'] as List? ?? const []).cast<Map<String, dynamic>>();
           final order = [for (var i = 0; i < choices.length; i++) i]..sort((a, b) => _choiceScore(choices[b], role).compareTo(_choiceScore(choices[a], role)));
           _resolveEvent(e, (n) => order);
@@ -474,10 +493,10 @@ Cell runCell({
           _actions(e, role, bot, rnd);
           if (role == 'rescuer') _rescuerOps(e, bot, rnd);
         case 'bot_none':
-          if (day % (smartOpts['nb_every'] ?? 3) == 0) _beginnerBuy(e, abilities, role, rnd);
+          if (day % _nb(role, 'every') == 0) _beginnerBuy(e, abilities, role, rnd);
           // the beginner reads the situation like the good player (the same choice of actions) but only every few days
-          if (day % (smartOpts['nb_act_every'] ?? 6) == 0) _actions(e, role, 'bot_smart', rnd);
-          if (role == 'rescuer' && day % (smartOpts['nb_ops_every'] ?? 1) == 0) _rescuerOps(e, bot, rnd);
+          if (day % _nb(role, 'act_every') == 0) _actions(e, role, 'bot_smart', rnd);
+          if (role == 'rescuer' && day % _nb(role, 'ops_every') == 0) _rescuerOps(e, bot, rnd);
           if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: false);
         case 'bot_smart':
           if (smartOpts['ability_actions'] == 1) _abilityActions(e, abilities, role, smart: true);

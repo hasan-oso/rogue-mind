@@ -86,20 +86,27 @@ class _LabBoardState extends State<LabBoard> {
         const SizedBox(width: AppSizes.space12),
         Expanded(
           flex: 4,
+          // G11o: the panel takes the room the screen leaves it (between the top row and the banner). What it says scrolls when the room
+          // is short; the two buttons (borrow by an ad, Start) are pinned at its bottom, always inside the visible area.
           child: GlassPanel(
             blur: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l.setupStepLab, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
-                const SizedBox(height: AppSizes.space4),
-                Text(l.setupLabPicked('${widget.picks.length}'), key: const Key('lab_picked'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble)),
-                const SizedBox(height: AppSizes.space8),
                 Expanded(
                   child: SingleChildScrollView(
-                    child: focus == null
-                        ? Text(l.setupLabHint, key: const Key('lab_hint'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.4))
-                        : Column(
+                    key: const Key('lab_panel_scroll'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(l.setupStepLab, style: const TextStyle(fontSize: AppSizes.fontTitle, fontWeight: FontWeight.bold, color: AppColors.text)),
+                        const SizedBox(height: AppSizes.space4),
+                        Text(l.setupLabPicked('${widget.picks.length}'), key: const Key('lab_picked'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble)),
+                        const SizedBox(height: AppSizes.space8),
+                        if (focus == null)
+                          Text(l.setupLabHint, key: const Key('lab_hint'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.4))
+                        else
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(_t(focus['name'], widget.lang), key: const Key('lab_focus_name'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodyLarge, color: AppColors.primary)),
@@ -107,17 +114,19 @@ class _LabBoardState extends State<LabBoard> {
                               Text(_desc(focus), key: const Key('lab_focus_text'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.4)),
                             ],
                           ),
+                        const SizedBox(height: AppSizes.space8),
+                        Row(children: [
+                          Expanded(child: Text(l.labDiscovered, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary))),
+                          Text(nf.pct(widget.discovered), key: const Key('lab_discovered'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
+                        ]),
+                        const SizedBox(height: AppSizes.space4),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(AppSizes.radiusPill),
+                          child: LinearProgressIndicator(value: widget.discovered / 100.0, minHeight: 8, backgroundColor: Colors.white12, valueColor: const AlwaysStoppedAnimation(AppColors.primary)),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: AppSizes.space8),
-                Row(children: [
-                  Expanded(child: Text(l.labDiscovered, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary))),
-                  Text(nf.pct(widget.discovered), key: const Key('lab_discovered'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.text)),
-                ]),
-                const SizedBox(height: AppSizes.space4),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-                  child: LinearProgressIndicator(value: widget.discovered / 100.0, minHeight: 8, backgroundColor: Colors.white12, valueColor: const AlwaysStoppedAnimation(AppColors.primary)),
                 ),
                 const SizedBox(height: AppSizes.space8),
                 widget.borrowStrip,

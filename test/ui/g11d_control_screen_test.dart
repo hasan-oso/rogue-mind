@@ -167,6 +167,14 @@ void main() {
     await tester.tap(find.byKey(Key('cut_${continent}_fibre')));
     await tester.pump();
     expect(c.activeIsolationCount, inside.length * 2);
+    // G11o: a cut is committed for a week: the card says so and a tap cannot cancel it
+    expect(textOf(tester, Key('cut_state_${continent}_cable')), contains('7'));
+    await tester.tap(find.byKey(Key('cut_${continent}_cable')));
+    await tester.pump();
+    expect(c.activeIsolationCount, inside.length * 2, reason: 'still committed');
+    c.state.day += 7;
+    await tester.pumpWidget(host(c, tab: 1)); // a week later the cards are built again: the cut is free
+    await tester.pump();
     await tester.tap(find.byKey(Key('cut_${continent}_cable'))); // all on -> off
     await tester.pump();
     await tester.tap(find.byKey(Key('cut_${continent}_fibre')));

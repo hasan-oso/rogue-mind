@@ -30,6 +30,8 @@ class MatchState {
     this.baseRegionId,
     this.aiTypeId,
     Map<String, Set<String>>? isolations,
+    Map<String, Map<String, int>>? isolationSince,
+    Map<String, int>? sourceAge,
     List<TeamState>? teams,
     this.authorityLossKind,
     this.authorityLossRegion,
@@ -56,6 +58,8 @@ class MatchState {
         startRegionIds = startRegionIds ?? [],
         deferredEventIds = deferredEventIds ?? {},
         isolations = isolations ?? {},
+        isolationSince = isolationSince ?? {},
+        sourceAge = sourceAge ?? {},
         teams = teams ?? [],
         unlockedSpeeds = unlockedSpeeds ?? {1};
 
@@ -97,6 +101,14 @@ class MatchState {
   /// Rescuer (G11d): the channels that are cut per country - 'fibre', 'cable' or 'sat' (jammed) - until the player
   /// takes them back.
   final Map<String, Set<String>> isolations;
+
+  /// G11o: the day each isolation was switched on (region -> channel -> day): it works from the second day after and cannot be
+  /// cancelled before `isolationMinDays` days have passed.
+  final Map<String, Map<String, int>> isolationSince;
+
+  /// G11o: for each region the number of days in a row its AI presence has been at or above the crossing threshold; the AI
+  /// crosses a link only from a source that has held that long (fibre 3 days, cables 5).
+  final Map<String, int> sourceAge;
 
   /// The rescuer's response teams.
   final List<TeamState> teams;
@@ -151,6 +163,8 @@ class MatchState {
         if (baseRegionId != null) 'base_region_id': baseRegionId,
         if (aiTypeId != null) 'ai_type_id': aiTypeId,
         'isolations': isolations.map((k, v) => MapEntry(k, v.toList())),
+        'isolation_since': isolationSince.map((k, v) => MapEntry(k, Map<String, int>.of(v))),
+        'source_age': Map<String, int>.of(sourceAge),
         'teams': teams.map((t) => t.toJson()).toList(),
         if (authorityLossKind != null) 'authority_loss_kind': authorityLossKind,
         if (authorityLossRegion != null) 'authority_loss_region': authorityLossRegion,
@@ -198,6 +212,8 @@ class MatchState {
         baseRegionId: json['base_region_id'] as String?,
         aiTypeId: json['ai_type_id'] as String?,
         isolations: ((json['isolations'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as List).cast<String>().toSet())),
+        isolationSince: ((json['isolation_since'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as Map).map((c, d) => MapEntry(c as String, (d as num).toInt())))),
+        sourceAge: ((json['source_age'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())),
         teams: ((json['teams'] as List?) ?? const []).map((t) => TeamState.fromJson(t as Map<String, dynamic>)).toList(),
         authorityLossKind: json['authority_loss_kind'] as String?,
         authorityLossRegion: json['authority_loss_region'] as String?,

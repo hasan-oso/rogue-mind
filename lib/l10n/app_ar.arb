@@ -573,6 +573,7 @@
   "learnOpenBody": "تنصحك الوكالة بدرس قصير أولاً.",
   "learnOpenLearn": "تعلّم",
   "learnOpenPlay": "العب مباشرة",
+  "isolateLocked": "ملتزم {n} أيام",
   "abilitiesTabCount": "{a}/{b}",
   "abilitiesStateLocked": "مقفلة",
   "abilitiesStateAvailable": "متاحة",

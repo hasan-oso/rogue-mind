@@ -92,16 +92,43 @@ class RescuerRules {
 
   /// Turns [channel] isolation on or off for a country or a whole continent. Turning off returns the link at once and only
   /// the day in progress has been paid (docs/G11_SPEC.md 4.2). Returns the changes made (empty when nothing changed).
+  /// G11o: an isolation is a decision, not a click: it carries nothing from the second day after it is switched on (`isolationDelayDays`)
+  /// and cannot be cancelled before `isolationMinDays` days have passed (the daily price is paid all the time).
+  int get isolationDelayDays => _d('isolationDelayDays').round();
+  int get isolationMinDays => _d('isolationMinDays').round();
+
+  /// Days left before the isolation of [channel] in [regionId] may be cancelled (0 when it can, or when it is off).
+  int lockedDaysLeft(MatchState s, String regionId, String channel) {
+    final since = s.isolationSince[regionId]?[channel];
+    if (since == null || !(s.isolations[regionId]?.contains(channel) ?? false)) return 0;
+    final left = since + isolationMinDays - s.day;
+    return left < 0 ? 0 : left;
+  }
+
   List<EngineEvent> setIsolation(MatchState s, {String? regionId, String? continent, required String channel, required bool on}) {
     final out = <EngineEvent>[];
+    var locked = 0;
     for (final r in _targets(s, regionId, continent)) {
+      if (!on && lockedDaysLeft(s, r.id, channel) > 0) {
+        locked++;
+        continue;
+      }
       final set = s.isolations.putIfAbsent(r.id, () => <String>{});
       final changed = on ? set.add(channel) : set.remove(channel);
       if (set.isEmpty) s.isolations.remove(r.id);
+      if (changed) {
+        if (on) {
+          (s.isolationSince.putIfAbsent(r.id, () => <String, int>{}))[channel] = s.day;
+        } else {
+          s.isolationSince[r.id]?.remove(channel);
+          if (s.isolationSince[r.id]?.isEmpty ?? false) s.isolationSince.remove(r.id);
+        }
+      }
       if (!changed) continue;
       out.add(IsolationChanged(r.id, channel, on));
       if (on) out.addAll(onHarsh(s, r));
     }
+    if (locked > 0 && out.isEmpty) return [const CommandRejected('Isolation is committed for the minimum days')]; // l10n-ok: engine message
     return out;
   }
 
@@ -136,6 +163,8 @@ class RescuerRules {
       }
       s.isolations[bestRegion]!.remove(bestCh);
       if (s.isolations[bestRegion]!.isEmpty) s.isolations.remove(bestRegion);
+      s.isolationSince[bestRegion]?.remove(bestCh);
+      if (s.isolationSince[bestRegion]?.isEmpty ?? false) s.isolationSince.remove(bestRegion);
       out.add(IsolationChanged(bestRegion!, bestCh!, false, auto: true));
     }
     s.globalVars.points -= total();

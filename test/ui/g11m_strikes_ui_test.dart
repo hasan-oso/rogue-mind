@@ -105,8 +105,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(Key('info_window_${info.id}')), findsOneWidget);
-    expect(find.text(info.title!['en'] as String), findsOneWidget);
-    expect(find.text(info.body!['en'] as String), findsOneWidget);
+    final card = find.byKey(Key('info_window_${info.id}'));
+    expect(find.descendant(of: card, matching: find.text(info.title!['en'] as String)), findsOneWidget);
+    expect(find.descendant(of: card, matching: find.text(info.body!['en'] as String)), findsOneWidget); // the headline of the news bar says the same under the window
     expect(c.speed, 0, reason: 'the clock stops while the window is open');
     await tester.tap(find.byKey(Key('info_ok_${info.id}')));
     await tester.pump();

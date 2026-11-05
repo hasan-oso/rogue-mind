@@ -13,6 +13,10 @@ class NetworkChannels {
     required this.cableSpeed,
     required this.satelliteSpeed,
     required this.jamFactor,
+    required this.crossThreshold,
+    required this.fibreDays,
+    required this.cableDays,
+    required this.warnFrom,
   });
 
   /// Pairs of region ids joined by land fibre / by a sea cable.
@@ -24,6 +28,13 @@ class NetworkChannels {
 
   /// How much of the satellite channel a jamming removes (0.7 = 70%); the network AI type takes only part of it.
   final double jamFactor;
+
+  /// G11o: the AI crosses a link only from a source whose presence has been at or above [crossThreshold] for [fibreDays] days in a
+  /// row (land fibre) or [cableDays] (sea cables); a country at [warnFrom] or more is announced (to the rescuer that knows it).
+  final double crossThreshold;
+  final int fibreDays;
+  final int cableDays;
+  final double warnFrom;
 
   /// Channel ids used by [MatchState.isolations].
   static const String chFibre = 'fibre';
@@ -40,6 +51,10 @@ class NetworkChannels {
       cableSpeed: ((ch['cable'] as Map)['speed'] as num).toDouble(),
       satelliteSpeed: ((ch['satellite'] as Map)['speed'] as num).toDouble(),
       jamFactor: ((ch['satellite'] as Map)['jamFactor'] as num).toDouble(),
+      crossThreshold: ((network['crossing'] as Map)['threshold'] as num).toDouble(),
+      fibreDays: ((network['crossing'] as Map)['fibreDays'] as num).toInt(),
+      cableDays: ((network['crossing'] as Map)['cableDays'] as num).toInt(),
+      warnFrom: ((network['crossing'] as Map)['warnFrom'] as num).toDouble(),
     );
   }
 
@@ -55,7 +70,29 @@ class NetworkChannels {
     return m;
   }
 
-  bool _cut(MatchState s, String regionId, String channel) => s.isolations[regionId]?.contains(channel) ?? false;
+  /// Rescuer's isolation delay in days (rescuerRules.isolationDelayDays): switched on the day d, it carries nothing from day d + 1 + delay.
+  int isolationDelay = 1;
+
+  /// Is [channel] of [regionId] cut today? A cut works only after its delay (G11o); one that was only just switched on still carries.
+  bool _cut(MatchState s, String regionId, String channel) {
+    if (!(s.isolations[regionId]?.contains(channel) ?? false)) return false;
+    final since = s.isolationSince[regionId]?[channel];
+    return since == null || s.day - since > isolationDelay;
+  }
+
+  /// Days in a row a region has held the crossing threshold (the source of a link).
+  bool _open(MatchState s, String sourceId, int days) => (s.sourceAge[sourceId] ?? 0) >= days;
+
+  /// Called once a day after the spread: counts the days each region keeps its presence at or above the crossing threshold.
+  void ageSources(MatchState s) {
+    for (final r in s.regions.values) {
+      if (r.aiPresence >= crossThreshold) {
+        s.sourceAge[r.id] = (s.sourceAge[r.id] ?? 0) + 1;
+      } else {
+        s.sourceAge.remove(r.id);
+      }
+    }
+  }
 
   /// Presence flowing into [r] today, in "presence share" units (the same scale as the hex-graph inflow of
   /// SpreadSimulator): sum over fibre neighbours, cable partners and the satellite channel. A cut channel of either end
@@ -66,12 +103,12 @@ class NetworkChannels {
     final mine = linkMult[r.id] ?? 1.0;
 
     for (final j in _fibreOf[r.id] ?? const <String>[]) {
-      if (_cut(state, r.id, chFibre) || _cut(state, j, chFibre)) continue;
+      if (_cut(state, r.id, chFibre) || _cut(state, j, chFibre) || !_open(state, j, fibreDays)) continue;
       final n = regions[j]!;
       sum += fibreSpeed * type.linkMult(sea: false) * ((r.connectivity + n.connectivity) / 200.0) * mine * (linkMult[j] ?? 1.0) * (n.aiPresence / 100.0);
     }
     for (final j in _cableOf[r.id] ?? const <String>[]) {
-      if (_cut(state, r.id, chCable) || _cut(state, j, chCable)) continue;
+      if (_cut(state, r.id, chCable) || _cut(state, j, chCable) || !_open(state, j, cableDays)) continue;
       final n = regions[j]!;
       sum += cableSpeed * type.linkMult(sea: true) * ((r.connectivity + n.connectivity) / 200.0) * mine * (linkMult[j] ?? 1.0) * (n.aiPresence / 100.0);
     }

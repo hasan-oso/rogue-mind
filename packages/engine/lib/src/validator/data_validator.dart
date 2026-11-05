@@ -665,6 +665,15 @@ class DataValidator {
       }
     }
 
+    final cross = net['crossing'] as Map<String, dynamic>?;
+    for (final k in ['threshold', 'fibreDays', 'cableDays', 'warnFrom']) {
+      final v = cross?[k];
+      if (v is! num || v <= 0) errors.add('network.json crossing.$k must be a positive number');
+    }
+    if (cross != null && cross['warnFrom'] is num && cross['threshold'] is num && (cross['warnFrom'] as num) >= (cross['threshold'] as num)) {
+      errors.add('network.json crossing.warnFrom must be below crossing.threshold');
+    }
+
     final seenFibre = <String>{};
     for (final f in (net['fibre'] as List? ?? [])) {
       if (f is! List || f.length != 2 || f[0] == f[1]) {
@@ -761,10 +770,10 @@ class DataValidator {
         if (v is! num || v <= 0) errors.add('ai_type.$id.params.$k must be a positive number');
       }
       for (final k in params.keys) {
-        if (k == 'autonomyMult' || k == 'rescuerSpreadMult' || k == 'hardMult' || k == 'expertMult') continue; // the optional pace knobs of any type (G11g)
+        if (k == 'autonomyMult' || k == 'rescuerSpreadMult' || k == 'hardMult' || k == 'expertMult' || k == 'normalMult' || k == 'rescuerNormalMult') continue; // the optional pace knobs of any type (G11g)
         if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
       }
-      for (final k in ['autonomyMult', 'rescuerSpreadMult', 'hardMult', 'expertMult']) {
+      for (final k in ['autonomyMult', 'rescuerSpreadMult', 'hardMult', 'expertMult', 'normalMult', 'rescuerNormalMult']) {
         final pace = params[k];
         if (pace != null && (pace is! num || pace < 0.3 || pace > 3.0)) errors.add('ai_type.$id.params.$k must be a number in 0.3..3.0');
       }
@@ -829,7 +838,7 @@ class DataValidator {
     final rr = d['rescuerRules'] as Map<String, dynamic>?;
     for (final k in [
       'authorityStart', 'authorityMax', 'panicAttentionAbove', 'panicPerDay', 'visibleSpreadPerDay', 'rebellionTrustBelow', 'rebellionLoss',
-      'teamsStart', 'teamsMax', 'teamTravelDaysMin', 'teamTravelDaysMax', 'teamTravelFullDistanceDeg', 'investigateDays', 'secondChanceAuthority', 'typeRevealInvestigations',
+      'teamsStart', 'teamsMax', 'teamTravelDaysMin', 'teamTravelDaysMax', 'teamTravelFullDistanceDeg', 'investigateDays', 'secondChanceAuthority', 'typeRevealInvestigations', 'isolationDelayDays', 'isolationMinDays',
     ]) {
       if (rr?[k] is! num) errors.add('free_play.json rescuerRules.$k is missing');
     }

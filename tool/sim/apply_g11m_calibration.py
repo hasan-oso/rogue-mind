@@ -2,14 +2,15 @@
 All numbers come from docs/G11M_CALIBRATION.md (bot_smart is the reference); the file only carries them to the data files."""
 import io, re, json
 
-AUT = {'chat': 0.9016, 'finance': 0.9703, 'swarm': 1.1938, 'military': 0.9187, 'research': 0.85, 'network': 0.675}
-HARD = {'chat': 0.9703, 'finance': 0.9875, 'swarm': 0.9875, 'military': 1.0047, 'research': 0.9875, 'network': 1.0047}
-EXPERT = {'chat': 0.9875, 'finance': 0.9875, 'swarm': 1.0047, 'military': 1.0391, 'research': 0.9875, 'network': 1.0219}
-SPREAD = {'chat': 1.3109, 'finance': 1.3969, 'swarm': 1.2594, 'military': 1.7406, 'research': 1.3969, 'network': 1.0703}
+AUT = {'chat': 0.7812, 'finance': 1.0391, 'swarm': 1.1594, 'military': 1.4, 'research': 1.125, 'network': 0.9875}
+NORMAL = {'chat': 1.0219, 'finance': 1.0906, 'swarm': 1.0219, 'military': 0.9703, 'research': 0.9531, 'network': 0.9359}
+HARD = {'chat': 0.9531, 'finance': 0.8844, 'swarm': 0.9703, 'military': 0.8844, 'research': 0.8328, 'network': 0.8672}
+EXPERT = {'chat': 0.9703, 'finance': 0.8328, 'swarm': 0.9531, 'military': 0.8844, 'research': 0.8328, 'network': 0.8672}
+SPREAD = {'chat': 1.5, 'finance': 1.6375, 'swarm': 1.7234, 'military': 2.05, 'research': 1.6719, 'network': 1.2594}
 ESC = {'normal': 0.01, 'hard': 0.012, 'expert': 0.014}
 INCOME = {'normal': 1.0, 'hard': 0.975, 'expert': 0.98}
 SCALE = {'rogue_ai': {'normal': 0.5, 'hard': 0.3, 'expert': 0.35}, 'rescuer': {'normal': 0.5, 'hard': 0.3, 'expert': 0.35}}
-MULT = {'free_rogue': (1.0, 1.0), 'free_rescuer': (1.38, 1.4)}
+MULT = {'free_rogue': (1.0, 1.0), 'free_rescuer': (1.07, 1.09)}
 NL = chr(10)
 CR = chr(13)
 
@@ -31,8 +32,9 @@ for tid in AUT:
     end = t.find('"id": "', start + 10)
     end = len(t) if end < 0 else end
     block = t[start:end]
+    block = re.sub(r',\s*"normalMult": [0-9.]+', '', block)
     block = re.sub(r',\s*"hardMult": [0-9.]+,\s*"expertMult": [0-9.]+', '', block)
-    block = re.sub(r'("autonomyMult": )[0-9.]+', lambda m: m.group(1) + str(AUT[tid]) + ',' + NL + '        "hardMult": ' + str(HARD[tid]) + ',' + NL + '        "expertMult": ' + str(EXPERT[tid]), block)
+    block = re.sub(r'("autonomyMult": )[0-9.]+', lambda m: m.group(1) + str(AUT[tid]) + ',' + NL + '        "normalMult": ' + str(NORMAL[tid]) + ',' + NL + '        "hardMult": ' + str(HARD[tid]) + ',' + NL + '        "expertMult": ' + str(EXPERT[tid]), block)
     block = re.sub(r'("rescuerSpreadMult": )[0-9.]+', lambda m: m.group(1) + str(SPREAD[tid]), block)
     t = t[:start] + block + t[end:]
 wr(p, t, nl)

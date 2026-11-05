@@ -1917,6 +1917,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get learnOpenPlay => 'العب مباشرة';
 
   @override
+  String isolateLocked(Object n) {
+    return 'ملتزم $n أيام';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

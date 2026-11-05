@@ -131,6 +131,7 @@ void main() {
     await tester.pump();
     expect(textOf(tester, const Key('rworld_loss')), startsWith('عصيان في'));
     // calm world and no cuts: no loss today
+    c.state.day += 7; // G11o: a cut is committed for a week
     c.setIsolation(regionId: 'tessane', channel: 'cable', on: false);
     c.state.globalVars.attention = 0;
     for (final r in c.state.regions.values) {

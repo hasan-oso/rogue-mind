@@ -151,6 +151,12 @@ class OpponentMoved extends EngineEvent {
   final String? regionId;
 }
 
+/// G11o: a country the rescuer knows is nearing the presence at which the AI starts to cross its links (a headline in the news bar).
+class SpreadWarning extends EngineEvent {
+  const SpreadWarning(this.regionId);
+  final String regionId;
+}
+
 /// G11m: a big strike of the adversary is announced (it lands on [strikeDay]).
 class StrikeWarned extends EngineEvent {
   const StrikeWarned(this.strikeId, this.strikeDay);
