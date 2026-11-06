@@ -60,23 +60,38 @@ class MatchTopBar extends StatelessWidget {
     return Container(
       height: height,
       color: AppColors.surface.withValues(alpha: 0.95),
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: 3),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.space8,
+        vertical: height >= AppSizes.minTouch ? 0 : 3, // G12b: a 48 dp bar leaves its buttons the whole height
+      ),
       child: Row(
         children: [
-          Expanded(child: ClipRRect(borderRadius: BorderRadius.circular(AppSizes.radiusSmall), child: ticker)),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+              child: ticker,
+            ),
+          ),
           const SizedBox(width: AppSizes.space8),
 
           // Day counter
           Container(
             key: const Key('topbar_day'),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: AppSizes.space4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 6,
+              vertical: AppSizes.space4,
+            ),
             decoration: BoxDecoration(
               color: AppColors.surfaceElevated,
               borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
             ),
             child: Text(
               l.matchDayof(nf.n(state.day), nf.n(totalDays)),
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.text),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 11,
+                color: AppColors.text,
+              ),
             ),
           ),
           const SizedBox(width: AppSizes.space4),
@@ -87,31 +102,77 @@ class MatchTopBar extends StatelessWidget {
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
             tooltip: speed == 0 ? l.topbarResume : l.matchPauseBtn,
-            icon: Icon(speed == 0 ? AppIcons.play : AppIcons.pause, color: AppColors.primary),
+            icon: Icon(
+              speed == 0 ? AppIcons.play : AppIcons.pause,
+              color: AppColors.primary,
+            ),
             onPressed: onTogglePause,
           ),
-          _SpeedButton(key: const Key('speed_1'), label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
+          _SpeedButton(
+            key: const Key('speed_1'),
+            label: l.topbarSpeedX(nf.n(1)),
+            targetSpeed: 1,
+            currentSpeed: speed,
+            onSelected: onSpeedChanged,
+          ),
           if (fastSpeeds) ...[
-          _SpeedButton(key: const Key('speed_2'), label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, locked: lockedSpeeds.contains(2), onSelected: lockedSpeeds.contains(2) ? (s) => onLockedSpeed?.call(s) : onSpeedChanged),
-          _SpeedButton(key: const Key('speed_4'), label: l.topbarSpeedX(nf.n(4)), targetSpeed: 4, currentSpeed: speed, locked: lockedSpeeds.contains(4), onSelected: lockedSpeeds.contains(4) ? (s) => onLockedSpeed?.call(s) : onSpeedChanged),
+            _SpeedButton(
+              key: const Key('speed_2'),
+              label: l.topbarSpeedX(nf.n(2)),
+              targetSpeed: 2,
+              currentSpeed: speed,
+              locked: lockedSpeeds.contains(2),
+              onSelected: lockedSpeeds.contains(2)
+                  ? (s) => onLockedSpeed?.call(s)
+                  : onSpeedChanged,
+            ),
+            _SpeedButton(
+              key: const Key('speed_4'),
+              label: l.topbarSpeedX(nf.n(4)),
+              targetSpeed: 4,
+              currentSpeed: speed,
+              locked: lockedSpeeds.contains(4),
+              onSelected: lockedSpeeds.contains(4)
+                  ? (s) => onLockedSpeed?.call(s)
+                  : onSpeedChanged,
+            ),
           ],
           const SizedBox(width: AppSizes.space8),
 
           if (authority != null) ...[
             Container(
               key: const Key('topbar_authority'),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: AppSizes.space2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 6,
+                vertical: AppSizes.space2,
+              ),
               decoration: BoxDecoration(
                 color: AppColors.surfaceElevated,
                 borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-                border: Border.all(color: AppColors.primary.withValues(alpha: 0.5)),
+                border: Border.all(
+                  color: AppColors.primary.withValues(alpha: 0.5),
+                ),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SvgIcon('authority', size: 16, color: AppColors.primary),
+                  const SvgIcon(
+                    'authority',
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: AppSizes.space4),
-                  Text(nf.n(authority!), key: const Key('topbar_authority_value'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: authority! < 30 ? AppColors.warning : AppColors.primary)),
+                  Text(
+                    nf.n(authority!),
+                    key: const Key('topbar_authority_value'),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: authority! < 30
+                          ? AppColors.warning
+                          : AppColors.primary,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -121,11 +182,16 @@ class MatchTopBar extends StatelessWidget {
           // Points pill
           Container(
             key: const Key('topbar_points'),
-            padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8, vertical: AppSizes.space4),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSizes.space8,
+              vertical: AppSizes.space4,
+            ),
             decoration: BoxDecoration(
               color: AppColors.bubble.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(AppSizes.radiusPill),
-              border: Border.all(color: AppColors.bubble.withValues(alpha: 0.5)),
+              border: Border.all(
+                color: AppColors.bubble.withValues(alpha: 0.5),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -134,12 +200,20 @@ class MatchTopBar extends StatelessWidget {
                 const SizedBox(width: AppSizes.space2),
                 Text(
                   nf.n(vars.points * PointsScale.of(state.role)),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: AppColors.bubble),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 11,
+                    color: AppColors.bubble,
+                  ),
                 ),
                 const SizedBox(width: AppSizes.space2),
                 Text(
                   l.topbarPts,
-                  style: const TextStyle(fontSize: 9, color: AppColors.bubble, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 9,
+                    color: AppColors.bubble,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -169,28 +243,46 @@ class _SpeedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSelected = targetSpeed == currentSpeed;
+    // G12b: the pill stays small but the touch area is at least 48 x 48 dp (a lesson asks the player to tap x1 on a phone)
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () => onSelected(targetSpeed),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 1),
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: AppSizes.minTouch,
+          minHeight: AppSizes.minTouch,
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (locked) const Padding(padding: EdgeInsets.only(right: 2), child: Icon(Icons.lock, size: 9, color: AppColors.bubble)),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                color: isSelected ? AppColors.sea : (locked ? AppColors.bubble : AppColors.textSecondary),
-              ),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 1),
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.primary : Colors.transparent,
+              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
             ),
-          ],
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (locked)
+                  const Padding(
+                    padding: EdgeInsets.only(right: 2),
+                    child: Icon(Icons.lock, size: 9, color: AppColors.bubble),
+                  ),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: isSelected
+                        ? AppColors.sea
+                        : (locked ? AppColors.bubble : AppColors.textSecondary),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

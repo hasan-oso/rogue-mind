@@ -427,9 +427,9 @@ void main() {
       await d.leave();
     }
 
-    testWidgets('three steps of the AI lesson: the country on the map, the three cells, the upgrade with its bars', (tester) async {
+    testWidgets('four steps of the AI lesson: the country on the map, the first bubble (twice as big, G12b), the three cells, the upgrade with its bars', (tester) async {
       if (!await loadFonts()) return markTestSkipped('no Arabic-capable system font');
-      await picture(tester, LearnLesson.ai, ['a_country', 'a_strip', 'a_upgrade'], 'ai');
+      await picture(tester, LearnLesson.ai, ['a_country', 'a_bubble', 'a_strip', 'a_upgrade'], 'ai');
     });
 
     testWidgets('three steps of the rescuer lesson: authority, dragging the team, the isolation price', (tester) async {

@@ -187,7 +187,7 @@ class IsolationCard extends StatelessWidget {
   final Map<String, dynamic> continent;
   final String lang;
 
-  static const double minHeight = 158.0;
+  static const double minHeight = 192.0; // G12b: three switch rows of at least 48 dp each
 
   @override
   Widget build(BuildContext context) {

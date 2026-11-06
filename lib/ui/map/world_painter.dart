@@ -583,6 +583,7 @@ class WorldDynamicPainter extends CustomPainter {
     required this.geometry,
     required this.regions,
     required this.bubbles,
+    this.bubbleScale = 1.0,
     required this.selectedRegionId,
     required this.role,
     required Animation<double> animation,
@@ -594,6 +595,7 @@ class WorldDynamicPainter extends CustomPainter {
   final WorldGeometry geometry;
   final List<RegionState> regions;
   final List<Bubble> bubbles;
+  final double bubbleScale; // G12b
   final String? selectedRegionId;
   final String role;
   final List<MapRing> rings;
@@ -667,7 +669,7 @@ class WorldDynamicPainter extends CustomPainter {
       );
     }
 
-    final pulse = math.sin(t * 2 * math.pi) * 3.0;
+    final pulse = math.sin(t * 2 * math.pi) * 3.0 * bubbleScale * (bubbleScale > 1 ? 1.5 : 1.0);
     final scale = PointsScale.of(role);
     for (final b in bubbles) {
       final wr = geometry.regions[b.regionId];
@@ -676,13 +678,21 @@ class WorldDynamicPainter extends CustomPainter {
       final center = wr.centroid + const Offset(0, -22);
       canvas.drawLine(wr.centroid, center, _Brushes.pin);
       canvas.drawCircle(wr.centroid, 3.0, _Brushes.pinDot);
-      final r = AppSizes.bubbleDiameter / 2.0 + pulse;
+      final r = AppSizes.bubbleDiameter / 2.0 * bubbleScale + pulse;
       canvas.drawCircle(center, r + 6, _Brushes.bubbleHalo);
       canvas.drawCircle(center, r + 2, _Brushes.bubbleRing);
       canvas.drawCircle(center, r, b.isBreach ? _Brushes.breachFill : _Brushes.bubbleFill);
       canvas.drawCircle(center, r, _Brushes.bubbleStroke);
       final tp = _bubbleLabel((b.value * scale).round()); // G11h: read on the role's points scale
-      tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+      if (bubbleScale > 1) {
+        canvas.save();
+        canvas.translate(center.dx, center.dy);
+        canvas.scale(bubbleScale);
+        tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
+        canvas.restore();
+      } else {
+        tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+      }
     }
   }
 

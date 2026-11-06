@@ -23,9 +23,14 @@ void main() {
   });
 
   test('a fresh gate allows an enabled hook after its minimum day and blocks it before', () {
-    // G11e: the live hooks open from day 0; the check is exercised on a copy where the advisor is switched on (minDay 30).
+    // G11e: the balance hooks open from day 30 (points button 120); the check is exercised on a copy where the advisor is switched on (minDay 30).
     final g = gate();
-    expect(g.blockFor('research_boost', day: 0), isNull);
+    // G12b: the points button opens on day 120, the other balance hooks on day 30
+    expect(g.blockFor('research_boost', day: 119), MatchAdBlock.tooEarly);
+    expect(g.blockFor('research_boost', day: 120), isNull);
+    expect(g.blockFor('delay_opponent', day: 29), MatchAdBlock.tooEarly);
+    expect(g.blockFor('delay_opponent', day: 30), isNull);
+    expect(g.blockFor('speed_x2', day: 0), isNull, reason: 'speed is open from the start');
     final on = jsonDecode(jsonEncode(config)) as Map<String, dynamic>;
     ((on['rewarded'] as Map)['advisor'] as Map)['enabled'] = true;
     final g2 = MatchAdGate(adsConfig: on, adHooksStartDay: 30, now: () => clock, rewardedToday: () => today);
@@ -70,17 +75,17 @@ void main() {
     }
     clock = clock.add(const Duration(hours: 1));
     expect(g.usedThisMatch, 8);
-    expect(g.blockFor('research_boost', day: 40), MatchAdBlock.matchCap);
+    expect(g.blockFor('research_boost', day: 130), MatchAdBlock.matchCap);
 
     final fresh = gate();
     today = 16;
-    expect(fresh.blockFor('research_boost', day: 40), MatchAdBlock.dayCap);
+    expect(fresh.blockFor('research_boost', day: 130), MatchAdBlock.dayCap);
   });
 
   test('one ad at a time and an unavailable ad service', () {
     final g = gate();
-    expect(g.blockFor('research_boost', day: 40, busy: true), MatchAdBlock.busy);
-    expect(g.blockFor('research_boost', day: 40, adAvailable: false), MatchAdBlock.adUnavailable);
+    expect(g.blockFor('research_boost', day: 130, busy: true), MatchAdBlock.busy);
+    expect(g.blockFor('research_boost', day: 130, adAvailable: false), MatchAdBlock.adUnavailable);
   });
 
   test('end-of-match hooks: once per match, second chance from day 30, no per-match cap', () {

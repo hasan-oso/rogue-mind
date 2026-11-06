@@ -249,6 +249,7 @@ void main() {
         phone(tester);
         final c = rogue();
         c.state.globalVars.countermeasureProgress = 60;
+        c.state.day = 130; // G12b: the delay button opens on day 30
         expect(c.opponentDelayOffered, isTrue);
         await icons(tester);
         await tester.pumpWidget(aiSheet(c, tab: 1));
@@ -267,6 +268,7 @@ void main() {
         AdsHub.service = FakeAdService(grantsReward: false);
         final c = rogue();
         c.state.globalVars.countermeasureProgress = 60;
+        c.state.day = 130; // G12b: the delay button opens on day 30
         await icons(tester);
         await tester.pumpWidget(aiSheet(c, tab: 1));
         await tester.pump();
@@ -281,6 +283,7 @@ void main() {
         AdsHub.service = FakeAdService(available: false);
         final c = rogue();
         c.state.globalVars.countermeasureProgress = 60;
+        c.state.day = 130; // G12b: the delay button opens on day 30
         await icons(tester);
         await tester.pumpWidget(aiSheet(c, tab: 1));
         await tester.pump();
@@ -408,6 +411,7 @@ void main() {
       expect(tester.widget<OutlinedButton>(find.byKey(const Key('ad_delay_opponent'))).onPressed, isNull);
       expect(textOf(tester, const Key('world_delay_reason')), loc(tester, RescuerWorldScreen).worldtabsDelayNotOffered);
       c.state.globalVars.lossOfControl = 60;
+      c.state.day = 130; // G12b: the delay button opens on day 30
       c.selectRegion(null); // notifies the screen
       await tester.pump();
       expect(tester.widget<OutlinedButton>(find.byKey(const Key('ad_delay_opponent'))).onPressed, isNotNull);

@@ -1,6 +1,8 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:engine/engine.dart';
+import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
 import '../../core/theme.dart';
 import 'world_geometry.dart';
@@ -21,6 +23,7 @@ class WorldMapWidget extends StatefulWidget {
     required this.worldData,
     required this.role,
     required this.bubbles,
+    this.bubbleScale = 1.0,
     this.selectedRegionId,
     this.onRegionSelected,
     this.onBubbleTapped,
@@ -56,6 +59,9 @@ class WorldMapWidget extends StatefulWidget {
   final Map<String, dynamic> worldData;
   final String role;
   final List<Bubble> bubbles;
+
+  /// G12b: the bubbles are drawn (and take taps) this many times bigger, pulsing wider: 2 in a lesson, where the first bubble must be found.
+  final double bubbleScale;
   final String? selectedRegionId;
   final ValueChanged<RegionState>? onRegionSelected;
   final ValueChanged<Bubble>? onBubbleTapped;
@@ -293,7 +299,10 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
     for (final b in widget.bubbles) {
       final wr = geo.regions[b.regionId];
       if (wr == null) continue;
-      if ((p - (wr.centroid + const Offset(0, -22))).distance <= 30) {
+      // G12b: a bubble takes a tap within 30 map units, and never less than 24 dp on the screen (48 dp across) at any zoom
+      final scale = _transform.value.entry(0, 0);
+      final radius = math.max(30.0 * widget.bubbleScale, scale > 0 ? AppSizes.minTouch / 2 / scale : 30.0);
+      if ((p - (wr.centroid + const Offset(0, -22))).distance <= radius) {
         widget.onBubbleTapped?.call(b);
         return;
       }
@@ -423,6 +432,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
                         geometry: geo,
                         regions: widget.regions,
                         bubbles: widget.bubbles,
+                        bubbleScale: widget.bubbleScale,
                         selectedRegionId: widget.selectedRegionId,
                         role: widget.role,
                         animation: _pulse,

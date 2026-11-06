@@ -33,7 +33,7 @@ class LessonDriver {
   Future<void> frame() => frames(tester);
 
   /// The lesson match as the app builds it (fixed seed, the lesson's script), shown by the real match screen.
-  Future<void> start({String locale = 'en', Size size = const Size(1140, 540), String? fontFamily, Widget Function(Widget child)? wrap}) async {
+  Future<void> start({String locale = 'en', Size size = const Size(1140, 540), String? fontFamily, bool introZoom = false, Widget Function(Widget child)? wrap}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
@@ -60,7 +60,7 @@ class LessonDriver {
       locale: Locale(locale),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, learn: true, learnLesson: kind, startSequence: false, askStartRegion: true),
+      home: MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, learn: true, learnLesson: kind, startSequence: false, askStartRegion: true, introZoom: introZoom ? true : null),
     );
     if (wrap != null) app = wrap(app);
     await tester.pumpWidget(app);

@@ -402,6 +402,7 @@ class _AiScreenState extends State<AiScreen> {
           if (st == NodeState.available) ...[
             SizedBox(
               width: double.infinity,
+              height: AppSizes.minTouch, // G12b: a 48 dp touch area (a lesson asks for this tap)
               child: FilledButton(
                 key: const Key('ai_upgrade'),
                 onPressed: enough ? () => c.buyAbility(id) : null,
@@ -455,7 +456,7 @@ class _TabButton extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
       child: Container(
-        height: 40,
+        height: AppSizes.minTouch,
         padding: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: selected ? AppColors.primary : AppColors.surface,

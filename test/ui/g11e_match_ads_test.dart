@@ -42,6 +42,7 @@ void main() {
     c.setSpeed(0);
     c.chooseStartRegion('amavi');
     c.setSpeed(0);
+    c.state.day = 130; // G12b: the balance hooks open on day 30, the points button on day 120
     addTearDown(c.dispose);
     return c;
   }
@@ -51,6 +52,7 @@ void main() {
     c.setSpeed(0);
     c.chooseStartRegion('amavi');
     c.setSpeed(0);
+    c.state.day = 130; // G12b: the balance hooks open on day 30, the points button on day 120
     addTearDown(c.dispose);
     return c;
   }
@@ -139,7 +141,7 @@ void main() {
   });
 
   group('AI screen buttons', () {
-    testWidgets('+10 points: a completed ad adds ten, a dismissed one nothing', (tester) async {
+    testWidgets('+8 points (G12b): a completed ad adds eight, a dismissed one nothing', (tester) async {
       phone(tester);
       final c = rogue();
       await tester.pumpWidget(live(c, () => AiScreen(controller: c, onClose: () {})));
@@ -147,7 +149,7 @@ void main() {
       final before = c.state.globalVars.points;
       await tester.tap(find.byKey(const Key('ad_research_boost')));
       await frames(tester);
-      expect(c.state.globalVars.points, before + 10);
+      expect(c.state.globalVars.points, before + 8);
       await leave(tester);
 
       AdsHub.service = FakeAdService(grantsReward: false);

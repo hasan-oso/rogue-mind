@@ -33,7 +33,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
   }
 
-  MatchController controllerAt({String scenario = 's1_first_signal', int day = 40}) {
+  MatchController controllerAt({String scenario = 's1_first_signal', int day = 130}) {
     final c = MatchController(scenarioId: scenario, difficulty: 'normal', seed: 5)..init();
     addTearDown(c.dispose);
     c.setSpeed(0);
@@ -146,7 +146,7 @@ void main() {
       await leave(tester);
     });
 
-    testWidgets('a completed ad grants the points of the button (10 for the AI, 1 for the rescuer: its points are smaller) and consumes the offer', (tester) async {
+    testWidgets('a completed ad grants the points of the button (8 for both roles, G12b) and consumes the offer', (tester) async {
       AdsHub.service = FakeAdService(grantsReward: true);
       final c = controllerAt();
       await pumpMatch(tester, c);
@@ -158,7 +158,7 @@ void main() {
       await frames(tester);
 
       expect(c.state.globalVars.points, before + c.pointsBoostValue);
-      expect(c.pointsBoostValue, 10, reason: 'G12: +10 points for both roles');
+      expect(c.pointsBoostValue, 8, reason: 'G12b: +8 points for both roles');
       expect(find.byKey(const Key('newslog_ad_offer')), findsNothing);
       await leave(tester);
     });
@@ -225,7 +225,7 @@ void main() {
   }
 
   void finishMatch(MatchController c, {required double loc}) {
-    c.state.day = 40;
+    c.state.day = 130;
     c.state.globalVars.lossOfControl = loc;
     for (var i = 0; i < 6 && !c.isFinished; i++) {
       if (c.pendingEvent != null) c.chooseEventChoice(c.pendingEvent!['id'] as String, 0);

@@ -64,12 +64,12 @@ void main() {
     expect(PointsScale.shown(4, 'rogue_ai'), 4);
   });
 
-  test('"+points" shows +10 for both roles (the engine adds 1 to the rescuer and 10 to the AI, on the same scale)', () {
+  test('"+points" shows the same amount (+8, G12b) for both roles (one scale)', () {
     for (final id in ['free_rogue', 'free_rescuer']) {
       final c = MatchController(scenarioId: id, difficulty: 'normal', seed: 3, config: NewGameConfig(aiTypeId: 'chat', aiName: 'Zevex-42'))..init();
       c.setSpeed(0);
       addTearDown(c.dispose);
-      expect(c.shownPointsBoost, 10, reason: id);
+      expect(c.shownPointsBoost, 8, reason: id);
     }
   });
 

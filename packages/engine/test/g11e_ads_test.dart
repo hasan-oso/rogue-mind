@@ -102,21 +102,31 @@ void main() {
     }
     for (final k in ['speed_x2', 'speed_x4', 'reveal_region', 'extra_team', 'undo_half', 'research_boost', 'delay_opponent', 'intel_report']) {
       expect((rw[k] as Map)['enabled'], isTrue, reason: k);
-      expect((rw[k] as Map)['minDay'], 0, reason: '$k is not held back to day 30');
     }
+    // G12b: speed and undo are open from the start; the hooks that touch the balance wait (30 days; the points button 120)
+    for (final k in ['speed_x2', 'speed_x4', 'undo_half']) {
+      expect((rw[k] as Map)['minDay'], 0, reason: '$k is not held back');
+    }
+    for (final k in ['reveal_region', 'extra_team', 'delay_opponent', 'intel_report']) {
+      expect((rw[k] as Map)['minDay'], 30, reason: k);
+    }
+    expect((rw['research_boost'] as Map)['minDay'], 120);
+    expect((rw['research_boost'] as Map)['maxPerMatch'], 1);
+    expect((rw['delay_opponent'] as Map)['maxPerMatch'], 1);
   });
 
-  test('G11g: the points button gives the rogue AI 10 and the rescuer 10 (G12: one scale for both; data-driven)', () {
+  test('G11g: the points button gives both roles 8 (G12b; one scale for both; data-driven)', () {
     final rg = rogue();
     final before = rg.state.globalVars.points;
     expect(rg.apply(const ApplyAdReward('research_boost')).whereType<CommandRejected>(), isEmpty);
-    expect(rg.state.globalVars.points - before, 10);
+    expect(rg.state.globalVars.points - before, 8);
 
     final rs = Engine(data: data, scenarioId: 'free_rescuer', difficulty: 'normal', seed: 5, aiTypeId: 'chat');
     final b2 = rs.state.globalVars.points;
     expect(rs.apply(const ApplyAdReward('research_boost')).whereType<CommandRejected>(), isEmpty);
     final eff = (((data['ads_config']['rewarded'] as Map)['research_boost'] as Map)['effect'] as Map);
     expect(rs.state.globalVars.points - b2, (eff['rescuerValue'] as num).toDouble());
-    expect(eff['rescuerValue'], 10, reason: 'G12: +10 points for both roles (the rescuer reads points on the same scale)');
+    expect(eff['rescuerValue'], 8, reason: 'G12b: +8 points for both roles (the rescuer reads points on the same scale)');
+    expect(eff['value'], 8);
   });
 }

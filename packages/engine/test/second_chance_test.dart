@@ -44,7 +44,7 @@ void main() {
     expect(again.whereType<CommandRejected>(), isNotEmpty);
   });
 
-  test('rogue AI: complete countermeasures are cut by 20 on a second chance', () {
+  test('rogue AI: complete countermeasures are cut by 15 on a second chance (G12b)', () {
     final engine = Engine(data: data, scenarioId: 's2_open_weights', seed: 3);
     engine.state.day = 40;
     engine.state.globalVars.countermeasureProgress = 100;
@@ -53,7 +53,7 @@ void main() {
     final res = engine.apply(const ApplyAdReward('second_chance'));
     expect(res.whereType<CommandRejected>(), isEmpty);
     expect(engine.state.ended, isFalse);
-    expect(engine.state.globalVars.countermeasureProgress, lessThanOrEqualTo(80.0));
+    expect(engine.state.globalVars.countermeasureProgress, lessThanOrEqualTo(85.0));
   });
 
   test('not before the minimum day, not while playing, never after a time-out', () {

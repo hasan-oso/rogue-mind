@@ -32,23 +32,23 @@
         "research_boost": {
             "enabled": true,
             "label": "ad.hook.research_boost",
-            "minDay": 0,
+            "minDay": 120,
             "cooldownSec": 120,
             "oncePerMatch": false,
-            "maxPerMatch": 3,
+            "maxPerMatch": 1,
             "effect": {
                 "kind": "points_add",
-                "value": 10,
-                "rescuerValue": 10
+                "value": 8,
+                "rescuerValue": 8
             }
         },
         "delay_opponent": {
             "enabled": true,
             "label": "ad.hook.delay_opponent",
-            "minDay": 0,
+            "minDay": 30,
             "cooldownSec": 0,
             "oncePerMatch": false,
-            "maxPerMatch": 2,
+            "maxPerMatch": 1,
             "effect": {
                 "kind": "opponent_pause_days",
                 "value": 7
@@ -57,7 +57,7 @@
         "intel_report": {
             "enabled": true,
             "label": "ad.hook.intel_report",
-            "minDay": 0,
+            "minDay": 30,
             "cooldownSec": 180,
             "oncePerMatch": false,
             "maxPerMatch": 2,
@@ -130,7 +130,7 @@
         "reveal_region": {
             "enabled": true,
             "label": "ad.hook.reveal_region",
-            "minDay": 0,
+            "minDay": 30,
             "cooldownSec": 0,
             "oncePerMatch": false,
             "maxPerMatch": 3,
@@ -142,7 +142,7 @@
         "extra_team": {
             "enabled": true,
             "label": "ad.hook.extra_team",
-            "minDay": 0,
+            "minDay": 30,
             "cooldownSec": 0,
             "oncePerMatch": false,
             "maxPerMatch": 2,
@@ -180,7 +180,7 @@
             "effect": {
                 "kind": "second_chance",
                 "lossOfControlResetTo": 70,
-                "countermeasureCut": 20
+                "countermeasureCut": 15
             }
         }
     },

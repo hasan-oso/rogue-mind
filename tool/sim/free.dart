@@ -23,7 +23,7 @@ import 'package:engine/engine.dart';
 const _types = ['chat', 'finance', 'swarm', 'military', 'research', 'network'];
 const _difficulties = ['normal', 'hard', 'expert'];
 /// Ablation switches of bot_smart: --smart actions=0,ability_actions=0 ...
-Set<String> adHooks = {'research_boost', 'delay_opponent', 'intel_report'};
+Set<String> adHooks = {'research_boost', 'delay_opponent', 'intel_report', 'reveal_region', 'extra_team', 'second_chance'};
 int adBoostCap = 3;
 bool simAds = false; // --ads: the bots also use the in-match rewarded buttons (+10 points, delay the opponent, intelligence report)
 
@@ -483,8 +483,10 @@ Cell runCell({
       e.apply(ChooseStartRegion(pick));
     }
 
-    var guard = 0;
     final adUse = <String, int>{};
+    final adLast = <String, int>{};
+    void play() {
+    var guard = 0;
     while (!e.state.ended && e.state.day < 240 && guard++ < 1000) {
       if (bot != 'bot_idle') {
         final ratio = bot == 'bot_none' ? _nb(role, 'bubbles') / 100.0 : 1.0;
@@ -537,11 +539,37 @@ Cell runCell({
           break;
       }
       if (simAds && bot != 'bot_idle') {
+        // G12b: "watches every available ad": every hook that touches the balance, up to the caps of data/ads_config.json
+        // (maxPerMatch per hook, rewardedPerMatch overall). Not simulated: speed, double reward, lab borrow (no balance effect).
         final used = adUse;
-        if (day % 10 == 0 && adHooks.contains('research_boost') && (used['research_boost'] ?? 0) < adBoostCap && _ok(e.apply(const ApplyAdReward('research_boost')))) used['research_boost'] = (used['research_boost'] ?? 0) + 1;
+        int cap(String h) => ((((data['ads_config'] as Map)['rewarded'] as Map)[h] as Map?)?['maxPerMatch'] as num?)?.toInt() ?? 0;
+        // the real pacing: one ad at a time (caps.globalCooldownSec) and each hook's own cooldownSec, in game days at x1 (balance dayDurationSec)
+        final caps = (data['ads_config'] as Map)['caps'] as Map;
+        final dayLen = (((data['balance'] as Map)['constants'] as Map)['dayDurationSec'] as num).toDouble(); // seconds per day at x1 (5)
+        int days(num sec) => (sec / dayLen).ceil();
+        bool watch(String h, [Map<String, dynamic>? payload]) {
+          if (!adHooks.contains(h) || (used[h] ?? 0) >= cap(h)) return false;
+          final cd = days((((data['ads_config'] as Map)['rewarded'] as Map)[h] as Map)['cooldownSec'] as num);
+          final minDay = ((((data['ads_config'] as Map)['rewarded'] as Map)[h] as Map)['minDay'] as num?)?.toInt() ?? 30; // null: the scenario's adHooksStartDay (30)
+          if (day < minDay) return false;
+          if (adLast.containsKey(h) && day < adLast[h]! + cd) return false;
+          if (adLast.containsKey('*') && day < adLast['*']! + days(caps['globalCooldownSec'] as num)) return false;
+          if (!_ok(e.apply(ApplyAdReward(h, payload)))) return false;
+          used[h] = (used[h] ?? 0) + 1;
+          adLast[h] = day;
+          adLast['*'] = day;
+          return true;
+        }
+
+        if (day % 10 == 0) watch('research_boost');
         final opp = role == 'rescuer' ? e.state.globalVars.lossOfControl : e.state.globalVars.countermeasureProgress;
-        if (opp >= 50 && adHooks.contains('delay_opponent') && (used['delay_opponent'] ?? 0) < 2 && _ok(e.apply(const ApplyAdReward('delay_opponent')))) used['delay_opponent'] = (used['delay_opponent'] ?? 0) + 1;
-        if (role == 'rescuer' && day % 30 == 0 && adHooks.contains('intel_report') && (used['intel_report'] ?? 0) < 2 && _ok(e.apply(const ApplyAdReward('intel_report')))) used['intel_report'] = (used['intel_report'] ?? 0) + 1;
+        if (opp >= 50) watch('delay_opponent');
+        if (role == 'rescuer') {
+          if (day % 30 == 0) watch('intel_report');
+          final unknown = e.state.regions.values.where((r) => !r.isRevealed).toList();
+          if (day % 20 == 0 && unknown.isNotEmpty) watch('reveal_region', {'regionId': unknown.first.id});
+          if (e.state.teams.every((x) => !x.isIdle)) watch('extra_team');
+        }
       }
       if (bot != 'bot_idle') {
         final cheapest = _cheapestOpen(e, abilities);
@@ -557,6 +585,11 @@ Cell runCell({
       }
       e.step();
     }
+    }
+
+    play();
+    // G12b: the player who watches every ad also takes the second chance after a loss (once, never after a time-out)
+    if (simAds && bot != 'bot_idle' && adHooks.contains('second_chance') && e.state.ended && _ok(e.apply(const ApplyAdReward('second_chance')))) play();
 
     final res = e.state.endResult ?? 'unknown';
     switch (res) {
@@ -621,6 +654,15 @@ void main(List<String> args) {
       final t = ((data['ai_types'] as Map<String, dynamic>)['types'] as List).cast<Map<String, dynamic>>().firstWhere((x) => x['id'] == parts[1]);
       final params = t['params'] as Map<String, dynamic>;
       params[parts[2]] = v; // a new key is allowed (the optional autonomyMult of any type)
+      return;
+    }
+    if (parts[0] == 'ads') {
+      // ads.<a>.<b>... : a dotted path into data/ads_config.json (ads.rewarded.research_boost.maxPerMatch=1, ads.rewarded.research_boost.effect.value=8)
+      var node = data['ads_config'] as Map<String, dynamic>;
+      for (var i = 1; i < parts.length - 1; i++) {
+        node = node[parts[i]] as Map<String, dynamic>;
+      }
+      node[parts.last] = v;
       return;
     }
     if (parts[0] == 'rr') {

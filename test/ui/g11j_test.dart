@@ -254,6 +254,7 @@ void main() {
       c.setSpeed(0);
       c.chooseStartRegion('amavi');
       c.setSpeed(0);
+      c.state.day = 130; // G12b: ad hooks open on day 30 (the points button on day 120)
       addTearDown(c.dispose);
       return c;
     }
@@ -327,7 +328,7 @@ void main() {
         return c.latestNews!.text['en'] as String;
       }
 
-      expect(await news(c.watchAdFor('research_boost')), contains('+10'), reason: 'G11h: +10 points for the rescuer too');
+      expect(await news(c.watchAdFor('research_boost')), contains('+8'), reason: 'G12b: +8 points for the rescuer too');
       expect(await news(c.watchAdFor('delay_opponent')), contains('7'));
       c.state.globalVars.points = 100;
       expect(await news(c.watchAdFor('speed_x2')), contains('2'));
@@ -335,7 +336,7 @@ void main() {
       expect(await news(c.watchAdFor('reveal_region', payload: {'regionId': unknown.id})), contains(MatchController.regionNameFor(unknown.id, 'en')));
     });
 
-    testWidgets('the +points button shows +10 in the rescuer control screen and in the AI screen', (tester) async {
+    testWidgets('the +points button shows +8 in the rescuer control screen and in the AI screen', (tester) async {
       tester.view.physicalSize = const Size(1280, 720);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(() {
@@ -346,7 +347,7 @@ void main() {
       await tester.pumpWidget(app(ControlScreen(controller: c)));
       await tester.pump();
       final l = AppLocalizations.of(tester.element(find.byType(ControlScreen)));
-      expect(find.text(l.adPlusPoints('10')), findsOneWidget);
+      expect(find.text(l.adPlusPoints('8')), findsOneWidget);
       c.setSpeed(0);
       await tester.pumpWidget(const SizedBox());
     });

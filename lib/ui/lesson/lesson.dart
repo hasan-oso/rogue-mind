@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
@@ -17,9 +18,13 @@ abstract class LitTarget {
 
 /// The cut-out of one lit element: the exact [hole] (its outline) and its [bounds].
 class LitShape {
-  const LitShape(this.hole, this.bounds);
+  const LitShape(this.hole, this.bounds, {Rect? touch}) : touch = touch ?? bounds;
   final Path hole;
   final Rect bounds;
+
+  /// G12b: the area that really takes the touch (the real element's own box, the bubble's tap circle): an element the lesson asks
+  /// the player to tap is at least [AppSizes.minTouch] dp on both sides (a test walks every action step on three screen heights).
+  final Rect touch;
 }
 
 /// A widget found by its key; [fallbacks] are looked for when it is not on screen (the first one found wins). [keyOf] names a key the
@@ -39,9 +44,10 @@ class KeyLit extends LitTarget {
       final box = x.boxOf(k);
       if (box == null) continue;
       x.reveal(k); // inside a scrolling list: brought into view
-      final r = (box.localToGlobal(Offset.zero) & box.size).inflate(AppSizes.lessonHolePad).intersect(x.screenRect); // never beyond the screen
+      final own = (box.localToGlobal(Offset.zero) & box.size).intersect(x.screenRect);
+      final r = own.inflate(AppSizes.lessonHolePad).intersect(x.screenRect); // never beyond the screen
       if (r.width <= 0 || r.height <= 0) continue;
-      return LitShape(Path()..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(AppSizes.lessonHoleRadius))), r);
+      return LitShape(Path()..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(AppSizes.lessonHoleRadius))), r, touch: own);
     }
     return null;
   }
@@ -63,7 +69,7 @@ class RegionLit extends LitTarget {
     final c = MatrixUtils.transformPoint(m, region.centroid);
     final radius = (26.0 * scale).clamp(AppSizes.lessonMinHoleRadius, 90.0);
     final hole = Path.combine(PathOperation.union, outline, Path()..addOval(Rect.fromCircle(center: c, radius: radius)));
-    return LitShape(hole, hole.getBounds());
+    return LitShape(hole, hole.getBounds(), touch: outline.getBounds());
   }
 }
 
@@ -83,7 +89,9 @@ class BubbleLit extends LitTarget {
     final c = MatrixUtils.transformPoint(m, region.centroid + const Offset(0, -22));
     final radius = (30.0 * m.getMaxScaleOnAxis()).clamp(AppSizes.lessonMinHoleRadius, 90.0);
     final r = Rect.fromCircle(center: c, radius: radius);
-    return LitShape(Path()..addOval(r), r);
+    // G12b: the map takes a tap within max(30 map units, minTouch / 2 dp) of the bubble: the real touch zone of the lesson's bubble
+    final tap = Rect.fromCircle(center: c, radius: math.max(30.0 * m.getMaxScaleOnAxis(), AppSizes.minTouch / 2));
+    return LitShape(Path()..addOval(r), r, touch: tap);
   }
 }
 

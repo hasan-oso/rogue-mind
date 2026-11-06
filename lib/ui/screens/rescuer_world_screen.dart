@@ -436,9 +436,10 @@ class AiTab extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSizes.space4),
                       Row(children: [
-                        Text('${l.rworldContainment} ${nf.pct(c.ownProgress)}', key: const Key('rworld_ai_progress'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)), // l10n-ok: ARB text + number
-                        const Spacer(),
-                        Text(l.worldtabsAiRate(nf.d1(view.ratePerDay)), key: const Key('rworld_ai_rate'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
+                        // G12b: on a narrow phone both texts shrink with an ellipsis instead of overflowing the card
+                        Flexible(child: Text('${l.rworldContainment} ${nf.pct(c.ownProgress)}', maxLines: 1, overflow: TextOverflow.ellipsis, key: const Key('rworld_ai_progress'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary))), // l10n-ok: ARB text + number
+                        const SizedBox(width: AppSizes.space8),
+                        Flexible(child: Text(l.worldtabsAiRate(nf.d1(view.ratePerDay)), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, key: const Key('rworld_ai_rate'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary))),
                       ]),
                     ],
                   ),

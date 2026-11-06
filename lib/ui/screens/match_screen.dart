@@ -916,7 +916,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     // strip, the map (it takes everything that is left, nothing of it is under a bar), and ONE slim top row (ticker, day, speed, points).
     final aiBar = _controller.isFreeRogue || _controller.isFreeRescuer;
     final tall = MediaQuery.sizeOf(context).height >= 600;
-    final topHeight = tall ? 48.0 : 40.0; // <= 56
+    final topHeight = (tall || widget.learn) ? 48.0 : 40.0; // <= 56; G12b: a lesson asks for taps on the x1 button, which needs a 48 dp touch area
     final stripHeight = tall ? 40.0 : 32.0; // <= 44
     final bottomHeight = AppSizes.bannerRowHeight + inset.bottom; // <= 64 + the system inset
     final mapTop = inset.top + topHeight;
@@ -947,6 +947,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                     networkData: repo.networkRaw.isEmpty ? null : repo.networkRaw,
                     role: state.role,
                     bubbles: state.bubbles,
+                    bubbleScale: _lessonRunning ? 2.0 : 1.0, // G12b: in a lesson the bubbles are twice as big and pulse wider until touched
                     selectedRegionId: _controller.selectedRegionId,
                     onRegionSelected: (reg) => _openRegionSheet(reg.id),
                     onBubbleTapped: (bubble) => _controller.collectBubble(bubble.id),
