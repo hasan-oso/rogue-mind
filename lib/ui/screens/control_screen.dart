@@ -217,12 +217,13 @@ class IsolationCard extends StatelessWidget {
                 final on = inside.where((r) => c.isolationsOf(r.id).contains(ch)).length;
                 final all = on == inside.length;
                 final some = on > 0 && !all;
-                final cost = c.isolationCostPerDay(ch) * inside.length * c.pointsScale;
+                final cost = inside.fold(0.0, (n, r) => n + c.isolationCostNow(r.id, ch)) * c.pointsScale; // G11p: justified countries are cheaper
                 final stateText = all ? l.isolateStateAll : (some ? l.isolateStateSome(nf.n(on), nf.n(inside.length)) : l.isolateStateOff);
                 final active = all || some;
                 final locked = active ? c.isolationLockedDays(id, ch) : 0; // G11o: committed for a week
                 var lockNote = '';
                 if (locked > 0) lockNote = ' · ${l.isolateLocked(nf.n(locked))}'; // l10n-ok: separator and ARB text
+                if (active && inside.any((r) => c.isolationsOf(r.id).contains(ch) && c.isolationJustified(r.id, ch))) lockNote += ' · ${l.isolateJustified}'; // l10n-ok: separator and ARB text (G11p)
                 return InkWell(
                   key: Key('cut_${id}_$ch'),
                   borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
@@ -284,19 +285,31 @@ class CountryCuts extends StatelessWidget {
     final c = controller;
     final cuts = c.isolationsOf(regionId);
     String label(String ch) => switch (ch) { 'fibre' => l.isolateFibre, 'cable' => l.isolateCable, _ => l.isolateSat };
-    return Wrap(
-      key: Key('country_cuts_$regionId'),
-      spacing: AppSizes.space8,
-      runSpacing: AppSizes.space4,
+    final justified = c.countryJustified(regionId); // G11p: a known infected country
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        for (final ch in const ['fibre', 'cable', 'sat'])
-          FilterChip(
-            key: Key('country_cut_$ch'),
-            selected: cuts.contains(ch),
-            avatar: SvgIcon(_channelIcon(ch), size: 16, color: cuts.contains(ch) ? AppColors.sea : AppColors.textSecondary),
-            label: Text('${label(ch)} · ${l.isolateCostDay(nf.n(c.isolationCostPerDay(ch) * c.pointsScale))}'), // l10n-ok: ARB texts
-            onSelected: (v) => c.setIsolation(regionId: regionId, channel: ch, on: v),
-          ),
+        Wrap(
+          key: Key('country_cuts_$regionId'),
+          spacing: AppSizes.space8,
+          runSpacing: AppSizes.space4,
+          children: [
+            for (final ch in const ['fibre', 'cable', 'sat'])
+              FilterChip(
+                key: Key('country_cut_$ch'),
+                selected: cuts.contains(ch),
+                avatar: SvgIcon(_channelIcon(ch), size: 16, color: cuts.contains(ch) ? AppColors.sea : AppColors.textSecondary),
+                label: Text('${label(ch)} · ${l.isolateCostDay(nf.n(c.isolationCostNow(regionId, ch) * c.pointsScale))}'), // l10n-ok: ARB texts
+                onSelected: (v) => c.setIsolation(regionId: regionId, channel: ch, on: v),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSizes.space4),
+        if (justified)
+          Text(l.isolateJustifiednote, key: const Key('country_cut_justified'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.success))
+        else
+          Text(l.isolatePreventivenote, key: const Key('country_cut_preventive'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
       ],
     );
   }

@@ -129,7 +129,7 @@ void main() {
       expect(released, closeTo(open, 1e-9));
     });
 
-    test('jamming bites the network AI at half strength', () {
+    test('G11p: jamming cuts the satellite channel completely, the network AI keeps half of it', () {
       final net = NetworkChannels.fromData(data['network'] as Map<String, dynamic>);
       double satShare(String type, bool jammed) {
         final e = Engine(data: data, scenarioId: 'free_rescuer', seed: 3, aiTypeId: type);
@@ -148,8 +148,8 @@ void main() {
       final netFree = satShare('network', false);
       final netJam = satShare('network', true);
       expect(chatFree, greaterThan(0));
-      expect(chatJam / chatFree, closeTo(0.3, 1e-9), reason: 'jamming takes 70% off the satellite channel');
-      expect(netJam / netFree, closeTo(0.65, 1e-9), reason: 'the network AI loses only half of that');
+      expect(chatJam, 0, reason: 'a jammed region receives nothing through the satellite channel');
+      expect(netJam / netFree, closeTo(0.5, 1e-9), reason: 'the network AI loses only half of it');
     });
 
     test('a continent cut covers every country of it and can be released again', () {

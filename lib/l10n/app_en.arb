@@ -1187,6 +1187,9 @@
       }
     }
   },
+  "isolateJustified": "justified",
+  "isolateJustifiednote": "Isolating here is justified: a third of the panic, no rebellion.",
+  "isolatePreventivenote": "Preventive isolation of a country not known to be infected: full price.",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

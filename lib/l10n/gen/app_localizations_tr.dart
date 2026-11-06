@@ -1940,6 +1940,17 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get isolateJustified => 'haklı';
+
+  @override
+  String get isolateJustifiednote =>
+      'Burada yalıtım haklı: panik üçte bir, isyan yok.';
+
+  @override
+  String get isolatePreventivenote =>
+      'Enfeksiyonu bilinmeyen ülkede önleyici yalıtım: tam bedel.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

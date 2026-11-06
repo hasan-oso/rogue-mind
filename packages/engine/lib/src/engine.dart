@@ -1011,6 +1011,12 @@ class Engine {
   /// G11o: days left before the isolation of [channel] in [regionId] may be cancelled (0 when it can).
   int isolationLockedDaysLeft(String regionId, String channel) => _rescuer?.lockedDaysLeft(state, regionId, channel) ?? 0;
 
+  /// G11p: is the isolation of [channel] in [regionId] justified (a known infected country, or a whole continent that holds one)?
+  bool isolationJustified(String regionId, String channel) => _rescuer?.isJustified(state, regionId, channel) ?? false;
+
+  /// G11p: points per day the isolation of [channel] in [regionId] costs right now (a justified one costs a share of the full price).
+  double isolationCostNow(String regionId, String channel) => _rescuer?.isolationCostFor(state, regionId, channel) ?? 0;
+
   /// Points per day an isolation of [channel] costs in one country (null outside the free-play rescuer).
   double? isolationCostPerDay(String channel) => _rescuer?.isolationCost(channel);
 

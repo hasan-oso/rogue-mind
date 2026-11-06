@@ -3,10 +3,16 @@ All numbers come from docs/G11M_CALIBRATION.md (bot_smart is the reference); the
 import io, re, json
 
 AUT = {'chat': 0.7812, 'finance': 1.0391, 'swarm': 1.1594, 'military': 1.4, 'research': 1.125, 'network': 0.9875}
-NORMAL = {'chat': 1.0219, 'finance': 1.0906, 'swarm': 1.0219, 'military': 0.9703, 'research': 0.9531, 'network': 0.9359}
-HARD = {'chat': 0.9531, 'finance': 0.8844, 'swarm': 0.9703, 'military': 0.8844, 'research': 0.8328, 'network': 0.8672}
+NORMAL = {'chat': 1.0125, 'finance': 0.97, 'swarm': 1.0047, 'military': 0.9703, 'research': 0.9531, 'network': 0.9359}
+HARD = {'chat': 0.9531, 'finance': 0.8844, 'swarm': 0.9531, 'military': 0.8672, 'research': 0.8156, 'network': 0.85}
 EXPERT = {'chat': 0.9703, 'finance': 0.8328, 'swarm': 0.9531, 'military': 0.8844, 'research': 0.8328, 'network': 0.8672}
-SPREAD = {'chat': 1.5, 'finance': 1.6375, 'swarm': 1.7234, 'military': 2.05, 'research': 1.6719, 'network': 1.2594}
+SPREAD = {'chat': 1.6719, 'finance': 1.775, 'swarm': 2.05, 'military': 2.2219, 'research': 1.8438, 'network': 1.3969}
+# G11p: the per-type knobs of the three levels of the rescuer role (set on bot_smart for hard/expert, on the beginner for normal)
+RLEVEL = {
+    'rescuerNormalMult': {},
+    'rescuerHardMult': {'chat': 0.9844, 'finance': 1.0187, 'swarm': 0.9844, 'military': 1.0187, 'research': 1.0187, 'network': 1.0187},
+    'rescuerExpertMult': {'chat': 1.1219, 'finance': 1.1219, 'swarm': 1.1047, 'military': 1.1219, 'research': 1.1047, 'network': 1.0875},
+}
 ESC = {'normal': 0.01, 'hard': 0.012, 'expert': 0.014}
 INCOME = {'normal': 1.0, 'hard': 0.975, 'expert': 0.98}
 SCALE = {'rogue_ai': {'normal': 0.5, 'hard': 0.3, 'expert': 0.35}, 'rescuer': {'normal': 0.5, 'hard': 0.3, 'expert': 0.35}}
@@ -35,7 +41,9 @@ for tid in AUT:
     block = re.sub(r',\s*"normalMult": [0-9.]+', '', block)
     block = re.sub(r',\s*"hardMult": [0-9.]+,\s*"expertMult": [0-9.]+', '', block)
     block = re.sub(r'("autonomyMult": )[0-9.]+', lambda m: m.group(1) + str(AUT[tid]) + ',' + NL + '        "normalMult": ' + str(NORMAL[tid]) + ',' + NL + '        "hardMult": ' + str(HARD[tid]) + ',' + NL + '        "expertMult": ' + str(EXPERT[tid]), block)
-    block = re.sub(r'("rescuerSpreadMult": )[0-9.]+', lambda m: m.group(1) + str(SPREAD[tid]), block)
+    block = re.sub(r',\s*"rescuer(Normal|Hard|Expert)Mult": [0-9.]+', '', block)
+    extra = ''.join(',' + NL + '        "%s": %s' % (k, v[tid]) for k, v in RLEVEL.items() if tid in v)
+    block = re.sub(r'("rescuerSpreadMult": )[0-9.]+', lambda m: m.group(1) + str(SPREAD[tid]) + extra, block)
     t = t[:start] + block + t[end:]
 wr(p, t, nl)
 

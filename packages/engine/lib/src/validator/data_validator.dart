@@ -770,10 +770,10 @@ class DataValidator {
         if (v is! num || v <= 0) errors.add('ai_type.$id.params.$k must be a positive number');
       }
       for (final k in params.keys) {
-        if (k == 'autonomyMult' || k == 'rescuerSpreadMult' || k == 'hardMult' || k == 'expertMult' || k == 'normalMult' || k == 'rescuerNormalMult') continue; // the optional pace knobs of any type (G11g)
+        if (k == 'autonomyMult' || k == 'rescuerSpreadMult' || k == 'hardMult' || k == 'expertMult' || k == 'normalMult' || k == 'rescuerNormalMult' || k == 'rescuerHardMult' || k == 'rescuerExpertMult') continue; // the optional pace knobs of any type (G11g)
         if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
       }
-      for (final k in ['autonomyMult', 'rescuerSpreadMult', 'hardMult', 'expertMult', 'normalMult', 'rescuerNormalMult']) {
+      for (final k in ['autonomyMult', 'rescuerSpreadMult', 'hardMult', 'expertMult', 'normalMult', 'rescuerNormalMult', 'rescuerHardMult', 'rescuerExpertMult']) {
         final pace = params[k];
         if (pace != null && (pace is! num || pace < 0.3 || pace > 3.0)) errors.add('ai_type.$id.params.$k must be a number in 0.3..3.0');
       }
@@ -853,6 +853,13 @@ class DataValidator {
         if (((rr?[g] as Map?)?[ch]) is! num) errors.add('free_play.json rescuerRules.$g.$ch is missing');
       }
     }
+    // G11p: a justified isolation (a known infected country) carries a share of the panic and starts no rebellion
+    final jp = rr?['isolationJustifiedPresence'];
+    if (jp is! num || jp <= 0) errors.add('free_play.json rescuerRules.isolationJustifiedPresence must be a positive number');
+    final jm = rr?['isolationJustifiedPanicMult'];
+    if (jm is! num || jm < 0 || jm > 1) errors.add('free_play.json rescuerRules.isolationJustifiedPanicMult must be between 0 and 1');
+    final jc = rr?['isolationJustifiedCostMult'];
+    if (jc is! num || jc <= 0 || jc > 1) errors.add('free_play.json rescuerRules.isolationJustifiedCostMult must be above 0 and at most 1');
     if (rr != null && (rr['teamTravelDaysMin'] as num? ?? 0) > (rr['teamTravelDaysMax'] as num? ?? 0)) {
       errors.add('free_play.json rescuerRules: teamTravelDaysMin is above teamTravelDaysMax');
     }

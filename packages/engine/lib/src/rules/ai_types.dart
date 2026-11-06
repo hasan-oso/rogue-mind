@@ -50,7 +50,10 @@ class AiTypeRules {
     // G11g: the optional `rescuerSpreadMult` of any type sets how fast the AI of the type spreads when the player is the rescuer
     // (the type's slowness is an advantage for the rescuer, so it is calibrated apart from the AI role)
     // G11o: `rescuerNormalMult` (default 1) is the per-type knob of the Normal level only, set on the beginner
-    final side = _role == 'rescuer' ? ((_p['rescuerSpreadMult'] as num?)?.toDouble() ?? 1.0) * (_difficulty == 'normal' ? ((_p['rescuerNormalMult'] as num?)?.toDouble() ?? 1.0) : 1.0) : 1.0;
+    // G11p: `rescuerHardMult` / `rescuerExpertMult` (default 1) are the same per-type knobs of the two harder levels: the isolation of a known
+    // infected country is a strong answer, so each level is set on the good player (bot_smart) alone
+    final level = switch (_difficulty) { 'normal' => 'rescuerNormalMult', 'hard' => 'rescuerHardMult', 'expert' => 'rescuerExpertMult', _ => '' };
+    final side = _role == 'rescuer' ? ((_p['rescuerSpreadMult'] as num?)?.toDouble() ?? 1.0) * ((_p[level] as num?)?.toDouble() ?? 1.0) : 1.0;
     return base * side;
   }
 

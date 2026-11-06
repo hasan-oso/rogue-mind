@@ -59,10 +59,12 @@
         "growthHigh": 1.25,
         "growthLow": 0.75,
         "autonomyMult": 0.7812,
-        "normalMult": 1.0219,
+        "normalMult": 1.0125,
         "hardMult": 0.9531,
         "expertMult": 0.9703,
-        "rescuerSpreadMult": 1.5
+        "rescuerSpreadMult": 1.6719,
+        "rescuerHardMult": 0.9844,
+        "rescuerExpertMult": 1.1219
       }
     },
     {
@@ -95,9 +97,11 @@
         "liquidityPeriodDays": 30,
         "liquidityDiscount": 0.5,
         "financialVisibilityMult": 2.0,
-        "rescuerSpreadMult": 1.6375,
+        "rescuerSpreadMult": 1.775,
+        "rescuerHardMult": 1.0187,
+        "rescuerExpertMult": 1.1219,
         "autonomyMult": 1.0391,
-        "normalMult": 1.0906,
+        "normalMult": 0.97,
         "hardMult": 0.8844,
         "expertMult": 0.8328
       }
@@ -133,10 +137,12 @@
         "extraStartRegions": 2,
         "minStartDistanceDeg": 60,
         "autonomyMult": 1.1594,
-        "normalMult": 1.0219,
-        "hardMult": 0.9703,
+        "normalMult": 1.0047,
+        "hardMult": 0.9531,
         "expertMult": 0.9531,
-        "rescuerSpreadMult": 1.7234
+        "rescuerSpreadMult": 2.05,
+        "rescuerHardMult": 0.9844,
+        "rescuerExpertMult": 1.1047
       }
     },
     {
@@ -171,9 +177,11 @@
         "spreadMult": 0.8,
         "autonomyMult": 1.4,
         "normalMult": 0.9703,
-        "hardMult": 0.8844,
+        "hardMult": 0.8672,
         "expertMult": 0.8844,
-        "rescuerSpreadMult": 2.05
+        "rescuerSpreadMult": 2.2219,
+        "rescuerHardMult": 1.0187,
+        "rescuerExpertMult": 1.1219
       }
     },
     {
@@ -207,9 +215,11 @@
         "spreadMult": 1.0,
         "autonomyMult": 1.125,
         "normalMult": 0.9531,
-        "hardMult": 0.8328,
+        "hardMult": 0.8156,
         "expertMult": 0.8328,
-        "rescuerSpreadMult": 1.6719
+        "rescuerSpreadMult": 1.8438,
+        "rescuerHardMult": 1.0187,
+        "rescuerExpertMult": 1.1047
       }
     },
     {
@@ -245,9 +255,11 @@
         "fibreSpeedMult": 0.7,
         "autonomyMult": 0.9875,
         "normalMult": 0.9359,
-        "hardMult": 0.8672,
+        "hardMult": 0.85,
         "expertMult": 0.8672,
-        "rescuerSpreadMult": 1.2594
+        "rescuerSpreadMult": 1.3969,
+        "rescuerHardMult": 1.0187,
+        "rescuerExpertMult": 1.0875
       }
     }
   ]

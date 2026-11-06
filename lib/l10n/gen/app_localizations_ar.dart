@@ -1922,6 +1922,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get isolateJustified => 'مبرَّر';
+
+  @override
+  String get isolateJustifiednote => 'العزل هنا مبرَّر: ثلث الذعر ولا عصيان.';
+
+  @override
+  String get isolatePreventivenote =>
+      'عزل وقائي لبلد غير معروف إصابته: الثمن كامل.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

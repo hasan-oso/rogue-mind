@@ -3544,6 +3544,24 @@ abstract class AppLocalizations {
   /// **'committed {n} d'**
   String isolateLocked(Object n);
 
+  /// No description provided for @isolateJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'justified'**
+  String get isolateJustified;
+
+  /// No description provided for @isolateJustifiednote.
+  ///
+  /// In en, this message translates to:
+  /// **'Isolating here is justified: a third of the panic, no rebellion.'**
+  String get isolateJustifiednote;
+
+  /// No description provided for @isolatePreventivenote.
+  ///
+  /// In en, this message translates to:
+  /// **'Preventive isolation of a country not known to be infected: full price.'**
+  String get isolatePreventivenote;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

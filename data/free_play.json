@@ -33,6 +33,9 @@
     "typeRevealInvestigations": 2,
     "isolationDelayDays": 1,
     "isolationMinDays": 7,
+    "isolationJustifiedPresence": 10,
+    "isolationJustifiedPanicMult": 0.3333,
+    "isolationJustifiedCostMult": 0.25,
     "normalEase": {
       "panicMult": 0.7,
       "days": 60,

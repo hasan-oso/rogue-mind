@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "note": "G11p: the price of an isolation follows its reason (a known infected country costs a third of the panic and starts no rebellion).",
+  "keys": {
+    "isolate.justified": {
+      "ar": "مبرَّر",
+      "tr": "haklı",
+      "en": "justified"
+    },
+    "isolate.justifiedNote": {
+      "ar": "العزل هنا مبرَّر: ثلث الذعر ولا عصيان.",
+      "tr": "Burada yalıtım haklı: panik üçte bir, isyan yok.",
+      "en": "Isolating here is justified: a third of the panic, no rebellion."
+    },
+    "isolate.preventiveNote": {
+      "ar": "عزل وقائي لبلد غير معروف إصابته: الثمن كامل.",
+      "tr": "Enfeksiyonu bilinmeyen ülkede önleyici yalıtım: tam bedel.",
+      "en": "Preventive isolation of a country not known to be infected: full price."
+    }
+  }
+}

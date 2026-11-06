@@ -281,7 +281,8 @@ void _beginnerBuy(Engine e, List<Map<String, dynamic>> abilities, String role, m
 }
 
 /// Finance type: "liquidity" - the next affordable-at-half-price ability, once per period.
-void _liquidity(Engine e, List<Map<String, dynamic>> abilities, {required bool bestFirst}) {
+/// G11p: the beginner sees the half-price offer too: he takes one of the open abilities at random (the good player takes the dearest).
+void _liquidity(Engine e, List<Map<String, dynamic>> abilities, {required bool bestFirst, math.Random? rnd}) {
   if (e.liquidityDaysLeft != 0) return;
   final owned = e.state.ownedAbilityIds;
   final open = abilities.where((a) {
@@ -290,7 +291,11 @@ void _liquidity(Engine e, List<Map<String, dynamic>> abilities, {required bool b
     final conf = (a['conflicts'] as List? ?? const []).cast<String>();
     return req.every(owned.contains) && !conf.any(owned.contains);
   }).toList();
-  open.sort((a, b) => bestFirst ? _cost(e, b['id'] as String).compareTo(_cost(e, a['id'] as String)) : _cost(e, a['id'] as String).compareTo(_cost(e, b['id'] as String)));
+  open.sort((a, b) => (bestFirst || rnd != null) ? _cost(e, b['id'] as String).compareTo(_cost(e, a['id'] as String)) : _cost(e, a['id'] as String).compareTo(_cost(e, b['id'] as String)));
+  if (rnd != null && open.length > 1) {
+    final k = rnd.nextInt(open.length);
+    open.insert(0, open.removeAt(k));
+  }
   for (final a in open) {
     if (_ok(e.apply(UseLiquidity(a['id'] as String)))) return;
   }
@@ -416,9 +421,14 @@ void _rescuerOps(Engine e, String bot, math.Random rnd) {
   // strongest known ones that have not been cut yet come first
   final known = e.state.regions.values.where((r) => r.isRevealed).toList()..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
   var cutNow = known.where((r) => (e.state.isolations[r.id] ?? const <String>{}).isNotEmpty).length;
+  // G11p: the good player cuts a country the moment it is known to be infected enough for the cut to be justified (`iso_at`, 12% by
+  // default) and keeps one cut at a time (`iso_max`): every cut costs points all the time, and a second one starves the shop.
+  // The beginner keeps his old habit: only a strongly infected country (35%), up to four at a time.
+  final isoAt = bot == 'bot_smart' ? (smartOpts['iso_at'] ?? 12) : (smartOpts['rnb_iso_at'] ?? 35);
+  final isoMax = bot == 'bot_smart' ? (smartOpts['iso_max'] ?? 1) : (smartOpts['rnb_iso_max'] ?? 4);
   for (final r in known) {
     final cut = e.state.isolations[r.id] ?? const <String>{};
-    if (cut.isEmpty && r.aiPresence >= (smartOpts['iso_at'] ?? 35) && authority > 60 && cutNow < (smartOpts['iso_max'] ?? 4)) {
+    if (cut.isEmpty && r.aiPresence >= isoAt && authority > 60 && cutNow < isoMax) {
       e.apply(SetIsolation(regionId: r.id, channel: 'fibre', on: true));
       if ((smartOpts['iso_cable'] ?? 1) == 1) e.apply(SetIsolation(regionId: r.id, channel: 'cable', on: true));
       cutNow++;
@@ -497,7 +507,7 @@ Cell runCell({
           // the beginner reads the situation like the good player (the same choice of actions) but only every few days
           if (day % _nb(role, 'act_every') == 0) _actions(e, role, 'bot_smart', rnd);
           if (role == 'rescuer' && day % _nb(role, 'ops_every') == 0) _rescuerOps(e, bot, rnd);
-          if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: false);
+          if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: false, rnd: rnd);
         case 'bot_smart':
           if (smartOpts['ability_actions'] == 1) _abilityActions(e, abilities, role, smart: true);
           if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: true);
@@ -520,6 +530,11 @@ Cell runCell({
           cell.countedDays++;
           if (e.state.globalVars.points < cheapest) cell.shortDays++;
         }
+      }
+      if (m == 0 && role == 'rescuer' && Platform.environment['SIM_TRACE'] == '1' && day % 10 == 0) {
+        final b = e.authorityBreakdown;
+        final cuts = e.state.isolations.values.fold(0, (n, s) => n + s.length);
+        print('trace d$day auth=${e.state.globalVars.authority.toStringAsFixed(1)} pts=${e.state.globalVars.points.toStringAsFixed(1)} loc=${e.state.globalVars.lossOfControl.toStringAsFixed(1)} cont=${e.state.globalVars.containmentProgress.toStringAsFixed(1)} cuts=$cuts known=${e.state.regions.values.where((r) => r.isRevealed).length} panic(att/spr/iso)=${b?.attention.toStringAsFixed(2)}/${b?.spread.toStringAsFixed(2)}/${b?.isolation.toStringAsFixed(2)}');
       }
       e.step();
     }

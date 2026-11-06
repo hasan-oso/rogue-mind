@@ -1,6 +1,6 @@
 {
     "schemaVersion": 1,
-    "note": "G11 spread channels (D82/D84). fibre: land links; cables: sea cables with landing points; satellite: slow channel to every region (jammed, never cut). Built by tool/geo/build_network.py.",
+    "note": "G11 spread channels (D82/D84). fibre: land links; cables: sea cables with landing points; satellite: slow channel to every region (G11p: an isolation cuts it completely; only the network type keeps part of it). Built by tool/geo/build_network.py.",
     "channels": {
         "fibre": {
             "speed": 1.0,
@@ -12,7 +12,7 @@
         },
         "satellite": {
             "speed": 0.25,
-            "jamFactor": 0.7
+            "jamFactor": 1.0
         }
     },
     "crossing": {

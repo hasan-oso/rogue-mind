@@ -1943,6 +1943,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get isolateJustified => 'justified';
+
+  @override
+  String get isolateJustifiednote =>
+      'Isolating here is justified: a third of the panic, no rebellion.';
+
+  @override
+  String get isolatePreventivenote =>
+      'Preventive isolation of a country not known to be infected: full price.';
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

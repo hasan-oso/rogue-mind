@@ -105,8 +105,38 @@ class RescuerRules {
     return left < 0 ? 0 : left;
   }
 
+  /// G11p: the price of an isolation follows its reason. A country known to be infected (investigated, its presence at or above
+  /// `isolationJustifiedPresence`) - or every country of a continent that holds such a country, cut as a whole - is a justified
+  /// isolation: the people see the danger, so it carries `isolationJustifiedPanicMult` of the panic and never starts a rebellion.
+  /// A preventive isolation of a healthy country keeps the full price.
+  double get justifiedPresence => _d('isolationJustifiedPresence');
+  double get justifiedPanicMult => _d('isolationJustifiedPanicMult');
+
+  /// The daily points (and world economy) a justified isolation costs, as a share of the full price (`isolationJustifiedCostMult`).
+  double get justifiedCostMult => _d('isolationJustifiedCostMult');
+
+  /// Points per day the isolation of [channel] in [regionId] costs right now (a justified one is cheaper).
+  double isolationCostFor(MatchState s, String regionId, String channel) => isolationCost(channel) * (isJustified(s, regionId, channel) ? justifiedCostMult : 1.0);
+
+  bool _knownInfected(RegionState r) => r.isRevealed && r.aiPresence >= justifiedPresence;
+
+  /// Is the isolation of [channel] in [regionId] justified right now?
+  bool isJustified(MatchState s, String regionId, String channel) {
+    final r = s.regions[regionId];
+    if (r == null) return false;
+    if (_knownInfected(r)) return true;
+    var anyKnown = false;
+    for (final x in s.regions.values) {
+      if (x.continent != r.continent) continue;
+      if (!(s.isolations[x.id]?.contains(channel) ?? false)) return false; // not the whole continent: a single healthy country is preventive
+      if (_knownInfected(x)) anyKnown = true;
+    }
+    return anyKnown;
+  }
+
   List<EngineEvent> setIsolation(MatchState s, {String? regionId, String? continent, required String channel, required bool on}) {
     final out = <EngineEvent>[];
+    final switchedOn = <RegionState>[];
     var locked = 0;
     for (final r in _targets(s, regionId, continent)) {
       if (!on && lockedDaysLeft(s, r.id, channel) > 0) {
@@ -126,7 +156,11 @@ class RescuerRules {
       }
       if (!changed) continue;
       out.add(IsolationChanged(r.id, channel, on));
-      if (on) out.addAll(onHarsh(s, r));
+      if (on) switchedOn.add(r);
+    }
+    // G11p: a rebellion only follows a preventive isolation (judged once the whole command is applied)
+    for (final r in switchedOn) {
+      if (!isJustified(s, r.id, channel)) out.addAll(onHarsh(s, r));
     }
     if (locked > 0 && out.isEmpty) return [const CommandRejected('Isolation is committed for the minimum days')]; // l10n-ok: engine message
     return out;
@@ -140,7 +174,7 @@ class RescuerRules {
       var t = 0.0;
       for (final e in s.isolations.entries) {
         for (final ch in e.value) {
-          t += isolationCost(ch);
+          t += isolationCostFor(s, e.key, ch);
         }
       }
       return t;
@@ -154,8 +188,9 @@ class RescuerRules {
       var bestCost = -1.0;
       for (final e in s.isolations.entries) {
         for (final ch in e.value) {
-          if (isolationCost(ch) > bestCost) {
-            bestCost = isolationCost(ch);
+          final c = isolationCostFor(s, e.key, ch);
+          if (c > bestCost) {
+            bestCost = c;
             bestRegion = e.key;
             bestCh = ch;
           }
@@ -172,7 +207,7 @@ class RescuerRules {
     for (final e in s.isolations.entries) {
       final region = s.regions[e.key]!;
       for (final ch in e.value) {
-        region.economy -= _ch('isolationEconomyDrainPerDay', ch);
+        region.economy -= _ch('isolationEconomyDrainPerDay', ch) * (isJustified(s, e.key, ch) ? justifiedCostMult : 1.0);
       }
     }
     return out;
@@ -246,9 +281,9 @@ class RescuerRules {
     final visibleMean = seen.isEmpty ? 0.0 : seen.fold(0.0, (a, r) => a + r.aiPresence) / seen.length;
     final fromSpread = _d('visibleSpreadPerDay') * visibleMean;
     var fromIsolation = 0.0;
-    for (final channels in s.isolations.values) {
-      for (final ch in channels) {
-        fromIsolation += _ch('isolationPanicPerDay', ch);
+    for (final e in s.isolations.entries) {
+      for (final ch in e.value) {
+        fromIsolation += _ch('isolationPanicPerDay', ch) * (isJustified(s, e.key, ch) ? justifiedPanicMult : 1.0);
       }
     }
     return (attention: fromAttention, spread: fromSpread, isolation: fromIsolation, total: fromAttention + fromSpread + fromIsolation);
