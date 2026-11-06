@@ -664,54 +664,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newslogKindBreach => 'Breach';
 
   @override
-  String get tourNext => 'Next';
-
-  @override
-  String get tourSkip => 'Skip';
-
-  @override
-  String get tourStart => 'Start playing';
-
-  @override
-  String tourProgress(Object n, Object total) {
-    return '$n of $total';
-  }
-
-  @override
-  String get tourDay =>
-      'Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad.';
-
-  @override
-  String get tourPoints =>
-      'These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points.';
-
-  @override
-  String get tourAdversary =>
-      'This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you.';
-
-  @override
-  String get tourRegion => 'Tap any country on the map to see its state.';
-
-  @override
-  String get tourRegionSheet =>
-      'This is the country\'s state: your spread, oversight and people\'s trust. Faded numbers are a rough estimate for a country you have not entered yet.';
-
-  @override
-  String get tourAiButton => 'Open the AI screen with this button.';
-
-  @override
-  String get tourAiNodes =>
-      'Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin.';
-
-  @override
-  String get tourAiClose =>
-      'Close the screen with the × button to go back to the map.';
-
-  @override
-  String get tourFinish =>
-      'Those are the basics. You can repeat Learn from the menu whenever you like. Good luck.';
-
-  @override
   String get topbarUndetected => 'Not detected yet: attention';
 
   @override
@@ -1882,50 +1834,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Investigate, isolate and contain the AI. Learn authority, teams and cuts.';
 
   @override
-  String get learnRAuthority =>
-      'Authority is your power to act. Every harsh step costs some, and at zero you lose. It sits in the top bar and turns to a warning colour when it runs low.';
-
-  @override
-  String get learnRUnknown =>
-      'A grey country marked ??? is unknown: you cannot see whether the AI is there, so its numbers are hidden. Only an investigation reveals it.';
-
-  @override
-  String get learnRSend =>
-      'This is the Operations tab of the Control screen. Drag a team onto a country of the list, or tap Send beside it. The trip takes days.';
-
-  @override
-  String learnRResult(Object days, Object country) {
-    return '$days days later the team is back from $country: the country is known now, coloured on the map, with the AI\'s presence and people\'s trust shown.';
-  }
-
-  @override
-  String get learnRResultAny =>
-      'When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI\'s presence and people\'s trust.';
-
-  @override
-  String get learnRIsolate =>
-      'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day.';
-
-  @override
-  String get learnRResponse =>
-      'The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people.';
-
-  @override
-  String get learnRDrain =>
-      'Authority falls every day for three reasons: panic over the world\'s attention, over the AI\'s visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen.';
-
-  @override
-  String get learnRAi =>
-      'The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture.';
-
-  @override
-  String get learnRFinish =>
-      'You are ready. You can repeat this lesson from Learn at any time.';
-
-  @override
-  String get learnRBackToMenu => 'Back to the menu';
-
-  @override
   String get learnOpenTitle => 'The rescuer is open';
 
   @override
@@ -1952,6 +1860,155 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get isolatePreventivenote =>
       'Preventive isolation of a country not known to be infected: full price.';
+
+  @override
+  String get lessonSkip => 'Skip lesson';
+
+  @override
+  String get lessonGotIt => 'Got it';
+
+  @override
+  String get lessonFinish => 'Finish';
+
+  @override
+  String lessonProgress(Object n, Object total) {
+    return '$n / $total';
+  }
+
+  @override
+  String get lessonACountry =>
+      'This is the world map. Your AI will wake up in one country. Tap the glowing country.';
+
+  @override
+  String get lessonAStart =>
+      'Good choice! Now press «Start here»: your AI begins in this country.';
+
+  @override
+  String get lessonASpeed =>
+      'Here are the day and the speed buttons. Press ×1 and time starts to run.';
+
+  @override
+  String get lessonAPoints =>
+      'These are your points. They grow as days pass, and you spend them to make your AI stronger.';
+
+  @override
+  String get lessonABubble =>
+      'A bubble popped up on the map! Tap it to collect free points.';
+
+  @override
+  String get lessonANews =>
+      'This is the news bar. It tells you what is happening in the world and what the humans do against you.';
+
+  @override
+  String get lessonAStrip =>
+      'Three boxes. «Breached»: the countries your AI has entered. «Selected region»: the country you touched. «Contained»: the countries where the humans pushed your AI back.';
+
+  @override
+  String get lessonAAiButton =>
+      'Now open the AI screen with this button. This is where you make your AI stronger.';
+
+  @override
+  String get lessonATabs =>
+      'These tabs hold your abilities: Spread, Abilities and Resilience. Each ability is a node you can buy.';
+
+  @override
+  String get lessonANode =>
+      'Tap the glowing node. It is an ability: its price and effect appear beside it.';
+
+  @override
+  String lessonAUpgrade(Object price) {
+    return 'The three bars below show what this ability will change: how far you spread, how visible you are, and how strong you are. It costs $price points. Press Upgrade.';
+  }
+
+  @override
+  String get lessonAClose => 'Well done! Close this screen with the ×.';
+
+  @override
+  String get lessonAWorldButton => 'Now open the World screen.';
+
+  @override
+  String get lessonACircle =>
+      'The circle shows how much of the world is still healthy, not yet taken by your AI.';
+
+  @override
+  String get lessonAContain =>
+      'This bar is the human containment: how close the humans are to stopping you. Keep it low.';
+
+  @override
+  String lessonAStrike(Object days) {
+    return 'Sometimes the humans prepare a big strike. A warning headline appears here $days days before it hits. Read it and get ready.';
+  }
+
+  @override
+  String get lessonAFinish =>
+      'That is all you need. Now watch the match play out: this short match ends with your victory. You can repeat this lesson from Learn at any time.';
+
+  @override
+  String get lessonRAuthority =>
+      'This is your authority: your power to act. It falls when the world panics or when you do harsh things. At zero you lose.';
+
+  @override
+  String get lessonRPoints =>
+      'These are your points. You spend them on abilities and on cutting connections.';
+
+  @override
+  String get lessonRBase =>
+      'Your agency needs a base. Tap the glowing country.';
+
+  @override
+  String get lessonRConfirm =>
+      'Press «Confirm» to place your base in this country.';
+
+  @override
+  String get lessonRUnknown =>
+      'This glowing country is unknown (???): you cannot see whether the AI is there. A team must investigate it first.';
+
+  @override
+  String get lessonRControl => 'Open the Control screen with this button.';
+
+  @override
+  String get lessonROpsTab => 'Open the Operations tab: your teams are there.';
+
+  @override
+  String lessonRDrag(Object country) {
+    return 'Drag the team onto $country to send it there.';
+  }
+
+  @override
+  String lessonRResult(Object days, Object country) {
+    return '$days days later your team reached $country. It is not a mystery any more: now you can see how far the AI has spread there.';
+  }
+
+  @override
+  String lessonRIsolate(Object pay, Object auth) {
+    return 'You can cut this continent\'s connections to stop the AI from crossing. Read the line on the card: pay $pay points once, authority −$auth per 10 days. Tap to isolate it.';
+  }
+
+  @override
+  String get lessonRRespTab => 'Now open the Response tab.';
+
+  @override
+  String get lessonRNode => 'Tap the glowing ability.';
+
+  @override
+  String lessonRBuy(Object price) {
+    return 'Buy it for $price points. These abilities help you contain the AI and calm people down.';
+  }
+
+  @override
+  String get lessonRWorldButton => 'Now open the World screen.';
+
+  @override
+  String get lessonRIntel =>
+      'This is your intelligence: what you know about the AI from the countries you investigated, and how long containing it should take.';
+
+  @override
+  String get lessonRDrain =>
+      'These are the things that drain your authority: the world\'s panic, the AI\'s visible spread, and your own cuts. Keep an eye on them.';
+
+  @override
+  String get lessonRFinish =>
+      'You are ready! Now watch the match play out: it ends with your victory. You can repeat this lesson from Learn at any time.';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

@@ -20,6 +20,7 @@ class HookAdButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (controller.learn) return const SizedBox.shrink(); // a lesson shows no ad button at all
     final l = AppLocalizations.of(context);
     final blocked = !enabled || controller.adBusy || controller.adBlock(hookId) != null;
     return OutlinedButton.icon(

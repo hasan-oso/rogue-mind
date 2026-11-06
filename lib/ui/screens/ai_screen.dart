@@ -62,7 +62,10 @@ class AiTabSpec {
 /// three bars at the bottom (spread, visibility, capability) that show a ghost piece with the expected effect of the
 /// selected node before it is bought.
 class AiScreen extends StatefulWidget {
-  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose, this.tabsBuilder, this.barsBuilder, this.showAuthority = false, this.tabNotifier});
+  const AiScreen({super.key, required this.controller, this.initialTab = 0, this.initialSelected, this.onClose, this.tabsBuilder, this.barsBuilder, this.showAuthority = false, this.tabNotifier, this.onNodeSelected});
+
+  /// G12a (the lessons): a node was touched.
+  final ValueChanged<String>? onNodeSelected;
 
   /// Other tabs (the rescuer's control screen, G11d); default: the four tabs of the AI.
   final List<AiTabSpec> Function(AppLocalizations l)? tabsBuilder;
@@ -177,6 +180,7 @@ class _AiScreenState extends State<AiScreen> {
                   const SizedBox(width: AppSizes.space4),
                   Expanded(
                     child: Row(
+                      key: const Key('ai_tabs'),
                       children: [
                         for (var i = 0; i < tabs.length; i++) ...[
                           Expanded(child: _TabButton(key: Key('ai_tab_$i'), iconId: tabs[i].$1, label: tabs[i].$2, count: _ownedCount(specs[i].branches), selected: i == _tab, onTap: () {
@@ -331,7 +335,10 @@ class _AiScreenState extends State<AiScreen> {
                     pulse: _stateOf(a) == NodeState.available && c.state.globalVars.points >= c.abilityCost(a['id'] as String),
                     selected: _selected == a['id'],
                     semanticLabel: _t(a['name'], lang),
-                    onTap: () => setState(() => _selected = a['id'] as String),
+                    onTap: () {
+                      setState(() => _selected = a['id'] as String);
+                      widget.onNodeSelected?.call(a['id'] as String);
+                    },
                   ),
                 ),
             ],

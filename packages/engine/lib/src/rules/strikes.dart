@@ -21,10 +21,11 @@ class StrikePlanItem {
 /// resumed. Each strike is announced `warnDays` days ahead (a headline) and then lands: its effects are applied (scaled by the
 /// difficulty) and a [StrikeHit] says which countries it hit (rings on the map, a window).
 class StrikeSimulator {
-  StrikeSimulator({required Map<String, dynamic> config, required String role, required String difficulty, required int seed})
+  /// [planOverride] (G12a, a lesson): this plan instead of the one drawn from the seed.
+  StrikeSimulator({required Map<String, dynamic> config, required String role, required String difficulty, required int seed, List<StrikePlanItem>? planOverride})
       : warnDays = ((config['schedule'] as Map<String, dynamic>)['warnDays'] as num).toInt(),
         scale = (((config['scale'] as Map<String, dynamic>)[role] as Map<String, dynamic>)[difficulty] as num).toDouble(),
-        plan = _draw(config, role, difficulty, seed);
+        plan = planOverride ?? _draw(config, role, difficulty, seed);
 
   final int warnDays;
   final double scale;

@@ -25,7 +25,11 @@ class MatchTopBar extends StatelessWidget {
     this.authorityMax = 150,
     this.lockedSpeeds = const {},
     this.onLockedSpeed,
+    this.fastSpeeds = true,
   });
+
+  /// The x2 / x4 buttons (they open with an ad): a lesson leaves them out, it shows no ad at all.
+  final bool fastSpeeds;
 
   /// Speeds that are still locked in this match (x2 / x4 until an ad unlocks them); they show a lock.
   final Set<int> lockedSpeeds;
@@ -86,9 +90,11 @@ class MatchTopBar extends StatelessWidget {
             icon: Icon(speed == 0 ? AppIcons.play : AppIcons.pause, color: AppColors.primary),
             onPressed: onTogglePause,
           ),
-          _SpeedButton(label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
+          _SpeedButton(key: const Key('speed_1'), label: l.topbarSpeedX(nf.n(1)), targetSpeed: 1, currentSpeed: speed, onSelected: onSpeedChanged),
+          if (fastSpeeds) ...[
           _SpeedButton(key: const Key('speed_2'), label: l.topbarSpeedX(nf.n(2)), targetSpeed: 2, currentSpeed: speed, locked: lockedSpeeds.contains(2), onSelected: lockedSpeeds.contains(2) ? (s) => onLockedSpeed?.call(s) : onSpeedChanged),
           _SpeedButton(key: const Key('speed_4'), label: l.topbarSpeedX(nf.n(4)), targetSpeed: 4, currentSpeed: speed, locked: lockedSpeeds.contains(4), onSelected: lockedSpeeds.contains(4) ? (s) => onLockedSpeed?.call(s) : onSpeedChanged),
+          ],
           const SizedBox(width: AppSizes.space8),
 
           if (authority != null) ...[

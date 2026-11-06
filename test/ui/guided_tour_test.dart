@@ -9,16 +9,14 @@ import 'package:zerooversight/services/match_controller.dart';
 import 'package:zerooversight/services/match_save.dart';
 import 'package:zerooversight/services/new_game_config.dart';
 import 'package:zerooversight/services/progress_service.dart';
+import 'package:zerooversight/ui/lesson/lesson.dart';
 import 'package:zerooversight/ui/map/world_image.dart';
-import 'package:zerooversight/ui/screens/ai_screen.dart';
 import 'package:zerooversight/ui/screens/home_screen.dart';
 import 'package:zerooversight/ui/screens/match_result_screen.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
-import 'package:zerooversight/ui/widgets/guided_tour.dart';
-import 'package:zerooversight/ui/widgets/region_sheet.dart';
 
-/// G11f: "Learn" - a guided free-play match of nine hints that follow the real screens, skippable, in the three languages;
-/// it costs no energy, is never saved, and pays nothing.
+/// G11f / G12a: "Learn" basics: the lesson state machine (an action step moves on only with its condition, an explaining step only with
+/// "Got it", the closing run), Learn is never saved and pays nothing, the menu opens the chooser, and a normal match has no lesson.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -51,129 +49,88 @@ void main() {
     return c;
   }
 
-  Future<void> pumpMatch(WidgetTester tester, MatchController c, {bool learn = true, String locale = 'en'}) async {
-    tester.view.physicalSize = const Size(1280, 720);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.darkTheme,
-        locale: Locale(locale),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, learn: learn, startSequence: false, askStartRegion: false),
-      ),
-    );
-    await frames(tester);
-  }
+  LessonCtx ctxOf(MatchController c) => LessonCtx(c: c, tab: ValueNotifier<int>(0), showScreen: (s, {int tab = 0}) {}, closeScreens: () {}, focusOn: (_) {});
 
-  Future<void> leave(WidgetTester tester) => tester.pumpWidget(const SizedBox());
+  testWidgets('the lesson state machine: Got it only on explaining steps, an action step only by its condition, then the closing run', (tester) async {
+    final c = controller()..setSpeed(0);
+    var flag = false;
+    var finished = 0;
+    var entered = <String>[];
+    final plan = LessonPlan(kind: LearnLesson.ai, steps: [
+      LessonStep(id: 'one', group: 1, text: (l, nf, x) => 'one', onEnter: (x) => entered.add('one')),
+      LessonStep(id: 'two', group: 2, text: (l, nf, x) => 'two', done: (x) => flag, onEnter: (x) => entered.add('two')),
+      LessonStep(id: 'three', group: 2, text: (l, nf, x) => 'three', onEnter: (x) => entered.add('three')),
+    ]);
+    expect(plan.groups, 2, reason: 'steps of one group share a number');
+    final lesson = LessonController(plan: plan, ctx: ctxOf(c), onFinish: () => finished++);
+    lesson.begin();
+    expect(lesson.step.id, 'one');
+    expect(lesson.groupNumber, 1);
+    expect(c.speed, 0, reason: 'the match waits while a step is showing');
 
-  Future<void> next(WidgetTester tester) async {
-    await tester.tap(find.byKey(const Key('tour_next')));
-    await frames(tester);
-  }
+    lesson.poke();
+    expect(lesson.step.id, 'one', reason: 'an explaining step does not move on by itself');
+    lesson.gotIt();
+    expect(lesson.step.id, 'two');
+    expect(lesson.groupNumber, 2);
 
-  testWidgets('the nine steps follow the real screens; finishing resumes the match at its speed', (tester) async {
-    final c = controller();
-    await pumpMatch(tester, c);
+    lesson.gotIt();
+    expect(lesson.step.id, 'two', reason: 'Got it does nothing on an action step');
+    lesson.poke();
+    expect(lesson.step.id, 'two', reason: 'the condition does not hold yet');
+    flag = true;
+    lesson.poke();
+    expect(lesson.step.id, 'three', reason: 'the real change moved the step on');
+    expect(lesson.groupNumber, 2);
+    expect(lesson.isLast, isTrue);
 
-    expect(find.byKey(const Key('tour_card')), findsOneWidget);
-    expect(find.textContaining('current day out of 240'), findsOneWidget);
-    expect(find.text('1 of 9'), findsOneWidget);
-    expect(c.speed, 0, reason: 'the match waits while the tour talks');
-
-    await next(tester);
-    expect(find.textContaining('your points'), findsOneWidget);
-    await next(tester);
-    expect(find.textContaining('humans and their countermeasures'), findsOneWidget);
-    await next(tester);
-    expect(find.textContaining('Tap any country'), findsOneWidget);
-
-    // step 4 waits for a tap on the map; going on without one opens a country sheet for step 5
-    await next(tester);
-    expect(find.textContaining('the country\'s state'), findsOneWidget);
-    expect(find.byType(RegionSheet), findsOneWidget);
-
-    await next(tester);
-    expect(find.textContaining('Open the AI screen'), findsOneWidget);
-    expect(find.byType(RegionSheet), findsNothing, reason: 'the sheet closes so the bottom bar can be shown');
-
-    // the player taps the AI button: the tour moves on by itself and stays above the new screen
-    await tester.tap(find.byKey(const Key('btn_ai')));
-    await frames(tester);
-    expect(find.byType(AiScreen), findsOneWidget);
-    expect(find.textContaining('Each node is an ability'), findsOneWidget);
-    expect(find.byKey(const Key('tour_card')), findsOneWidget);
-
-    await next(tester);
-    expect(find.textContaining('Close the screen'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('ai_close')));
-    await frames(tester);
-    expect(find.byType(AiScreen), findsNothing);
-    expect(find.textContaining('basics'), findsOneWidget);
-    expect(find.text('9 of 9'), findsOneWidget);
-    expect(find.byKey(const Key('tour_skip')), findsNothing, reason: 'nothing to skip at the last step');
-
-    await next(tester); // "Start playing"
-    expect(find.byKey(const Key('tour_card')), findsNothing);
-    expect(c.speed, 1, reason: 'the match goes on at the speed it had');
-    c.setSpeed(0); // stop the day timer before the test ends
-    await leave(tester);
-  });
-
-  testWidgets('Skip ends the tour at once and the match resumes', (tester) async {
-    final c = controller();
-    await pumpMatch(tester, c);
-    expect(c.speed, 0);
-    await tester.tap(find.byKey(const Key('tour_skip')));
-    await frames(tester);
-    expect(find.byKey(const Key('tour_card')), findsNothing);
-    expect(c.speed, 1);
+    lesson.gotIt();
+    expect(lesson.closing, isTrue);
+    expect(finished, 1);
+    lesson.gotIt();
+    lesson.poke();
+    expect(finished, 1, reason: 'the closing run starts once');
+    expect(entered, ['one', 'two', 'three']);
+    lesson.end();
+    expect(lesson.ended, isTrue);
     c.setSpeed(0);
-    await leave(tester);
   });
 
-  testWidgets('a normal match (not Learn) has no hints at all', (tester) async {
-    final c = controller(learn: false);
-    await pumpMatch(tester, c, learn: false);
-    expect(find.byKey(const Key('tour_card')), findsNothing);
-    expect(c.speed, 1);
-    c.setSpeed(0);
-    await leave(tester);
+  testWidgets('a step that waits for days runs the clock until its condition holds, then stops it and shows', (tester) async {
+    final c = controller()..setSpeed(0);
+    final plan = LessonPlan(kind: LearnLesson.ai, steps: [
+      LessonStep(id: 'wait', group: 1, text: (l, nf, x) => 'wait', runUntil: (x) => x.c.state.day >= 2),
+      LessonStep(id: 'end', group: 2, text: (l, nf, x) => 'end'),
+    ]);
+    final lesson = LessonController(plan: plan, ctx: ctxOf(c), onFinish: () {});
+    lesson.begin();
+    expect(lesson.pending, isTrue);
+    expect(c.speed, 1, reason: 'the days pass');
+    lesson.gotIt();
+    expect(lesson.step.id, 'wait', reason: 'nothing is shown, nothing moves, until the days have passed');
+    c.stepDay();
+    lesson.poke();
+    expect(lesson.pending, isTrue);
+    c.stepDay();
+    lesson.poke();
+    expect(lesson.pending, isFalse);
+    expect(c.speed, 0, reason: 'the clock stops when the step is shown');
+    lesson.end();
   });
 
-  testWidgets('the steps wait for what the player does: a tap on a country, opening and closing the AI screen', (tester) async {
-    var done = false;
-    final t = GuidedTourController(onFinished: (_) => done = true);
-    expect(t.step.id, 'day');
-    t.regionTapped();
-    expect(t.step.id, 'day', reason: 'a region tap only counts on the region step');
-    for (var i = 0; i < 3; i++) {
-      t.next();
-    }
-    expect(t.step.id, 'region');
-    t.aiOpened();
-    expect(t.step.id, 'region');
-    t.regionTapped();
-    expect(t.step.id, 'region_sheet');
-    t.next();
-    expect(t.step.id, 'ai_button');
-    t.aiClosed();
-    expect(t.step.id, 'ai_button');
-    t.aiOpened();
-    expect(t.step.id, 'ai_nodes');
-    t.next();
-    expect(t.step.id, 'ai_close');
-    t.aiClosed();
-    expect(t.step.id, 'finish');
-    expect(t.isLast, isTrue);
-    t.next();
-    expect(done, isTrue);
-    expect(t.finished, isTrue);
+  testWidgets('only the country a step names counts for a touch on the map', (tester) async {
+    final c = controller()..setSpeed(0);
+    final plan = LessonPlan(kind: LearnLesson.ai, steps: [
+      LessonStep(id: 'tap', group: 1, text: (l, nf, x) => 'tap', onlyRegion: (x) => 'amavi', done: (x) => x.pendingBase == 'amavi'),
+      LessonStep(id: 'end', group: 2, text: (l, nf, x) => 'end'),
+    ]);
+    final lesson = LessonController(plan: plan, ctx: ctxOf(c), onFinish: () {});
+    lesson.begin();
+    expect(lesson.allowsRegion('amavi'), isTrue);
+    expect(lesson.allowsRegion('lirren'), isFalse);
+    lesson.advance();
+    expect(lesson.allowsRegion('lirren'), isFalse, reason: 'a step with no country takes no map touch');
+    lesson.end();
   });
 
   testWidgets('Learn is never saved: no match to continue appears', (tester) async {
@@ -186,7 +143,7 @@ void main() {
     await MatchSaveStore.clear();
   });
 
-  testWidgets('the result of a Learn match pays no research and unlocks nothing', (tester) async {
+  testWidgets('the result of a Learn match pays no research and unlocks nothing, and shows no ad, share or replay', (tester) async {
     final c = controller()..setSpeed(0);
     final p = ProgressService.instance..resetForTests();
     final before = p.research;
@@ -196,26 +153,42 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('en'),
-        home: MatchResultScreen(scenarioId: 'free_rogue', difficulty: 'normal', endingId: 'win', finalState: c.state, learn: true),
+        home: MatchResultScreen(scenarioId: 'free_rogue', difficulty: 'normal', endingId: 'win', finalState: c.state, learn: true, totalDays: 60),
       ),
     );
     await frames(tester);
     expect(p.research, before);
     expect(p.rescuerUnlocked, isFalse);
     expect(p.totalWins, 0);
-    await leave(tester);
+    expect(find.byKey(const Key('result_replay')), findsNothing);
+    expect(find.byKey(const Key('result_share')), findsNothing);
+    expect(find.textContaining('/ 60'), findsNothing);
+    expect(find.textContaining('60'), findsWidgets, reason: 'the result counts the lesson\'s 60 days, not 240');
+    await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('Arabic and Turkish: the hints are translated, with Latin digits', (tester) async {
-    final c = controller();
-    await pumpMatch(tester, c, locale: 'ar');
-    expect(find.textContaining('اليوم الحالي من 240'), findsOneWidget);
-    expect(find.text('1 من 9'), findsOneWidget);
-    await leave(tester);
-    await pumpMatch(tester, controller(), locale: 'tr');
-    expect(find.textContaining('240 günün'), findsOneWidget);
-    expect(find.text('Geç'), findsOneWidget);
-    await leave(tester);
+  testWidgets('a normal match (not Learn) has no lesson at all, and keeps its x2 / x4 buttons', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+    final c = controller(learn: false);
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.darkTheme,
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, startSequence: false, askStartRegion: false),
+    ));
+    await frames(tester);
+    expect(find.byKey(const Key('lesson_bubble')), findsNothing);
+    expect(find.byKey(const Key('lesson_skip')), findsNothing);
+    expect(find.byKey(const Key('speed_2')), findsOneWidget);
+    expect(c.speed, 1);
+    c.setSpeed(0);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('the menu Learn button opens the chooser, and its AI card a Learn match without touching the energy', (tester) async {
@@ -237,13 +210,16 @@ void main() {
     await frames(tester);
     await tester.tap(find.byKey(const Key('menu_learn')));
     await frames(tester);
-    await tester.tap(find.byKey(const Key('learn_card_ai'))); // G11n: Learn first asks which lesson; the first card is this one
+    await tester.tap(find.byKey(const Key('learn_card_ai')));
     await frames(tester);
     final screen = tester.widget<MatchScreen>(find.byType(MatchScreen));
     expect(screen.learn, isTrue);
     expect(screen.scenarioId, 'free_rogue');
     expect(screen.setup!.aiTypeId, 'chat');
     expect(p.energy.current(DateTime.now()), 3, reason: 'Learn costs no energy');
+    expect(find.byKey(const Key('lesson_bubble')), findsOneWidget);
+    LessonController.debugCurrent!.end();
+    await tester.pump();
     await tester.pumpWidget(const SizedBox());
   });
 }

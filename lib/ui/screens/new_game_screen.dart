@@ -13,7 +13,7 @@ import '../widgets/energy_bar.dart';
 import '../widgets/glass_panel.dart';
 import '../widgets/lab_board.dart';
 import '../widgets/setup_widgets.dart';
-import '../widgets/guided_tour.dart';
+import '../lesson/lesson.dart';
 import '../widgets/unlock_row.dart';
 import 'learn_chooser.dart';
 import 'match_screen.dart';

@@ -17,10 +17,9 @@ import 'package:zerooversight/services/progress_service.dart';
 import 'package:zerooversight/ui/map/world_geometry.dart';
 import 'package:zerooversight/ui/map/world_image.dart';
 import 'package:zerooversight/ui/screens/match_result_screen.dart';
-import 'package:zerooversight/ui/screens/match_screen.dart';
 import 'package:zerooversight/ui/share/share_card.dart';
 
-/// G11f: Arabic golden pictures - the end screen, the share card and a "Learn" hint: docs/ref/g11f_{result,share_card,learn}_ar.png.
+/// G11f: Arabic golden pictures - the end screen and the share card: docs/ref/g11f_{result,share_card}_ar.png (the Learn pictures moved to g12a_lesson_test.dart).
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -134,36 +133,5 @@ void main() {
     final bytes = (await tester.runAsync(() => renderShareCard(data, geo)))!;
     File('docs/ref/g11f_share_card_ar.png').writeAsBytesSync(bytes);
     expect(bytes.length, greaterThan(20000));
-  });
-
-  testWidgets('golden: a Learn hint over the match (the AI button step)', (tester) async {
-    if (!await loadFonts()) return markTestSkipped('no Arabic-capable system font');
-    phone(tester);
-    final c = rogue();
-    // G11k: the picture must not depend on the clock. The pumps below add up to exactly one day at x1 (3000 ms), so a running
-    // simulation put a day step (and maybe an event window) on the knife edge of the last pump; the hint does not need time to pass.
-    c.setSpeed(0);
-    await tester.runAsync(() => SvgIcons.preload(['tab_ai', 'globe', 'points']));
-    final key = GlobalKey();
-    await tester.pumpWidget(RepaintBoundary(
-      key: key,
-      child: app(MatchScreen(scenarioId: c.scenarioId, difficulty: 'normal', controller: c, learn: true, startSequence: false, askStartRegion: false)),
-    ));
-    await tester.pump();
-    for (var i = 0; i < 3; i++) {
-      await tester.pump(const Duration(milliseconds: 300));
-    }
-    // three Next presses and the country step: the card then points at the AI button
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(find.byKey(const Key('tour_next')));
-      await tester.pump(const Duration(milliseconds: 300));
-    }
-    await tester.tap(find.byKey(const Key('tour_next'))); // the "tap a country" step
-    await tester.pump(const Duration(milliseconds: 600));
-    await tester.tap(find.byKey(const Key('tour_next'))); // the country sheet step
-    await tester.pump(const Duration(milliseconds: 600));
-    await capture(tester, key, 'docs/ref/g11f_learn_ar.png');
-    c.setSpeed(0);
-    await tester.pumpWidget(const SizedBox());
   });
 }

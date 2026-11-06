@@ -662,53 +662,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newslogKindBreach => 'اختراق';
 
   @override
-  String get tourNext => 'التالي';
-
-  @override
-  String get tourSkip => 'تخطي';
-
-  @override
-  String get tourStart => 'ابدأ اللعب';
-
-  @override
-  String tourProgress(Object n, Object total) {
-    return '$n من $total';
-  }
-
-  @override
-  String get tourDay =>
-      'هنا اليوم الحالي من 240 وأزرار السرعة: إيقاف، ×1، ×2، ×4. اليوم الواحد خمس ثوانٍ عند ×1، و×2 و×4 يُفتحان بإعلان.';
-
-  @override
-  String get tourPoints =>
-      'هذه نقاطك. تزداد كل يوم، وتظهر فقاعات فوق الخريطة: المسها لتجمع نقاطاً إضافية.';
-
-  @override
-  String get tourAdversary =>
-      'هذا شريط البشر وإجراءاتهم المضادة. كلما امتلأ اقتربوا من إيقافك.';
-
-  @override
-  String get tourRegion => 'انقر على أي بلد في الخريطة لترى حالته.';
-
-  @override
-  String get tourRegionSheet =>
-      'هذه حالة البلد: انتشارك فيه، والرقابة، وثقة الناس. الأرقام الباهتة تقدير تقريبي لبلد لم تخترقه بعد.';
-
-  @override
-  String get tourAiButton => 'افتح شاشة «الذكاء» من هذا الزر.';
-
-  @override
-  String get tourAiNodes =>
-      'كل عقدة قدرة. المس عقدة لترى سعرها وأثرها؛ الأشرطة الشبحية تُريك ما سيتغير قبل أن تدفع. اشترِ الأرخص لتبدأ.';
-
-  @override
-  String get tourAiClose => 'أغلق الشاشة بزر × لتعود إلى الخريطة.';
-
-  @override
-  String get tourFinish =>
-      'هذه أساسيات اللعبة. يمكنك إعادة «تعلّم» متى شئت من القائمة. حظاً موفقاً.';
-
-  @override
   String get topbarUndetected => 'لم يُكتشف بعد: الانتباه';
 
   @override
@@ -1861,50 +1814,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'حقّق وعزل واحتوِ الذكاء. تعلّم السلطة والفرق وقطع الاتصال.';
 
   @override
-  String get learnRAuthority =>
-      'السلطة هي قدرتك على التصرف. كل خطوة قاسية تستهلك جزءاً منها، وإن بلغت الصفر خسرت. تجدها في الشريط العلوي، ويتحول لونها إلى لون التحذير حين تقترب من الصفر.';
-
-  @override
-  String get learnRUnknown =>
-      'البلد الرمادي المكتوب عليه ؟؟؟ مجهول: لا تعرف إن كان الذكاء فيه، فأرقامه مخفية. لا يكشفه إلا التحقيق.';
-
-  @override
-  String get learnRSend =>
-      'هذه تبويبة العمليات في شاشة التحكم. اسحب فريقاً وأفلته على بلد من القائمة، أو اضغط «أرسل» بجانبه. الرحلة تستغرق أياماً.';
-
-  @override
-  String learnRResult(Object days, Object country) {
-    return 'بعد $days من الأيام عاد الفريق من $country: صار البلد معروفاً وملوّناً على الخريطة، وتظهر فيه نسبة وجود الذكاء وثقة الناس.';
-  }
-
-  @override
-  String get learnRResultAny =>
-      'حين ينهي الفريق تحقيقه يصبح البلد معروفاً: يتلوّن على الخريطة وتظهر فيه نسبة وجود الذكاء وثقة الناس.';
-
-  @override
-  String get learnRIsolate =>
-      'تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح دفعته مرة واحدة وأثره على السلطة. العزل يوقف عبور الذكاء، ثمنه دفعة عند التفعيل ثم اقتصاد وذعر كل يوم.';
-
-  @override
-  String get learnRResponse =>
-      'تبويب الاستجابة: قدرات البنية التحتية والمجتمع والاستجابة. اشترِها بنقاطك لاحتواء الذكاء وطمأنة الناس.';
-
-  @override
-  String get learnRDrain =>
-      'تنخفض سلطتك كل يوم لثلاثة أسباب: ذعر من انتباه العالم، وذعر من الانتشار المرئي للذكاء، وذعر من العزل الذي فرضتَه. والخطوة القاسية في بلد قليل الثقة تكلّفك سلطة فوراً. تراها هنا في شاشة العالم.';
-
-  @override
-  String get learnRAi =>
-      'تبويب الذكاء يعرض ما تعرفه عنه: خريطة البلدان التي حققتَ فيها (الرمادي = لا معلومات)، وعدد البلدان المعروفة، والوقت المتوقع لاحتوائه. كلما حققتَ أكثر صارت الصورة أوضح.';
-
-  @override
-  String get learnRFinish =>
-      'أنت جاهز. يمكنك إعادة هذا الدرس من «تعلّم» في أي وقت.';
-
-  @override
-  String get learnRBackToMenu => 'العودة إلى القائمة';
-
-  @override
   String get learnOpenTitle => 'المنقذ مفتوح الآن';
 
   @override
@@ -1930,6 +1839,153 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get isolatePreventivenote =>
       'عزل وقائي لبلد غير معروف إصابته: الثمن كامل.';
+
+  @override
+  String get lessonSkip => 'تخطي الدرس';
+
+  @override
+  String get lessonGotIt => 'فهمت';
+
+  @override
+  String get lessonFinish => 'إنهاء';
+
+  @override
+  String lessonProgress(Object n, Object total) {
+    return '$n من $total';
+  }
+
+  @override
+  String get lessonACountry =>
+      'هذه خريطة العالم. سيستيقظ ذكاؤك الاصطناعي في بلد واحد. المس البلد المضيء.';
+
+  @override
+  String get lessonAStart =>
+      'اختيار جيد! الآن اضغط «ابدأ هنا»: سيبدأ ذكاؤك في هذا البلد.';
+
+  @override
+  String get lessonASpeed =>
+      'هنا اليوم وأزرار السرعة. اضغط ×1 ليبدأ الوقت بالجريان.';
+
+  @override
+  String get lessonAPoints =>
+      'هذه نقاطك. تزداد مع مرور الأيام، وتنفقها لتقوية ذكائك.';
+
+  @override
+  String get lessonABubble =>
+      'ظهرت فقاعة على الخريطة! المسها لتجمع نقاطاً مجانية.';
+
+  @override
+  String get lessonANews =>
+      'هذا شريط الأخبار. يخبرك بما يحدث في العالم وبما يفعله البشر ضدك.';
+
+  @override
+  String get lessonAStrip =>
+      'ثلاثة مربعات. «مخترَق»: البلدان التي دخلها ذكاؤك. «المنطقة المحددة»: البلد الذي لمسته. «محتوى»: البلدان التي أرجعه البشر منها.';
+
+  @override
+  String get lessonAAiButton =>
+      'الآن افتح شاشة الذكاء بهذا الزر. من هنا تقوّي ذكاءك.';
+
+  @override
+  String get lessonATabs =>
+      'هذه التبويبات تضم قدراتك: الانتشار والقدرات والمقاومة. كل قدرة عقدة يمكنك شراؤها.';
+
+  @override
+  String get lessonANode =>
+      'المس العقدة المضيئة. إنها قدرة: يظهر سعرها وأثرها على اليمين.';
+
+  @override
+  String lessonAUpgrade(Object price) {
+    return 'الأشرطة الثلاثة تُظهر ما ستغيّره هذه القدرة: مدى انتشارك، ومدى ظهورك، ومدى قوتك. تكلفتها $price نقطة. اضغط «طوّر».';
+  }
+
+  @override
+  String get lessonAClose => 'أحسنت! أغلق هذه الشاشة بزر ×.';
+
+  @override
+  String get lessonAWorldButton => 'الآن افتح شاشة العالم.';
+
+  @override
+  String get lessonACircle =>
+      'الدائرة تُظهر كم بقي من العالم سليماً، لم يأخذه ذكاؤك بعد.';
+
+  @override
+  String get lessonAContain =>
+      'هذا الشريط هو احتواء البشر: كم اقتربوا من إيقافك. أبقِه منخفضاً.';
+
+  @override
+  String lessonAStrike(Object days) {
+    return 'أحياناً يجهّز البشر ضربة كبيرة. يظهر هنا عنوان تحذير قبل $days أيام من وقوعها. اقرأه واستعد.';
+  }
+
+  @override
+  String get lessonAFinish =>
+      'هذا كل ما تحتاجه. الآن شاهد المباراة تكتمل: هذه المباراة القصيرة تنتهي بفوزك. يمكنك إعادة الدرس من «تعلّم» متى شئت.';
+
+  @override
+  String get lessonRAuthority =>
+      'هذه سلطتك: قدرتك على التصرف. تنقص حين يذعر العالم أو حين تفعل أشياء قاسية. وإن بلغت الصفر خسرت.';
+
+  @override
+  String get lessonRPoints =>
+      'هذه نقاطك. تنفقها على القدرات وعلى قطع الاتصالات.';
+
+  @override
+  String get lessonRBase => 'تحتاج هيئتك إلى مقر. المس البلد المضيء.';
+
+  @override
+  String get lessonRConfirm => 'اضغط «تأكيد» لتضع مقرك في هذا البلد.';
+
+  @override
+  String get lessonRUnknown =>
+      'هذا البلد المضيء مجهول (؟؟؟): لا تعرف إن كان الذكاء فيه. يجب أن يحقق فيه فريق أولاً.';
+
+  @override
+  String get lessonRControl => 'افتح شاشة التحكم بهذا الزر.';
+
+  @override
+  String get lessonROpsTab => 'افتح تبويب العمليات: فرقك هناك.';
+
+  @override
+  String lessonRDrag(Object country) {
+    return 'اسحب الفريق وأفلته على $country لترسله إليه.';
+  }
+
+  @override
+  String lessonRResult(Object days, Object country) {
+    return 'بعد $days أيام وصل فريقك إلى $country. لم يعد لغزاً: الآن ترى إلى أي مدى انتشر الذكاء هناك.';
+  }
+
+  @override
+  String lessonRIsolate(Object pay, Object auth) {
+    return 'يمكنك قطع اتصالات هذه القارة لمنع الذكاء من العبور. اقرأ السطر على البطاقة: دفعة $pay نقطة مرة واحدة، والسلطة −$auth كل 10 أيام. المس لتعزلها.';
+  }
+
+  @override
+  String get lessonRRespTab => 'الآن افتح تبويب الاستجابة.';
+
+  @override
+  String get lessonRNode => 'المس القدرة المضيئة.';
+
+  @override
+  String lessonRBuy(Object price) {
+    return 'اشترِها بـ $price نقطة. هذه القدرات تساعدك على احتواء الذكاء وتهدئة الناس.';
+  }
+
+  @override
+  String get lessonRWorldButton => 'الآن افتح شاشة العالم.';
+
+  @override
+  String get lessonRIntel =>
+      'هذه استخباراتك: ما تعرفه عن الذكاء من البلدان التي حققت فيها، والوقت المتوقع لاحتوائه.';
+
+  @override
+  String get lessonRDrain =>
+      'هذه الأشياء التي تستنزف سلطتك: ذعر العالم، وانتشار الذكاء الظاهر، وقطوعاتك أنت. راقبها.';
+
+  @override
+  String get lessonRFinish =>
+      'أنت جاهز! الآن شاهد المباراة تكتمل: تنتهي بفوزك. يمكنك إعادة الدرس من «تعلّم» متى شئت.';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

@@ -441,30 +441,6 @@
   "newslogKindAction": "Your move",
   "newslogKindOpponent": "Adversary",
   "newslogKindBreach": "Breach",
-  "tourNext": "Next",
-  "tourSkip": "Skip",
-  "tourStart": "Start playing",
-  "tourProgress": "{n} of {total}",
-  "@tourProgress": {
-    "description": "tour.progress",
-    "placeholders": {
-      "n": {
-        "type": "Object"
-      },
-      "total": {
-        "type": "Object"
-      }
-    }
-  },
-  "tourDay": "Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad.",
-  "tourPoints": "These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points.",
-  "tourAdversary": "This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you.",
-  "tourRegion": "Tap any country on the map to see its state.",
-  "tourRegionSheet": "This is the country's state: your spread, oversight and people's trust. Faded numbers are a rough estimate for a country you have not entered yet.",
-  "tourAiButton": "Open the AI screen with this button.",
-  "tourAiNodes": "Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin.",
-  "tourAiClose": "Close the screen with the × button to go back to the map.",
-  "tourFinish": "Those are the basics. You can repeat Learn from the menu whenever you like. Good luck.",
   "topbarUndetected": "Not detected yet: attention",
   "startChooseTitle": "Choose your starting region",
   "startChooseHint": "Tap a region to be your first base: it is revealed and gains oversight and trust.",
@@ -1155,28 +1131,6 @@
   "learnCardAiBody": "Spread across the world without being caught. Learn the clock, the abilities and the AI screen.",
   "learnCardRescuerTitle": "The rescuer",
   "learnCardRescuerBody": "Investigate, isolate and contain the AI. Learn authority, teams and cuts.",
-  "learnRAuthority": "Authority is your power to act. Every harsh step costs some, and at zero you lose. It sits in the top bar and turns to a warning colour when it runs low.",
-  "learnRUnknown": "A grey country marked ??? is unknown: you cannot see whether the AI is there, so its numbers are hidden. Only an investigation reveals it.",
-  "learnRSend": "This is the Operations tab of the Control screen. Drag a team onto a country of the list, or tap Send beside it. The trip takes days.",
-  "learnRResult": "{days} days later the team is back from {country}: the country is known now, coloured on the map, with the AI's presence and people's trust shown.",
-  "@learnRResult": {
-    "description": "learn.r_result",
-    "placeholders": {
-      "days": {
-        "type": "Object"
-      },
-      "country": {
-        "type": "Object"
-      }
-    }
-  },
-  "learnRResultAny": "When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI's presence and people's trust.",
-  "learnRIsolate": "The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day.",
-  "learnRResponse": "The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people.",
-  "learnRDrain": "Authority falls every day for three reasons: panic over the world's attention, over the AI's visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen.",
-  "learnRAi": "The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture.",
-  "learnRFinish": "You are ready. You can repeat this lesson from Learn at any time.",
-  "learnRBackToMenu": "Back to the menu",
   "learnOpenTitle": "The rescuer is open",
   "learnOpenBody": "The agency advises a short lesson first.",
   "learnOpenLearn": "Learn",
@@ -1193,6 +1147,109 @@
   "isolateJustified": "justified",
   "isolateJustifiednote": "Isolating here is justified: a third of the panic, no rebellion.",
   "isolatePreventivenote": "Preventive isolation of a country not known to be infected: full price.",
+  "lessonSkip": "Skip lesson",
+  "lessonGotIt": "Got it",
+  "lessonFinish": "Finish",
+  "lessonProgress": "{n} / {total}",
+  "@lessonProgress": {
+    "description": "lesson.progress",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonACountry": "This is the world map. Your AI will wake up in one country. Tap the glowing country.",
+  "lessonAStart": "Good choice! Now press «Start here»: your AI begins in this country.",
+  "lessonASpeed": "Here are the day and the speed buttons. Press ×1 and time starts to run.",
+  "lessonAPoints": "These are your points. They grow as days pass, and you spend them to make your AI stronger.",
+  "lessonABubble": "A bubble popped up on the map! Tap it to collect free points.",
+  "lessonANews": "This is the news bar. It tells you what is happening in the world and what the humans do against you.",
+  "lessonAStrip": "Three boxes. «Breached»: the countries your AI has entered. «Selected region»: the country you touched. «Contained»: the countries where the humans pushed your AI back.",
+  "lessonAAiButton": "Now open the AI screen with this button. This is where you make your AI stronger.",
+  "lessonATabs": "These tabs hold your abilities: Spread, Abilities and Resilience. Each ability is a node you can buy.",
+  "lessonANode": "Tap the glowing node. It is an ability: its price and effect appear beside it.",
+  "lessonAUpgrade": "The three bars below show what this ability will change: how far you spread, how visible you are, and how strong you are. It costs {price} points. Press Upgrade.",
+  "@lessonAUpgrade": {
+    "description": "lesson.a_upgrade",
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonAClose": "Well done! Close this screen with the ×.",
+  "lessonAWorldButton": "Now open the World screen.",
+  "lessonACircle": "The circle shows how much of the world is still healthy, not yet taken by your AI.",
+  "lessonAContain": "This bar is the human containment: how close the humans are to stopping you. Keep it low.",
+  "lessonAStrike": "Sometimes the humans prepare a big strike. A warning headline appears here {days} days before it hits. Read it and get ready.",
+  "@lessonAStrike": {
+    "description": "lesson.a_strike",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonAFinish": "That is all you need. Now watch the match play out: this short match ends with your victory. You can repeat this lesson from Learn at any time.",
+  "lessonRAuthority": "This is your authority: your power to act. It falls when the world panics or when you do harsh things. At zero you lose.",
+  "lessonRPoints": "These are your points. You spend them on abilities and on cutting connections.",
+  "lessonRBase": "Your agency needs a base. Tap the glowing country.",
+  "lessonRConfirm": "Press «Confirm» to place your base in this country.",
+  "lessonRUnknown": "This glowing country is unknown (???): you cannot see whether the AI is there. A team must investigate it first.",
+  "lessonRControl": "Open the Control screen with this button.",
+  "lessonROpsTab": "Open the Operations tab: your teams are there.",
+  "lessonRDrag": "Drag the team onto {country} to send it there.",
+  "@lessonRDrag": {
+    "description": "lesson.r_drag",
+    "placeholders": {
+      "country": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonRResult": "{days} days later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there.",
+  "@lessonRResult": {
+    "description": "lesson.r_result",
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      },
+      "country": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonRIsolate": "You can cut this continent's connections to stop the AI from crossing. Read the line on the card: pay {pay} points once, authority −{auth} per 10 days. Tap to isolate it.",
+  "@lessonRIsolate": {
+    "description": "lesson.r_isolate",
+    "placeholders": {
+      "pay": {
+        "type": "Object"
+      },
+      "auth": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonRRespTab": "Now open the Response tab.",
+  "lessonRNode": "Tap the glowing ability.",
+  "lessonRBuy": "Buy it for {price} points. These abilities help you contain the AI and calm people down.",
+  "@lessonRBuy": {
+    "description": "lesson.r_buy",
+    "placeholders": {
+      "price": {
+        "type": "Object"
+      }
+    }
+  },
+  "lessonRWorldButton": "Now open the World screen.",
+  "lessonRIntel": "This is your intelligence: what you know about the AI from the countries you investigated, and how long containing it should take.",
+  "lessonRDrain": "These are the things that drain your authority: the world's panic, the AI's visible spread, and your own cuts. Keep an eye on them.",
+  "lessonRFinish": "You are ready! Now watch the match play out: it ends with your victory. You can repeat this lesson from Learn at any time.",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

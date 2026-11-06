@@ -364,6 +364,7 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => _onTapUp(d, geo),
             child: SizedBox(
+              key: const Key('map_content'), // the lessons turn map coordinates into screen ones through this box
               width: mapSize.width,
               height: mapSize.height,
               child: Stack(

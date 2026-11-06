@@ -21,10 +21,13 @@ import 'world_tabs_kit.dart';
 ///  3. Data: the countries by AI presence and a chart of the presence over the days.
 /// A scenario match of the rescuer opens the same widget as one page with its own opponent strip (no tabs).
 class WorldSheet extends StatefulWidget {
-  const WorldSheet({super.key, required this.controller, this.initialTab = 0});
+  const WorldSheet({super.key, required this.controller, this.initialTab = 0, this.tabNotifier});
 
   final MatchController controller;
   final int initialTab;
+
+  /// G12a: the open tab shared with the AI lesson (its value replaces [initialTab]).
+  final ValueNotifier<int>? tabNotifier;
 
   /// Share of the world that is healthy, by population: every country counts (the AI sees them all).
   static double healthyShareOf(Iterable<RegionState> regions) {
@@ -39,7 +42,24 @@ class WorldSheet extends StatefulWidget {
 }
 
 class _WorldSheetState extends State<WorldSheet> {
-  late int _tab = widget.initialTab;
+  late int _tab = widget.tabNotifier?.value ?? widget.initialTab;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.tabNotifier?.addListener(_followNotifier);
+  }
+
+  @override
+  void dispose() {
+    widget.tabNotifier?.removeListener(_followNotifier);
+    super.dispose();
+  }
+
+  void _followNotifier() {
+    final t = widget.tabNotifier!.value;
+    if (mounted && t != _tab) setState(() => _tab = t);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +80,10 @@ class _WorldSheetState extends State<WorldSheet> {
                   closeKey: const Key('aiworld_close'),
                   tabs: [('globe', l.worldtabsTabWorld), ('tab_isolate', l.worldtabsTabContain), ('research', l.worldtabsTabData)], // l10n-ok: icon ids
                   selected: _tab,
-                  onSelect: (i) => setState(() => _tab = i),
+                  onSelect: (i) {
+                    setState(() => _tab = i);
+                    widget.tabNotifier?.value = i;
+                  },
                   onClose: () => Navigator.of(context).pop(),
                 ),
               )
@@ -120,7 +143,7 @@ class _Body extends StatelessWidget {
     final t = (repo.actionsRaw['rules']['breachPresence'] as num).toDouble();
     final breached = regions.where((r) => r.aiPresence >= t).length;
     final contained = regions.where((r) => c.state.breachedRegionIds.contains(r.id) && r.aiPresence < t).length;
-    final duration = (repo.getScenario(c.scenarioId)?['durationDays'] as num? ?? 240).toInt();
+    final duration = c.durationDays;
     final daysLeft = math.max(0, duration - c.state.day);
 
     Widget number(Key k, String label, String value, Color color) => Expanded(
@@ -147,6 +170,7 @@ class _Body extends StatelessWidget {
               Expanded(
                 flex: 5,
                 child: GlassPanel(
+                  key: const Key('aiworld_ring'),
                   child: Center(
                     child: AspectRatio(
                       aspectRatio: 1,
@@ -371,7 +395,7 @@ class _DataPage extends StatelessWidget {
     final c = controller;
     final t = (repo.actionsRaw['rules']['breachPresence'] as num).toDouble();
     final rows = byPresence(c.state.regions.values);
-    final duration = (repo.getScenario(c.scenarioId)?['durationDays'] as num? ?? 240).toInt();
+    final duration = c.durationDays;
     return Row(
       key: const Key('aiworld_data'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
