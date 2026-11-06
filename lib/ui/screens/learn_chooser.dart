@@ -4,41 +4,32 @@ import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/new_game_config.dart';
-import '../widgets/guided_tour.dart';
+import '../lesson/lesson.dart';
+import '../lesson/lesson_plans.dart';
 import '../widgets/setup_widgets.dart';
 import 'match_screen.dart';
 
-/// The route of a lesson (G11n): a guided match in learn mode - no energy, never saved, no ads, nothing counts toward progress,
-/// and starting the rescuer's lesson does not open the role.
+/// The route of a lesson (G12a): an interactive spotlight lesson played in a short real match with a fixed seed - no energy, never
+/// saved, no ad, nothing counts toward progress, and starting the rescuer's lesson does not open the role. The match begins on the
+/// map where the player chooses the start country (no welcome window): the lesson's first step points at it.
 Route<void> learnLessonRoute(BuildContext context, LearnLesson lesson) {
+  final seed = LessonPlans.seedOf(lesson);
+  final NewGameConfig config;
   if (lesson == LearnLesson.rescuer) {
-    final config = NewGameConfig(
+    config = NewGameConfig(
       role: 'rescuer',
       difficulty: 'normal',
       aiName: AppLocalizations.of(context).setupAgencyName,
     );
-    return MaterialPageRoute<void>(
-      builder: (_) => MatchScreen(
-        scenarioId: config.scenarioId,
-        difficulty: 'normal',
-        seed: RescuerLesson.seed,
-        setup: config,
-        learn: true,
-        learnLesson: LearnLesson.rescuer,
-        startSequence: false,
-        askStartRegion: false,
-      ),
+  } else {
+    final parts = (GameRepository.instance.aiTypesRaw['nameParts'] as Map).cast<String, dynamic>();
+    config = NewGameConfig(
+      role: 'rogue_ai',
+      aiTypeId: 'chat',
+      difficulty: 'normal',
+      aiName: AiNames.random(parts, seed),
     );
   }
-  final seed = DateTime.now().millisecondsSinceEpoch;
-  final parts = (GameRepository.instance.aiTypesRaw['nameParts'] as Map)
-      .cast<String, dynamic>();
-  final config = NewGameConfig(
-    role: 'rogue_ai',
-    aiTypeId: 'chat',
-    difficulty: 'normal',
-    aiName: AiNames.random(parts, seed),
-  );
   return MaterialPageRoute<void>(
     builder: (_) => MatchScreen(
       scenarioId: config.scenarioId,
@@ -46,6 +37,9 @@ Route<void> learnLessonRoute(BuildContext context, LearnLesson lesson) {
       seed: seed,
       setup: config,
       learn: true,
+      learnLesson: lesson,
+      startSequence: false,
+      askStartRegion: true,
     ),
   );
 }

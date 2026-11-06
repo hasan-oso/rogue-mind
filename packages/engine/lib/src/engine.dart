@@ -20,6 +20,7 @@ import 'rules/closures.dart';
 import 'rules/roles.dart';
 import 'rules/spread.dart';
 import 'rules/strikes.dart';
+import 'rules/tutorial.dart';
 
 class Engine {
   Engine({
@@ -30,9 +31,13 @@ class Engine {
     int? seed,
     this.ownedLabFeaturesCount = 0,
     this.aiTypeId,
+    this.tutorial,
   })  : labEffects = labEffects ?? LabEffects(),
         seed = seed ?? DateTime.now().millisecondsSinceEpoch {
     _initNewMatch();
+    // G12a: the lesson's facts of the first moment (see [TutorialScript])
+    final t = tutorial;
+    if (t != null) t.startFacts.forEach(_applyTutorialFact);
   }
 
   Engine.fromState({
@@ -43,6 +48,7 @@ class Engine {
         labEffects = state.labEffects,
         seed = state.seed,
         ownedLabFeaturesCount = 0,
+        tutorial = null,
         aiTypeId = state.aiTypeId {
     _initRules();
   }
@@ -56,6 +62,9 @@ class Engine {
 
   /// The AI type of the match (data/ai_types.json). Free-play rescuer matches draw it from the seed when null.
   final String? aiTypeId;
+
+  /// G12a: the script of a lesson (null in every real match: nothing below changes then).
+  final TutorialScript? tutorial;
 
   /// Free play (docs/G11_SPEC.md): the pseudo scenarios of data/free_play.json.
   bool get isFree => scenarioId.startsWith('free_');
@@ -193,7 +202,13 @@ class Engine {
     );
     final strikes = data['free_strikes'] as Map<String, dynamic>?;
     if (isFree && strikes != null && strikes.isNotEmpty) {
-      _strikeSim = StrikeSimulator(config: strikes, role: scenarioJson['role'] as String, difficulty: difficulty, seed: seed);
+      _strikeSim = StrikeSimulator(
+        config: strikes,
+        role: scenarioJson['role'] as String,
+        difficulty: difficulty,
+        seed: seed,
+        planOverride: tutorial == null ? null : _tutorialStrikePlan(strikes, scenarioJson['role'] as String),
+      );
     }
     _endingEvaluator = EndingEvaluator(balanceConstants, freeRuleset: isFree);
 
@@ -404,6 +419,13 @@ class Engine {
       return [const CommandRejected('Match has already ended')];
     }
 
+    final events = _applyCommand(cmd);
+    final t = tutorial;
+    if (t != null) TutorialRunner(t).clampTeams(state); // G12a: a team sent in a lesson is on a short mission
+    return events;
+  }
+
+  List<EngineEvent> _applyCommand(Command cmd) {
     switch (cmd) {
       case AdvanceDay():
         return step();
@@ -1071,6 +1093,59 @@ class Engine {
     return out;
   }
 
+  // ---------- G12a: the tutorial hook ----------
+
+  /// Applies one fact of a lesson now (the lesson reached a step). Refused in a match without a [TutorialScript].
+  List<EngineEvent> inject(TutorialFact fact) {
+    if (tutorial == null) return [const CommandRejected('Only a lesson injects facts')];
+    _applyTutorialFact(fact);
+    return const [];
+  }
+
+  void _applyTutorialFact(TutorialFact fact) {
+    final pointsMax = (balanceConstants['pointsMax'] as num).toDouble();
+    void atLeast(double v) {
+      if (state.globalVars.points < v) state.globalVars.points = math.min(v, pointsMax);
+    }
+
+    switch (fact) {
+      case TutorialPoints(:final minimum):
+        atLeast(minimum);
+      case TutorialAffordAbility(:final abilityId):
+        atLeast((abilityCostOf(abilityId) ?? 0).toDouble());
+      case TutorialAffordIsolation(:final continent, :final channel):
+        atLeast(isolationQuote(continent: continent, channel: channel).payment.toDouble());
+      case TutorialBubble(:final id, :final regionId, :final value):
+        final at = regionId ?? state.baseRegionId ?? (state.startRegionIds.isEmpty ? null : state.startRegionIds.first);
+        if (at != null && state.regions.containsKey(at)) _addEventBubble(id, at, value ?? (rules['breachBubbleValue'] as num).toInt());
+      case TutorialPresence(:final regionId, :final minimum):
+        final at = regionId ?? state.baseRegionId ?? (state.startRegionIds.isEmpty ? null : state.startRegionIds.first);
+        final r = at == null ? null : state.regions[at];
+        if (r == null) return;
+        final justified = ((data['free_play'] as Map<String, dynamic>?)?['rescuerRules'] as Map?)?['isolationJustifiedPresence'] as num?;
+        final level = minimum ?? 2.0 * math.max((rules['breachPresence'] as num).toDouble(), justified?.toDouble() ?? 0.0);
+        if (r.aiPresence < level) r.aiPresence = level;
+        r.clampAll();
+        state.breachedRegionIds.add(r.id);
+      case TutorialReveal(:final regionId):
+        state.regions[regionId]?.isRevealed = true;
+    }
+  }
+
+  /// The plan of strikes of a lesson: the one strike (the script's, or the gentlest of the role) on [TutorialScript.strikeHitDay],
+  /// luck 1; none when the script names no day.
+  List<StrikePlanItem> _tutorialStrikePlan(Map<String, dynamic> config, String role) {
+    final day = tutorial?.strikeHitDay;
+    if (day == null) return const [];
+    final mine = [for (final s in (config['strikes'] as List).cast<Map<String, dynamic>>()) if (s['role'] == role) s];
+    if (mine.isEmpty) return const [];
+    final id = tutorial?.strikeId;
+    final def = id == null
+        ? (mine.toList()..sort((a, b) => (a['tier'] as num).compareTo(b['tier'] as num))).first
+        : mine.firstWhere((s) => s['id'] == id);
+    return [StrikePlanItem(def['id'] as String, day, def)];
+  }
+
   /// Advances the match by one day (D04).
   List<EngineEvent> step() {
     if (state.ended) return [];
@@ -1103,7 +1178,7 @@ class Engine {
     }
 
     // 1. Scripted events, Milestones, Tutorial, Random Event (D04)
-    final eventEvents = _eventSim.step(state);
+    final eventEvents = tutorial?.suppressEvents == true ? const <EngineEvent>[] : _eventSim.step(state);
     emitted.addAll(eventEvents);
 
     // G11m (before the check below: a decision window never delays a strike): the adversary's big strikes (announced, then landing)
@@ -1165,6 +1240,10 @@ class Engine {
     for (final r in state.regions.values) {
       if (r.economy < ecoStart) r.economy = math.min(ecoStart, r.economy + ecoRecover);
     }
+
+    // 5c. G12a: a lesson forces its facts and eases the match to a win on its last day (never in a real match)
+    final tut = tutorial;
+    if (tut != null) TutorialRunner(tut).day(state, _applyTutorialFact);
 
     // 6. Clamping (0..100, points 0..pointsMax) (D04)
     final pointsMax = (balanceConstants['pointsMax'] as num).toDouble();

@@ -662,54 +662,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newslogKindBreach => 'İlk iz';
 
   @override
-  String get tourNext => 'İleri';
-
-  @override
-  String get tourSkip => 'Geç';
-
-  @override
-  String get tourStart => 'Oyuna başla';
-
-  @override
-  String tourProgress(Object n, Object total) {
-    return '$n / $total';
-  }
-
-  @override
-  String get tourDay =>
-      'Burada 240 günün hangisinde olduğun ve hız düğmeleri var: duraklat, ×1, ×2, ×4. ×1\'de bir gün beş saniye sürer; ×2 ve ×4 reklamla açılır.';
-
-  @override
-  String get tourPoints =>
-      'Bunlar puanların. Her gün artar; haritada çıkan baloncuklara dokun, ekstra puan topla.';
-
-  @override
-  String get tourAdversary =>
-      'Bu çubuk insanlar ve karşı önlemleri. Doldukça seni durdurmaya yaklaşırlar.';
-
-  @override
-  String get tourRegion =>
-      'Durumunu görmek için haritada herhangi bir ülkeye dokun.';
-
-  @override
-  String get tourRegionSheet =>
-      'Bu ülkenin durumu: senin yayılman, gözetim ve halkın güveni. Soluk sayılar henüz girmediğin ülke için yaklaşık tahmindir.';
-
-  @override
-  String get tourAiButton => 'Bu düğmeden «Yapay zekâ» ekranını aç.';
-
-  @override
-  String get tourAiNodes =>
-      'Her düğüm bir yetenek. Bedelini ve etkisini görmek için bir düğüme dokun; hayalet çubuklar ödemeden önce neyin değişeceğini gösterir. Başlamak için en ucuzunu al.';
-
-  @override
-  String get tourAiClose => 'Haritaya dönmek için × düğmesiyle ekranı kapat.';
-
-  @override
-  String get tourFinish =>
-      'Oyunun temelleri bunlar. «Öğren»i istediğin zaman menüden tekrarlayabilirsin. Bol şans.';
-
-  @override
   String get topbarUndetected => 'Henüz keşfedilmedi: dikkat';
 
   @override
@@ -1879,50 +1831,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yapay zekâyı araştır, yalıt, sınırla. Otoriteyi, ekipleri ve kesintileri öğren.';
 
   @override
-  String get learnRAuthority =>
-      'Otorite, harekete geçme gücün. Her sert adım biraz götürür; sıfıra inersen kaybedersin. Üst çubukta durur ve azaldıkça uyarı rengine döner.';
-
-  @override
-  String get learnRUnknown =>
-      '??? yazan gri ülke bilinmiyor: yapay zekânın orada olup olmadığını göremezsin, bu yüzden sayıları gizli. Onu yalnızca bir araştırma ortaya çıkarır.';
-
-  @override
-  String get learnRSend =>
-      'Bu, Kontrol ekranındaki Operasyonlar sekmesi. Listedeki bir ülkenin üstüne bir ekibi sürükle ya da yanındaki «Gönder»e dokun. Yolculuk günler sürer.';
-
-  @override
-  String learnRResult(Object days, Object country) {
-    return '$days gün sonra ekip $country ülkesinden döndü: ülke artık biliniyor, haritada renklendi; yapay zekâ varlığı ve halkın güveni görünüyor.';
-  }
-
-  @override
-  String get learnRResultAny =>
-      'Ekip araştırmasını bitirince ülke bilinir olur: haritada renklenir; yapay zekâ varlığı ve halkın güveni görünür.';
-
-  @override
-  String get learnRIsolate =>
-      'Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin tek seferlik bedeli ve otorite etkisi altında yazar. Yalıtım yapay zekânın geçişini durdurur; bedeli açarken bir kez ödenir, sonra her gün ekonomi ve panik.';
-
-  @override
-  String get learnRResponse =>
-      'Karşılık sekmesi: altyapı, toplum ve karşılık yetenekleri. Yapay zekâyı sınırlamak ve halkı yatıştırmak için puanlarını bunlara harca.';
-
-  @override
-  String get learnRDrain =>
-      'Otoriten her gün üç nedenle azalır: dünyanın dikkatinden panik, yapay zekânın görünen yayılmasından panik ve senin yalıtımlarından panik. Güveni düşük bir ülkede sert bir adım hemen otorite götürür. Burada, Dünya ekranında görürsün.';
-
-  @override
-  String get learnRAi =>
-      'Yapay zekâ sekmesi onun hakkında bildiklerini gösterir: araştırdığın ülkelerin haritası (gri = bilgi yok), bilinen ülke sayısı ve sınırlamaya kalan tahmini süre. Ne kadar çok araştırırsan resim o kadar netleşir.';
-
-  @override
-  String get learnRFinish =>
-      'Hazırsın. Bu dersi istediğin zaman «Öğren»den tekrarlayabilirsin.';
-
-  @override
-  String get learnRBackToMenu => 'Menüye dön';
-
-  @override
   String get learnOpenTitle => 'Kurtarıcı açıldı';
 
   @override
@@ -1949,6 +1857,154 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get isolatePreventivenote =>
       'Enfeksiyonu bilinmeyen ülkede önleyici yalıtım: tam bedel.';
+
+  @override
+  String get lessonSkip => 'Dersi geç';
+
+  @override
+  String get lessonGotIt => 'Anladım';
+
+  @override
+  String get lessonFinish => 'Bitir';
+
+  @override
+  String lessonProgress(Object n, Object total) {
+    return '$n / $total';
+  }
+
+  @override
+  String get lessonACountry =>
+      'Bu dünya haritası. Yapay zekân bir ülkede uyanacak. Parlayan ülkeye dokun.';
+
+  @override
+  String get lessonAStart =>
+      'İyi seçim! Şimdi «Burada başla» düğmesine bas: yapay zekân bu ülkede başlar.';
+
+  @override
+  String get lessonASpeed =>
+      'Burada gün ve hız düğmeleri var. ×1\'e bas, zaman akmaya başlasın.';
+
+  @override
+  String get lessonAPoints =>
+      'Bunlar puanların. Günler geçtikçe artar; yapay zekânı güçlendirmek için harcarsın.';
+
+  @override
+  String get lessonABubble =>
+      'Haritada bir balon belirdi! Bedava puan için ona dokun.';
+
+  @override
+  String get lessonANews =>
+      'Bu haber çubuğu. Dünyada neler olduğunu ve insanların sana karşı ne yaptığını gösterir.';
+
+  @override
+  String get lessonAStrip =>
+      'Üç kutu. «Ele geçirilen»: yapay zekânın girdiği ülkeler. «Seçili bölge»: dokunduğun ülke. «Kontrol altında»: insanların geri püskürttüğü ülkeler.';
+
+  @override
+  String get lessonAAiButton =>
+      'Şimdi bu düğmeyle yapay zekâ ekranını aç. Yapay zekânı burada güçlendirirsin.';
+
+  @override
+  String get lessonATabs =>
+      'Bu sekmeler yeteneklerini içerir: Yayılma, Yetenekler ve Direnç. Her yetenek satın alabileceğin bir düğümdür.';
+
+  @override
+  String get lessonANode =>
+      'Parlayan düğüme dokun. Bu bir yetenek: fiyatı ve etkisi yanda görünür.';
+
+  @override
+  String lessonAUpgrade(Object price) {
+    return 'Aşağıdaki üç çubuk bu yeteneğin neyi değiştireceğini gösterir: ne kadar yayıldığını, ne kadar göründüğünü ve ne kadar güçlü olduğunu. Bedeli $price puan. «Geliştir»e bas.';
+  }
+
+  @override
+  String get lessonAClose => 'Aferin! Bu ekranı × düğmesiyle kapat.';
+
+  @override
+  String get lessonAWorldButton => 'Şimdi Dünya ekranını aç.';
+
+  @override
+  String get lessonACircle =>
+      'Daire, dünyanın ne kadarının hâlâ sağlam olduğunu, yapay zekânın henüz ele geçirmediğini gösterir.';
+
+  @override
+  String get lessonAContain =>
+      'Bu çubuk insanların sınırlaması: seni durdurmaya ne kadar yaklaştıklarını gösterir. Düşük tut.';
+
+  @override
+  String lessonAStrike(Object days) {
+    return 'Bazen insanlar büyük bir saldırı hazırlar. Vurmadan $days gün önce burada bir uyarı başlığı çıkar. Oku ve hazırlan.';
+  }
+
+  @override
+  String get lessonAFinish =>
+      'İhtiyacın olan bu kadar. Şimdi maçın bitişini izle: bu kısa maç zaferinle sona erer. Dersi istediğin zaman Öğren bölümünden tekrarlayabilirsin.';
+
+  @override
+  String get lessonRAuthority =>
+      'Bu senin otoriten: harekete geçme gücün. Dünya paniğe kapılınca ya da sert şeyler yapınca azalır. Sıfıra inerse kaybedersin.';
+
+  @override
+  String get lessonRPoints =>
+      'Bunlar puanların. Onları yeteneklere ve bağlantıları kesmeye harcarsın.';
+
+  @override
+  String get lessonRBase =>
+      'Ajansının bir üsse ihtiyacı var. Parlayan ülkeye dokun.';
+
+  @override
+  String get lessonRConfirm => 'Üssünü bu ülkeye kurmak için «Onayla»ya bas.';
+
+  @override
+  String get lessonRUnknown =>
+      'Parlayan bu ülke bilinmiyor (???): yapay zekânın orada olup olmadığını göremezsin. Önce bir ekibin araştırması gerekir.';
+
+  @override
+  String get lessonRControl => 'Bu düğmeyle Kontrol ekranını aç.';
+
+  @override
+  String get lessonROpsTab => 'Operasyonlar sekmesini aç: ekiplerin orada.';
+
+  @override
+  String lessonRDrag(Object country) {
+    return 'Ekibi sürükleyip $country üzerine bırak, oraya gönder.';
+  }
+
+  @override
+  String lessonRResult(Object days, Object country) {
+    return '$days gün sonra ekibin $country ülkesine ulaştı. Artık gizem değil: yapay zekânın orada ne kadar yayıldığını görebilirsin.';
+  }
+
+  @override
+  String lessonRIsolate(Object pay, Object auth) {
+    return 'Yapay zekânın geçmesini engellemek için bu kıtanın bağlantılarını kesebilirsin. Karttaki satırı oku: $pay puan bir kez, otorite −$auth / 10 gün. Yalıtmak için dokun.';
+  }
+
+  @override
+  String get lessonRRespTab => 'Şimdi Karşılık sekmesini aç.';
+
+  @override
+  String get lessonRNode => 'Parlayan yeteneğe dokun.';
+
+  @override
+  String lessonRBuy(Object price) {
+    return 'Onu $price puana satın al. Bu yetenekler yapay zekâyı sınırlamana ve insanları sakinleştirmene yardım eder.';
+  }
+
+  @override
+  String get lessonRWorldButton => 'Şimdi Dünya ekranını aç.';
+
+  @override
+  String get lessonRIntel =>
+      'Bu senin istihbaratın: araştırdığın ülkelerden yapay zekâ hakkında bildiklerin ve onu sınırlamanın ne kadar süreceği.';
+
+  @override
+  String get lessonRDrain =>
+      'Otoritenden götüren şeyler bunlar: dünyanın paniği, yapay zekânın görünen yayılması ve kendi kesintilerin. Gözünü üzerlerinde tut.';
+
+  @override
+  String get lessonRFinish =>
+      'Hazırsın! Şimdi maçın bitişini izle: zaferinle sona erer. Dersi istediğin zaman Öğren bölümünden tekrarlayabilirsin.';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

@@ -19,5 +19,6 @@ export 'src/rules/rescuer.dart';
 export 'src/rules/roles.dart';
 export 'src/rules/spread.dart';
 export 'src/rules/strikes.dart';
+export 'src/rules/tutorial.dart';
 export 'src/validator/data_validator.dart';
 

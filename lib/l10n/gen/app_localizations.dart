@@ -1282,84 +1282,6 @@ abstract class AppLocalizations {
   /// **'Breach'**
   String get newslogKindBreach;
 
-  /// No description provided for @tourNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get tourNext;
-
-  /// No description provided for @tourSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get tourSkip;
-
-  /// No description provided for @tourStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Start playing'**
-  String get tourStart;
-
-  /// tour.progress
-  ///
-  /// In en, this message translates to:
-  /// **'{n} of {total}'**
-  String tourProgress(Object n, Object total);
-
-  /// No description provided for @tourDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Here is the current day out of 240 and the speed buttons: pause, ×1, ×2, ×4. One day takes five seconds at ×1; ×2 and ×4 open with an ad.'**
-  String get tourDay;
-
-  /// No description provided for @tourPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'These are your points. They grow every day, and bubbles pop up on the map: touch them for extra points.'**
-  String get tourPoints;
-
-  /// No description provided for @tourAdversary.
-  ///
-  /// In en, this message translates to:
-  /// **'This bar is the humans and their countermeasures. The fuller it gets, the closer they are to stopping you.'**
-  String get tourAdversary;
-
-  /// No description provided for @tourRegion.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap any country on the map to see its state.'**
-  String get tourRegion;
-
-  /// No description provided for @tourRegionSheet.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the country\'s state: your spread, oversight and people\'s trust. Faded numbers are a rough estimate for a country you have not entered yet.'**
-  String get tourRegionSheet;
-
-  /// No description provided for @tourAiButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the AI screen with this button.'**
-  String get tourAiButton;
-
-  /// No description provided for @tourAiNodes.
-  ///
-  /// In en, this message translates to:
-  /// **'Each node is an ability. Touch one to see its price and effect; the ghost bars show what will change before you pay. Buy the cheapest to begin.'**
-  String get tourAiNodes;
-
-  /// No description provided for @tourAiClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close the screen with the × button to go back to the map.'**
-  String get tourAiClose;
-
-  /// No description provided for @tourFinish.
-  ///
-  /// In en, this message translates to:
-  /// **'Those are the basics. You can repeat Learn from the menu whenever you like. Good luck.'**
-  String get tourFinish;
-
   /// No description provided for @topbarUndetected.
   ///
   /// In en, this message translates to:
@@ -3448,72 +3370,6 @@ abstract class AppLocalizations {
   /// **'Investigate, isolate and contain the AI. Learn authority, teams and cuts.'**
   String get learnCardRescuerBody;
 
-  /// No description provided for @learnRAuthority.
-  ///
-  /// In en, this message translates to:
-  /// **'Authority is your power to act. Every harsh step costs some, and at zero you lose. It sits in the top bar and turns to a warning colour when it runs low.'**
-  String get learnRAuthority;
-
-  /// No description provided for @learnRUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'A grey country marked ??? is unknown: you cannot see whether the AI is there, so its numbers are hidden. Only an investigation reveals it.'**
-  String get learnRUnknown;
-
-  /// No description provided for @learnRSend.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the Operations tab of the Control screen. Drag a team onto a country of the list, or tap Send beside it. The trip takes days.'**
-  String get learnRSend;
-
-  /// learn.r_result
-  ///
-  /// In en, this message translates to:
-  /// **'{days} days later the team is back from {country}: the country is known now, coloured on the map, with the AI\'s presence and people\'s trust shown.'**
-  String learnRResult(Object days, Object country);
-
-  /// No description provided for @learnRResultAny.
-  ///
-  /// In en, this message translates to:
-  /// **'When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI\'s presence and people\'s trust.'**
-  String get learnRResultAny;
-
-  /// No description provided for @learnRIsolate.
-  ///
-  /// In en, this message translates to:
-  /// **'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day.'**
-  String get learnRIsolate;
-
-  /// No description provided for @learnRResponse.
-  ///
-  /// In en, this message translates to:
-  /// **'The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people.'**
-  String get learnRResponse;
-
-  /// No description provided for @learnRDrain.
-  ///
-  /// In en, this message translates to:
-  /// **'Authority falls every day for three reasons: panic over the world\'s attention, over the AI\'s visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen.'**
-  String get learnRDrain;
-
-  /// No description provided for @learnRAi.
-  ///
-  /// In en, this message translates to:
-  /// **'The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture.'**
-  String get learnRAi;
-
-  /// No description provided for @learnRFinish.
-  ///
-  /// In en, this message translates to:
-  /// **'You are ready. You can repeat this lesson from Learn at any time.'**
-  String get learnRFinish;
-
-  /// No description provided for @learnRBackToMenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to the menu'**
-  String get learnRBackToMenu;
-
   /// No description provided for @learnOpenTitle.
   ///
   /// In en, this message translates to:
@@ -3561,6 +3417,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preventive isolation of a country not known to be infected: full price.'**
   String get isolatePreventivenote;
+
+  /// No description provided for @lessonSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip lesson'**
+  String get lessonSkip;
+
+  /// No description provided for @lessonGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get lessonGotIt;
+
+  /// No description provided for @lessonFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get lessonFinish;
+
+  /// lesson.progress
+  ///
+  /// In en, this message translates to:
+  /// **'{n} / {total}'**
+  String lessonProgress(Object n, Object total);
+
+  /// No description provided for @lessonACountry.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the world map. Your AI will wake up in one country. Tap the glowing country.'**
+  String get lessonACountry;
+
+  /// No description provided for @lessonAStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Good choice! Now press «Start here»: your AI begins in this country.'**
+  String get lessonAStart;
+
+  /// No description provided for @lessonASpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are the day and the speed buttons. Press ×1 and time starts to run.'**
+  String get lessonASpeed;
+
+  /// No description provided for @lessonAPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'These are your points. They grow as days pass, and you spend them to make your AI stronger.'**
+  String get lessonAPoints;
+
+  /// No description provided for @lessonABubble.
+  ///
+  /// In en, this message translates to:
+  /// **'A bubble popped up on the map! Tap it to collect free points.'**
+  String get lessonABubble;
+
+  /// No description provided for @lessonANews.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the news bar. It tells you what is happening in the world and what the humans do against you.'**
+  String get lessonANews;
+
+  /// No description provided for @lessonAStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Three boxes. «Breached»: the countries your AI has entered. «Selected region»: the country you touched. «Contained»: the countries where the humans pushed your AI back.'**
+  String get lessonAStrip;
+
+  /// No description provided for @lessonAAiButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Now open the AI screen with this button. This is where you make your AI stronger.'**
+  String get lessonAAiButton;
+
+  /// No description provided for @lessonATabs.
+  ///
+  /// In en, this message translates to:
+  /// **'These tabs hold your abilities: Spread, Abilities and Resilience. Each ability is a node you can buy.'**
+  String get lessonATabs;
+
+  /// No description provided for @lessonANode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the glowing node. It is an ability: its price and effect appear beside it.'**
+  String get lessonANode;
+
+  /// lesson.a_upgrade
+  ///
+  /// In en, this message translates to:
+  /// **'The three bars below show what this ability will change: how far you spread, how visible you are, and how strong you are. It costs {price} points. Press Upgrade.'**
+  String lessonAUpgrade(Object price);
+
+  /// No description provided for @lessonAClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! Close this screen with the ×.'**
+  String get lessonAClose;
+
+  /// No description provided for @lessonAWorldButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Now open the World screen.'**
+  String get lessonAWorldButton;
+
+  /// No description provided for @lessonACircle.
+  ///
+  /// In en, this message translates to:
+  /// **'The circle shows how much of the world is still healthy, not yet taken by your AI.'**
+  String get lessonACircle;
+
+  /// No description provided for @lessonAContain.
+  ///
+  /// In en, this message translates to:
+  /// **'This bar is the human containment: how close the humans are to stopping you. Keep it low.'**
+  String get lessonAContain;
+
+  /// lesson.a_strike
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes the humans prepare a big strike. A warning headline appears here {days} days before it hits. Read it and get ready.'**
+  String lessonAStrike(Object days);
+
+  /// No description provided for @lessonAFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'That is all you need. Now watch the match play out: this short match ends with your victory. You can repeat this lesson from Learn at any time.'**
+  String get lessonAFinish;
+
+  /// No description provided for @lessonRAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your authority: your power to act. It falls when the world panics or when you do harsh things. At zero you lose.'**
+  String get lessonRAuthority;
+
+  /// No description provided for @lessonRPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'These are your points. You spend them on abilities and on cutting connections.'**
+  String get lessonRPoints;
+
+  /// No description provided for @lessonRBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agency needs a base. Tap the glowing country.'**
+  String get lessonRBase;
+
+  /// No description provided for @lessonRConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Press «Confirm» to place your base in this country.'**
+  String get lessonRConfirm;
+
+  /// No description provided for @lessonRUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This glowing country is unknown (???): you cannot see whether the AI is there. A team must investigate it first.'**
+  String get lessonRUnknown;
+
+  /// No description provided for @lessonRControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Control screen with this button.'**
+  String get lessonRControl;
+
+  /// No description provided for @lessonROpsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Operations tab: your teams are there.'**
+  String get lessonROpsTab;
+
+  /// lesson.r_drag
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the team onto {country} to send it there.'**
+  String lessonRDrag(Object country);
+
+  /// lesson.r_result
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there.'**
+  String lessonRResult(Object days, Object country);
+
+  /// lesson.r_isolate
+  ///
+  /// In en, this message translates to:
+  /// **'You can cut this continent\'s connections to stop the AI from crossing. Read the line on the card: pay {pay} points once, authority −{auth} per 10 days. Tap to isolate it.'**
+  String lessonRIsolate(Object pay, Object auth);
+
+  /// No description provided for @lessonRRespTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Now open the Response tab.'**
+  String get lessonRRespTab;
+
+  /// No description provided for @lessonRNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the glowing ability.'**
+  String get lessonRNode;
+
+  /// lesson.r_buy
+  ///
+  /// In en, this message translates to:
+  /// **'Buy it for {price} points. These abilities help you contain the AI and calm people down.'**
+  String lessonRBuy(Object price);
+
+  /// No description provided for @lessonRWorldButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Now open the World screen.'**
+  String get lessonRWorldButton;
+
+  /// No description provided for @lessonRIntel.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your intelligence: what you know about the AI from the countries you investigated, and how long containing it should take.'**
+  String get lessonRIntel;
+
+  /// No description provided for @lessonRDrain.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the things that drain your authority: the world\'s panic, the AI\'s visible spread, and your own cuts. Keep an eye on them.'**
+  String get lessonRDrain;
+
+  /// No description provided for @lessonRFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'You are ready! Now watch the match play out: it ends with your victory. You can repeat this lesson from Learn at any time.'**
+  String get lessonRFinish;
 
   /// abilities.tab_count
   ///

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "G11n: Learn becomes two lessons (the AI and the rescuer): the lesson chooser, the nine hints of the rescuer's lesson, and the first-open window of the rescuer.",
+  "note": "G11n: Learn becomes two lessons (the AI and the rescuer): the lesson chooser and the first-open window of the rescuer. (The lesson texts moved to g12a_lesson.json.)",
   "keys": {
     "learn.chooser_hint": {
       "ar": "اختر درساً",
@@ -26,61 +26,6 @@
       "ar": "حقّق وعزل واحتوِ الذكاء. تعلّم السلطة والفرق وقطع الاتصال.",
       "tr": "Yapay zekâyı araştır, yalıt, sınırla. Otoriteyi, ekipleri ve kesintileri öğren.",
       "en": "Investigate, isolate and contain the AI. Learn authority, teams and cuts."
-    },
-    "learn.r_authority": {
-      "ar": "السلطة هي قدرتك على التصرف. كل خطوة قاسية تستهلك جزءاً منها، وإن بلغت الصفر خسرت. تجدها في الشريط العلوي، ويتحول لونها إلى لون التحذير حين تقترب من الصفر.",
-      "tr": "Otorite, harekete geçme gücün. Her sert adım biraz götürür; sıfıra inersen kaybedersin. Üst çubukta durur ve azaldıkça uyarı rengine döner.",
-      "en": "Authority is your power to act. Every harsh step costs some, and at zero you lose. It sits in the top bar and turns to a warning colour when it runs low."
-    },
-    "learn.r_unknown": {
-      "ar": "البلد الرمادي المكتوب عليه ؟؟؟ مجهول: لا تعرف إن كان الذكاء فيه، فأرقامه مخفية. لا يكشفه إلا التحقيق.",
-      "tr": "??? yazan gri ülke bilinmiyor: yapay zekânın orada olup olmadığını göremezsin, bu yüzden sayıları gizli. Onu yalnızca bir araştırma ortaya çıkarır.",
-      "en": "A grey country marked ??? is unknown: you cannot see whether the AI is there, so its numbers are hidden. Only an investigation reveals it."
-    },
-    "learn.r_send": {
-      "ar": "هذه تبويبة العمليات في شاشة التحكم. اسحب فريقاً وأفلته على بلد من القائمة، أو اضغط «أرسل» بجانبه. الرحلة تستغرق أياماً.",
-      "tr": "Bu, Kontrol ekranındaki Operasyonlar sekmesi. Listedeki bir ülkenin üstüne bir ekibi sürükle ya da yanındaki «Gönder»e dokun. Yolculuk günler sürer.",
-      "en": "This is the Operations tab of the Control screen. Drag a team onto a country of the list, or tap Send beside it. The trip takes days."
-    },
-    "learn.r_result": {
-      "ar": "بعد {days} من الأيام عاد الفريق من {country}: صار البلد معروفاً وملوّناً على الخريطة، وتظهر فيه نسبة وجود الذكاء وثقة الناس.",
-      "tr": "{days} gün sonra ekip {country} ülkesinden döndü: ülke artık biliniyor, haritada renklendi; yapay zekâ varlığı ve halkın güveni görünüyor.",
-      "en": "{days} days later the team is back from {country}: the country is known now, coloured on the map, with the AI's presence and people's trust shown."
-    },
-    "learn.r_result_any": {
-      "ar": "حين ينهي الفريق تحقيقه يصبح البلد معروفاً: يتلوّن على الخريطة وتظهر فيه نسبة وجود الذكاء وثقة الناس.",
-      "tr": "Ekip araştırmasını bitirince ülke bilinir olur: haritada renklenir; yapay zekâ varlığı ve halkın güveni görünür.",
-      "en": "When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI's presence and people's trust."
-    },
-    "learn.r_isolate": {
-      "ar": "تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح دفعته مرة واحدة وأثره على السلطة. العزل يوقف عبور الذكاء، ثمنه دفعة عند التفعيل ثم اقتصاد وذعر كل يوم.",
-      "tr": "Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin tek seferlik bedeli ve otorite etkisi altında yazar. Yalıtım yapay zekânın geçişini durdurur; bedeli açarken bir kez ödenir, sonra her gün ekonomi ve panik.",
-      "en": "The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day."
-    },
-    "learn.r_response": {
-      "ar": "تبويب الاستجابة: قدرات البنية التحتية والمجتمع والاستجابة. اشترِها بنقاطك لاحتواء الذكاء وطمأنة الناس.",
-      "tr": "Karşılık sekmesi: altyapı, toplum ve karşılık yetenekleri. Yapay zekâyı sınırlamak ve halkı yatıştırmak için puanlarını bunlara harca.",
-      "en": "The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people."
-    },
-    "learn.r_drain": {
-      "ar": "تنخفض سلطتك كل يوم لثلاثة أسباب: ذعر من انتباه العالم، وذعر من الانتشار المرئي للذكاء، وذعر من العزل الذي فرضتَه. والخطوة القاسية في بلد قليل الثقة تكلّفك سلطة فوراً. تراها هنا في شاشة العالم.",
-      "tr": "Otoriten her gün üç nedenle azalır: dünyanın dikkatinden panik, yapay zekânın görünen yayılmasından panik ve senin yalıtımlarından panik. Güveni düşük bir ülkede sert bir adım hemen otorite götürür. Burada, Dünya ekranında görürsün.",
-      "en": "Authority falls every day for three reasons: panic over the world's attention, over the AI's visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen."
-    },
-    "learn.r_ai": {
-      "ar": "تبويب الذكاء يعرض ما تعرفه عنه: خريطة البلدان التي حققتَ فيها (الرمادي = لا معلومات)، وعدد البلدان المعروفة، والوقت المتوقع لاحتوائه. كلما حققتَ أكثر صارت الصورة أوضح.",
-      "tr": "Yapay zekâ sekmesi onun hakkında bildiklerini gösterir: araştırdığın ülkelerin haritası (gri = bilgi yok), bilinen ülke sayısı ve sınırlamaya kalan tahmini süre. Ne kadar çok araştırırsan resim o kadar netleşir.",
-      "en": "The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture."
-    },
-    "learn.r_finish": {
-      "ar": "أنت جاهز. يمكنك إعادة هذا الدرس من «تعلّم» في أي وقت.",
-      "tr": "Hazırsın. Bu dersi istediğin zaman «Öğren»den tekrarlayabilirsin.",
-      "en": "You are ready. You can repeat this lesson from Learn at any time."
-    },
-    "learn.r_back_to_menu": {
-      "ar": "العودة إلى القائمة",
-      "tr": "Menüye dön",
-      "en": "Back to the menu"
     },
     "learn.open_title": {
       "ar": "المنقذ مفتوح الآن",

@@ -17,8 +17,11 @@ import 'ai_screen.dart';
 /// Operations (teams that travel to a country and investigate it). Its four bars: points, spread rate, danger,
 /// rebellion risk - they live here, not on the map (D91).
 class ControlScreen extends StatelessWidget {
-  const ControlScreen({super.key, required this.controller, this.initialTab = 0, this.onClose, this.tabNotifier});
+  const ControlScreen({super.key, required this.controller, this.initialTab = 0, this.onClose, this.tabNotifier, this.onNodeSelected});
   final MatchController controller;
+
+  /// G12a (the lessons): a node was touched.
+  final ValueChanged<String>? onNodeSelected;
   final int initialTab;
   final VoidCallback? onClose;
 
@@ -29,6 +32,7 @@ class ControlScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AiScreen(
       tabNotifier: tabNotifier,
+      onNodeSelected: onNodeSelected,
       controller: controller,
       initialTab: initialTab,
       onClose: onClose,

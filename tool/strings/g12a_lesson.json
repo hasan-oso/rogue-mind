@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "note": "G12a: the two interactive spotlight lessons (the AI and the rescuer) played in a short real match. Every number in a text ({price}, {pay}, {auth}, {days}) is read from the match when the step is shown. Replaces the old tour.* hints and learn.r_* texts.",
+  "keys": {
+    "lesson.skip": {
+      "ar": "تخطي الدرس",
+      "tr": "Dersi geç",
+      "en": "Skip lesson"
+    },
+    "lesson.got_it": {
+      "ar": "فهمت",
+      "tr": "Anladım",
+      "en": "Got it"
+    },
+    "lesson.finish": {
+      "ar": "إنهاء",
+      "tr": "Bitir",
+      "en": "Finish"
+    },
+    "lesson.progress": {
+      "ar": "{n} من {total}",
+      "tr": "{n} / {total}",
+      "en": "{n} / {total}"
+    },
+    "lesson.a_country": {
+      "ar": "هذه خريطة العالم. سيستيقظ ذكاؤك الاصطناعي في بلد واحد. المس البلد المضيء.",
+      "tr": "Bu dünya haritası. Yapay zekân bir ülkede uyanacak. Parlayan ülkeye dokun.",
+      "en": "This is the world map. Your AI will wake up in one country. Tap the glowing country."
+    },
+    "lesson.a_start": {
+      "ar": "اختيار جيد! الآن اضغط «ابدأ هنا»: سيبدأ ذكاؤك في هذا البلد.",
+      "tr": "İyi seçim! Şimdi «Burada başla» düğmesine bas: yapay zekân bu ülkede başlar.",
+      "en": "Good choice! Now press «Start here»: your AI begins in this country."
+    },
+    "lesson.a_speed": {
+      "ar": "هنا اليوم وأزرار السرعة. اضغط ×1 ليبدأ الوقت بالجريان.",
+      "tr": "Burada gün ve hız düğmeleri var. ×1'e bas, zaman akmaya başlasın.",
+      "en": "Here are the day and the speed buttons. Press ×1 and time starts to run."
+    },
+    "lesson.a_points": {
+      "ar": "هذه نقاطك. تزداد مع مرور الأيام، وتنفقها لتقوية ذكائك.",
+      "tr": "Bunlar puanların. Günler geçtikçe artar; yapay zekânı güçlendirmek için harcarsın.",
+      "en": "These are your points. They grow as days pass, and you spend them to make your AI stronger."
+    },
+    "lesson.a_bubble": {
+      "ar": "ظهرت فقاعة على الخريطة! المسها لتجمع نقاطاً مجانية.",
+      "tr": "Haritada bir balon belirdi! Bedava puan için ona dokun.",
+      "en": "A bubble popped up on the map! Tap it to collect free points."
+    },
+    "lesson.a_news": {
+      "ar": "هذا شريط الأخبار. يخبرك بما يحدث في العالم وبما يفعله البشر ضدك.",
+      "tr": "Bu haber çubuğu. Dünyada neler olduğunu ve insanların sana karşı ne yaptığını gösterir.",
+      "en": "This is the news bar. It tells you what is happening in the world and what the humans do against you."
+    },
+    "lesson.a_strip": {
+      "ar": "ثلاثة مربعات. «مخترَق»: البلدان التي دخلها ذكاؤك. «المنطقة المحددة»: البلد الذي لمسته. «محتوى»: البلدان التي أرجعه البشر منها.",
+      "tr": "Üç kutu. «Ele geçirilen»: yapay zekânın girdiği ülkeler. «Seçili bölge»: dokunduğun ülke. «Kontrol altında»: insanların geri püskürttüğü ülkeler.",
+      "en": "Three boxes. «Breached»: the countries your AI has entered. «Selected region»: the country you touched. «Contained»: the countries where the humans pushed your AI back."
+    },
+    "lesson.a_ai_button": {
+      "ar": "الآن افتح شاشة الذكاء بهذا الزر. من هنا تقوّي ذكاءك.",
+      "tr": "Şimdi bu düğmeyle yapay zekâ ekranını aç. Yapay zekânı burada güçlendirirsin.",
+      "en": "Now open the AI screen with this button. This is where you make your AI stronger."
+    },
+    "lesson.a_tabs": {
+      "ar": "هذه التبويبات تضم قدراتك: الانتشار والقدرات والمقاومة. كل قدرة عقدة يمكنك شراؤها.",
+      "tr": "Bu sekmeler yeteneklerini içerir: Yayılma, Yetenekler ve Direnç. Her yetenek satın alabileceğin bir düğümdür.",
+      "en": "These tabs hold your abilities: Spread, Abilities and Resilience. Each ability is a node you can buy."
+    },
+    "lesson.a_node": {
+      "ar": "المس العقدة المضيئة. إنها قدرة: يظهر سعرها وأثرها على اليمين.",
+      "tr": "Parlayan düğüme dokun. Bu bir yetenek: fiyatı ve etkisi yanda görünür.",
+      "en": "Tap the glowing node. It is an ability: its price and effect appear beside it."
+    },
+    "lesson.a_upgrade": {
+      "ar": "الأشرطة الثلاثة تُظهر ما ستغيّره هذه القدرة: مدى انتشارك، ومدى ظهورك، ومدى قوتك. تكلفتها {price} نقطة. اضغط «طوّر».",
+      "tr": "Aşağıdaki üç çubuk bu yeteneğin neyi değiştireceğini gösterir: ne kadar yayıldığını, ne kadar göründüğünü ve ne kadar güçlü olduğunu. Bedeli {price} puan. «Geliştir»e bas.",
+      "en": "The three bars below show what this ability will change: how far you spread, how visible you are, and how strong you are. It costs {price} points. Press Upgrade."
+    },
+    "lesson.a_close": {
+      "ar": "أحسنت! أغلق هذه الشاشة بزر ×.",
+      "tr": "Aferin! Bu ekranı × düğmesiyle kapat.",
+      "en": "Well done! Close this screen with the ×."
+    },
+    "lesson.a_world_button": {
+      "ar": "الآن افتح شاشة العالم.",
+      "tr": "Şimdi Dünya ekranını aç.",
+      "en": "Now open the World screen."
+    },
+    "lesson.a_circle": {
+      "ar": "الدائرة تُظهر كم بقي من العالم سليماً، لم يأخذه ذكاؤك بعد.",
+      "tr": "Daire, dünyanın ne kadarının hâlâ sağlam olduğunu, yapay zekânın henüz ele geçirmediğini gösterir.",
+      "en": "The circle shows how much of the world is still healthy, not yet taken by your AI."
+    },
+    "lesson.a_contain": {
+      "ar": "هذا الشريط هو احتواء البشر: كم اقتربوا من إيقافك. أبقِه منخفضاً.",
+      "tr": "Bu çubuk insanların sınırlaması: seni durdurmaya ne kadar yaklaştıklarını gösterir. Düşük tut.",
+      "en": "This bar is the human containment: how close the humans are to stopping you. Keep it low."
+    },
+    "lesson.a_strike": {
+      "ar": "أحياناً يجهّز البشر ضربة كبيرة. يظهر هنا عنوان تحذير قبل {days} أيام من وقوعها. اقرأه واستعد.",
+      "tr": "Bazen insanlar büyük bir saldırı hazırlar. Vurmadan {days} gün önce burada bir uyarı başlığı çıkar. Oku ve hazırlan.",
+      "en": "Sometimes the humans prepare a big strike. A warning headline appears here {days} days before it hits. Read it and get ready."
+    },
+    "lesson.a_finish": {
+      "ar": "هذا كل ما تحتاجه. الآن شاهد المباراة تكتمل: هذه المباراة القصيرة تنتهي بفوزك. يمكنك إعادة الدرس من «تعلّم» متى شئت.",
+      "tr": "İhtiyacın olan bu kadar. Şimdi maçın bitişini izle: bu kısa maç zaferinle sona erer. Dersi istediğin zaman Öğren bölümünden tekrarlayabilirsin.",
+      "en": "That is all you need. Now watch the match play out: this short match ends with your victory. You can repeat this lesson from Learn at any time."
+    },
+    "lesson.r_authority": {
+      "ar": "هذه سلطتك: قدرتك على التصرف. تنقص حين يذعر العالم أو حين تفعل أشياء قاسية. وإن بلغت الصفر خسرت.",
+      "tr": "Bu senin otoriten: harekete geçme gücün. Dünya paniğe kapılınca ya da sert şeyler yapınca azalır. Sıfıra inerse kaybedersin.",
+      "en": "This is your authority: your power to act. It falls when the world panics or when you do harsh things. At zero you lose."
+    },
+    "lesson.r_points": {
+      "ar": "هذه نقاطك. تنفقها على القدرات وعلى قطع الاتصالات.",
+      "tr": "Bunlar puanların. Onları yeteneklere ve bağlantıları kesmeye harcarsın.",
+      "en": "These are your points. You spend them on abilities and on cutting connections."
+    },
+    "lesson.r_base": {
+      "ar": "تحتاج هيئتك إلى مقر. المس البلد المضيء.",
+      "tr": "Ajansının bir üsse ihtiyacı var. Parlayan ülkeye dokun.",
+      "en": "Your agency needs a base. Tap the glowing country."
+    },
+    "lesson.r_confirm": {
+      "ar": "اضغط «تأكيد» لتضع مقرك في هذا البلد.",
+      "tr": "Üssünü bu ülkeye kurmak için «Onayla»ya bas.",
+      "en": "Press «Confirm» to place your base in this country."
+    },
+    "lesson.r_unknown": {
+      "ar": "هذا البلد المضيء مجهول (؟؟؟): لا تعرف إن كان الذكاء فيه. يجب أن يحقق فيه فريق أولاً.",
+      "tr": "Parlayan bu ülke bilinmiyor (???): yapay zekânın orada olup olmadığını göremezsin. Önce bir ekibin araştırması gerekir.",
+      "en": "This glowing country is unknown (???): you cannot see whether the AI is there. A team must investigate it first."
+    },
+    "lesson.r_control": {
+      "ar": "افتح شاشة التحكم بهذا الزر.",
+      "tr": "Bu düğmeyle Kontrol ekranını aç.",
+      "en": "Open the Control screen with this button."
+    },
+    "lesson.r_ops_tab": {
+      "ar": "افتح تبويب العمليات: فرقك هناك.",
+      "tr": "Operasyonlar sekmesini aç: ekiplerin orada.",
+      "en": "Open the Operations tab: your teams are there."
+    },
+    "lesson.r_drag": {
+      "ar": "اسحب الفريق وأفلته على {country} لترسله إليه.",
+      "tr": "Ekibi sürükleyip {country} üzerine bırak, oraya gönder.",
+      "en": "Drag the team onto {country} to send it there."
+    },
+    "lesson.r_result": {
+      "ar": "بعد {days} أيام وصل فريقك إلى {country}. لم يعد لغزاً: الآن ترى إلى أي مدى انتشر الذكاء هناك.",
+      "tr": "{days} gün sonra ekibin {country} ülkesine ulaştı. Artık gizem değil: yapay zekânın orada ne kadar yayıldığını görebilirsin.",
+      "en": "{days} days later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there."
+    },
+    "lesson.r_isolate": {
+      "ar": "يمكنك قطع اتصالات هذه القارة لمنع الذكاء من العبور. اقرأ السطر على البطاقة: دفعة {pay} نقطة مرة واحدة، والسلطة −{auth} كل 10 أيام. المس لتعزلها.",
+      "tr": "Yapay zekânın geçmesini engellemek için bu kıtanın bağlantılarını kesebilirsin. Karttaki satırı oku: {pay} puan bir kez, otorite −{auth} / 10 gün. Yalıtmak için dokun.",
+      "en": "You can cut this continent's connections to stop the AI from crossing. Read the line on the card: pay {pay} points once, authority −{auth} per 10 days. Tap to isolate it."
+    },
+    "lesson.r_resp_tab": {
+      "ar": "الآن افتح تبويب الاستجابة.",
+      "tr": "Şimdi Karşılık sekmesini aç.",
+      "en": "Now open the Response tab."
+    },
+    "lesson.r_node": {
+      "ar": "المس القدرة المضيئة.",
+      "tr": "Parlayan yeteneğe dokun.",
+      "en": "Tap the glowing ability."
+    },
+    "lesson.r_buy": {
+      "ar": "اشترِها بـ {price} نقطة. هذه القدرات تساعدك على احتواء الذكاء وتهدئة الناس.",
+      "tr": "Onu {price} puana satın al. Bu yetenekler yapay zekâyı sınırlamana ve insanları sakinleştirmene yardım eder.",
+      "en": "Buy it for {price} points. These abilities help you contain the AI and calm people down."
+    },
+    "lesson.r_world_button": {
+      "ar": "الآن افتح شاشة العالم.",
+      "tr": "Şimdi Dünya ekranını aç.",
+      "en": "Now open the World screen."
+    },
+    "lesson.r_intel": {
+      "ar": "هذه استخباراتك: ما تعرفه عن الذكاء من البلدان التي حققت فيها، والوقت المتوقع لاحتوائه.",
+      "tr": "Bu senin istihbaratın: araştırdığın ülkelerden yapay zekâ hakkında bildiklerin ve onu sınırlamanın ne kadar süreceği.",
+      "en": "This is your intelligence: what you know about the AI from the countries you investigated, and how long containing it should take."
+    },
+    "lesson.r_drain": {
+      "ar": "هذه الأشياء التي تستنزف سلطتك: ذعر العالم، وانتشار الذكاء الظاهر، وقطوعاتك أنت. راقبها.",
+      "tr": "Otoritenden götüren şeyler bunlar: dünyanın paniği, yapay zekânın görünen yayılması ve kendi kesintilerin. Gözünü üzerlerinde tut.",
+      "en": "These are the things that drain your authority: the world's panic, the AI's visible spread, and your own cuts. Keep an eye on them."
+    },
+    "lesson.r_finish": {
+      "ar": "أنت جاهز! الآن شاهد المباراة تكتمل: تنتهي بفوزك. يمكنك إعادة الدرس من «تعلّم» متى شئت.",
+      "tr": "Hazırsın! Şimdi maçın bitişini izle: zaferinle sona erer. Dersi istediğin zaman Öğren bölümünden tekrarlayabilirsin.",
+      "en": "You are ready! Now watch the match play out: it ends with your victory. You can repeat this lesson from Learn at any time."
+    }
+  }
+}

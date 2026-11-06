@@ -71,5 +71,16 @@ abstract final class AppSizes {
 
   // Start sequence (G11c)
   static const double setupCardWidth = 168.0;
+
+  // The interactive lessons (G12a): the dim layer, the cut-out around the lit element, the halo, the arrow and the bubble
+  static const double lessonDimAlpha = 0.75;
+  static const double lessonHolePad = 6.0;
+  static const double lessonHoleRadius = 10.0;
+  static const double lessonMinHoleRadius = 30.0;
+  static const double lessonHaloWidth = 3.0;
+  static const double lessonArrowSize = 22.0;
+  static const double lessonBubbleMaxWidth = 340.0;
+  static const double lessonBubbleGap = 30.0;
+  static const double lessonMargin = 12.0;
 }
 

@@ -167,10 +167,33 @@ class MatchController extends ChangeNotifier {
     this.resumeFrom,
     this.adClock,
     this.learn = false,
+    this.tutorial,
   });
 
   /// A "Learn" match: nothing is saved (it never shows up as a match to continue).
   final bool learn;
+
+  /// G12a: the script of an interactive lesson (the engine forces its facts and eases the match to a win); null in a real match.
+  final TutorialScript? tutorial;
+
+  /// How many days the match lasts: the scenario's (240 in free play), or the lesson's own short match.
+  int get durationDays => tutorial?.finalDay ?? (GameRepository.instance.getScenario(scenarioId)?['durationDays'] as num? ?? 240).toInt();
+
+  /// G12a: applies a fact of the lesson at once (points for the node it asks the player to buy, an infected country, ...).
+  void inject(TutorialFact fact) {
+    _engine.inject(fact);
+    notifyListeners();
+  }
+
+  /// G12a: the day clock of the lesson's closing run is twice as fast (the lesson has been explained; the match is just played out).
+  double _paceMult = 1.0;
+  void tutorialFinish() {
+    _paceMult = 2.0;
+    if (_speed > 0 && !isFinished && !_eventOpen) _startTicker();
+  }
+
+  /// G12a: a strike was announced (its headline is on the news bar).
+  bool get strikeWarned => state.firedEventIds.any((e) => e.startsWith('strike_warn_'));
 
   /// Tests: the clock of the ad pacing (the 45 s global cooldown and the hook cooldowns); null = the real clock.
   final DateTime Function()? adClock;
@@ -813,6 +836,7 @@ class MatchController extends ChangeNotifier {
       ownedLabFeaturesCount: ownedLabFeatures.length,
       aiTypeId: config == null || config!.isRescuer ? null : config!.aiTypeId,
       labEffects: config?.labEffects(repo),
+      tutorial: tutorial,
     );
 
     _gate = MatchAdGate(
@@ -1023,8 +1047,8 @@ class MatchController extends ChangeNotifier {
   void _startTicker() {
     _ticker?.cancel();
     final repo = GameRepository.instance;
-    final baseDurationSec = (repo.balanceConstants['dayDurationSec'] as num?)?.toDouble() ?? 3.0;
-    final intervalMs = ((baseDurationSec / _speed) * 1000).round();
+    final baseDurationSec = tutorial?.dayDurationSec ?? (repo.balanceConstants['dayDurationSec'] as num?)?.toDouble() ?? 3.0;
+    final intervalMs = ((baseDurationSec / _speed / _paceMult) * 1000).round();
 
     _ticker = Timer.periodic(Duration(milliseconds: intervalMs), (_) => stepDay());
   }

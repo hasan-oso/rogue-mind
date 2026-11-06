@@ -125,7 +125,7 @@ class WorldTab extends StatelessWidget {
     final healthy = healthyShare(regions);
     final threshold = (GameRepository.instance.actionsRaw['rules']['breachPresence'] as num).toDouble();
     final infectedKnown = regions.where((r) => r.isRevealed && r.aiPresence >= threshold).length;
-    final daysLeft = (GameRepository.instance.getScenario(c.scenarioId)?['durationDays'] as num? ?? 240).toInt() - c.state.day;
+    final daysLeft = c.durationDays - c.state.day;
 
     Widget stat(Key k, String label, String value, Color color) => Container(
           key: k,
@@ -566,7 +566,7 @@ class DataTab extends StatelessWidget {
     final c = controller;
     final known = byPresence(c.state.regions.values.where((r) => r.isRevealed));
     final unknown = (c.state.regions.values.where((r) => !r.isRevealed).toList()..sort((a, b) => a.id.compareTo(b.id)));
-    final duration = (GameRepository.instance.getScenario(c.scenarioId)?['durationDays'] as num? ?? 240).toInt();
+    final duration = c.durationDays;
     Widget cell(String t, {int flex = 1, TextStyle? style, TextAlign align = TextAlign.center}) => tableCell(t, flex: flex, style: style, align: align);
     return Row(
       key: const Key('rworld_data'),

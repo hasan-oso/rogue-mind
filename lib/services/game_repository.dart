@@ -129,6 +129,9 @@ class GameRepository {
   /// data/actions.json: strategic and local actions (D75) and the world rules (closures, economy, breach, status).
   Map<String, dynamic> get actionsRaw => _actionsJson ?? {};
 
+  /// G12a: how many days ahead a strike is announced (data/free_strikes.json schedule.warnDays).
+  int get strikeWarnDays => (((_freeStrikesJson?['schedule'] as Map?)?['warnDays']) as num? ?? 5).toInt();
+
   /// G11m: the adversary's big strikes (data/free_strikes.json): the texts of the warnings and of the windows.
   Map<String, dynamic>? strikeDef(String id) {
     for (final s in (_freeStrikesJson?['strikes'] as List? ?? const [])) {

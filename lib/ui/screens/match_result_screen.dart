@@ -25,6 +25,7 @@ class MatchResultScreen extends StatefulWidget {
     this.controller,
     this.rewardsAlreadyGranted = false,
     this.learn = false,
+    this.totalDays = 240,
     this.aiName = '',
     this.onReplay,
     this.onContinue,
@@ -42,6 +43,9 @@ class MatchResultScreen extends StatefulWidget {
 
   /// A "Learn" match: no research, no unlocks, no ads, no replay with energy.
   final bool learn;
+
+  /// The length of the match in days (a lesson is shorter than 240).
+  final int totalDays;
 
   final String scenarioId;
   final String difficulty;
@@ -156,7 +160,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
       outcome: _headline.title(l),
       reason: _reasonText(l) ?? '',
       stats: [
-        (l.resultDaysElapsed, l.resultDayOf(nf.n(st.day), nf.n(240))),
+        (l.resultDaysElapsed, l.resultDayOf(nf.n(st.day), nf.n(widget.totalDays))),
         (rescuer ? l.resultRegionsContained : l.resultRegionsReached, nf.n(_regionsValue)),
         (l.resultPoints, nf.n(st.globalVars.points * PointsScale.of(st.role))),
       ],
@@ -275,7 +279,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
         if (!didPop) Navigator.of(context).pop(false);
       },
       child: Scaffold(
-        bottomNavigationBar: const SafeArea(top: false, child: BannerSlot()), // G11i: the banner strip
+        bottomNavigationBar: SafeArea(top: false, child: BannerSlot(hidden: widget.learn)), // G11i: the banner strip (a lesson shows no ad)
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(AppSizes.space16),
@@ -364,7 +368,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                               children: [
                                 _StatRow(
                                   label: l10n.resultDaysElapsed,
-                                  value: l10n.resultDayOf(nf.n(widget.finalState.day), nf.n(240)),
+                                  value: l10n.resultDayOf(nf.n(widget.finalState.day), nf.n(widget.totalDays)),
                                 ),
                                 const Divider(color: AppColors.card),
                                 _StatRow(
