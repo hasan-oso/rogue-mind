@@ -1,133 +1,217 @@
-# دليل الاختبار الداخلي والمغلق — Rogue Mind
-**حزمة التطبيق**: `com.zirave.roguemind`  
-**الإصدار**: `versionName: 0.5.0-test` | `versionCode: 9` (أو أحدث من `tool/version.txt`)  
-**الملف المستهدف**: `build/app/outputs/bundle/release/app-release.aab`  
-**وضع الإعلانات**: `TEST` حصراً (وحدات Google التجريبية فقط — لا إعلانات حية).
+# دليل الاختبار الداخلي والمغلق — عقل متمرد (Rogue Mind / Asi Zihin)
 
----
+محدَّث في G12 (2026-11-06) للعبة الجديدة (اللعب الحر بدورين، الضربات الكبرى، شاشات «العالم»، درسان تعليميان، بانر تجريبي).
 
-## 1. خطوات الرفع على Google Play Console (المسار الداخلي - Internal Testing)
+## 0. الحزمة الجاهزة
 
-> [!IMPORTANT]
-> **تنبيه أمني**: لا تقم بكتابة أو مشاركة كلمة مرور مفتاح التوقيع (`zerooversight-upload.jks`) في أي مكان. الملف `android/key.properties` ومفتاح التوقيع محفوظان بأمان في جهازك المحلي.
+| البند | القيمة |
+|---|---|
+| معرّف الحزمة | `com.zirave.roguemind` |
+| الملف | `build\app\outputs\bundle\release\app-release.aab` |
+| versionName / versionCode | `0.5.0-test` / **138** |
+| الحجم | 52,584,439 بايت (≈ 50.1 MB) |
+| SHA-256 (أول 16) | `CB1DCE4927914C7E` |
+| الإعلانات | وحدات Google **التجريبية** فقط (`ADS_MODE=test`، `ALLOW_LIVE=NO`) |
+| فحص verify | PASSED: 16 وحدة تجريبية و0 حية (`tool/verify_apk_ads.py`) |
+| التوقيع | مفتاح الرفع `%USERPROFILE%\keys\zerooversight-upload.jks` (`jarsigner -verify`: jar verified) |
 
-اتبع الخطوات المرقمة التالية لرفع الحزمة:
+> **أمان:** لا تكتب كلمة مرور المفتاح في أي مكان، ولا ترفع `android/key.properties` ولا ملف `.jks`. إن أعدتَ البناء: `powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 -Mode test -Target appbundle` (يرفع versionCode تلقائياً؛ Play يرفض رفع الرقم نفسه مرتين).
 
-1. **الدخول إلى وحدة تحكم Play**:
-   - افتح المتصفح وتوجه إلى [Google Play Console](https://play.google.com/console).
-   - سجّل الدخول بحساب المطور المعتمد الخاص بك.
-2. **اختيار التطبيق أو إنشاؤه**:
-   - إذا كان التطبيق موجوداً، اختر **Rogue Mind**.
-   - إذا كان أول رفع: اضغط **Create app** (إنشاء تطبيق):
-     - **App name**: `Rogue Mind`
-     - **Default language**: `English (United States) - en-US`
-     - **App or game**: `Game`
-     - **Free or paid**: `Free`
-     - وافق على سياسات المطور وقوانين التصدير الأمريكية، ثم اضغط **Create app**.
-3. **تفعيل توقيع تطبيقات Google Play (Play App Signing)**:
-   - توجه من القائمة الجانبية إلى **Release** > **Setup** > **App integrity**.
-   - تأكد من تفعيل **Play App Signing** (سيتولى Google إدارة مفتاح التوزيع النهائي، بينما يتم استخدام مفتاح الرفع المحلي لتوقيع AAB).
-4. **إنشاء إصدار على مسار الاختبار الداخلي (Internal Testing)**:
-   - من القائمة الجانبية، اختر **Testing** > **Internal testing**.
-   - اضغط على زر **Create new release** في الزاوية العلوية.
-5. **رفع ملف الحزمة (AAB)**:
-   - اسحب الملف `build/app/outputs/bundle/release/app-release.aab` من جهازك وأفلته في منطقة التحميل.
-   - انتظر اكتمال التحميل؛ ستظهر تفاصيل الحزمة:
-     - Package name: `com.zirave.roguemind`
-     - Version code: `9` (أو الرقم المعروض في الطرفية)
-     - Version name: `0.5.0-test`
-6. **ملاحظات الإصدار (Release Notes)**:
-   - في خانة Release notes، أضف الملاحظات التالية:
-     ```
-     <en-US>
-     Internal Testing v0.5.0:
-     - Core 42-region odd-q hex map mechanics & dynamic balance.
-     - Rescuer & Rogue full ability trees.
-     - Daily challenge rotation & lab upgrades.
-     - Full offline gameplay with test ad integration.
-     </en-US>
-     <ar>
-     إصدار الاختبار الداخلي 0.5.0:
-     - آليات خريطة الهاكس بـ 42 منطقة ونظام التوازن الديناميكي.
-     - أشجار القدرات الكاملة للمنقذ والذكاء المارق.
-     - التحدي اليومي وتطويرات المختبر.
-     - تجربة لعب كاملة بلا اتصال مع إعلانات تجريبية.
-     </ar>
-     <tr-TR>
-     Dahili Test Sürümü 0.5.0:
-     - 42 bölgeli altıgen harita ve dinamik denge mekanikleri.
-     - Kurtarıcı ve Başıboş YZ tam yetenek ağaçları.
-     - Günlük meydan okuma ve laboratuvar geliştirmeleri.
-     - Test reklamları ile tam çevrimdışı oynanış.
-     </tr-TR>
-     ```
-7. **المراجعة والحفظ**:
-   - اضغط **Next** ثم راجع تفاصيل الإصدار.
-   - اضغط **Save** ثم **Start rollout to Internal testing**.
+## 1. قبل أن تبدأ (ما لا يستطيع أحد غيرك فعله)
 
----
+1. حساب مطوّر Play (حساب شخصي: رسوم تسجيل مرة واحدة 25 دولاراً + توثيق الهوية). **حسابات المطورين الشخصية الجديدة تحتاج اختباراً مغلقاً بـ12 مختبراً مشاركاً 14 يوماً متواصلة قبل طلب الإنتاج** (قرار D40).
+2. صفحة الخصوصية منشورة على رابط عام (انظر `docs/STORE_KIT.md` §5) — Play يطلب الرابط قبل أي رفع.
+3. 12 مختبراً على الأقل يملكون حسابات Google (Gmail) وهواتف أندرويد 7.0 فأعلى؛ الأفضل 15–16 لتعويض المنسحبين.
+4. رسومات المتجر جاهزة في `store\` (انظر STORE_KIT §3).
 
-## 2. إدارة المختبرين ومسار الاختبار المغلق (Closed Testing — A11/D40)
+## 2. الرفع على Play Console، خطوة بخطوة
 
-وفقاً لقرار المالك الملزم **A11 / D40**:
-- **المدة الإلزامية**: 14 يوماً تقويمياً متواصلاً.
-- **عدد المختبرين المطلوب**: 12 مختبراً نشطاً كحد أدنى لتقديم طلب الوصول إلى الإنتاج (Production).
-- **المسار**: يمكنك استخدام المسار المغلق (Closed testing - Closed track) فوراً أو بعد التأكد من مسار Internal testing.
+> الأسماء بين علامتي التنصيص هي نصوص واجهة Play Console بالإنجليزية كما هي معروفة وقت الكتابة؛ قد تتبدل صياغة بعضها قليلاً، والترتيب هو المهم. ما بين `[ ]` لقطة نصية لما ستراه.
 
-### خطة الأيام الـ 14:
-| الفترة | المهمة المستهدفة | معيار النجاح |
-| :--- | :--- | :--- |
-| **اليوم 1** | توزيع رابط الانضمام للمختبرين الـ 12 وتحميل الحزمة | تثبيت اللعبة على 12 جهازاً بنجاح |
-| **اليوم 2–3** | اختبار سيناريو البداية (s1) وفهم الميكانيكا | عدم تسجيل أي انهيار (Crash rate = 0%) |
-| **اليوم 4–6** | اختبار ترقيات المختبر ومحاولة الفوز بالمنقذ والمارق | سلاسة فتح الشاشات وتحديث الرصيد |
-| **اليوم 7** | فحص التحدي اليومي والتناوب الفردي/الزوجي (s1/s2) | عمل التحدي اليومي مجاناً دون اتصال |
-| **اليوم 8–10** | اختبار الإعلانات التجريبية وأزرار المكافآت | التحقق من تباعد >= 16dp وظهور علامة AD وعدم الانبثاق المفاجئ |
-| **اليوم 11–13** | اختبار استقرار الذاكرة وسلاسة الخريطة (60 FPS) | معدل ANR أقل من 0.1% واستهلاك ذاكرة < 150MB |
-| **اليوم 14** | استلام تقييمات نموذج الملاحظات وتقديم طلب الإنتاج | استيفاء شرط Google Play (14 يوماً مع 12 مختبراً) |
+### الخطوة 1 — إنشاء التطبيق
+افتح https://play.google.com/console ← «Create app».
+```
+[ Create app ]
+  App name ............ Rogue Mind
+  Default language .... English (United States) – en-US
+  App or game ......... ( ) App  (•) Game
+  Free or paid ........ (•) Free  ( ) Paid
+  Declarations ........ [x] Developer Program Policies   [x] US export laws
+                                                   [ Create app ]
+```
+اسم المتجر بالعربية والتركية يُضاف لاحقاً من «Manage translations» (الخطوة 4).
 
----
-
-## 3. نموذج ملاحظات المختبرين (Tester Feedback Template)
-
-انسخ هذا النموذج وشاركه مع المختبرين (عبر Google Forms أو رسالة مباشرة):
-
-```markdown
-### استبيان تجربة لعبة Rogue Mind (الإصدار 0.5.0)
-
-1. نوع الجهاز وإصدار أندرويد:
-   [مثال: Samsung Galaxy A52 - Android 13]
-
-2. سلاسة الخريطة واللعب:
-   - [ ] ممتازة وسلسة للغاية (60 إطاراً في الثانية).
-   - [ ] جيدة مع تقطّع طفيف أحياناً.
-   - [ ] بطيئة أو تشنج في التكبير والتصغير.
-
-3. تجربة الواجهة والقراءة:
-   - هل واجهت أي نصوص مقطوعة أو أزرار غير مستجيبة؟ (حدد الشاشة إن وجدت):
-   [...]
-
-4. التوازن والصعوبة:
-   - هل كان سيناريو البداية مفهوماً وممتعاً؟
-   - هل استطعت تحقيق الفوز في دور المنقذ أو المارق؟
-   [...]
-
-5. سلوك الإعلانات التجريبية:
-   - هل ظهر إعلان تجريبي فجأة أثناء اللعب؟ (المفترض فقط عند مغادرة شاشة النتيجة).
-   - هل أزرار "ضاعف الجائزة" واضحة ومتباعدة عن أزرار التنقل؟
-   - [ ] نعم، منضبطة تماماً.
-   - [ ] لا، هناك ملاحظة: [...]
-
-6. هل واجهت أي توقف مفاجئ (Crash) أو شاشة سوداء؟
-   - [ ] لا، عملت بثبات تام.
-   - [ ] نعم (يرجى توضيح ماذا كنت تفعل بالضبط): [...]
+### الخطوة 2 — لوحة «Dashboard» وقائمة المهام
+ستظهر بعد الإنشاء قائمة «Set up your app» بمهام مرقمة (Set privacy policy، App access، Ads، Content rating، Target audience، Data safety، Government apps، Financial features، Health…، ثم Store listing). أنجزها بالترتيب الآتي (كل الإجابات جاهزة في `docs/STORE_SUBMISSION.md`):
+```
+[ Set up your app ]                                   0 of N tasks
+  [ ] Set privacy policy ................. https://youapp2026-a11y.github.io/privacy.html
+  [ ] App access ......................... All functionality available without special access
+  [ ] Ads ................................ Yes, my app contains ads
+  [ ] Content rating ..................... (questionnaire IARC, all "No")  → Everyone / PEGI 3
+  [ ] Target audience and content ........ 13–15, 16–17, 18+   (NOT Designed for Families)
+  [ ] Data safety ........................ (انظر STORE_SUBMISSION §5)
+  [ ] Government apps / Financial features / Health ... No / None
+  [ ] Select an app category ............. Game → Strategy
+  [ ] Set up your store listing .......... (الخطوة 4)
 ```
 
----
+### الخطوة 3 — Play App Signing
+«Test and release» ← «App integrity» ← «App signing»: اتركه على الإعداد الافتراضي (Play يدير مفتاح التوزيع؛ مفتاحك المحلي هو «مفتاح الرفع» فقط). لا تحتاج رفع المفتاح.
 
-## 4. إرشادات مراقبة الجودة ومؤشرات Google Play Vitals
+### الخطوة 4 — بيانات المتجر
+«Grow users» ← «Store presence» ← «Main store listing»: الصق العنوان والوصفين من STORE_SUBMISSION §1، وارفع من `store\`: الأيقونة 512، الرسمة المميزة 1024×500، ولقطات الهاتف (landscape أو portrait؛ 2–8 لقطات، نوصي بالست). «Translations» ← أضف العربية والتركية بنصوصهما ولقطاتهما.
+```
+[ Main store listing – English (en-US) ]
+  App name ................ Rogue Mind: AI Strategy         23/30
+  Short description ....... Be a rogue AI and take over...   73/80
+  Full description ........ (…)                           ≤ 4000
+  App icon ................ icon-512.png          512 × 512
+  Feature graphic ......... feature-graphic-1024x500.png
+  Phone screenshots ....... 6 files   (store\screenshots\en\landscape\*.png)
+```
+الاختبار الداخلي لا يتطلب إكمال المتجر كاملاً لكن الإنتاج يتطلبه؛ أنجزه الآن مرة واحدة.
 
-- **معدل الانهيارات (Crash Rate)**: يجب أن يظل تحت عتبة السوء في Google Play (أقل من 1.09%، والهدف صفر).
-- **معدل عدم الاستجابة (ANR Rate)**: يجب أن يظل تحت 0.47% (كودنا يعمل بالكامل على خيوط غير متزامنة خفيفة مع خريطة مرسومة بكفاءة CustomPainter دون أي حظر للمسار الرئيسي).
-- **استهلاك الذاكرة**: تصميم محكم للذاكرة (< 150MB)، والأصوات الإجرائية المولدة بحجم 145KB فقط دون استهلاك موارد صوتية ثقيلة.
-- **التشغيل دون اتصال**: اللعبة لا تقوم بأي طلب شبكة على الإطلاق خارج مكتبة Google Mobile Ads المصرح بها.
+### الخطوة 5 — مسار الاختبار الداخلي
+«Test and release» ← «Testing» ← «Internal testing».
+```
+[ Internal testing ]            [ Testers ]  [ Releases ]
+  Testers tab:  Create email list → اسمها "Rogue Mind internal"
+                 أضف عناوين Gmail (حتى 100) ← Save changes
+                 Feedback URL or email address: youapp2026@gmail.com
+  Releases tab: [ Create new release ]
+```
+1. «Create new release».
+2. في «App bundles» اسحب `app-release.aab` (القسم 0). ستظهر بعد الرفع: `Version code 138`، `Version name 0.5.0-test`، `Package name com.zirave.roguemind`، `Supported devices` (≈ آلاف الأجهزة).
+3. «Release name»: يُملأ تلقائياً `138 (0.5.0-test)`؛ اتركه.
+4. «Release notes» (انسخ كما هي):
+```
+<en-US>
+Internal test build 0.5.0 (138): free play as the Rescuer or the Rogue AI (6 AI types, 3 difficulties), adversary strikes with a 5-day warning, a World screen, two lessons, and TEST ads only. Please play 3 matches and answer the feedback form.
+</en-US>
+<ar>
+نسخة اختبار 0.5.0 (138): لعب حر بدور المنقذ أو الذكاء المتمرد (6 أنواع و3 مستويات)، وضربات كبرى بإنذار 5 أيام، وشاشة «العالم»، ودرسان تعليميان، وإعلانات تجريبية فقط. العبوا 3 مباريات وأجيبوا عن الاستبيان.
+</ar>
+<tr-TR>
+Dahili test sürümü 0.5.0 (138): Kurtarıcı veya Asi Yapay Zekâ olarak serbest oyun (6 tür, 3 zorluk), 5 gün önceden uyarılan büyük saldırılar, Dünya ekranı, iki ders ve yalnızca TEST reklamları. Lütfen 3 maç oynayın ve formu doldurun.
+</tr-TR>
+```
+5. «Next» ← راجع التحذيرات (قد تظهر تحذيرات عن «deobfuscation file» أو «native debug symbols»: اتركها؛ ليست أخطاء) ← «Save» ← «Go to overview» ← «Send for review/Start rollout to Internal testing».
+6. بعد دقائق (أحياناً ساعة) تظهر الحالة «Available to internal testers». في تبويب «Testers» انسخ **رابط الانضمام** «Copy link» وأرسله للمختبرين (§4).
 
+### الخطوة 6 — الانتقال إلى الاختبار المغلق (الذي تُحسب منه الأيام الـ14)
+«Testing» ← «Closed testing» ← «Create track» (اسمها `closed-1`) ← «Manage track»:
+```
+[ Closed testing – closed-1 ]
+  Testers  → Create email list "Rogue Mind closed" (12+ عنواناً)  [x] اختَر القائمة
+  Countries/regions → اختر الدول التي فيها مختبروك
+  Releases → [ Create new release ] → [ Add from library ] → 138  (أو ارفع الحزمة نفسها)
+  → Save → Send for review
+```
+تبدأ مدة الـ14 يوماً عندما يصبح **12 مختبراً قد انضموا (opt-in) فعلاً**، وتبقى متواصلة؛ إن نزل العدد تحت 12 توقفت العدّاد (راقب «Testers» ← عدد المنضمين). مراجعة Google للمسار المغلق قد تأخذ من ساعات إلى بضعة أيام.
+
+### الخطوة 7 — بعد 14 يوماً
+«Dashboard» ← «Apply for production» (يظهر الزر عند استيفاء الشرط) ← أجب عن أسئلة «كيف اختبرت» من ملخص §6 ← أرسل. التفاصيل بعد ذلك في `docs/RELEASE_CHECKLIST.md`.
+
+## 3. نموذج قائمة المختبرين
+
+انسخه إلى جدول بيانات خاص (لا يُرفع إلى المستودع: فيه بريد أشخاص):
+
+| # | الاسم | بريد Gmail | الجهاز | أندرويد | اللغة | الدور المفضل | انضم؟ | أول مباراة | ملاحظات |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | ar/en/tr | منقذ/ذكاء | ☐ | | |
+| … | | | | | | | | | |
+| 16 | | | | | | | | | |
+
+قواعد: بريد Google فعلي (لا عناوين مجمَّعة)، جهاز واحد لكل شخص، تنوّع الأجهزة (≥ 3 ماركات، منها هاتف قديم/ضعيف و≥ 4 شاشات مختلفة الحجم)، ≥ 4 مختبرين لكل لغة. ملف CSV لـPlay Console: عمود واحد من العناوين مفصولة بفواصل.
+
+## 4. رسالة الدعوة (ثلاث لغات)
+
+**العربية**
+> مرحباً [الاسم]، أدعوك لتجربة لعبتي «عقل متمرد» قبل نشرها على Google Play. هي لعبة استراتيجية على خريطة العالم: تكون المنقذ الذي يحتوي ذكاءً خرج عن السيطرة، أو الذكاء نفسه. المطلوب خلال 14 يوماً: 3 مباريات على الأقل (واحدة بكل دور)، وجرّب «تعلّم» مرة، ثم أجب عن استبيان قصير (5 دقائق).
+> ١) افتح هذا الرابط من هاتفك وبحساب Gmail الذي أعطيتني إياه: [رابط الانضمام] واضغط «Become a tester» ثم «Download it on Google Play».
+> ٢) ثبّت اللعبة. الإعلانات فيها **تجريبية** (علامة Test Ad) ولا تُحاسَب.
+> ٣) لا تحذفها قبل انتهاء الـ14 يوماً (يحتسب Google بقاءك مشتركاً).
+> ٤) الاستبيان: [رابط النموذج]. لأي عطل أرسل لقطة شاشة ووصفاً لما كنت تفعله إلى youapp2026@gmail.com. شكراً لك!
+
+**English**
+> Hi [name], I'd love you to try my game "Rogue Mind" before it goes live on Google Play. It is a world-map strategy game: you are either the rescuer who contains a rogue AI, or the AI itself. Over the next 14 days please play at least 3 matches (one per role), try the "Learn" lesson once, then fill in a short form (5 min).
+> 1) Open this link on your phone, signed in with the Gmail address you gave me: [opt-in link] → "Become a tester" → "Download it on Google Play".
+> 2) Install the game. Its ads are **test ads** (a "Test Ad" label) and cost nothing.
+> 3) Please do not uninstall it before the 14 days are over (Google counts you as long as you stay opted in).
+> 4) Feedback form: [form link]. If anything breaks, email a screenshot and what you were doing to youapp2026@gmail.com. Thank you!
+
+**Türkçe**
+> Merhaba [isim], "Asi Zihin" oyunumu Google Play'de yayınlanmadan önce denemeni isterim. Dünya haritası üzerinde bir strateji oyunu: kontrolden çıkmış bir yapay zekâyı sınırlayan kurtarıcı ya da yapay zekânın kendisi olursun. 14 gün içinde en az 3 maç (her rol için bir tane) oyna, "Öğren" dersini bir kez dene, sonra kısa bir formu doldur (5 dk).
+> 1) Bu bağlantıyı telefonunda, bana verdiğin Gmail hesabıyla aç: [katılım bağlantısı] → "Become a tester" → "Download it on Google Play".
+> 2) Oyunu yükle. Reklamlar **test reklamlarıdır** ("Test Ad" etiketi), ücret yoktur.
+> 3) 14 gün dolmadan silme (Google, kayıtlı kaldığın sürece seni sayar).
+> 4) Form: [form bağlantısı]. Bir sorun olursa ne yaptığını ve ekran görüntüsünü youapp2026@gmail.com adresine gönder. Teşekkürler!
+
+## 5. استبيان الملاحظات (Google Forms — يُرسل خارج التطبيق)
+
+أنشئ نموذجاً واحداً بالعربية (وانسخه بالإنجليزية والتركية)، «Collect email addresses: off»، «Limit to 1 response: off» (يُملأ مرتين: اليوم 7 و14). الأقسام والأسئلة:
+
+**القسم 1 — عنك وعن جهازك**
+1. اسمك المختصر (اختياري) — نص قصير.
+2. الجهاز وإصدار أندرويد (مثل Samsung A52 / Android 13) — نص قصير، مطلوب.
+3. لغة اللعبة التي استعملتها — اختيار من متعدد (ع/En/Tr).
+4. خبرتك بألعاب الاستراتيجية — مقياس 1–5.
+
+**القسم 2 — الصعوبة (لكل دور)**
+5. دور المنقذ: كيف وجدت الصعوبة؟ — شبكة اختيار (صفوف: سهل جداً … صعب جداً؛ أعمدة: عادي/صعب/خبير/لم أجرّب).
+6. دور الذكاء المتمرد: الشبكة نفسها.
+7. نتائجك: كم مباراة ربحت/خسرت بكل دور ومستوى؟ — نص قصير (مثل: منقذ عادي 1/3).
+8. هل فهمت لماذا خسرت؟ — اختيار: نعم دائماً / أحياناً / لا.
+9. أصعب لحظة أو أغرب ضربة من الخصم؟ — فقرة.
+
+**القسم 3 — الوضوح**
+10. هل فهمت هدف المباراة بعد أول 5 دقائق؟ — نعم/تقريباً/لا.
+11. أي شاشة بدت لك معقّدة؟ — اختيار متعدد (شاشة المباراة، العالم، التحكم/العزل، القدرات، المختبر، المعالج قبل المباراة، غيرها).
+12. هل ساعدك درس «تعلّم»؟ — لم أجرّبه/ساعدني/لم يساعد؛ وما الناقص؟ — فقرة.
+13. نص مقطوع أو مفقود أو ترجمة غريبة؟ (اللغة والشاشة) — فقرة.
+
+**القسم 4 — الإعلانات (التجريبية)**
+14. هل ظهر إعلان فجأة أثناء المباراة؟ — نعم/لا (المفترض: لا؛ الشاشة الكاملة تظهر فقط عند مغادرة شاشة النتيجة).
+15. هل ظهر البانر الصغير في أسفل الشاشة؟ — دائماً/أحياناً/لم يظهر أبداً/كان فارغاً.
+16. هل غطّى البانر زراً أو كاد يُنقر بالخطأ؟ — لا/نعم (أين؟).
+17. هل أزرار المكافأة («شاهد إعلاناً») واضحة؟ — 1–5.
+
+**القسم 5 — الأعطال والأداء**
+18. هل حدث إغلاق مفاجئ أو شاشة سوداء أو تجمّد؟ — لا/نعم (متى؟ ماذا كنت تفعل؟).
+19. سلاسة الخريطة (تكبير/تحريك) — ممتازة/جيدة/متقطعة/بطيئة.
+20. الجهاز سخن أو استهلك البطارية بسرعة؟ — لا/قليلاً/كثيراً.
+
+**القسم 6 — عام**
+21. هل ستنصح صديقاً بها؟ — 1–10.
+22. أهم شيء تغيّره؟ — فقرة. 23. أفضل ما أعجبك؟ — فقرة.
+24. لقطة شاشة لمشكلة (رفع ملف، اختياري).
+
+اضبط «Responses» ← «Link to Sheets» لتجميع الردود في جدول، وانسخ رابط النموذج في الدعوة. **لا تضف أسئلة تطلب بيانات شخصية غير الاسم المختصر.**
+
+## 6. خطة 14 يوماً وما يُقاس
+
+لا تحليلات داخل التطبيق (D34)؛ المقاييس من ثلاثة مصادر: Play Console («Statistics» و«Android vitals» و«Crashes & ANRs»)، ردود النموذج، ورسائل المختبرين.
+
+| الأيام | المهمة | ما يُقاس | معيار النجاح |
+|---|---|---|---|
+| 1 | إرسال الدعوات والتحقق من الانضمام | عدد المنضمين (opt-in) والمثبّتين | ≥ 12 منضماً بنهاية اليوم 2 (وإلا أضف مختبرين) |
+| 2–3 | أول مباراة والدرس | انهيارات، تثبيت ناجح، شكاوى الوضوح | 0 انهيار؛ ≥ 10 مختبرين لعبوا مباراة |
+| 4–6 | مباراة لكل دور؛ المختبر؛ التحدي اليومي | ردود أولية، أي انهيار/تجمد | ≥ 8 ردود رسمية؛ لا خطأ يمنع إكمال مباراة |
+| **7 — قياس نهاية الأسبوع 1** | استبيان أول (§5) + مراجعة Vitals | **انتماء**: المنضمون ما زالوا ≥ 12؛ **استقرار**: معدل الانهيار < 1% وANR < 0.47%؛ **توازن**: متوسط ما ذكره المختبرون من فوز: الذكاء العادي ~30–45%، المنقذ العادي ~15–30% (المبتدئ)، الصعب أدنى منهما؛ **وضوح**: ≥ 70% «فهمت الهدف» | إن خرج مقياس واحد: سجّله، لا تعدّل الحزمة إلا لعطل يمنع اللعب (حزمة جديدة تُبقي المنضمين) |
+| 8–10 | الإعلانات التجريبية: بانر، مكافآت، بيني بعد النتيجة | سؤالا 14–16 من النموذج | 0 ظهور مفاجئ وسط المباراة؛ 0 بانر يغطي زراً |
+| 11–13 | الاستقرار والأجهزة الضعيفة وواجهة RTL العربية | شكاوى الأداء (سؤال 19–20)، الأجهزة القديمة | «ممتازة/جيدة» ≥ 80% |
+| **14 — قياس نهاية الأسبوع 2** | استبيان ثانٍ + قرار | نفس مقاييس اليوم 7 + نسبة من لعبوا ≥ 3 مباريات + عدد الأعطال الفريدة | ≥ 12 منضماً طوال المدة؛ لا انهيار غير معالَج؛ ثم «Apply for production» |
+
+**قاعدة التعديل أثناء الاختبار:** حزمة جديدة (versionCode أعلى) لا تُعيد العدّاد ما دام المختبرون منضمّين. لا تحذف المسار ولا قائمة المختبرين.
+
+## 7. مؤشرات Google Play Vitals المقبولة
+- الانهيارات (user-perceived crash rate): < 1.09% (الهدف 0).
+- ANR (user-perceived): < 0.47% (الهدف 0).
+- الذاكرة: لعبة Flutter برسم مخصص؛ أي «Out of memory» في Crashes يُعالج قبل الإنتاج.
+- التشغيل دون اتصال: كود اللعبة لا يفتح اتصالاً بنفسه؛ الاتصال الوحيد عبر Google Mobile Ads/UMP (D34).
+
+## 8. ما لا يُفعل
+- لا تفعّل الإعلانات الحية في أي بناء أثناء الاختبار (`ADS_MODE=live` ممنوع قبل عبارتك «افتح الإعلانات الحية»؛ انظر RELEASE_CHECKLIST).
+- الوكيل لا يثبّت الحزمة على هاتفك الشخصي ولا يحذفها إلا بعد أن تكتب «فحصتُ وأذنت بالتثبيت» (A17).
+- لا ترسل لمختبر رابطاً غير رابط الانضمام الرسمي ولا تطلب منه كلمة مرور أو بيانات مالية.

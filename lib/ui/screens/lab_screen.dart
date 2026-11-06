@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../core/points_scale.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
@@ -174,7 +175,7 @@ class _LabScreenState extends State<LabScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(_t(o['name'], lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall)),
-          Text(_t(o['description'], lang), maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
+          Text(PointsScale.fillLab(_t(o['description'], lang), o, 'rogue_ai'), maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
           const SizedBox(height: 6),
           Center(child: action),
         ],

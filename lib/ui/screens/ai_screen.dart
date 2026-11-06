@@ -408,7 +408,7 @@ class _AiScreenState extends State<AiScreen> {
                 child: OutlinedButton(
                   key: const Key('ai_liquidity'),
                   onPressed: liquidity == 0 && c.state.globalVars.points >= (cost / 2).round() ? () => c.useLiquidity(id) : null,
-                  child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(nf.n(liquidity))),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(nf.n(liquidity)), maxLines: 1)), // G12: never overflows the button
                 ),
               ),
             ],

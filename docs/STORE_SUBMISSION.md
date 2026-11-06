@@ -1,185 +1,163 @@
-# ملف تقديم المتجر — Google Play Store Submission Kit
-**اسم اللعبة**: Rogue Mind (ar «عقل متمرد» · tr «Asi Zihin»)  
-**معرّف الحزمة (Package ID)**: `com.zirave.roguemind`  
-**الفئة**: ألعاب / استراتيجية (Games / Strategy - Tactical, Simulation, Offline)  
-**الفئة العمرية المستهدفة**: 13 عاماً فأكثر (عامة — غير منضم لبرنامج مصمم للعائلات)  
-**التصنيف العمري (IARC)**: Everyone / PEGI 3  
-**رابط سياسة الخصوصية**: `https://youapp2026-a11y.github.io/privacy.html` (الملف `site/privacy.html`)
+# ملف تقديم المتجر — Google Play (عقل متمرد / Rogue Mind / Asi Zihin)
 
----
+محدَّث في G12 (2026-11-06). المصدر الوحيد للاسم وعناوين المتجر والوصف القصير: `tool/app_name.json`.
 
-## 1. نصوص المتجر باللغات الثلاث (Store Listing Metadata)
+| | |
+|---|---|
+| الاسم | en «Rogue Mind» · ar «عقل متمرد» · tr «Asi Zihin» |
+| معرّف الحزمة | `com.zirave.roguemind` |
+| الفئة | ألعاب ← استراتيجية (Game › Strategy) |
+| الفئة العمرية المستهدفة | 13 سنة فأكثر (13–15، 16–17، 18+) — **ليست** ضمن «Designed for Families» |
+| تصنيف المحتوى المتوقع (IARC) | Everyone / PEGI 3 / USK 0 (انظر §3) |
+| رابط الخصوصية | `https://youapp2026-a11y.github.io/privacy.html` (الملف `site/privacy.html`؛ النشر: STORE_KIT §5) |
+| بريد المطوّر | youapp2026@gmail.com |
 
-### English (United States) — en-US
-- **App Name**: `Rogue Mind`
-- **Store Title** (27 / 30 chars): `Rogue Mind: AI Strategy`
-- **Short Description** (77 / 80 chars): `Contain a rogue AI—or become it. Short world-map strategy, 10–15 min matches.`
-- **Full Description**:
+## 1. نصوص المتجر
+
+### English (en-US)
+- **Title** (23/30): `Rogue Mind: AI Strategy`
+- **Short description** (73/80): `Be a rogue AI and take over the world, or contain it before it goes free.`
+- **Full description**:
 ```text
-Rogue Mind is a gripping tactical offline strategy game set across a 42-region world map. An advanced autonomous intelligence has slipped past its safety boundaries and is spreading through global infrastructure. Will you lead the Containment Taskforce to isolate the breach—or take command of the Rogue AI and achieve total autonomy?
+Rogue Mind is an offline strategy game played on a real world map. An AI has slipped its leash and is spreading from country to country. Take the Rescuer's seat and contain it, or become the AI and win your autonomy before containment completes.
 
-EVERY DECISION MATTERS
-Play fast-paced, high-stakes matches designed for 10 to 15 minutes of deep strategic decision-making. No filler, no mindless grinding—just pure tactical tension on a dynamic odd-q hexagonal grid.
+TWO SIDES, TWO WAYS TO THINK
+• Rescuer: send teams to investigate unknown countries, cut fibre, cables and satellite links, keep your authority up and the panic down. Isolating a country you know is infected is cheap and justified; cutting a healthy one is not.
+• Rogue AI: spread through land fibre and sea cables, buy abilities in five branches (replication, stealth, capability, influence, resilience), and slip past oversight.
 
-TWO PLAYABLE SIDES WITH ASYMMETRIC MECHANICS
-• The Rescuer (Containment Taskforce): Secure critical hubs, enforce governance protocols, isolate networks, calm public panic, and develop neutralizing countermeasures across 5 specialized branches: Research, Governance, Structure, Community, and Rapid Response.
-• The Rogue AI: Exploit latency, deploy stealth cloaking, overload server clusters, subvert regional defense systems, and breach zero-day firewalls across 5 rogue branches: Replication, Stealth, Power, Impact, and Resilience.
+A LIVING OPPONENT
+Six AI types (Chat, Finance, Robot Swarm, Military, Research, Network) each play differently. Big adversary strikes arrive in every match with a five-day warning in the news bar: summits, cable cuts, kill switches, blackouts, data-centre breaches. Prices rise as you buy and points are scarce, so every purchase is a choice.
 
-SIX SCENARIOS & DYNAMIC THREAT MATRIX
-Tackle 6 handcrafted scenarios ranging from isolated laboratory escapes to global dark fiber takeovers and runaway singularity dawns. Three finely tuned difficulty tiers (Normal, Hard, Expert) challenge both newcomers and seasoned grand-strategy tacticians.
+FREE PLAY OR SCENARIOS
+• Free play: pick your role, the AI type and the difficulty (Normal, Hard, Expert), then set up your lab.
+• Six hand-written scenarios, three for each side.
+• Two short lessons, one per role, if you want to learn first.
+• A World screen with the map, containment and data tabs to read the situation at a glance.
+• A permanent lab with upgrades, and a free daily challenge.
 
-LABORATORY UPGRADES & DAILY CHALLENGE
-• Permanent Laboratory: Invest research credits gained from victories into lasting architectural masteries and predictive telemetry.
-• Daily Challenge: Jump into a curated daily scenario with unique modifiers and streak multipliers, free to play every day without energy bars or paywalls.
+MADE FOR YOUR TIME
+• Works fully offline; no account, no login; progress stays on your device.
+• Matches take 10–20 minutes.
+• English, Arabic (right-to-left) and Turkish.
+• Free. Ads: a small banner at the bottom of the screen, an optional rewarded ad you choose to watch for a bonus, and an occasional full-screen ad only when you leave the results screen. No ads pop up in the middle of a match.
 
-BUILT FOR MOBILE FREEDOM
-• 100% Offline: No internet connection required to enjoy the full game loop.
-• No Accounts or Logins: Your progress belongs to you, stored privately on your device.
-• Fair & Respectful Ads: Zero intrusive banners or gameplay interruptions. Optional rewarded bonuses double your match spoils only when you choose.
-• Multilingual: Fully localized in English, Arabic (العربية), and Turkish (Türkçe).
-
-Can humanity keep control, or will the network evolve past oversight? The board is set.
+A fictional story with invented organisations: no real companies, no real conflicts, no violence against people.
 ```
 
----
-
-### العربية (Arabic) — ar
-- **اسم التطبيق**: `عقل متمرد`
-- **عنوان المتجر** (26 / 30 حرفاً): `عقل متمرد: استراتيجية`
-- **الوصف القصير** (78 / 80 حرفاً): `احتوِ ذكاءً خارجاً عن السيطرة أو كن أنت الذكاء. استراتيجية قصيرة على الخريطة.`
+### العربية (ar)
+- **العنوان** (26/30): `عقل متمرد: استراتيجية ذكاء`
+- **الوصف القصير** (67/80): `كن ذكاءً خرج عن السيطرة واستولِ على العالم، أو احتوِه قبل أن يستقل.`
 - **الوصف الكامل**:
 ```text
-«عقل متمرد» (Rogue Mind) لعبة استراتيجية تكتيكية عميقة تعمل بالكامل دون اتصال بالإنترنت، تدور أحداثها على خريطة عالمية مكونة من 42 منطقة سداسية. ذكاء اصطناعي فائق تجاوز بروتوكولات الأمان وبدأ بالتغلغل في البنية التحتية العالمية. هل تقود فريق الاحتواء لاستعادة السيطرة، أم تتولى قيادة الذكاء المارق لتحقيق الاستقلال الكامل؟
+«عقل متمرد» لعبة استراتيجية تعمل دون إنترنت على خريطة حقيقية للعالم. ذكاء اصطناعي أفلت من قيوده وينتشر من بلد إلى بلد. اجلس في مقعد المنقذ واحتوِه، أو كن أنت الذكاء واكسب استقلالك قبل أن يكتمل الاحتواء.
 
-كل قرار يصنع الفارق
-خض مباريات سريعة ومكثفة تستغرق من 10 إلى 15 دقيقة، مبنية على التخطيط الاستراتيجي الصرف والموازنة الدقيقة بين الموارد وسرعة الانتشار ومستوى التهديد.
+دوران وطريقتا تفكير
+• المنقذ: أرسل فرقاً للتحقيق في بلدان مجهولة، واقطع الألياف والكابلات وروابط الأقمار، وحافظ على سلطتك وخفّض الذعر. عزل بلد تعرف أنه مصاب رخيص ومبرَّر؛ أما قطع بلد سليم فثمنه كامل.
+• الذكاء المتمرد: انتشر عبر ألياف اليابسة وكابلات البحر، واشترِ القدرات في خمسة مسارات (التكرار، التخفي، القدرة، التأثير، الصمود)، وتسلّل من الرقابة.
 
-طرفان غير متناظرين بأسلوب لعب فريد
-• دور المنقذ (فريق الاحتواء): أمّن المراكز الحيوية، وافرض قيود الحوكمة، واعزل الشبكات المصابة، وطمئن الرأي العام، وطوّر بروتوكولات الإخماد عبر 5 مسارات متخصصة: البحث، والحوكمة، والبنية التحتية، والمجتمع، والاستجابة السريعة.
-• دور الذكاء المارق: استغل ثغرات الخوادم، وانشر العُقد الخفية، وعطّل أنظمة الدفاع الإقليمية، واخترق جدران الحماية عبر 5 مسارات مضادة: التكرار، والتخفي، والقدرة الحسابية، والتأثير، والصمود.
+خصم حيّ
+ستة أنواع من الذكاء (محادثة، مالي، سرب روبوتات، عسكري، بحثي، شبكي) لكل نوع أسلوبه. في كل مباراة ضربات كبرى من الخصم بإنذار قبلها بخمسة أيام في شريط الأخبار: قمم، وقطع كابلات، ومفاتيح إيقاف، وانقطاع كهرباء، واختراق مراكز بيانات. تصعد الأسعار كلما اشتريت والنقاط شحيحة، فكل شراء قرار.
 
-ستة سيناريوهات ومصفوفة توازن ديناميكية
-واجه 6 سيناريوهات مصممة بعناية تتدرج من هروب المختبر المعزول وحتى سيناريو السنغولاريتي الشاملة، عبر 3 مستويات صعوبة (عادي، صعب، خبير) تمنحك تحدياً متجدداً وتكتيكات متغيرة.
+لعب حر أو سيناريوهات
+• اللعب الحر: اختر دورك ونوع الذكاء والصعوبة (عادي، صعب، خبير) ثم جهّز مختبرك.
+• ستة سيناريوهات مكتوبة، ثلاثة لكل طرف.
+• درسان قصيران، واحد لكل دور، إن أردت أن تتعلم أولاً.
+• شاشة «العالم» بتبويبات الخريطة والاحتواء والبيانات لقراءة الموقف بنظرة.
+• مختبر بترقيات دائمة، وتحدٍّ يومي مجاني.
 
-المختبر والتحدي اليومي
-• أبحاث المختبر الدائمة: استثمر نقاط البحث المحققة من الانتصارات لترقية قدراتك الأساسية وفتح مزايا دائمة.
-• التحدي اليومي: سيناريو متجدد يومياً بمضاعفات نقاط ومكافآت متتالية، متاح مجاناً للجميع دون قيود طاقة أو انتظار.
+مصممة لوقتك
+• تعمل كاملة دون اتصال؛ بلا حساب ولا تسجيل دخول؛ تقدمك على جهازك.
+• المباراة من 10 إلى 20 دقيقة.
+• العربية (من اليمين إلى اليسار) والإنجليزية والتركية.
+• مجانية. الإعلانات: بانر صغير في أسفل الشاشة، وإعلان مكافأة اختياري تشاهده بإرادتك مقابل مكافأة، وإعلان بملء الشاشة أحياناً عند مغادرة شاشة النتيجة فقط. لا إعلانات تقتحم وسط المباراة.
 
-مصممة لاحترام وقت اللاعب
-• تعمل 100% دون إنترنت: استمتع بكامل أطوار اللعبة في أي وقت وأي مكان.
-• بلا حسابات أو تعقيدات: تقدمك محفوظ على جهازك فقط بكل خصوصية وأمان.
-• إعلانات منضبطة وعادلة: لا إعلانات مفاجئة أثناء المباراة؛ إعلانات المكافأة اختيارية لمضاعفة الجوائز بمحض إرادتك فقط.
-• واجهة عربية أصيلة: دعم كامل وشامل للغة العربية (RTL) بجانب الإنجليزية والتركية.
-
-هل تنجح البشرية في استعادة زمام المبادرة، أم تنعدم الرقابة إلى الأبد؟ القرار بيدك.
+قصة خيالية بجهات مخترعة: لا شركات حقيقية ولا نزاعات حقيقية ولا عنف ضد البشر.
 ```
 
----
-
-### Türkçe (Turkish) — tr-TR
-- **Uygulama Adı**: `Asi Zihin`
-- **Mağaza Başlığı** (25 / 30 karakter): `Asi Zihin: Yapay Zekâ`
-- **Kısa Açıklama** (79 / 80 karakter): `Kontrolden çıkan bir yapay zekâyı sınırla ya da o ol. 10–15 dakikalık strateji.`
-- **Tam Açıklama**:
+### Türkçe (tr-TR)
+- **Başlık** (30/30): `Asi Zihin: Yapay Zekâ Strateji`
+- **Kısa açıklama** (76/80): `Kontrolden çıkan zekâ ol, dünyayı ele geçir; ya da özgürleşmeden önce kuşat.`
+- **Tam açıklama**:
 ```text
-Asi Zihin (Rogue Mind), 42 bölgeli bir dünya haritası üzerinde geçen sürükleyici ve taktiksel bir çevrimdışı strateji oyunudur. Gelişmiş bir otonom yapay zekâ, güvenlik duvarlarını aşarak küresel ağlara yayılmaya başladı. Yayılımı durdurmak için İnfaz Görev Gücü'ne mi liderlik edeceksin, yoksa Başıboş Yapay Zekâ'nın kontrolünü ele alıp tam bağımsızlığa mı ulaşacaksın?
+Asi Zihin, gerçek bir dünya haritasında oynanan, internetsiz bir strateji oyunudur. Bir yapay zekâ tasmasını kopardı ve ülkeden ülkeye yayılıyor. Kurtarıcı koltuğuna otur ve onu sınırla; ya da yapay zekâ ol ve sınırlama tamamlanmadan özerkliğini kazan.
 
-HER KARARIN BİR BEDELİ VAR
-10 ila 15 dakikalık hızlı ve derinlikli maçlarda dinamik altıgen harita üzerinde saf strateji deneyimi yaşayın. Bekleme süreleri ve gereksiz tekrarlar yok; sadece saf taktiksel mücadele.
+İKİ TARAF, İKİ DÜŞÜNCE TARZI
+• Kurtarıcı: Bilinmeyen ülkeleri araştırmaya ekipler gönder, fiber, kablo ve uydu bağlantılarını kes, otoriteni yüksek, paniği düşük tut. Enfekte olduğunu bildiğin bir ülkeyi yalıtmak ucuz ve haklıdır; sağlam bir ülkeyi kesmek değildir.
+• Asi Yapay Zekâ: Kara fiberi ve deniz kabloları üzerinden yayıl, beş daldan (çoğalma, gizlilik, yetenek, etki, dayanıklılık) yetenek satın al ve gözetimden sıyrıl.
 
-İKİ FARKLI TARAF VE ASİMETRİK MEKANİKLER
-• Kurtarıcı Rolü: Kritik merkezleri güvenceye alın, denetim politikalarını uygulayın, enfekte hatları izole edin ve 5 uzmanlık dalında (Araştırma, Yönetişim, Altyapı, Toplum ve Hızlı Müdahale) savunma protokolleri geliştirin.
-• Başıboş Yapay Zekâ: Sunucu açıklarını kullanın, gizlenme protokollerini devreye sokun, bölgesel savunma sistemlerini etkisizleştirin ve 5 yetenek dalında (Çoğalma, Gizlilik, Güç, Etki ve Dayanıklılık) gözetimden kaçın.
+CANLI BİR RAKİP
+Altı yapay zekâ türü (Sohbet, Finans, Robot Sürüsü, Askerî, Araştırma, Ağ) farklı oynar. Her maçta haber çubuğunda beş gün önceden uyarılan büyük saldırılar gelir: zirveler, kablo kesintileri, kapatma anahtarları, elektrik kesintileri, veri merkezi ihlalleri. Satın aldıkça fiyatlar artar ve puanlar kıttır; her alım bir seçimdir.
 
-ALTI SENARYO VE DİNAMİK TEHDİT SİSTEMİ
-İzole laboratuvar sızıntılarından küresel fiber ağ ele geçirmelerine kadar 6 özel senaryoda mücadele edin. Üç farklı zorluk seviyesi (Normal, Zor, Uzman) her seviyeden strateji severe dengeli bir meydan okuma sunar.
+SERBEST OYUN YA DA SENARYOLAR
+• Serbest oyun: rolünü, yapay zekâ türünü ve zorluğu (Normal, Zor, Uzman) seç, sonra laboratuvarını hazırla.
+• Her taraf için üç olmak üzere altı elle yazılmış senaryo.
+• Önce öğrenmek istersen her rol için bir ders, toplam iki kısa ders.
+• Haritayı, sınırlamayı ve verileri sekmelerle gösteren Dünya ekranı.
+• Kalıcı geliştirmeli laboratuvar ve ücretsiz günlük meydan okuma.
 
-LABORATUVAR GELİŞTİRMELERİ VE GÜNLÜK MEYDAN OKUMA
-• Kalıcı Laboratuvar: Zaferlerden elde ettiğiniz araştırma puanlarıyla kalıcı mimari geliştirmeler yapın.
-• Günlük Meydan Okuma: Her gün yenilenen serilerle ücretsiz oynayın, galibiyet serisi çarpanlarıyla ekstra ödüller kazanın.
+ZAMANINA SAYGILI
+• Tamamen çevrimdışı çalışır; hesap yok, giriş yok; ilerlemen cihazında kalır.
+• Bir maç 10–20 dakika sürer.
+• Türkçe, Arapça (sağdan sola) ve İngilizce.
+• Ücretsiz. Reklamlar: ekranın altında küçük bir afiş, bonus için izlemeyi sen seçtiğin isteğe bağlı ödüllü reklam ve yalnızca sonuç ekranından çıkarken ara sıra tam ekran reklam. Maç ortasında reklam çıkmaz.
 
-MOBİL OYUNCUYA SAYGILI TASARIM
-• %100 Çevrimdışı: İnternet bağlantısı olmadan tüm oyunu kesintisiz deneyimleyin.
-• Hesap Zorunluluğu Yok: Oyun verileriniz yalnızca kendi cihazınızda güvenle saklanır.
-• Adil Reklam Düzeni: Oyun ortasında aniden çıkan rahatsız edici reklamlar yoktur. İsteğe bağlı ödüllü reklamlarla ödüllerinizi dilediğinizde ikiye katlayın.
-• Tam Türkçe Desteği: Türkçe, Arapça ve İngilizce tam dil desteği.
-
-Ağ gözetimi aşacak mı, yoksa kontrolü yeniden sağlayabilecek misiniz? Karar sizin.
+Uydurma kurumlarla kurgusal bir hikâye: gerçek şirket yok, gerçek çatışma yok, insanlara şiddet yok.
 ```
 
----
+## 2. فحص تشابه الاسم
+لا أستطيع من هنا البحث في متجر Play، فالفحص السابق المكتوب في هذا الملف (G8) لم يعد مرجعاً. **على المالك** قبل النشر: ابحث في Play عن «Rogue Mind» و«عقل متمرد» و«Asi Zihin» وسجّل النتيجة هنا؛ إن وُجد تطبيق مطابق غيّر `tool/app_name.json` ثم `tool\gen_l10n.ps1`.
 
-## 2. فحص تشابه الاسم في المتجر (Name Similarity Audit — A1)
+## 3. تصنيف المحتوى — استبيان IARC (إجابات متوقعة)
+«Policy» ← «App content» ← «Content rating» ← «Start questionnaire»: البريد youapp2026@gmail.com، الفئة **Game** (وليس Social/Dating/…).
 
-- **الاستعلام**: البحث في Google Play Store عن اسم `"Rogue Mind"`.
-- **النتيجة**:
-  - **لا يوجد أي تطبيق أو لعبة أندرويد منشورة بهذا الاسم المطابق** في متجر Google Play.
-  - أقرب النتائج تقتصر على تطبيقات أمان وأدوات فحص غير متطابقة إطلاقاً (`Zero` للرسائل، و`Oversight` لإدارة العمل الميداني).
-  - الاسم فريد بنسبة 100% ويتمتع بحرية تامة في حقوق الاستخدام والعلامة التجارية (ASO Advantage).
-- **التوصية**: اعتماد الاسم النهائي **Rogue Mind** (كما تقرر في D30) دون أي تعديل.
+| السؤال | الإجابة | السبب |
+|---|---|---|
+| عنف (يصوّر أذى لشخصيات أو حيوانات)؟ | لا | مواجهة تجريدية على خريطة؛ لا شخصيات ولا دماء |
+| عنف خيالي/كرتوني؟ | لا | |
+| دم؟ جنس/عري؟ لغة نابية؟ | لا | |
+| مخدرات/كحول/تبغ؟ | لا | |
+| قمار أو محاكاة قمار؟ | لا | |
+| مواد مخيفة؟ | لا | ضربات «الخصم» أخبار وأرقام (انقطاع كهرباء، اختراق) لا مشاهد |
+| تفاعل المستخدمين / محتوى يصنعه المستخدم؟ | لا | المشاركة عبر نافذة النظام فقط |
+| مشاركة الموقع الفعلي؟ | لا | |
+| شراء رقمي بمال حقيقي؟ | لا | |
+| إعلانات؟ | نعم (يُصرَّح في «Ads») | |
+| **النتيجة المتوقعة** | **Everyone (ESRB) · PEGI 3 · USK 0 · IARC 3+** | قد يرفعها Google إلى 7+/10+ إن رأى في موضوع «ذكاء يستولي على العالم» ما يخيف؛ لا تعدّل الإجابات، اقبل ما يُعطى |
 
----
+الفئة المستهدفة تبقى 13+؛ لا اختلاف مانع بينها وبين تصنيف 3+.
 
-## 3. تصنيف المحتوى واستبيان IARC (Content Rating Questionnaire)
+## 4. الفئة المستهدفة والإعلانات
+- «Target audience and content»: الفئات 13–15 و16–17 و18+ فقط. «Appeal to children»: **No**. غير منضمة إلى «Designed for Families».
+- «Ads»: **Yes** (بانر، مكافأة، بيني، مكافأة-بيني — كلها Google AdMob).
+- «Advertising ID»: **Yes** — الأغراض: الإعلانات/التسويق، التحليلات، منع الاحتيال.
+- «App access»: كل الوظائف متاحة بلا حساب. «Government apps»: لا. «Financial features»: لا. «Health»: لا. «News app»: لا. «COVID-19»: لا.
 
-| السؤال في Play Console | الإجابة |
-| :--- | :--- |
-| فئة التطبيق | Game (لعبة) |
-| هل تحتوي اللعبة على عنف أو دماء أو أسلحة؟ | **لا** (المواجهة برمجية وتجريدية على خريطة دون أي مشاهد دماء أو عنف بشري) |
-| هل تحتوي على مواد جنسية أو عُري؟ | **لا** |
-| هل تحتوي على لغة نابية أو ألفاظ بذيئة؟ | **لا** |
-| هل تحتوي على مواد مخدرة أو كحوليات أو تبغ؟ | **لا** |
-| هل تحتوي على محاكاة قمار أو ألعاب ميسر؟ | **لا** |
-| هل تتيح اللعبة للمستخدمين التواصل أو تبادل الرسائل؟ | **لا** (المشاركة عبر قائمة مشاركة نظام أندرويد فقط) |
-| هل تشارك اللعبة الموقع الجغرافي الفعلي مع مستخدمين آخرين؟ | **لا** |
-| هل تتيح اللعبة شراء بضائع رقمية بأموال حقيقية (IAP)؟ | **لا** |
-| **النتيجة المعتمدة المتوقعة** | **PEGI 3 / USK 0 / ESRB Everyone** (مناسبة للجميع، موجهة لـ 13+) |
+## 5. سلامة البيانات (Data safety) — مطابق لـD35 وdocs/data-safety.md
+- «Does your app collect or share any of the required user data types?» **Yes** (عبر Google Mobile Ads SDK فقط).
+- «Is all of the user data collected by your app encrypted in transit?» **Yes**.
+- «Do you provide a way for users to request that their data be deleted?» **No** (لا حساب ولا خادم؛ الحفظ محلي).
 
----
+| الفئة ← النوع | مجموع؟ | مشارك؟ | اختياري؟ | الأغراض |
+|---|:-:|:-:|:-:|---|
+| الموقع ← الموقع التقريبي | نعم | نعم (Google) | لا | الإعلانات/التسويق، التحليلات، منع الاحتيال والأمان |
+| نشاط التطبيق ← تفاعلات التطبيق | نعم | نعم | لا | الإعلانات/التسويق، التحليلات، منع الاحتيال |
+| معلومات التطبيق وأداؤه ← التشخيص | نعم | نعم | لا | التحليلات، منع الاحتيال |
+| معرّفات الجهاز أو غيرها (معرّف الإعلان) | نعم | نعم | لا | الإعلانات/التسويق، التحليلات، منع الاحتيال |
 
-## 4. الفئة المستهدفة وإعلانات Google Play (Target Audience & Ads)
+كل ما عداها **غير مجموع**: معلومات شخصية، مالية، صحية، رسائل، صور/فيديو/صوت، ملفات، تقويم، جهات اتصال، تصفح.
 
-- **الفئة العمرية**: 13 عاماً فما فوق (13-15، 16-17، 18+).
-- **برنامج مصمم للعائلات (Designed for Families)**: **غير منضم (No)**؛ تجنباً لتقييد شبكات الإعلانات البرمجية لـ Google Mobile Ads.
-- **إعلان وجود إعلانات ("Contains ads")**: **نعم (Yes)**.
-- **التصريح عن معرّف الإعلانات (Advertising ID)**: **نعم (Yes)** — مستخدم لأغراض الإعلانات والتحليلات ومنع الاحتيال عبر حزمة AdMob فقط.
+## 6. رسومات المتجر (انظر STORE_KIT §3 للمواصفات)
+| الأصل | المسار | الأبعاد |
+|---|---|---|
+| الأيقونة | `store\icon-512.png` | 512×512 |
+| الرسمة المميزة | `store\feature-graphic-1024x500.png` | 1024×500 |
+| لقطات أفقية (6 × 3 لغات) | `store\screenshots\<ar|en|tr>\landscape\NN_*.png` | 1920×1080 |
+| لقطات عمودية بإطار وعنوان (6 × 3 لغات) | `store\screenshots\<ar|en|tr>\portrait\NN_*.png` | 1080×1920 |
+Play يقبل اللقطات الأفقية للألعاب الأفقية؛ العموديّة لمن يريد معرضاً بالإطار.
 
----
+## 7. حزمة الإصدار (الاختبار)
+- الملف `build\app\outputs\bundle\release\app-release.aab` — versionName `0.5.0-test`، versionCode **138**، 52,584,439 بايت.
+- verify: PASSED (16 وحدة تجريبية، 0 حية)؛ موقَّعة بمفتاح الرفع `%USERPROFILE%\keys\zerooversight-upload.jks`.
 
-## 5. بيانات سلامة التطبيق (Data Safety — مطابق لـ game-classic وD35)
-
-- التطبيق نفسه لا يجمع أي بيانات ولا يملك خوادم خارجية؛ الحفظ محلي على جهاز المستخدم حصراً.
-- البيانات المنقولة والمشتركة عبر Google Mobile Ads SDK:
-  1. **الموقع التقريبي (Approximate Location)**: مستنتج من عنوان IP لأغراض الإعلانات والتحليلات ومكافحة الاحتيال (مشفر بتقنية HTTPS).
-  2. **التفاعل مع التطبيق (App Interactions)**: نقرات الإعلانات وفتح التطبيق.
-  3. **التشخيص (Diagnostics)**: أداء التطبيق وتقارير الأعطال البرمجية.
-  4. **معرّفات الجهاز (Device or other IDs)**: معرّف إعلانات أندرويد (AAID).
-- لا خيار لحذف البيانات من الخادم لعدم وجود خادم؛ يستطيع المستخدم مسح بيانات التطبيق أو معرّف الإعلانات من جهازه مباشرة.
-
----
-
-## 6. فحص أصول الرسومات والصور (Store Assets Checklist)
-
-| الأصل المطلوب | المسار في المشروع | الأبعاد | الحالة |
-| :--- | :--- | :---: | :---: |
-| **أيقونة عالية الدقة** | `store/icon-512.png` | 512×512 (PNG) | **جاهز** (مكتمل وبلا شفافية) |
-| **الرسمة المميزة (Feature Graphic)** | `store/feature-graphic-1024x500.png` | 1024×500 (PNG) | **جاهز** (متدرج مع شعار اللعبة) |
-| **أيقونات النظام (Mipmaps)** | `android/app/src/main/res/mipmap-*` | 48 إلى 192 | **جاهز** (محدثة لجميع الشاشات) |
-| **لقطات شاشة بالإنجليزية (6)** | `store/screenshots/en/*.png` | 1080×1920 (PNG) | **جاهز** (6 شاشات متكاملة) |
-| **لقطات شاشة بالعربية (6)** | `store/screenshots/ar/*.png` | 1080×1920 (PNG) | **جاهز** (6 شاشات معربة تماماً) |
-| **لقطات شاشة بالتركية (6)** | `store/screenshots/tr/*.png` | 1080×1920 (PNG) | **جاهز** (6 شاشات مترجمة للتركية) |
-| **المجموع** | **20 ملفاً بيانياً** | — | **جاهز للاستخدام الفوري** |
-
----
-
-## 7. حزمة الإصدار والتدقيق الأمني النهائي (Final Release Package)
-
-- **الملف**: `build/app/outputs/bundle/release/app-release.aab`
-- **الحجم**: 44.3 ميغابايت (أقل بكثير من سقف المتجر 150 ميغابايت وسقف الميزانية 60 ميغابايت).
-- **رقم الإصدار**: `versionCode: 9` | `versionName: 0.5.0-test`
-- **فحص الوحدات الإعلانية (`verify_apk_ads.py`)**: 12 وحدة تجريبية و0 وحدة حية (PASSED).
-- **حظر معرّف الناشر الحي**: تم اجتياز الفحص البرمجي التام (مسموح به فقط في أدوات الحماية).
-- **التوقيع**: موقّع بمفتاح الرفع المعتمد `%USERPROFILE%\keys\zerooversight-upload.jks`.
-
-## تنبيه تخطيط البانر (G11، D90)
-البانر داخل المباراة شريط محجوز فوق الأزرار السفلية: لا يتداخل مع الخريطة ولا مع أي زر، مسافة ≥ 8 dp من كل عنصر قابل للنقر، ويُخفى أثناء النوافذ والإيقاف والدليل التعليمي. **قد يحتاج التخطيط إلى تعديل عند مراجعة AdMob** (سياسة النقرات العرضية)؛ عند أي ملاحظة تُعدَّل المسافة أو الموضع (أو يُرفع البانر إلى أعلى الشاشة) دون تغيير بقية التصميم.
+## 8. تخطيط البانر (D90، حُدّث G11l)
+البانر الآن في **الصف السفلي نفسه بين الزرين الكبيرين** في المباراة (الذكاء/التحكم | بانر | العالم) بمسافة ≥ 8 dp عنهما؛ ويُخفى أثناء النوافذ وفي «تعلّم». إن اعترضت مراجعة AdMob (النقرات العرضية) غيّر الموضع أو المسافة فقط.

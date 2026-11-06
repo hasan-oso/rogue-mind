@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zerooversight/core/points_scale.dart';
 import 'package:zerooversight/core/theme.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
@@ -67,4 +68,19 @@ void main() {
       expect(c.countryJustified(id), isTrue);
     });
   }
+
+  test('G12: no lab text shows the raw {pts} marker in any language (the permanent lab)', () {
+    final repo = GameRepository.instance;
+    var checked = 0;
+    for (final o in repo.labFeatures) {
+      for (final lang in ['ar', 'en', 'tr']) {
+        for (final role in ['rogue_ai', 'rescuer']) {
+          final text = PointsScale.fillLab(((o['description'] as Map)[lang] ?? '').toString(), o, role);
+          expect(text.contains('{pts}'), isFalse, reason: '${o['id']} $lang $role');
+          checked++;
+        }
+      }
+    }
+    expect(checked, greaterThan(0));
+  });
 }
