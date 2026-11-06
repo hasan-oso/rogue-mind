@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/containment_notes.dart';
 import '../../services/game_repository.dart';
+import 'ad_reason.dart';
 import '../../services/match_controller.dart';
 import '../map/world_geometry.dart';
 import 'glass_panel.dart';
@@ -375,7 +376,8 @@ class DelayOpponentSection extends StatelessWidget {
     return switch (block) {
       MatchAdBlock.tooEarly => l.worldtabsDelayTooEarly,
       MatchAdBlock.disabled || MatchAdBlock.matchCap || MatchAdBlock.dayCap || MatchAdBlock.hookCap || MatchAdBlock.onceOnly => l.worldtabsDelayLimit,
-      MatchAdBlock.hookCooldown || MatchAdBlock.globalCooldown || MatchAdBlock.busy => l.worldtabsDelayWait,
+      MatchAdBlock.hookCooldown || MatchAdBlock.globalCooldown => adReasonText(l, c, hookId) ?? l.worldtabsDelayWait, // G14: the seconds left
+      MatchAdBlock.busy => l.worldtabsDelayWait,
       MatchAdBlock.adUnavailable => l.worldtabsDelayNoAd,
     };
   }
@@ -389,7 +391,7 @@ class DelayOpponentSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12, vertical: AppSizes.space8),
       child: Row(
         children: [
-          HookAdButton(controller: controller, hookId: hookId, label: l.adHookDelayOpponent, enabled: controller.opponentDelayOffered),
+          HookAdButton(controller: controller, hookId: hookId, label: l.adHookDelayOpponent, enabled: controller.opponentDelayOffered, showReason: false),
           const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Text(

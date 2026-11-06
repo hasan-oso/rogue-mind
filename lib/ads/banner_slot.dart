@@ -31,7 +31,7 @@ class BannerSlot extends StatelessWidget {
       key: const Key('banner_slot'),
       height: compact ? AppSizes.bannerRowHeight : height,
       child: LayoutBuilder(
-        builder: (context, box) => Center(child: AdsHub.service.buildBanner(context, visible: show, width: box.hasBoundedWidth ? box.maxWidth : null)),
+        builder: (context, box) => Center(child: AdsHub.service.buildBanner(context, visible: show, width: box.hasBoundedWidth ? box.maxWidth : null, height: box.hasBoundedHeight ? box.maxHeight : null)),
       ),
     );
   }

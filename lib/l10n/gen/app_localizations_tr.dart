@@ -2007,6 +2007,53 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hazırsın! Şimdi maçın bitişini izle: zaferinle sona erer. Dersi istediğin zaman Öğren bölümünden tekrarlayabilirsin.';
 
   @override
+  String adReasonWait(Object s) {
+    return '$s sn sonra';
+  }
+
+  @override
+  String get adReasonDayCap => 'Günlük sınıra ulaştın';
+
+  @override
+  String get adReasonMatchCap => 'Maç sınırına ulaştın';
+
+  @override
+  String get adReasonHookCap => 'Bu düğmenin sınırına ulaştın';
+
+  @override
+  String get adReasonOnce => 'Bu maçta kullanıldı';
+
+  @override
+  String adReasonTooEarly(Object d) {
+    return '$d. günden itibaren';
+  }
+
+  @override
+  String get adReasonBusy => 'Başka bir reklam oynuyor';
+
+  @override
+  String get adReasonNoAd => 'Şu an reklam yok';
+
+  @override
+  String get adReasonOff => 'Kullanılamıyor';
+
+  @override
+  String get settingsBannerLoaded => 'Banner: yüklendi';
+
+  @override
+  String get settingsBannerLoading => 'Banner: istendi, yanıt bekleniyor';
+
+  @override
+  String settingsBannerFailed(Object why) {
+    return 'Banner: başarısız: $why';
+  }
+
+  @override
+  String settingsBannerIdle(Object why) {
+    return 'Banner: istenmedi ($why)';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

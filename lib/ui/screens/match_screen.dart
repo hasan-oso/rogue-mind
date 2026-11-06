@@ -21,6 +21,7 @@ import 'control_screen.dart';
 import 'rescuer_world_screen.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
+import '../widgets/ad_reason.dart';
 import '../widgets/world_sheet.dart';
 import '../widgets/adversary_sheet.dart';
 import '../widgets/news_log_sheet.dart';
@@ -89,6 +90,10 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   late final MatchController _controller;
   late final bool _ownsController;
   bool _dialogOpen = false;
+
+  /// G14: why a tapped x2 / x4 was refused, shown in the top bar beside the speed buttons for a few seconds (never silence).
+  String? _speedNote;
+  Timer? _speedNoteTimer;
   bool _resultShown = false;
   bool _continuePressed = false; // the result's Continue was pressed (D33: the only exit that may show an interstitial)
   bool _replayPending = false; // the result's "play again" was pressed and the energy paid
@@ -403,6 +408,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _speedNoteTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     if (_ownsController && !_controller.isFinished) unawaited(_controller.saveNow());
     _lessonEntry?.remove();
@@ -449,6 +455,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
               _controller.chooseEventChoice(ev['id'] as String, idx);
             },
             adHookEnabled: ev['adHook'] != null && _controller.adBlock(ev['adHook'] as String) == null,
+            adHookReason: ev['adHook'] == null ? null : adReasonText(AppLocalizations.of(context), _controller, ev['adHook'] as String), // G14
             onAdHook: () => _controller.watchAdFor(ev['adHook'] as String),
           ),
         ).then((_) => _dialogOpen = false);
@@ -558,9 +565,22 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     );
   }
 
+  void _showSpeedNote(String text) {
+    _speedNoteTimer?.cancel();
+    setState(() => _speedNote = text);
+    _speedNoteTimer = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _speedNote = null);
+    });
+  }
+
   /// A locked speed was tapped: x2 by an ad, x4 by a second ad once x2 is open (placements 1 and 2).
   Future<void> _unlockSpeed(int speed) async {
     final target = speed == 4 && !_controller.isSpeedUnlocked(2) ? 2 : speed;
+    final refused = _controller.adBlockInfo('speed_x$target');
+    if (refused != null) {
+      _showSpeedNote(adReasonOf(AppLocalizations.of(context), refused));
+      return;
+    }
     final outcome = await _controller.watchAdFor('speed_x$target');
     if (outcome == AdWatchOutcome.granted && mounted) _controller.setSpeed(target);
   }
@@ -973,6 +993,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                       state: state,
                       speed: _controller.speed,
                       height: topHeight,
+                      note: _speedNote,
                       ticker: NewsTickerBar(key: const Key('btn_newslog'), embedded: true, controller: _controller, onTap: _openNewsLog),
                       authority: _controller.isFreeRescuer ? _controller.authority : null,
                       authorityMax: _controller.isFreeRescuer ? _controller.authorityMax : 150,

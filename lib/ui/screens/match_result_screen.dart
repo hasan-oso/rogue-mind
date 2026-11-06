@@ -13,6 +13,7 @@ import '../../services/progress_service.dart';
 import '../map/world_geometry.dart';
 import '../share/share_card.dart';
 import 'result_headline.dart';
+import '../widgets/ad_reason.dart';
 import '../widgets/energy_bar.dart';
 
 class MatchResultScreen extends StatefulWidget {
@@ -437,6 +438,8 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 ? null
                                 : _doubleRewardWithAd,
                           ),
+                          // G14: a refused button says why at once
+                          Center(child: AdReasonNote(controller: widget.controller!, hookId: 'double_reward', maxWidth: 320)),
                           const SizedBox(height: AppSizes.adButtonSeparation), // >= 16dp
                         ],
 
@@ -476,6 +479,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                                 ? null
                                 : _secondChanceWithAd,
                           ),
+                          Center(child: AdReasonNote(controller: widget.controller!, hookId: 'second_chance', maxWidth: 320)),
                           const SizedBox(height: AppSizes.adButtonSeparation),
                         ],
 

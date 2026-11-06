@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "note": "G14: short reasons next to refused ad buttons (never silence) and the banner status line of test builds.",
+  "keys": {
+    "ad.reason.wait": {
+      "ar": "بعد {s} ث",
+      "tr": "{s} sn sonra",
+      "en": "in {s} s"
+    },
+    "ad.reason.day_cap": {
+      "ar": "بلغت حد اليوم",
+      "tr": "Günlük sınıra ulaştın",
+      "en": "Daily limit reached"
+    },
+    "ad.reason.match_cap": {
+      "ar": "بلغت حد المباراة",
+      "tr": "Maç sınırına ulaştın",
+      "en": "Match limit reached"
+    },
+    "ad.reason.hook_cap": {
+      "ar": "بلغت حد هذا الزر",
+      "tr": "Bu düğmenin sınırına ulaştın",
+      "en": "Limit of this button reached"
+    },
+    "ad.reason.once": {
+      "ar": "استُخدم في هذه المباراة",
+      "tr": "Bu maçta kullanıldı",
+      "en": "Already used this match"
+    },
+    "ad.reason.too_early": {
+      "ar": "من اليوم {d}",
+      "tr": "{d}. günden itibaren",
+      "en": "from day {d}"
+    },
+    "ad.reason.busy": {
+      "ar": "إعلان آخر قيد التشغيل",
+      "tr": "Başka bir reklam oynuyor",
+      "en": "Another ad is running"
+    },
+    "ad.reason.no_ad": {
+      "ar": "لا إعلان متاح الآن",
+      "tr": "Şu an reklam yok",
+      "en": "No ad available now"
+    },
+    "ad.reason.off": {
+      "ar": "غير متاح",
+      "tr": "Kullanılamıyor",
+      "en": "Not available"
+    },
+    "settings.banner_loaded": {
+      "ar": "البانر: محمَّل",
+      "tr": "Banner: yüklendi",
+      "en": "Banner: loaded"
+    },
+    "settings.banner_loading": {
+      "ar": "البانر: طُلب وبانتظار الرد",
+      "tr": "Banner: istendi, yanıt bekleniyor",
+      "en": "Banner: requested, waiting"
+    },
+    "settings.banner_failed": {
+      "ar": "البانر: فشل: {why}",
+      "tr": "Banner: başarısız: {why}",
+      "en": "Banner: failed: {why}"
+    },
+    "settings.banner_idle": {
+      "ar": "البانر: لم يُطلب ({why})",
+      "tr": "Banner: istenmedi ({why})",
+      "en": "Banner: not requested ({why})"
+    }
+  }
+}

@@ -500,7 +500,13 @@ class FakeAdService extends AdService {
   /// The test banner of the fake: a plain strip the size of a loaded banner, without text (tests and the desktop run look for
   /// the key). It is created once and only drawn while [visible].
   @override
-  Widget buildBanner(BuildContext context, {bool visible = true, double? width}) => _FakeBanner(service: this, visible: visible, width: width);
+  Widget buildBanner(BuildContext context, {bool visible = true, double? width, double? height}) => _FakeBanner(service: this, visible: visible, width: width);
+
+  /// G14: what the fake reports as the banner state (tests of the Settings line set it).
+  BannerStatus fakeBannerStatus = const BannerStatus(BannerState.loaded);
+
+  @override
+  BannerStatus get bannerStatus => fakeBannerStatus;
 
   @override
   bool get privacyOptionsRequired => false;

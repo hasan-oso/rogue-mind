@@ -26,10 +26,14 @@ class MatchTopBar extends StatelessWidget {
     this.lockedSpeeds = const {},
     this.onLockedSpeed,
     this.fastSpeeds = true,
+    this.note,
   });
 
   /// The x2 / x4 buttons (they open with an ad): a lesson leaves them out, it shows no ad at all.
   final bool fastSpeeds;
+
+  /// G14: a short text that takes the ticker's place for a few seconds (why a tapped x2 / x4 was refused).
+  final String? note;
 
   /// Speeds that are still locked in this match (x2 / x4 until an ad unlocks them); they show a lock.
   final Set<int> lockedSpeeds;
@@ -67,10 +71,18 @@ class MatchTopBar extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
-              child: ticker,
-            ),
+            child: note != null
+                ? Container(
+                    key: const Key('topbar_ad_note'),
+                    alignment: AlignmentDirectional.centerStart,
+                    padding: const EdgeInsets.symmetric(horizontal: AppSizes.space8),
+                    decoration: BoxDecoration(color: AppColors.surfaceElevated, borderRadius: BorderRadius.circular(AppSizes.radiusSmall), border: Border.all(color: AppColors.bubble.withValues(alpha: 0.6))),
+                    child: Text(note!, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.bubble)),
+                  )
+                : ClipRRect(
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
+                    child: ticker,
+                  ),
           ),
           const SizedBox(width: AppSizes.space8),
 

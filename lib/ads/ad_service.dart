@@ -46,6 +46,18 @@ enum RewardedStatus {
   unavailable,
 }
 
+/// G14: where the banner stands (the test builds show it in Settings): not asked yet (with the reason), asked and waiting,
+/// loaded, or failed (with the SDK's reason).
+enum BannerState { notRequested, loading, loaded, failed }
+
+class BannerStatus {
+  const BannerStatus(this.state, [this.reason]);
+  final BannerState state;
+
+  /// A short diagnostic (SDK code and message, or why no request was made); never player-facing prose.
+  final String? reason;
+}
+
 /// The only ad surface the game knows. The AdMob implementation lives in `admob_ad_service.dart`;
 /// tests and the balance sim use [FakeAdService]. Implementations must never throw.
 abstract class AdService extends ChangeNotifier {
@@ -157,7 +169,14 @@ abstract class AdService extends ChangeNotifier {
   /// G11l: the view is built ONCE per slot and kept alive; [visible] only says whether it may be drawn now (a window, the pause menu
   /// or another screen is over it). Building and disposing it at every window used to restart the ad request each time, so on a
   /// phone it hardly ever finished loading. [width] is the room the slot has (an adaptive banner fills it).
-  Widget buildBanner(BuildContext context, {bool visible = true, double? width}) => const SizedBox.shrink();
+  ///
+  /// G14: [height] is the slot's real height; the request is made only when it is above 0. The banner is asked for as soon as a
+  /// slot is built (no first-session wait: that grace window never applied to the banner) and the answer belongs to the service,
+  /// not to the slot, so rebuilding or replacing a screen never cancels it.
+  Widget buildBanner(BuildContext context, {bool visible = true, double? width, double? height}) => const SizedBox.shrink();
+
+  /// G14: the state of the banner request, for the status line in Settings (test builds).
+  BannerStatus get bannerStatus => const BannerStatus(BannerState.notRequested, 'no ad service'); // l10n-ok: diagnostic
 
   /// UMP privacy options entry (Settings screen shows it only when required).
   bool get privacyOptionsRequired;

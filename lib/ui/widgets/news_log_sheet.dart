@@ -4,6 +4,7 @@ import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'ad_reason.dart';
 import '../../services/match_controller.dart';
 
 /// Full-screen news log (A13): every scenario event that fired, newest first.
@@ -113,16 +114,23 @@ class NewsLogSheet extends StatelessWidget {
                     AppSizes.space16,
                     AppSizes.space4,
                   ),
-                  child: OutlinedButton.icon(
-                    key: const Key('newslog_ad_offer'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.bubble,
-                      side: const BorderSide(color: AppColors.bubble),
-                      minimumSize: const Size.fromHeight(AppSizes.minTouch),
-                    ),
-                    icon: const Icon(AppIcons.ads, size: 16),
-                    label: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    onPressed: enabled ? () => controller.watchNewsAd(offer) : null,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      OutlinedButton.icon(
+                        key: const Key('newslog_ad_offer'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.bubble,
+                          side: const BorderSide(color: AppColors.bubble),
+                          minimumSize: const Size.fromHeight(AppSizes.minTouch),
+                        ),
+                        icon: const Icon(AppIcons.ads, size: 16),
+                        label: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        onPressed: enabled ? () => controller.watchNewsAd(offer) : null,
+                      ),
+                      // G14: a refused offer says why at once
+                      Align(alignment: AlignmentDirectional.centerStart, child: AdReasonNote(controller: controller, hookId: offer.adHook!, maxWidth: 320)),
+                    ],
                   ),
                 );
               },

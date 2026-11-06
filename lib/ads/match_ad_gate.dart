@@ -78,8 +78,7 @@ class MatchAdGate {
     final cfg = configFor(hookId);
     if (cfg == null || cfg['enabled'] != true) return MatchAdBlock.disabled;
 
-    final minDay = (cfg['minDay'] as num?)?.toInt() ?? (isEndOfMatch(hookId) ? 0 : adHooksStartDay);
-    if (day < minDay) return MatchAdBlock.tooEarly;
+    if (day < minDayFor(hookId)) return MatchAdBlock.tooEarly;
 
     if (cfg['oncePerMatch'] == true && (_perHook[hookId] ?? 0) >= 1) return MatchAdBlock.onceOnly;
 
@@ -89,11 +88,7 @@ class MatchAdGate {
       final max = (cfg['maxPerMatch'] as num?)?.toInt();
       if (max != null && (_perHook[hookId] ?? 0) >= max) return MatchAdBlock.hookCap;
       if (cooldownLeft(hookId) > Duration.zero) return MatchAdBlock.hookCooldown;
-      final last = _lastShownEnd;
-      if (last != null) {
-        final gap = Duration(seconds: (_caps['globalCooldownSec'] as num).toInt());
-        if (_now().difference(last) < gap) return MatchAdBlock.globalCooldown;
-      }
+      if (globalWaitLeft(hookId) > Duration.zero) return MatchAdBlock.globalCooldown;
     }
 
     if (busy && _caps['oneAtATime'] == true) return MatchAdBlock.busy;
@@ -108,6 +103,30 @@ class MatchAdGate {
     if (cfg == null || last == null) return Duration.zero;
     final left = Duration(seconds: (cfg['cooldownSec'] as num?)?.toInt() ?? 0) - _now().difference(last);
     return left.isNegative ? Duration.zero : left;
+  }
+
+  /// G14: the speed buttons (x2 / x4) are not held back by the global cooldown between ads (`ignoresGlobalCooldown` in their
+  /// config): x4 right after x2 must answer. They still count against the per-match and per-day caps.
+  bool ignoresGlobalCooldown(String hookId) => configFor(hookId)?['ignoresGlobalCooldown'] == true;
+
+  /// Time left of `caps.globalCooldownSec` since the last ad ended, for [hookId] ([Duration.zero] when none runs or the hook ignores it).
+  Duration globalWaitLeft(String hookId) {
+    final last = _lastShownEnd;
+    if (last == null || ignoresGlobalCooldown(hookId)) return Duration.zero;
+    final left = Duration(seconds: (_caps['globalCooldownSec'] as num).toInt()) - _now().difference(last);
+    return left.isNegative ? Duration.zero : left;
+  }
+
+  /// How long until the pacing alone lets [hookId] start (the longer of its own cooldown and the global one).
+  Duration waitLeft(String hookId) {
+    final own = cooldownLeft(hookId), global = globalWaitLeft(hookId);
+    return own > global ? own : global;
+  }
+
+  /// The first day [hookId] can be used (its `minDay`, or the scenario's start day).
+  int minDayFor(String hookId) {
+    final cfg = configFor(hookId);
+    return (cfg?['minDay'] as num?)?.toInt() ?? (isEndOfMatch(hookId) ? 0 : adHooksStartDay);
   }
 
   /// An ad was on screen and ended (earned or not): starts the global cooldown.

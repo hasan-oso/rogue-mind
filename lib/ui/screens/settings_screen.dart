@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../config/ads_config.dart';
+import '../../ads/ad_service.dart' show BannerState;
+import '../../ads/ads_hub.dart';
 import '../../ads/banner_slot.dart';
 import '../../core/sizes.dart';
 import '../../core/theme.dart';
@@ -130,6 +132,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                 // Test Diagnostics (Only on test builds)
                 if (!AdsConfig.live) ...[
+                  // G14: where the banner stands (loaded / failed with the reason / not requested)
+                  ListenableBuilder(
+                    listenable: AdsHub.service,
+                    builder: (context, _) {
+                      final b = AdsHub.service.bannerStatus;
+                      final why = b.reason ?? '';
+                      final text = switch (b.state) {
+                        BannerState.loaded => l10n.settingsBannerLoaded,
+                        BannerState.loading => l10n.settingsBannerLoading,
+                        BannerState.failed => l10n.settingsBannerFailed(why),
+                        BannerState.notRequested => l10n.settingsBannerIdle(why),
+                      };
+                      return Card(
+                        color: AppColors.surfaceElevated,
+                        child: ListTile(
+                          key: const Key('settings_banner_status'),
+                          leading: const Icon(Icons.view_carousel, color: AppColors.bubble),
+                          title: Text(text, key: const Key('settings_banner_status_text')),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: AppSizes.space16),
                   Card(
                     color: AppColors.surfaceElevated,
                     child: ListTile(

@@ -2011,6 +2011,53 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are ready! Now watch the match play out: it ends with your victory. You can repeat this lesson from Learn at any time.';
 
   @override
+  String adReasonWait(Object s) {
+    return 'in $s s';
+  }
+
+  @override
+  String get adReasonDayCap => 'Daily limit reached';
+
+  @override
+  String get adReasonMatchCap => 'Match limit reached';
+
+  @override
+  String get adReasonHookCap => 'Limit of this button reached';
+
+  @override
+  String get adReasonOnce => 'Already used this match';
+
+  @override
+  String adReasonTooEarly(Object d) {
+    return 'from day $d';
+  }
+
+  @override
+  String get adReasonBusy => 'Another ad is running';
+
+  @override
+  String get adReasonNoAd => 'No ad available now';
+
+  @override
+  String get adReasonOff => 'Not available';
+
+  @override
+  String get settingsBannerLoaded => 'Banner: loaded';
+
+  @override
+  String get settingsBannerLoading => 'Banner: requested, waiting';
+
+  @override
+  String settingsBannerFailed(Object why) {
+    return 'Banner: failed: $why';
+  }
+
+  @override
+  String settingsBannerIdle(Object why) {
+    return 'Banner: not requested ($why)';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

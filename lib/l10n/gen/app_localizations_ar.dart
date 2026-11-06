@@ -1988,6 +1988,53 @@ class AppLocalizationsAr extends AppLocalizations {
       'أنت جاهز! الآن شاهد المباراة تكتمل: تنتهي بفوزك. يمكنك إعادة الدرس من «تعلّم» متى شئت.';
 
   @override
+  String adReasonWait(Object s) {
+    return 'بعد $s ث';
+  }
+
+  @override
+  String get adReasonDayCap => 'بلغت حد اليوم';
+
+  @override
+  String get adReasonMatchCap => 'بلغت حد المباراة';
+
+  @override
+  String get adReasonHookCap => 'بلغت حد هذا الزر';
+
+  @override
+  String get adReasonOnce => 'استُخدم في هذه المباراة';
+
+  @override
+  String adReasonTooEarly(Object d) {
+    return 'من اليوم $d';
+  }
+
+  @override
+  String get adReasonBusy => 'إعلان آخر قيد التشغيل';
+
+  @override
+  String get adReasonNoAd => 'لا إعلان متاح الآن';
+
+  @override
+  String get adReasonOff => 'غير متاح';
+
+  @override
+  String get settingsBannerLoaded => 'البانر: محمَّل';
+
+  @override
+  String get settingsBannerLoading => 'البانر: طُلب وبانتظار الرد';
+
+  @override
+  String settingsBannerFailed(Object why) {
+    return 'البانر: فشل: $why';
+  }
+
+  @override
+  String settingsBannerIdle(Object why) {
+    return 'البانر: لم يُطلب ($why)';
+  }
+
+  @override
   String abilitiesTabCount(Object a, Object b) {
     return '$a/$b';
   }

@@ -16,6 +16,7 @@ class EventDialog extends StatelessWidget {
     required this.onChoose,
     this.onAdHook,
     this.adHookEnabled = true,
+    this.adHookReason,
   });
 
   final Map<String, dynamic> eventData;
@@ -28,6 +29,9 @@ class EventDialog extends StatelessWidget {
 
   /// False while a pacing rule blocks the ad: the button stays visible but disabled.
   final bool adHookEnabled;
+
+  /// G14: the short reason the ad is refused (shown beside the disabled button), null when it works.
+  final String? adHookReason;
 
   String _getLocalized(dynamic textObj, String langCode, String fallback) {
     if (textObj is Map) {
@@ -237,6 +241,11 @@ class EventDialog extends StatelessWidget {
                           ),
                           onPressed: adHookEnabled ? onAdHook : null,
                         ),
+                        if (!adHookEnabled && adHookReason != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSizes.space4),
+                            child: Text(adHookReason!, key: const Key('event_ad_reason'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+                          ),
                       ],
                     ],
                   ),

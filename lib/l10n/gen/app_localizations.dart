@@ -3646,6 +3646,84 @@ abstract class AppLocalizations {
   /// **'You are ready! Now watch the match play out: it ends with your victory. You can repeat this lesson from Learn at any time.'**
   String get lessonRFinish;
 
+  /// ad.reason.wait
+  ///
+  /// In en, this message translates to:
+  /// **'in {s} s'**
+  String adReasonWait(Object s);
+
+  /// No description provided for @adReasonDayCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit reached'**
+  String get adReasonDayCap;
+
+  /// No description provided for @adReasonMatchCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Match limit reached'**
+  String get adReasonMatchCap;
+
+  /// No description provided for @adReasonHookCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit of this button reached'**
+  String get adReasonHookCap;
+
+  /// No description provided for @adReasonOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used this match'**
+  String get adReasonOnce;
+
+  /// ad.reason.too_early
+  ///
+  /// In en, this message translates to:
+  /// **'from day {d}'**
+  String adReasonTooEarly(Object d);
+
+  /// No description provided for @adReasonBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another ad is running'**
+  String get adReasonBusy;
+
+  /// No description provided for @adReasonNoAd.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad available now'**
+  String get adReasonNoAd;
+
+  /// No description provided for @adReasonOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get adReasonOff;
+
+  /// No description provided for @settingsBannerLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner: loaded'**
+  String get settingsBannerLoaded;
+
+  /// No description provided for @settingsBannerLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner: requested, waiting'**
+  String get settingsBannerLoading;
+
+  /// settings.banner_failed
+  ///
+  /// In en, this message translates to:
+  /// **'Banner: failed: {why}'**
+  String settingsBannerFailed(Object why);
+
+  /// settings.banner_idle
+  ///
+  /// In en, this message translates to:
+  /// **'Banner: not requested ({why})'**
+  String settingsBannerIdle(Object why);
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:

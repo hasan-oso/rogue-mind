@@ -28,6 +28,21 @@ enum AdWatchOutcome {
   rejected,
 }
 
+/// G14: the reason an ad button is refused ([MatchController.adBlockInfo]).
+class AdBlockInfo {
+  const AdBlockInfo(this.block, {this.seconds = 0, this.minDay = 0, this.adLoading = false});
+  final MatchAdBlock block;
+
+  /// Seconds left of the cooldown that holds the button back (the own or the global one, the longer); 0 when none runs.
+  final int seconds;
+
+  /// The first day of the hook (for [MatchAdBlock.tooEarly]).
+  final int minDay;
+
+  /// [MatchAdBlock.busy] only because the next ad is still loading (no ad is on screen).
+  final bool adLoading;
+}
+
 /// A window of free play that is not a decision (docs/G11_SPEC.md 3.4): [InfoWindow.firstBreach] and [InfoWindow.discovery].
 class InfoWindow {
   const InfoWindow(this.id, this.body, {this.title});
@@ -258,6 +273,16 @@ class MatchController extends ChangeNotifier {
       busy: _adBusy || status == RewardedStatus.loading,
       adAvailable: status != RewardedStatus.unavailable && status != RewardedStatus.grace,
     );
+  }
+
+  /// G14: why an ad button is refused, in numbers the screen can turn into a short text at once (never silence): the reason,
+  /// the seconds left of a cooldown, the day an early hook opens, and whether the cause is only "the next ad is still loading".
+  AdBlockInfo? adBlockInfo(String hookId) {
+    final block = adBlock(hookId);
+    if (block == null) return null;
+    final waitS = (_gate.waitLeft(hookId).inMilliseconds / 1000).ceil();
+    final loadingOnly = block == MatchAdBlock.busy && !_adBusy;
+    return AdBlockInfo(block, seconds: waitS, minDay: _gate.minDayFor(hookId), adLoading: loadingOnly);
   }
 
   bool get isRescuer => _engine.state.role == 'rescuer';
