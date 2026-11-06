@@ -154,6 +154,7 @@ void main() {
 
     test('a continent cut covers every country of it and can be released again', () {
       final e = rescuer();
+      e.state.globalVars.points = 500;
       final continent = e.state.regions['amavi']!.continent;
       final inContinent = e.state.regions.values.where((r) => r.continent == continent).map((r) => r.id).toSet();
       final on = e.apply(SetIsolation(continent: continent, channel: 'cable', on: true));
@@ -167,27 +168,27 @@ void main() {
       expect(e.state.isolations, isEmpty);
     });
 
-    test('every day costs points and economy and adds panic; when the points run out the dearest cuts are released first', () {
+    test('G12: an isolation is paid once when it is switched on, then costs economy and panic every day, no points', () {
       final e = rescuer();
       e.state.globalVars.points = 100;
       e.apply(const SetIsolation(regionId: 'tessane', channel: 'cable', on: true));
       e.apply(const SetIsolation(regionId: 'tessane', channel: 'fibre', on: true));
+      final pay = ((rules['isolationPayment']['cable'] as num) + (rules['isolationPayment']['fibre'] as num)).toDouble();
+      expect(e.state.globalVars.points, closeTo(100 - pay, 1e-9), reason: 'the payment is taken at once');
       final twin = rescuer(); // the same match without the cuts
-      twin.state.globalVars.points = 100;
+      twin.state.globalVars.points = 100 - pay;
       final eco = e.state.regions['tessane']!.economy;
       day(e);
       day(twin);
-      final upkeep = (rules['isolationCostPerDay']['cable'] as num) + (rules['isolationCostPerDay']['fibre'] as num);
-      expect(twin.state.globalVars.points - e.state.globalVars.points, greaterThanOrEqualTo(upkeep - 1e-9),
-          reason: 'the cuts cost their upkeep (and, by hurting the economy, a little income on top)');
+      expect(e.state.globalVars.points, closeTo(twin.state.globalVars.points, 0.3), reason: 'no daily points: only the income that the economy drain trims');
       expect(e.state.regions['tessane']!.economy, lessThan(eco));
-      // out of points: the cable (1.5/day) goes before the fibre (1.0/day)
-      e.state.globalVars.points = 1.2;
-      final ev = e.step();
-      final released = ev.whereType<IsolationChanged>().where((x) => !x.on && x.auto).toList();
-      expect(released, isNotEmpty);
-      expect(released.first.channel, 'cable');
-      expect(e.state.globalVars.points, greaterThanOrEqualTo(0));
+      expect(e.authorityBreakdown!.isolation, greaterThan(0));
+      // too poor to pay: refused, nothing taken, nothing cut
+      e.state.globalVars.points = 1;
+      final poor = e.apply(const SetIsolation(regionId: 'lirren', channel: 'cable', on: true));
+      expect(poor.whereType<CommandRejected>(), isNotEmpty);
+      expect(e.state.isolations.containsKey('lirren'), isFalse);
+      expect(e.state.globalVars.points, 1);
     });
 
     test('isolation in a country that does not trust the agency also counts as rebellion', () {

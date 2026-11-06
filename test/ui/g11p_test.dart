@@ -55,8 +55,8 @@ void main() {
       await tester.pumpWidget(host(c, lang, id));
       expect(find.byKey(const Key('country_cut_preventive')), findsOneWidget);
       expect(find.byKey(const Key('country_cut_justified')), findsNothing);
-      final fullCost = c.isolationCostNow(id, 'fibre');
-      expect(fullCost, c.isolationCostPerDay('fibre'));
+      final fullCost = c.isolationQuote(regionId: id, channel: 'fibre').payment;
+      expect(fullCost, greaterThan(0));
 
       r.isRevealed = true;
       r.aiPresence = 30;
@@ -64,7 +64,7 @@ void main() {
       await tester.pump();
       expect(find.byKey(const Key('country_cut_justified')), findsOneWidget);
       expect(find.byKey(const Key('country_cut_preventive')), findsNothing);
-      expect(c.isolationCostNow(id, 'fibre'), lessThan(fullCost), reason: 'a justified cut is cheaper in points');
+      expect(c.isolationQuote(regionId: id, channel: 'fibre').payment, lessThan(fullCost), reason: 'a justified cut pays less (half) of the one-time sum');
       expect(c.countryJustified(id), isTrue);
     });
   }

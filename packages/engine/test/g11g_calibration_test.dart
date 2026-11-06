@@ -120,9 +120,9 @@ void main() {
   });
 
   group('G11h points reading scale', () {
-    test('the data carries x10 for the rescuer and x1 for the AI, and the validator requires both', () {
+    test('G12: the data carries x1 for both roles (one scale), and the validator requires both', () {
       final scale = ((data['balance'] as Map)['constants'] as Map)['pointsDisplayScale'] as Map;
-      expect(scale['rescuer'], 10);
+      expect(scale['rescuer'], 1);
       expect(scale['rogue_ai'], 1);
       final bad = load();
       (((bad['balance'] as Map)['constants'] as Map)).remove('pointsDisplayScale');

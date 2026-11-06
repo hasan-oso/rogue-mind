@@ -39,7 +39,7 @@
             "effect": {
                 "kind": "points_add",
                 "value": 10,
-                "rescuerValue": 1
+                "rescuerValue": 10
             }
         },
         "delay_opponent": {

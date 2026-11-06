@@ -1207,11 +1207,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get isolateHint =>
-      'Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once.';
+      'Each cut is paid once when you switch it on, then hurts the economy and adds panic; it works after a day and cannot be cancelled for 7 days.';
 
   @override
-  String isolateUpkeep(Object n) {
-    return 'Active cuts cost $n points a day';
+  String isolateActive(Object n) {
+    return 'Active cuts: $n';
   }
 
   @override
@@ -1227,8 +1227,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get isolateSat => 'Jam the satellites';
 
   @override
-  String isolateCostDay(Object n) {
-    return '$n/day';
+  String isolatePay(Object pay, Object auth) {
+    return 'pay $pay once · authority −$auth per 10 days';
   }
 
   @override
@@ -1904,7 +1904,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get learnRIsolate =>
-      'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its price per day. Cutting slows the AI but costs points every day, hurts the economy and adds panic.';
+      'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day.';
 
   @override
   String get learnRResponse =>

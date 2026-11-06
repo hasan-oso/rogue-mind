@@ -118,14 +118,14 @@
       "en": "Rebellion in {region}"
     },
     "isolate.hint": {
-      "ar": "كل عزل يكلّف نقاطاً كل يوم ويخفض الاقتصاد ويزيد الذعر؛ ألغِه متى شئت فيعود الربط فوراً.",
-      "tr": "Her yalıtım her gün puana mal olur, ekonomiyi düşürür, paniği artırır; istediğinde kaldır, bağlantı hemen döner.",
-      "en": "Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once."
+      "ar": "كل عزل يُدفع مرة واحدة عند التفعيل، ثم يخفض الاقتصاد ويزيد الذعر؛ يبدأ أثره بعد يوم ولا يُلغى قبل 7 أيام.",
+      "tr": "Her yalıtım açılırken bir kez ödenir, sonra ekonomiyi düşürür, paniği artırır; bir gün sonra etkili olur, 7 gün iptal edilemez.",
+      "en": "Each cut is paid once when you switch it on, then hurts the economy and adds panic; it works after a day and cannot be cancelled for 7 days."
     },
-    "isolate.upkeep": {
-      "ar": "العزل النشط يكلّف {n} نقطة كل يوم",
-      "tr": "Etkin yalıtım günde {n} puana mal oluyor",
-      "en": "Active cuts cost {n} points a day"
+    "isolate.active": {
+      "ar": "العزل النشط: {n}",
+      "tr": "Etkin yalıtım: {n}",
+      "en": "Active cuts: {n}"
     },
     "isolate.none": {
       "ar": "لا عزل نشط",
@@ -147,10 +147,10 @@
       "tr": "Uyduları boz",
       "en": "Jam the satellites"
     },
-    "isolate.cost_day": {
-      "ar": "{n}/يوم",
-      "tr": "{n}/gün",
-      "en": "{n}/day"
+    "isolate.pay": {
+      "ar": "دفعة {pay} · السلطة −{auth} كل 10 أيام",
+      "tr": "{pay} bir kez · otorite −{auth} / 10 gün",
+      "en": "pay {pay} once · authority −{auth} per 10 days"
     },
     "ops.title": {
       "ar": "الفرق",

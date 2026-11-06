@@ -1014,11 +1014,13 @@ class Engine {
   /// G11p: is the isolation of [channel] in [regionId] justified (a known infected country, or a whole continent that holds one)?
   bool isolationJustified(String regionId, String channel) => _rescuer?.isJustified(state, regionId, channel) ?? false;
 
-  /// G11p: points per day the isolation of [channel] in [regionId] costs right now (a justified one costs a share of the full price).
-  double isolationCostNow(String regionId, String channel) => _rescuer?.isolationCostFor(state, regionId, channel) ?? 0;
+  /// G12: authority lost per day by one switched-on [channel] in one country (a justified one: a third).
+  double isolationPanicPerDay(String channel, {required bool justified}) => _rescuer?.isolationPanic(channel, justified: justified) ?? 0;
 
-  /// Points per day an isolation of [channel] costs in one country (null outside the free-play rescuer).
-  double? isolationCostPerDay(String channel) => _rescuer?.isolationCost(channel);
+  /// G12: the one-time payment of switching on the isolation of [channel] for one country ([regionId]) or the not yet cut
+  /// countries of a continent, and whether it is justified (a known infected country; a continent that holds one).
+  ({int payment, bool justified}) isolationQuote({String? regionId, String? continent, required String channel}) =>
+      _rescuer?.isolationQuote(state, regionId: regionId, continent: continent, channel: channel) ?? (payment: 0, justified: false);
 
   /// Lab option "shorter cooldowns": [days] reduced by labEffects.actionCooldownPct percent (never below one day).
   int _shortenCooldown(int days) {

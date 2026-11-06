@@ -71,7 +71,7 @@ void main() {
 
     final l = AppLocalizations.of(tester.element(find.byType(MatchTopBar)));
     expect(find.text(l.matchDayof(12, 240)), findsOneWidget);
-    expect(find.text('880'), findsOneWidget, reason: 'G11h: the rescuer reads its points x10 (88 internal)');
+    expect(find.text('88'), findsOneWidget, reason: 'G12: the rescuer reads its points on the AI scale (x1)');
     // G11l: one slim row (ticker, day, speed, points); the two progress bars moved to the World screen and button
     expect(find.byKey(const Key('topbar_adversary')), findsNothing);
     expect(find.byKey(const Key('topbar_containment')), findsNothing);

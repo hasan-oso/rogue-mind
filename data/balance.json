@@ -82,7 +82,7 @@
             "farHorizonDays": 3650
         },
         "pointsDisplayScale": {
-            "rescuer": 10,
+            "rescuer": 1,
             "rogue_ai": 1
         },
         "tierCostMin": [

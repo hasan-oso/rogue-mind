@@ -44,8 +44,9 @@ class RescuerRules {
   int get teamsStart => _d('teamsStart').round();
   int get teamsMax => _d('teamsMax').round();
 
-  /// Cost in points per day of an active isolation of [channel] in one country.
-  double isolationCost(String channel) => _ch('isolationCostPerDay', channel);
+  /// G12: the one-time payment, in points, of switching on the isolation of [channel] in one country (data `isolationPayment`).
+  /// An isolation no longer costs points every day: its real price is the panic, the authority and the world economy.
+  double isolationPayment(String channel) => _ch('isolationPayment', channel);
 
   /// Start of a match: authority and the idle teams.
   void init(MatchState s, {int authorityBonus = 0}) {
@@ -93,7 +94,7 @@ class RescuerRules {
   /// Turns [channel] isolation on or off for a country or a whole continent. Turning off returns the link at once and only
   /// the day in progress has been paid (docs/G11_SPEC.md 4.2). Returns the changes made (empty when nothing changed).
   /// G11o: an isolation is a decision, not a click: it carries nothing from the second day after it is switched on (`isolationDelayDays`)
-  /// and cannot be cancelled before `isolationMinDays` days have passed (the daily price is paid all the time).
+  /// and cannot be cancelled before `isolationMinDays` days have passed (the payment was made once, when it was switched on).
   int get isolationDelayDays => _d('isolationDelayDays').round();
   int get isolationMinDays => _d('isolationMinDays').round();
 
@@ -112,11 +113,32 @@ class RescuerRules {
   double get justifiedPresence => _d('isolationJustifiedPresence');
   double get justifiedPanicMult => _d('isolationJustifiedPanicMult');
 
-  /// The daily points (and world economy) a justified isolation costs, as a share of the full price (`isolationJustifiedCostMult`).
+  /// G12: the payment of a justified isolation is this share of the full one (`isolationJustifiedCostMult`, 0.5).
   double get justifiedCostMult => _d('isolationJustifiedCostMult');
 
-  /// Points per day the isolation of [channel] in [regionId] costs right now (a justified one is cheaper).
-  double isolationCostFor(MatchState s, String regionId, String channel) => isolationCost(channel) * (isJustified(s, regionId, channel) ? justifiedCostMult : 1.0);
+  /// The payment of one country's [channel] as it would be if it were justified / not.
+  int _pay(String channel, bool justified) => (isolationPayment(channel) * (justified ? justifiedCostMult : 1.0)).round();
+
+  /// G12: what switching on [channel] would cost now, for one country ([regionId]) or the countries of a continent that are
+  /// not cut yet, and whether it would be justified. A continent holding a known infected country is justified as a whole.
+  ({int payment, bool justified}) isolationQuote(MatchState s, {String? regionId, String? continent, required String channel}) {
+    final targets = _targets(s, regionId, continent).where((r) => !(s.isolations[r.id]?.contains(channel) ?? false)).toList();
+    final contJustified = continent != null && s.regions.values.any((x) => x.continent == continent && _knownInfected(x));
+    var total = 0;
+    var all = targets.isNotEmpty;
+    for (final r in targets) {
+      final j = contJustified || _knownInfected(r);
+      if (!j) all = false;
+      total += _pay(channel, j);
+    }
+    return (payment: total, justified: all);
+  }
+
+  /// The payment of one country's [channel] switch right now (its own state: a known infected country is justified).
+  int isolationPaymentFor(MatchState s, String regionId, String channel) => isolationQuote(s, regionId: regionId, channel: channel).payment;
+
+  /// G12: the panic (authority lost) per day of one switched-on [channel] in one country; a justified one carries a third of it.
+  double isolationPanic(String channel, {required bool justified}) => _ch('isolationPanicPerDay', channel) * (justified ? justifiedPanicMult : 1.0);
 
   bool _knownInfected(RegionState r) => r.isRevealed && r.aiPresence >= justifiedPresence;
 
@@ -138,6 +160,12 @@ class RescuerRules {
     final out = <EngineEvent>[];
     final switchedOn = <RegionState>[];
     var locked = 0;
+    if (on) {
+      // G12: the payment is made once, now, for every country that is switched on (all or nothing)
+      final q = isolationQuote(s, regionId: regionId, continent: continent, channel: channel);
+      if (q.payment > s.globalVars.points) return [const CommandRejected('Not enough points for the isolation')]; // l10n-ok: engine message
+      s.globalVars.points -= q.payment;
+    }
     for (final r in _targets(s, regionId, continent)) {
       if (!on && lockedDaysLeft(s, r.id, channel) > 0) {
         locked++;
@@ -166,51 +194,15 @@ class RescuerRules {
     return out;
   }
 
-  /// Daily upkeep of the active isolations: points, economy and panic. When the points do not cover the day the most
-  /// expensive isolations are released first.
+  /// Daily upkeep of the active isolations: since G12 no points, only the world economy (a justified cut drains `isolationJustifiedCostMult` of it; the panic is counted with the authority).
   List<EngineEvent> _isolationDay(MatchState s) {
-    final out = <EngineEvent>[];
-    double total() {
-      var t = 0.0;
-      for (final e in s.isolations.entries) {
-        for (final ch in e.value) {
-          t += isolationCostFor(s, e.key, ch);
-        }
-      }
-      return t;
-    }
-
-    var guard = 0;
-    while (total() > s.globalVars.points && s.isolations.isNotEmpty && guard++ < 500) {
-      // release the dearest channel of the country that holds the most
-      String? bestRegion;
-      String? bestCh;
-      var bestCost = -1.0;
-      for (final e in s.isolations.entries) {
-        for (final ch in e.value) {
-          final c = isolationCostFor(s, e.key, ch);
-          if (c > bestCost) {
-            bestCost = c;
-            bestRegion = e.key;
-            bestCh = ch;
-          }
-        }
-      }
-      s.isolations[bestRegion]!.remove(bestCh);
-      if (s.isolations[bestRegion]!.isEmpty) s.isolations.remove(bestRegion);
-      s.isolationSince[bestRegion]?.remove(bestCh);
-      if (s.isolationSince[bestRegion]?.isEmpty ?? false) s.isolationSince.remove(bestRegion);
-      out.add(IsolationChanged(bestRegion!, bestCh!, false, auto: true));
-    }
-    s.globalVars.points -= total();
-
     for (final e in s.isolations.entries) {
       final region = s.regions[e.key]!;
       for (final ch in e.value) {
         region.economy -= _ch('isolationEconomyDrainPerDay', ch) * (isJustified(s, e.key, ch) ? justifiedCostMult : 1.0);
       }
     }
-    return out;
+    return const [];
   }
 
   // ---------- teams ----------

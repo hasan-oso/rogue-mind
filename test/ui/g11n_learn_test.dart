@@ -267,7 +267,7 @@ void main() {
       expect(find.byKey(const Key('cut_europe_fibre')), findsOneWidget);
       expect(find.byKey(const Key('cut_europe_cable')), findsOneWidget);
       expect(find.byKey(const Key('cut_europe_sat')), findsOneWidget);
-      expect(cardText(tester), contains('price per day'));
+      expect(cardText(tester), contains('one-time price'));
 
       // 6 the response tab, on the same screen
       await next(tester);

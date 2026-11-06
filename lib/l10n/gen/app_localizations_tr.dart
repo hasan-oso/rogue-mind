@@ -1203,11 +1203,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get isolateHint =>
-      'Her yalıtım her gün puana mal olur, ekonomiyi düşürür, paniği artırır; istediğinde kaldır, bağlantı hemen döner.';
+      'Her yalıtım açılırken bir kez ödenir, sonra ekonomiyi düşürür, paniği artırır; bir gün sonra etkili olur, 7 gün iptal edilemez.';
 
   @override
-  String isolateUpkeep(Object n) {
-    return 'Etkin yalıtım günde $n puana mal oluyor';
+  String isolateActive(Object n) {
+    return 'Etkin yalıtım: $n';
   }
 
   @override
@@ -1223,8 +1223,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get isolateSat => 'Uyduları boz';
 
   @override
-  String isolateCostDay(Object n) {
-    return '$n/gün';
+  String isolatePay(Object pay, Object auth) {
+    return '$pay bir kez · otorite −$auth / 10 gün';
   }
 
   @override
@@ -1901,7 +1901,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get learnRIsolate =>
-      'Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin günlük bedeli altında yazar. Yalıtım yapay zekâyı yavaşlatır ama her gün puana mal olur, ekonomiyi vurur, paniği artırır.';
+      'Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin tek seferlik bedeli ve otorite etkisi altında yazar. Yalıtım yapay zekânın geçişini durdurur; bedeli açarken bir kez ödenir, sonra her gün ekonomi ve panik.';
 
   @override
   String get learnRResponse =>

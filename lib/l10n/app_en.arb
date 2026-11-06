@@ -756,10 +756,10 @@
       }
     }
   },
-  "isolateHint": "Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once.",
-  "isolateUpkeep": "Active cuts cost {n} points a day",
-  "@isolateUpkeep": {
-    "description": "isolate.upkeep",
+  "isolateHint": "Each cut is paid once when you switch it on, then hurts the economy and adds panic; it works after a day and cannot be cancelled for 7 days.",
+  "isolateActive": "Active cuts: {n}",
+  "@isolateActive": {
+    "description": "isolate.active",
     "placeholders": {
       "n": {
         "type": "Object"
@@ -770,11 +770,14 @@
   "isolateFibre": "Cut the internet",
   "isolateCable": "Cut the cables",
   "isolateSat": "Jam the satellites",
-  "isolateCostDay": "{n}/day",
-  "@isolateCostDay": {
-    "description": "isolate.cost_day",
+  "isolatePay": "pay {pay} once · authority −{auth} per 10 days",
+  "@isolatePay": {
+    "description": "isolate.pay",
     "placeholders": {
-      "n": {
+      "pay": {
+        "type": "Object"
+      },
+      "auth": {
         "type": "Object"
       }
     }
@@ -1168,7 +1171,7 @@
     }
   },
   "learnRResultAny": "When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI's presence and people's trust.",
-  "learnRIsolate": "The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its price per day. Cutting slows the AI but costs points every day, hurts the economy and adds panic.",
+  "learnRIsolate": "The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day.",
   "learnRResponse": "The Response tab: infrastructure, society and response abilities. Spend your points on them to contain the AI and calm people.",
   "learnRDrain": "Authority falls every day for three reasons: panic over the world's attention, over the AI's visible spread, and over your cuts. A harsh step in a country with little trust costs authority at once. You see it here, on the World screen.",
   "learnRAi": "The AI tab shows what you know about it: a map of the countries you investigated (grey = no information), how many countries are known, and the expected time to contain it. The more you investigate, the clearer the picture.",

@@ -146,7 +146,7 @@ class ContinentCuts extends StatelessWidget {
           Expanded(child: Text(l.isolateHint, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3))),
           const SizedBox(width: AppSizes.space8),
           Text(
-            c.activeIsolationCount == 0 ? l.isolateNone : l.isolateUpkeep(nf.n(c.isolationUpkeep * c.pointsScale)),
+            c.activeIsolationCount == 0 ? l.isolateNone : l.isolateActive(nf.n(c.activeIsolationCount)),
             key: const Key('isolation_upkeep'),
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: c.activeIsolationCount == 0 ? AppColors.textSecondary : AppColors.warning),
           ),
@@ -217,7 +217,9 @@ class IsolationCard extends StatelessWidget {
                 final on = inside.where((r) => c.isolationsOf(r.id).contains(ch)).length;
                 final all = on == inside.length;
                 final some = on > 0 && !all;
-                final cost = inside.fold(0.0, (n, r) => n + c.isolationCostNow(r.id, ch)) * c.pointsScale; // G11p: justified countries are cheaper
+                // G12: one payment, for the countries not cut yet; a justified continent pays half
+                final q = c.isolationQuote(continent: id, channel: ch);
+                final payLine = all ? '' : '${l.isolatePay(nf.n(q.payment), nf.n(c.isolationAuthorityPer10Days(ch, countries: inside.length - on, justified: q.justified)))} · '; // l10n-ok: ARB text and separator
                 final stateText = all ? l.isolateStateAll : (some ? l.isolateStateSome(nf.n(on), nf.n(inside.length)) : l.isolateStateOff);
                 final active = all || some;
                 final locked = active ? c.isolationLockedDays(id, ch) : 0; // G11o: committed for a week
@@ -237,7 +239,7 @@ class IsolationCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(label(ch), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.text)),
-                          Text('${l.isolateCostDay(nf.n(cost))} · $stateText$lockNote', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
+                          Text('$payLine$stateText$lockNote', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
                         ],
                       ),
                     ),
@@ -272,6 +274,11 @@ class _Pill extends StatelessWidget {
   }
 }
 
+String _payText(AppLocalizations l, NumFmt nf, MatchController c, String regionId, String ch) {
+  final q = c.isolationQuote(regionId: regionId, channel: ch);
+  return l.isolatePay(nf.n(q.payment), nf.n(c.isolationAuthorityPer10Days(ch, countries: 1, justified: q.justified)));
+}
+
 /// The three channel toggles of one country (used on the country sheet): cut internet, cut cables, jam satellites.
 class CountryCuts extends StatelessWidget {
   const CountryCuts({super.key, required this.controller, required this.regionId});
@@ -300,7 +307,7 @@ class CountryCuts extends StatelessWidget {
                 key: Key('country_cut_$ch'),
                 selected: cuts.contains(ch),
                 avatar: SvgIcon(_channelIcon(ch), size: 16, color: cuts.contains(ch) ? AppColors.sea : AppColors.textSecondary),
-                label: Text('${label(ch)} · ${l.isolateCostDay(nf.n(c.isolationCostNow(regionId, ch) * c.pointsScale))}'), // l10n-ok: ARB texts
+                label: Text('${label(ch)} · ${cuts.contains(ch) ? l.isolateStateAll : _payText(l, nf, c, regionId, ch)}'), // l10n-ok: ARB texts
                 onSelected: (v) => c.setIsolation(regionId: regionId, channel: ch, on: v),
               ),
           ],

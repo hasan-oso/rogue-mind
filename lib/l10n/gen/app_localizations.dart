@@ -2239,14 +2239,14 @@ abstract class AppLocalizations {
   /// No description provided for @isolateHint.
   ///
   /// In en, this message translates to:
-  /// **'Every cut costs points each day, hurts the economy and adds panic; cancel it any time and the link comes back at once.'**
+  /// **'Each cut is paid once when you switch it on, then hurts the economy and adds panic; it works after a day and cannot be cancelled for 7 days.'**
   String get isolateHint;
 
-  /// isolate.upkeep
+  /// isolate.active
   ///
   /// In en, this message translates to:
-  /// **'Active cuts cost {n} points a day'**
-  String isolateUpkeep(Object n);
+  /// **'Active cuts: {n}'**
+  String isolateActive(Object n);
 
   /// No description provided for @isolateNone.
   ///
@@ -2272,11 +2272,11 @@ abstract class AppLocalizations {
   /// **'Jam the satellites'**
   String get isolateSat;
 
-  /// isolate.cost_day
+  /// isolate.pay
   ///
   /// In en, this message translates to:
-  /// **'{n}/day'**
-  String isolateCostDay(Object n);
+  /// **'pay {pay} once · authority −{auth} per 10 days'**
+  String isolatePay(Object pay, Object auth);
 
   /// No description provided for @opsTitle.
   ///
@@ -3481,7 +3481,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnRIsolate.
   ///
   /// In en, this message translates to:
-  /// **'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its price per day. Cutting slows the AI but costs points every day, hurts the economy and adds panic.'**
+  /// **'The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day.'**
   String get learnRIsolate;
 
   /// No description provided for @learnRResponse.

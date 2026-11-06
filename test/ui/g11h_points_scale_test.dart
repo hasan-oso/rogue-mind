@@ -57,10 +57,10 @@ void main() {
     });
   }
 
-  test('the scale comes from the data: x10 for the rescuer, x1 for the AI', () {
-    expect(PointsScale.of('rescuer'), 10);
+  test('G12: the scale comes from the data: x1 for both roles (the rescuer reads tens, like the AI)', () {
+    expect(PointsScale.of('rescuer'), 1);
     expect(PointsScale.of('rogue_ai'), 1);
-    expect(PointsScale.shown(4, 'rescuer'), 40);
+    expect(PointsScale.shown(4, 'rescuer'), 4);
     expect(PointsScale.shown(4, 'rogue_ai'), 4);
   });
 
@@ -76,7 +76,7 @@ void main() {
   testWidgets('the top bar counter reads on the role scale', (tester) async {
     phone(tester);
     await tester.pumpWidget(app(MatchTopBar(state: state('rescuer', 8.8), speed: 1, onSpeedChanged: (_) {}, onTogglePause: () {}, ticker: const SizedBox())));
-    expect(find.text('88'), findsOneWidget);
+    expect(find.text('9'), findsOneWidget);
     await tester.pumpWidget(app(MatchTopBar(state: state('rogue_ai', 8.8), speed: 1, onSpeedChanged: (_) {}, onTogglePause: () {}, ticker: const SizedBox())));
     expect(find.text('9'), findsOneWidget);
   });
@@ -120,7 +120,7 @@ void main() {
 
   testWidgets('the end screen (and the share card) show the points on the role scale', (tester) async {
     phone(tester);
-    for (final (role, shown) in [('rescuer', '120'), ('rogue_ai', '12')]) {
+    for (final (role, shown) in [('rescuer', '12'), ('rogue_ai', '12')]) {
       final st = state(role, 12)
         ..ended = true
         ..endResult = 'win'

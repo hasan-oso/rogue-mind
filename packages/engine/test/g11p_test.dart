@@ -41,24 +41,29 @@ void main() {
     expect(e.authorityBreakdown!.isolation, closeTo(full * mult, 1e-9));
   });
 
-  test('a justified cut also costs a share of the points and of the world economy; a preventive one the full price', () {
+  test('G12: a justified cut pays half of the lump sum (whole numbers), a preventive one the full sum, once', () {
     final costMult = (rules['isolationJustifiedCostMult'] as num).toDouble();
-    final fibre = ((rules['isolationCostPerDay'] as Map)['fibre'] as num).toDouble();
-    final drain = ((rules['isolationEconomyDrainPerDay'] as Map)['fibre'] as num).toDouble();
-    expect(costMult, inInclusiveRange(0.05, 1.0));
+    final fibre = (rules['isolationPayment'] as Map)['fibre'] as num;
+    expect(costMult, 0.5);
     final e = rescuer();
     e.state.regions['lirren']!
       ..isRevealed = true
       ..aiPresence = presenceKnown + 5;
-    expect(e.isolationCostNow('lirren', 'fibre'), closeTo(fibre * costMult, 1e-9));
-    expect(e.isolationCostNow('amavi', 'fibre'), closeTo(fibre, 1e-9), reason: 'a healthy country: the full price');
-    expect(drain, greaterThan(0));
-    e.apply(const SetIsolation(regionId: 'lirren', channel: 'fibre', on: true));
-    expect(e.state.isolations['lirren'], contains('fibre'));
+    final q = e.isolationQuote(regionId: 'lirren', channel: 'fibre');
+    expect(q.justified, isTrue);
+    expect(q.payment, (fibre * costMult).round());
+    final full = e.isolationQuote(regionId: 'amavi', channel: 'fibre');
+    expect(full.justified, isFalse);
+    expect(full.payment, fibre.round(), reason: 'a healthy country: the full price');
     final pts = e.state.globalVars.points;
-    e.state.regions['lirren']!.aiPresence = presenceKnown + 5;
-    e.step();
-    expect(pts - e.state.globalVars.points, lessThan(fibre), reason: 'the justified cut pays less than the full day (income comes in too)');
+    e.apply(const SetIsolation(regionId: 'lirren', channel: 'fibre', on: true));
+    expect(pts - e.state.globalVars.points, q.payment.toDouble());
+    // a continent that holds a known infected country is justified as a whole: every not-yet-cut country pays half
+    final cont = e.state.regions['lirren']!.continent;
+    final inside = e.state.regions.values.where((r) => r.continent == cont).length;
+    final qc = e.isolationQuote(continent: cont, channel: 'cable');
+    expect(qc.justified, isTrue);
+    expect(qc.payment, inside * ((rules['isolationPayment'] as Map)['cable'] as num).toInt() ~/ 2);
   });
 
   test('a preventive cut of a healthy country keeps the full panic and still starts a rebellion', () {

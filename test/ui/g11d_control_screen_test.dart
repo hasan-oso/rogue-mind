@@ -149,24 +149,28 @@ void main() {
     final continent = c.state.regions['amavi']!.continent;
     final inside = c.state.regions.values.where((r) => r.continent == continent).map((r) => r.id).toList();
     expect(textOf(tester, const Key('isolation_upkeep')), 'لا عزل نشط');
+    c.state.globalVars.points = 500; // G12: an isolation is paid once, when it is switched on
+    final quote = c.isolationQuote(continent: continent, channel: 'cable');
+    expect(quote.payment, greaterThan(0));
 
     await tester.tap(find.byKey(Key('cut_${continent}_cable')));
     await tester.pump();
     expect(c.activeIsolationCount, inside.length);
     expect(c.state.isolations.keys.toSet(), inside.toSet());
-    expect(textOf(tester, const Key('isolation_upkeep')), contains('نقطة'));
+    expect(textOf(tester, const Key('isolation_upkeep')), contains('العزل النشط'));
+    expect(c.state.globalVars.points, closeTo(500 - quote.payment, 1e-9), reason: 'the payment was taken once');
     expect(textOf(tester, Key('cut_state_${continent}_cable')), contains('كل البلدان'), reason: 'the card says the whole continent is cut');
     // a cut continent is tinted on the map with its own colour (an ARGB value above the three status indexes)
     for (final id in inside) {
       expect(c.regionStatusIndex[id]!, greaterThan(2), reason: id);
     }
     expect(c.regionStatusIndex.entries.where((e) => !inside.contains(e.key)).every((e) => e.value <= 2), isTrue);
-    final upkeep = c.isolationUpkeep;
-    expect(upkeep, closeTo(inside.length * c.isolationCostPerDay('cable'), 1e-9));
+    final before = c.state.globalVars.points;
 
     await tester.tap(find.byKey(Key('cut_${continent}_fibre')));
     await tester.pump();
     expect(c.activeIsolationCount, inside.length * 2);
+    expect(c.state.globalVars.points, lessThan(before), reason: 'the second switch was paid too');
     // G11o: a cut is committed for a week: the card says so and a tap cannot cancel it
     expect(textOf(tester, Key('cut_state_${continent}_cable')), contains('7'));
     await tester.tap(find.byKey(Key('cut_${continent}_cable')));

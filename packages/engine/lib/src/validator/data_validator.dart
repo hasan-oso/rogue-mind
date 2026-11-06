@@ -848,7 +848,7 @@ class DataValidator {
       if (v is! num || v <= 0) errors.add('free_play.json rescuerRules.normalEase.$k must be a positive number');
     }
     if (ease != null && ease['panicMult'] is num && (ease['panicMult'] as num) > 1) errors.add('free_play.json rescuerRules.normalEase.panicMult must be 1 or less (an ease, not a penalty)');
-    for (final g in ['isolationCostPerDay', 'isolationEconomyDrainPerDay', 'isolationPanicPerDay']) {
+    for (final g in ['isolationPayment', 'isolationEconomyDrainPerDay', 'isolationPanicPerDay']) {
       for (final ch in ['fibre', 'cable', 'sat']) {
         if (((rr?[g] as Map?)?[ch]) is! num) errors.add('free_play.json rescuerRules.$g.$ch is missing');
       }

@@ -53,9 +53,9 @@
       "en": "When a team finishes its investigation the country becomes known: it is coloured on the map and shows the AI's presence and people's trust."
     },
     "learn.r_isolate": {
-      "ar": "تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح سعره كل يوم. العزل يُبطئ الذكاء لكنه يكلّف نقاطاً يومياً ويضرّ بالاقتصاد ويزيد الذعر.",
-      "tr": "Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin günlük bedeli altında yazar. Yalıtım yapay zekâyı yavaşlatır ama her gün puana mal olur, ekonomiyi vurur, paniği artırır.",
-      "en": "The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its price per day. Cutting slows the AI but costs points every day, hurts the economy and adds panic."
+      "ar": "تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح دفعته مرة واحدة وأثره على السلطة. العزل يوقف عبور الذكاء، ثمنه دفعة عند التفعيل ثم اقتصاد وذعر كل يوم.",
+      "tr": "Yalıtım sekmesi: her kıta için üç anahtarlı bir kart (interneti kes, kabloları kes, uyduları boz); her birinin tek seferlik bedeli ve otorite etkisi altında yazar. Yalıtım yapay zekânın geçişini durdurur; bedeli açarken bir kez ödenir, sonra her gün ekonomi ve panik.",
+      "en": "The Isolate tab: one card per continent with three switches (cut the internet, cut the cables, jam the satellites), each showing its one-time price and its effect on authority. Cutting stops the AI from crossing; you pay once when you switch it on, then it costs economy and panic every day."
     },
     "learn.r_response": {
       "ar": "تبويب الاستجابة: قدرات البنية التحتية والمجتمع والاستجابة. اشترِها بنقاطك لاحتواء الذكاء وطمأنة الناس.",

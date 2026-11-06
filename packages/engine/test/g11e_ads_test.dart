@@ -106,7 +106,7 @@ void main() {
     }
   });
 
-  test('G11g: the points button gives the rogue AI 10 and the rescuer 1 (its points are on a smaller scale; data-driven)', () {
+  test('G11g: the points button gives the rogue AI 10 and the rescuer 10 (G12: one scale for both; data-driven)', () {
     final rg = rogue();
     final before = rg.state.globalVars.points;
     expect(rg.apply(const ApplyAdReward('research_boost')).whereType<CommandRejected>(), isEmpty);
@@ -117,6 +117,6 @@ void main() {
     expect(rs.apply(const ApplyAdReward('research_boost')).whereType<CommandRejected>(), isEmpty);
     final eff = (((data['ads_config']['rewarded'] as Map)['research_boost'] as Map)['effect'] as Map);
     expect(rs.state.globalVars.points - b2, (eff['rescuerValue'] as num).toDouble());
-    expect(eff['rescuerValue'], 1);
+    expect(eff['rescuerValue'], 10, reason: 'G12: +10 points for both roles (the rescuer reads points on the same scale)');
   });
 }

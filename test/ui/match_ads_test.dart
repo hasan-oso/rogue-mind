@@ -158,7 +158,7 @@ void main() {
       await frames(tester);
 
       expect(c.state.globalVars.points, before + c.pointsBoostValue);
-      expect(c.pointsBoostValue, c.isRescuer ? 1 : 10);
+      expect(c.pointsBoostValue, 10, reason: 'G12: +10 points for both roles');
       expect(find.byKey(const Key('newslog_ad_offer')), findsNothing);
       await leave(tester);
     });

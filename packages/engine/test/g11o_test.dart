@@ -75,11 +75,12 @@ void main() {
     expect(inflow(e, b), lessThan(open), reason: 'the second day after: the link is cut');
   });
 
-  test('a cut cannot be cancelled before 7 days; the daily price is paid anyway; a cut the points cannot pay is released at once', () {
+  test('a cut cannot be cancelled before 7 days; it is paid once; a cut the points cannot pay is refused', () {
     final e = rescuer();
     e.state.globalVars.points = 500;
     e.state.day = 30;
     e.apply(const SetIsolation(regionId: 'lirren', channel: 'fibre', on: true));
+    expect(e.state.globalVars.points, lessThan(500));
     expect(e.isolationLockedDaysLeft('lirren', 'fibre'), 7);
     for (final later in [31, 34, 36]) {
       e.state.day = later;
@@ -90,12 +91,10 @@ void main() {
     expect(e.apply(const SetIsolation(regionId: 'lirren', channel: 'fibre', on: false)).whereType<IsolationChanged>(), isNotEmpty);
     expect(e.state.isolations.containsKey('lirren'), isFalse);
     expect(e.state.isolationSince.containsKey('lirren'), isFalse);
-    // out of points: released automatically, whatever the lock
-    e.apply(const SetIsolation(regionId: 'lirren', channel: 'cable', on: true));
+    // no points, no new cut
     e.state.globalVars.points = 0;
-    final out = e.step();
-    expect(out.whereType<IsolationChanged>().any((x) => !x.on && x.auto), isTrue);
-    expect(e.state.isolationSince.containsKey('lirren'), isFalse);
+    expect(e.apply(const SetIsolation(regionId: 'lirren', channel: 'cable', on: true)).whereType<CommandRejected>(), isNotEmpty);
+    expect(e.state.isolations.containsKey('lirren'), isFalse);
   });
 
   test('a known country that reaches the warning level is announced once, an unknown one and the AI player\'s own match never', () {

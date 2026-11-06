@@ -1194,11 +1194,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get isolateHint =>
-      'كل عزل يكلّف نقاطاً كل يوم ويخفض الاقتصاد ويزيد الذعر؛ ألغِه متى شئت فيعود الربط فوراً.';
+      'كل عزل يُدفع مرة واحدة عند التفعيل، ثم يخفض الاقتصاد ويزيد الذعر؛ يبدأ أثره بعد يوم ولا يُلغى قبل 7 أيام.';
 
   @override
-  String isolateUpkeep(Object n) {
-    return 'العزل النشط يكلّف $n نقطة كل يوم';
+  String isolateActive(Object n) {
+    return 'العزل النشط: $n';
   }
 
   @override
@@ -1214,8 +1214,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get isolateSat => 'تشويش الأقمار';
 
   @override
-  String isolateCostDay(Object n) {
-    return '$n/يوم';
+  String isolatePay(Object pay, Object auth) {
+    return 'دفعة $pay · السلطة −$auth كل 10 أيام';
   }
 
   @override
@@ -1883,7 +1883,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get learnRIsolate =>
-      'تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح سعره كل يوم. العزل يُبطئ الذكاء لكنه يكلّف نقاطاً يومياً ويضرّ بالاقتصاد ويزيد الذعر.';
+      'تبويب العزل: بطاقة لكل قارة بثلاثة مفاتيح (قطع الإنترنت، قطع الكابلات، تشويش الأقمار)، وتحت كل مفتاح دفعته مرة واحدة وأثره على السلطة. العزل يوقف عبور الذكاء، ثمنه دفعة عند التفعيل ثم اقتصاد وذعر كل يوم.';
 
   @override
   String get learnRResponse =>

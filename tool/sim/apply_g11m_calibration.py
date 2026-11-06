@@ -6,11 +6,11 @@ AUT = {'chat': 0.7812, 'finance': 1.0391, 'swarm': 1.1594, 'military': 1.4, 'res
 NORMAL = {'chat': 1.0125, 'finance': 0.97, 'swarm': 1.0047, 'military': 0.9703, 'research': 0.9531, 'network': 0.9359}
 HARD = {'chat': 0.9531, 'finance': 0.8844, 'swarm': 0.9531, 'military': 0.8672, 'research': 0.8156, 'network': 0.85}
 EXPERT = {'chat': 0.9703, 'finance': 0.8328, 'swarm': 0.9531, 'military': 0.8844, 'research': 0.8328, 'network': 0.8672}
-SPREAD = {'chat': 1.6719, 'finance': 1.775, 'swarm': 2.05, 'military': 2.2219, 'research': 1.8438, 'network': 1.3969}
+SPREAD = {'chat': 1.7812, 'finance': 2.0656, 'swarm': 2.1469, 'military': 2.5938, 'research': 2.1063, 'network': 1.5375}
 # G11p: the per-type knobs of the three levels of the rescuer role (set on bot_smart for hard/expert, on the beginner for normal)
 RLEVEL = {
     'rescuerNormalMult': {},
-    'rescuerHardMult': {'chat': 0.9844, 'finance': 1.0187, 'swarm': 0.9844, 'military': 1.0187, 'research': 1.0187, 'network': 1.0187},
+    'rescuerHardMult': {'chat': 1.1313, 'finance': 1.0906, 'swarm': 1.0906, 'military': 1.0906, 'research': 1.0906, 'network': 1.0906},
     'rescuerExpertMult': {'chat': 1.1219, 'finance': 1.1219, 'swarm': 1.1047, 'military': 1.1219, 'research': 1.1047, 'network': 1.0875},
 }
 ESC = {'normal': 0.01, 'hard': 0.012, 'expert': 0.014}

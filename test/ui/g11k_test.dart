@@ -89,12 +89,12 @@ void main() {
           }
         }
         final continent = c.state.regions['amavi']!.continent;
+        c.state.globalVars.points = 500;
         await tester.tap(find.byKey(Key('cut_${continent}_cable')));
         await tester.pump();
         final upkeep = tester.widget<Text>(find.byKey(const Key('isolation_upkeep'))).data!;
         expect(decimal.hasMatch(upkeep), isFalse, reason: upkeep);
-        final shown = (c.isolationUpkeep * c.pointsScale).round();
-        expect(upkeep, contains('$shown'), reason: 'the whole number of points a day: $upkeep');
+        expect(upkeep, contains('${c.activeIsolationCount}'), reason: 'the number of active cuts, whole: $upkeep');
         await tester.pumpWidget(const SizedBox());
       });
     }
@@ -218,12 +218,12 @@ void main() {
       });
     }
 
-    testWidgets('the lab texts read on the role\'s points scale: +8 / +10 for the AI, +80 / +100 for the rescuer', (tester) async {
+    testWidgets('the lab texts read on the role\'s points scale: +8 / +10 for both roles (G12: one scale)', (tester) async {
       size(tester, 1200, 700);
       final launch = GameRepository.instance.labSlots.firstWhere((s) => s['id'] == 'launch');
       final l1 = (launch['options'] as List).cast<Map<String, dynamic>>().firstWhere((o) => o['id'] == 'lab_l1');
       final second = GameRepository.instance.labOptions.firstWhere((o) => (o['effects'] as List).any((e) => (e as Map)['kind'] == 'second_chance_strength'));
-      for (final (role, start, chance) in [('rogue_ai', '8', '10'), ('rescuer', '80', '100')]) {
+      for (final (role, start, chance) in [('rogue_ai', '8', '10'), ('rescuer', '8', '10')]) {
         await tester.pumpWidget(board(role: role, w: 1100, h: 560));
         await tester.pump();
         await tester.tap(find.byKey(const Key('lab_slot_launch')));
@@ -257,7 +257,7 @@ void main() {
       expect(filled, greaterThanOrEqualTo(24), reason: 'four texts with a marker (two in slots, two in features) x 3 languages x 2 roles');
       Map<String, dynamic> feature(String id) => repo.labFeatures.firstWhere((o) => o['id'] == id);
       expect(PointsScale.fillLab('+{pts}', feature('lab_eco_1'), 'rogue_ai'), '+5');
-      expect(PointsScale.fillLab('+{pts}', feature('lab_eco_1'), 'rescuer'), '+50');
+      expect(PointsScale.fillLab('+{pts}', feature('lab_eco_1'), 'rescuer'), '+5');
       expect(PointsScale.fillLab('no marker', feature('lab_eco_1'), 'rescuer'), 'no marker');
     });
   });

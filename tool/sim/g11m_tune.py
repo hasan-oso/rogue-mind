@@ -25,7 +25,7 @@ if role == 'rogue_ai' and diff in ('hard', 'expert'):
     knob = diff + 'Mult'  # G11n: the per-type knob of the harder level (data/ai_types.json hardMult / expertMult)
 if force_knob:
     knob = force_knob
-lo, hi = (0.3, 2.5) if role == 'rogue_ai' else (0.4, 2.6)
+lo, hi = (0.3, 2.5) if role == "rogue_ai" else (0.4, 3.0)
 # rogue: a higher knob is easier for the AI player; rescuer: a higher spread knob is harder for the rescuer
 easier_with_higher = role == 'rogue_ai'
 

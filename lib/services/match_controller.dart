@@ -258,14 +258,20 @@ class MatchController extends ChangeNotifier {
   /// Channels cut in a country ('fibre', 'cable', 'sat').
   Set<String> isolationsOf(String regionId) => state.isolations[regionId] ?? const {};
 
-  /// Number of (country, channel) cuts that are on, and what they cost per day.
+  /// Number of (country, channel) cuts that are on.
   int get activeIsolationCount => state.isolations.values.fold(0, (n, s) => n + s.length);
-  double get isolationUpkeep => state.isolations.entries.fold(0.0, (n, e) => n + e.value.fold(0.0, (m, ch) => m + _engine.isolationCostNow(e.key, ch)));
+  /// G12: what switching on [channel] costs now (shown points, once) for one country or the not yet cut countries of a continent,
+  /// and whether it is justified.
+  ({int payment, bool justified}) isolationQuote({String? regionId, String? continent, required String channel}) {
+    final q = _engine.isolationQuote(regionId: regionId, continent: continent, channel: channel);
+    return (payment: (q.payment * pointsScale).round(), justified: q.justified);
+  }
 
-  double isolationCostPerDay(String channel) => _engine.isolationCostPerDay(channel) ?? 0;
-
-  /// G11p: what the isolation of [channel] in [regionId] costs per day right now (a justified one is cheaper).
-  double isolationCostNow(String regionId, String channel) => _engine.isolationCostNow(regionId, channel);
+  /// G12: the authority that [countries] cut countries lose in 10 days (whole number, at least 1).
+  int isolationAuthorityPer10Days(String channel, {required int countries, required bool justified}) {
+    final v = _engine.isolationPanicPerDay(channel, justified: justified) * countries * 10;
+    return v <= 1 ? 1 : v.ceil();
+  }
 
   /// G11o: the days a continent's isolation of [channel] is still committed (the longest of its countries).
   int isolationLockedDays(String continent, String channel) {
@@ -280,8 +286,8 @@ class MatchController extends ChangeNotifier {
   /// G11p: is the isolation of [channel] in [regionId] justified (a known infected country, or a whole continent that holds one)?
   bool isolationJustified(String regionId, String channel) => _engine.isolationJustified(regionId, channel);
 
-  /// G11p: a country the player knows to be infected: cutting it costs a third of the panic and starts no rebellion.
-  bool countryJustified(String regionId) => isolationJustified(regionId, 'fibre') || _engine.isolationJustified(regionId, 'cable') || _engine.isolationJustified(regionId, 'sat');
+  /// G11p: a country the player knows to be infected: cutting it is justified.
+  bool countryJustified(String regionId) => isolationJustified(regionId, 'fibre') || isolationJustified(regionId, 'cable') || isolationJustified(regionId, 'sat');
 
   bool setIsolation({String? regionId, String? continent, required String channel, required bool on}) {
     final ev = _engine.apply(SetIsolation(regionId: regionId, continent: continent, channel: channel, on: on));

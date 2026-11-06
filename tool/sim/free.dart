@@ -399,6 +399,22 @@ String? _best(List<RegionState> rs, double Function(RegionState) f) {
   return best.id;
 }
 
+/// G12: the payment (fibre + cable of one country) of the cut the good player wants to make now; 0 when none is wanted.
+int _isoWanted(Engine e) {
+  if ((smartOpts['iso_max'] ?? 1) == 0 || e.state.globalVars.authority <= 60) return 0;
+  final known = e.state.regions.values.where((r) => r.isRevealed).toList()..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));
+  final cutNow = known.where((r) => (e.state.isolations[r.id] ?? const <String>{}).isNotEmpty).length;
+  if (cutNow >= (smartOpts['iso_max'] ?? 1)) return 0;
+  for (final r in known) {
+    if ((e.state.isolations[r.id] ?? const <String>{}).isEmpty && r.aiPresence >= (smartOpts['iso_at'] ?? 12)) {
+      var pay = e.isolationQuote(regionId: r.id, channel: 'fibre').payment;
+      if ((smartOpts['iso_cable'] ?? 1) == 1) pay += e.isolationQuote(regionId: r.id, channel: 'cable').payment;
+      return pay;
+    }
+  }
+  return 0;
+}
+
 /// Rescuer: teams to unknown countries; isolation of infected, known countries by the smart bot.
 void _rescuerOps(Engine e, String bot, math.Random rnd) {
   final unknown = e.state.regions.values.where((r) => !r.isRevealed).toList();
@@ -511,9 +527,11 @@ Cell runCell({
         case 'bot_smart':
           if (smartOpts['ability_actions'] == 1) _abilityActions(e, abilities, role, smart: true);
           if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: true);
-          _smartBuy(e, abilities, role);
-          if (smartOpts['actions'] == 1 && day % (smartOpts['act_every'] ?? 3) == 0) _actions(e, role, bot, rnd);
+          // G12: an isolation is paid once, at the switch: the good player decides first, and when a cut is wanted but not affordable
+          // yet he saves for it (no shopping) instead of spending the points on the shop
           if (role == 'rescuer' && smartOpts['ops'] == 1) _rescuerOps(e, bot, rnd);
+          if (role != 'rescuer' || _isoWanted(e) == 0) _smartBuy(e, abilities, role);
+          if (smartOpts['actions'] == 1 && day % (smartOpts['act_every'] ?? 3) == 0) _actions(e, role, bot, rnd);
         default:
           break;
       }
