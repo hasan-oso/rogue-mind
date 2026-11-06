@@ -768,6 +768,7 @@ class Engine {
     if (!state.ended || !lost) return [const CommandRejected('Second chance is only available after a loss')];
     if (state.endReason == 'time_expired') return [const CommandRejected('Second chance cannot undo a time-out')];
     if (state.secondChanceUsed) return [const CommandRejected('Second chance already used')];
+    if (state.role != 'rescuer' && _type.noSecondChance) return [const CommandRejected('This AI type has no second chance')];
     final minDay = (cfg['minDay'] as num?)?.toInt() ?? 0;
     if (state.day < minDay) return [const CommandRejected('Second chance is not available yet')];
 
@@ -780,6 +781,10 @@ class Engine {
     } else {
       final cut = (eff['countermeasureCut'] as num).toDouble();
       state.globalVars.countermeasureProgress = math.max(0.0, state.globalVars.countermeasureProgress - cut);
+      // G13: "the world remembers": the AI's second chance leaves a trace (more attention, less trust)
+      state.globalVars.attention += (eff['aiAttentionAdd'] as num?)?.toDouble() ?? 0.0;
+      state.globalVars.publicTrust -= (eff['aiTrustCut'] as num?)?.toDouble() ?? 0.0;
+      state.globalVars.clampAll((balanceConstants['pointsMax'] as num).toDouble());
     }
     state.ended = false;
     state.endResult = null;

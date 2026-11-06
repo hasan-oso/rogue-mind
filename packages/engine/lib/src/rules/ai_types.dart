@@ -31,6 +31,9 @@ class AiTypeRules {
 
   bool get isNone => id == null;
 
+  /// G13: a type whose rule refuses the end-of-match second chance ("people do not forgive being deceived twice").
+  bool get noSecondChance => _p['noSecondChance'] == true;
+
   /// Chat, "persuasion": the AI grows faster where people trust it and slower where they do not.
   double growthMult(RegionState r) {
     if (id != 'chat') return 1.0;

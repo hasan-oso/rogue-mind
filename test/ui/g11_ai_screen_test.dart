@@ -98,6 +98,23 @@ void main() {
     });
   });
 
+  testWidgets('G13: the chat card says "no second chance"; the finance card has no such line', (tester) async {
+    bigScreen(tester);
+    final chat = newController('chat');
+    addTearDown(chat.dispose);
+    await loadIcons(tester);
+    await tester.pumpWidget(host(chat));
+    await tester.pump();
+    expect(find.byKey(const Key('ai_rule_note')), findsOneWidget);
+    expect((tester.widget<Text>(find.byKey(const Key('ai_rule_note')))).data, contains('لا فرصة ثانية'));
+
+    final fin = newController('finance');
+    addTearDown(fin.dispose);
+    await tester.pumpWidget(host(fin));
+    await tester.pump();
+    expect(find.byKey(const Key('ai_rule_note')), findsNothing);
+  });
+
   testWidgets('info tab: name, type with its rule, numbers; the spread tab has 11 nodes in three states', (tester) async {
     bigScreen(tester);
     final c = newController('chat');

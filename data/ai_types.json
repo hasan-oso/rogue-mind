@@ -51,11 +51,17 @@
           "ar": "ينمو أسرع حيث يثق الناس (الثقة ≥ 50) وأبطأ حيث لا يثقون (الثقة < 25).",
           "tr": "İnsanların güvendiği yerde (güven ≥ 50) daha hızlı, güvenmediği yerde (güven < 25) daha yavaş büyür.",
           "en": "Grows faster where people trust it (trust ≥ 50) and slower where they do not (trust < 25)."
+        },
+        "note": {
+          "ar": "لا فرصة ثانية: الناس لا يسامحون من خدعهم مرتين.",
+          "tr": "İkinci şans yok: insanlar kendilerini iki kez kandıranı affetmez.",
+          "en": "No second chance: people do not forgive being deceived twice."
         }
       },
       "params": {
         "trustHigh": 50,
         "trustLow": 25,
+        "noSecondChance": true,
         "growthHigh": 1.25,
         "growthLow": 0.75,
         "autonomyMult": 0.7812,

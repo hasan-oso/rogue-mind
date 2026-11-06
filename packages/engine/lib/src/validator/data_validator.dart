@@ -763,13 +763,18 @@ class DataValidator {
       } else {
         _checkText3(rule['name'], maxLen: 24, field: 'ai_type.$id.rule.name', errors: errors);
         _checkText3(rule['description'], maxLen: 140, field: 'ai_type.$id.rule.description', errors: errors);
+        if (rule['note'] != null) _checkText3(rule['note'], maxLen: 100, field: 'ai_type.$id.rule.note', errors: errors);
       }
+      final noSecond = (t['params'] as Map<String, dynamic>?)?['noSecondChance'];
+      if (noSecond != null && noSecond is! bool) errors.add('ai_type.$id.params.noSecondChance must be true or false');
+      if (noSecond == true && rule?['note'] == null) errors.add('ai_type.$id has no second chance but its card shows no note (rule.note)');
       final params = t['params'] as Map<String, dynamic>? ?? const {};
       for (final k in needed[id] ?? const <String>[]) {
         final v = params[k];
         if (v is! num || v <= 0) errors.add('ai_type.$id.params.$k must be a positive number');
       }
       for (final k in params.keys) {
+        if (k == 'noSecondChance') continue; // G13: a type without the end-of-match second chance
         if (k == 'autonomyMult' || k == 'rescuerSpreadMult' || k == 'hardMult' || k == 'expertMult' || k == 'normalMult' || k == 'rescuerNormalMult' || k == 'rescuerHardMult' || k == 'rescuerExpertMult') continue; // the optional pace knobs of any type (G11g)
         if (!(needed[id] ?? const <String>[]).contains(k)) warnings.add('ai_type.$id.params has an unknown key: $k');
       }

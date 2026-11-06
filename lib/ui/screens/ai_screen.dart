@@ -612,6 +612,12 @@ class _InfoTab extends StatelessWidget {
                     Text('${l.aiRuleLabel}: ${t((type['rule'] as Map)['name'])}', // l10n-ok: ARB label + data name
                         key: const Key('ai_rule_name'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble)),
                     Text(t((type['rule'] as Map)['description']), style: const TextStyle(height: 1.4, color: AppColors.text)),
+                    if ((type['rule'] as Map)['note'] != null) // G13: a type without a second chance says so on its card
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSizes.space4),
+                        child: Text(t((type['rule'] as Map)['note']),
+                            key: const Key('ai_rule_note'), style: const TextStyle(height: 1.4, color: AppColors.warning, fontWeight: FontWeight.bold)),
+                      ),
                     if (liquidity != null)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSizes.space8),

@@ -180,7 +180,9 @@
             "effect": {
                 "kind": "second_chance",
                 "lossOfControlResetTo": 70,
-                "countermeasureCut": 15
+                "countermeasureCut": 15,
+                "aiAttentionAdd": 10,
+                "aiTrustCut": 5
             }
         }
     },

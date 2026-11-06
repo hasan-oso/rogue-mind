@@ -245,8 +245,12 @@ class MatchController extends ChangeNotifier {
   bool get adBusy => _adBusy;
 
   /// Why the ad button of [hookId] cannot be used now, or null when it can (drives the disabled state of the buttons).
+  /// G13: the AI type refuses the second chance (chat: "people do not forgive being deceived twice").
+  bool get noSecondChance => !isRescuer && _engine.type.noSecondChance;
+
   MatchAdBlock? adBlock(String hookId) {
     if (learn) return MatchAdBlock.disabled; // a lesson shows no ads
+    if (hookId == 'second_chance' && noSecondChance) return MatchAdBlock.disabled;
     final status = AdsHub.service.rewardedStatusFor(RewardedKind.matchHook);
     return _gate.blockFor(
       hookId,

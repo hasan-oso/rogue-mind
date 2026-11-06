@@ -56,6 +56,48 @@ void main() {
     expect(engine.state.globalVars.countermeasureProgress, lessThanOrEqualTo(85.0));
   });
 
+  Engine lostAi(String type) {
+    final e = Engine(data: data, scenarioId: 'free_rogue', seed: 3, aiTypeId: type);
+    e.apply(ChooseStartRegion(e.state.regions.keys.first));
+    e.state.day = 40;
+    e.state.globalVars.countermeasureProgress = 100;
+    stepUntilEnded(e);
+    return e;
+  }
+
+  test('G13: the AI second chance leaves a trace: attention +10, trust -5 ("the world remembers")', () {
+    final e = lostAi('finance');
+    expect(e.state.ended, isTrue);
+    final before = e.state.globalVars;
+    final att = before.attention, trust = before.publicTrust;
+    final res = e.apply(const ApplyAdReward('second_chance'));
+    expect(res.whereType<CommandRejected>(), isEmpty);
+    expect(e.state.globalVars.attention, closeTo((att + 10).clamp(0.0, 100.0), 1e-9));
+    expect(e.state.globalVars.publicTrust, closeTo((trust - 5).clamp(0.0, 100.0), 1e-9));
+    expect(e.state.globalVars.countermeasureProgress, lessThanOrEqualTo(85.0));
+  });
+
+  test('G13: the chat type has no second chance (its card says why); the rescuer is not affected', () {
+    final chat = lostAi('chat');
+    expect(chat.state.ended, isTrue);
+    expect(chat.type.noSecondChance, isTrue);
+    expect(chat.apply(const ApplyAdReward('second_chance')).whereType<CommandRejected>(), isNotEmpty);
+    expect(chat.state.ended, isTrue);
+    expect(chat.state.secondChanceUsed, isFalse);
+    final note = ((data['ai_types'] as Map)['types'] as List).firstWhere((t) => (t as Map)['id'] == 'chat')['rule']['note'] as Map;
+    expect(note['ar'], contains('لا فرصة ثانية'));
+    for (final other in ['finance', 'swarm', 'military', 'research', 'network']) {
+      expect(lostAi(other).type.noSecondChance, isFalse, reason: other);
+    }
+    final r = Engine(data: data, scenarioId: 'free_rescuer', seed: 3, aiTypeId: 'chat');
+    r.apply(ChooseStartRegion(r.state.regions.keys.first));
+    r.state.day = 40;
+    r.state.globalVars.lossOfControl = 95;
+    stepUntilEnded(r);
+    expect(r.state.ended, isTrue);
+    expect(r.apply(const ApplyAdReward('second_chance')).whereType<CommandRejected>(), isEmpty);
+  });
+
   test('not before the minimum day, not while playing, never after a time-out', () {
     final early = Engine(data: data, scenarioId: 's1_first_signal', seed: 3);
     early.state.day = 10;

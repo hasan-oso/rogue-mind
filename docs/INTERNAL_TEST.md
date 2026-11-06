@@ -8,9 +8,9 @@
 |---|---|
 | معرّف الحزمة | `com.zirave.roguemind` |
 | الملف | `build\app\outputs\bundle\release\app-release.aab` |
-| versionName / versionCode | `0.5.0-test` / **140** |
-| الحجم | 52,667,572 بايت (≈ 50.1 MB) |
-| SHA-256 (أول 16) | `8312D47C15D1240E` |
+| versionName / versionCode | `0.5.0-test` / **141** |
+| الحجم | 52,672,564 بايت (≈ 50.2 MB) |
+| SHA-256 (أول 16) | `9C17E575F4A89086` |
 | الإعلانات | وحدات Google **التجريبية** فقط (`ADS_MODE=test`، `ALLOW_LIVE=NO`) |
 | فحص verify | PASSED: 16 وحدة تجريبية و0 حية (`tool/verify_apk_ads.py`) |
 | التوقيع | مفتاح الرفع `%USERPROFILE%\keys\zerooversight-upload.jks` (`jarsigner -verify`: jar verified) |
@@ -82,18 +82,18 @@
   Releases tab: [ Create new release ]
 ```
 1. «Create new release».
-2. في «App bundles» اسحب `app-release.aab` (القسم 0). ستظهر بعد الرفع: `Version code 140`، `Version name 0.5.0-test`، `Package name com.zirave.roguemind`، `Supported devices` (≈ آلاف الأجهزة).
-3. «Release name»: يُملأ تلقائياً `140 (0.5.0-test)`؛ اتركه.
+2. في «App bundles» اسحب `app-release.aab` (القسم 0). ستظهر بعد الرفع: `Version code 141`، `Version name 0.5.0-test`، `Package name com.zirave.roguemind`، `Supported devices` (≈ آلاف الأجهزة).
+3. «Release name»: يُملأ تلقائياً `141 (0.5.0-test)`؛ اتركه.
 4. «Release notes» (انسخ كما هي):
 ```
 <en-US>
-Internal test build 0.5.0 (140): free play as the Rescuer or the Rogue AI (6 AI types, 3 difficulties), adversary strikes with a 5-day warning, a World screen, two lessons, and TEST ads only. Please play 3 matches and answer the feedback form.
+Internal test build 0.5.0 (141): free play as the Rescuer or the Rogue AI (6 AI types, 3 difficulties), adversary strikes with a 5-day warning, a World screen, two lessons, and TEST ads only. Please play 3 matches and answer the feedback form.
 </en-US>
 <ar>
-نسخة اختبار 0.5.0 (140): لعب حر بدور المنقذ أو الذكاء المتمرد (6 أنواع و3 مستويات)، وضربات كبرى بإنذار 5 أيام، وشاشة «العالم»، ودرسان تعليميان، وإعلانات تجريبية فقط. العبوا 3 مباريات وأجيبوا عن الاستبيان.
+نسخة اختبار 0.5.0 (141): لعب حر بدور المنقذ أو الذكاء المتمرد (6 أنواع و3 مستويات)، وضربات كبرى بإنذار 5 أيام، وشاشة «العالم»، ودرسان تعليميان، وإعلانات تجريبية فقط. العبوا 3 مباريات وأجيبوا عن الاستبيان.
 </ar>
 <tr-TR>
-Dahili test sürümü 0.5.0 (140): Kurtarıcı veya Asi Yapay Zekâ olarak serbest oyun (6 tür, 3 zorluk), 5 gün önceden uyarılan büyük saldırılar, Dünya ekranı, iki ders ve yalnızca TEST reklamları. Lütfen 3 maç oynayın ve formu doldurun.
+Dahili test sürümü 0.5.0 (141): Kurtarıcı veya Asi Yapay Zekâ olarak serbest oyun (6 tür, 3 zorluk), 5 gün önceden uyarılan büyük saldırılar, Dünya ekranı, iki ders ve yalnızca TEST reklamları. Lütfen 3 maç oynayın ve formu doldurun.
 </tr-TR>
 ```
 5. «Next» ← راجع التحذيرات (قد تظهر تحذيرات عن «deobfuscation file» أو «native debug symbols»: اتركها؛ ليست أخطاء) ← «Save» ← «Go to overview» ← «Send for review/Start rollout to Internal testing».
@@ -105,7 +105,7 @@ Dahili test sürümü 0.5.0 (140): Kurtarıcı veya Asi Yapay Zekâ olarak serbe
 [ Closed testing – closed-1 ]
   Testers  → Create email list "Rogue Mind closed" (12+ عنواناً)  [x] اختَر القائمة
   Countries/regions → اختر الدول التي فيها مختبروك
-  Releases → [ Create new release ] → [ Add from library ] → 140  (أو ارفع الحزمة نفسها)
+  Releases → [ Create new release ] → [ Add from library ] → 141  (أو ارفع الحزمة نفسها)
   → Save → Send for review
 ```
 تبدأ مدة الـ14 يوماً عندما يصبح **12 مختبراً قد انضموا (opt-in) فعلاً**، وتبقى متواصلة؛ إن نزل العدد تحت 12 توقفت العدّاد (راقب «Testers» ← عدد المنضمين). مراجعة Google للمسار المغلق قد تأخذ من ساعات إلى بضعة أيام.

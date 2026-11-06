@@ -197,6 +197,12 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
 
   /// "Play again with the same settings": costs one energy like any match; with none the button is off and the energy bar
   /// (with its refill by ad) takes its place.
+  /// G13: the type card's "no second chance" line, from data/ai_types.json (rule.note).
+  String _typeNote(MatchController c, String lang) {
+    final note = (c.aiTypeData?['rule'] as Map?)?['note'];
+    return note is Map ? (note[lang] ?? note['en'] ?? '').toString() : ''; // l10n-ok: data text
+  }
+
   Widget _replayRow(AppLocalizations l10n) {
     return ListenableBuilder(
       listenable: ProgressService.instance,
@@ -435,7 +441,19 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                         ],
 
                         // Second Chance AD button if lost
-                        if (!widget.learn && !isWin && widget.controller != null) ...[
+                        if (!widget.learn && !isWin && widget.controller != null && widget.controller!.noSecondChance) ...[
+                          // G13: the type has no second chance: the card's line says why, no ad is offered
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: AppSizes.space8),
+                            child: Text(
+                              _typeNote(widget.controller!, Localizations.localeOf(context).languageCode),
+                              key: const Key('result_no_second_chance'),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: AppColors.textSecondary, height: 1.4),
+                            ),
+                          ),
+                        ],
+                        if (!widget.learn && !isWin && widget.controller != null && !widget.controller!.noSecondChance) ...[
                           OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.primary,

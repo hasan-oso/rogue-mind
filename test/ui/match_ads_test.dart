@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zerooversight/ads/ad_service.dart';
 import 'package:zerooversight/ads/ads_hub.dart';
+import 'package:zerooversight/ads/match_ad_gate.dart';
 import 'package:zerooversight/core/theme.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
 import 'package:zerooversight/services/match_controller.dart';
+import 'package:zerooversight/services/new_game_config.dart';
 import 'package:zerooversight/services/progress_service.dart';
 import 'package:zerooversight/ui/screens/match_result_screen.dart';
 import 'package:zerooversight/ui/screens/match_screen.dart';
@@ -265,6 +267,51 @@ void main() {
   });
 
   group('second-chance button (result screen after a loss)', () {
+    // G13: the AI type chat has no second chance: the result shows the card's line and no ad button
+    MatchController lostAi(String type) {
+      final c = MatchController(
+        scenarioId: 'free_rogue',
+        difficulty: 'normal',
+        seed: 5,
+        config: NewGameConfig(aiTypeId: type, aiName: 'Zevex-42'),
+      )..init();
+      addTearDown(c.dispose);
+      c.setSpeed(0);
+      c.chooseStartRegion('amavi');
+      c.state.day = 130;
+      c.state.globalVars.countermeasureProgress = 100;
+      for (var i = 0; i < 6 && !c.isFinished; i++) {
+        if (c.pendingEvent != null) c.chooseEventChoice(c.pendingEvent!['id'] as String, 0);
+        c.stepDay();
+      }
+      expect(c.isFinished, isTrue);
+      return c;
+    }
+
+    testWidgets('chat (AI role): no second-chance button, the card line is shown instead', (tester) async {
+      AdsHub.service = FakeAdService(grantsReward: true);
+      final c = lostAi('chat');
+      expect(c.noSecondChance, isTrue);
+      expect(c.adBlock('second_chance'), MatchAdBlock.disabled);
+      await pumpResult(tester, c, ending: c.endingId ?? 'lose')();
+      final label = AppLocalizations.of(tester.element(find.byType(MatchResultScreen))).resultSecondChanceBtn;
+      expect(find.text(label), findsNothing);
+      expect(find.byKey(const Key('result_no_second_chance')), findsOneWidget);
+      expect(find.textContaining('No second chance'), findsOneWidget);
+      await leave(tester);
+    });
+
+    testWidgets('another AI type (finance) keeps the button and shows no such line', (tester) async {
+      AdsHub.service = FakeAdService(grantsReward: true);
+      final c = lostAi('finance');
+      expect(c.noSecondChance, isFalse);
+      await pumpResult(tester, c, ending: c.endingId ?? 'lose')();
+      final label = AppLocalizations.of(tester.element(find.byType(MatchResultScreen))).resultSecondChanceBtn;
+      expect(find.text(label), findsOneWidget);
+      expect(find.byKey(const Key('result_no_second_chance')), findsNothing);
+      await leave(tester);
+    });
+
     testWidgets('a dismissed ad keeps the loss', (tester) async {
       AdsHub.service = FakeAdService(grantsReward: false);
       final c = controllerAt();
