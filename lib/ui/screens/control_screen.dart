@@ -243,7 +243,7 @@ class IsolationCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(label(ch), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: AppColors.text)),
-                          Text('$payLine$stateText$lockNote', maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
+                          Text(active ? '$payLine$stateText$lockNote' : payLine.replaceAll(RegExp(r' · $'), ''), maxLines: 1, overflow: TextOverflow.ellipsis, key: Key('cut_state_${id}_$ch'), style: TextStyle(fontSize: AppSizes.fontCaption, color: active ? AppColors.warning : AppColors.textMuted)), // l10n-ok: ARB texts
                         ],
                       ),
                     ),
