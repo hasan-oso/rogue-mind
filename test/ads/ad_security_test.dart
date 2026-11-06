@@ -10,7 +10,7 @@ import 'package:zerooversight/config/ads_config.dart';
 const _allowedLiveIdFiles = {'tool/verify_apk_ads.py', 'tool/ads_guard.json'};
 
 /// Directories never scanned (build output, tool caches, VCS).
-const _skipDirs = {'.git', '.dart_tool', 'build', '.gradle', '.idea', '.kotlin'};
+const _skipDirs = {'.git', '.dart_tool', 'build', '.gradle', '.idea', '.kotlin', '.claude'}; // .claude: agent worktrees (full copies of the project, checked on their own branches)
 
 const _textExt = {
   '.dart', '.json', '.md', '.yaml', '.yml', '.xml', '.kts', '.gradle', '.properties', '.py', '.ps1', '.txt', '.html',

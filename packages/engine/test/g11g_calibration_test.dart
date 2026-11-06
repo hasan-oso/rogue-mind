@@ -35,13 +35,16 @@ void main() {
     test('rescuerSpreadMult scales the spread of the AI only when the player is the rescuer', () {
       final ai = data['ai_types'] as Map<String, dynamic>;
       for (final t in ['chat', 'finance', 'swarm', 'military', 'research', 'network']) {
-        final side = (params(t)['rescuerSpreadMult'] as num).toDouble();
+        // G12: the Normal level also carries the optional per-type `rescuerNormalMult` (set on the beginner)
+        final side = (params(t)['rescuerSpreadMult'] as num).toDouble() * ((params(t)['rescuerNormalMult'] as num?)?.toDouble() ?? 1.0);
         final rogue = AiTypeRules.fromData(ai, t, role: 'rogue_ai');
-        final rescuer = AiTypeRules.fromData(ai, t, role: 'rescuer');
+        final rescuer = AiTypeRules.fromData(ai, t, role: 'rescuer', difficulty: 'normal');
         expect(rescuer.linkMult(sea: false), closeTo(rogue.linkMult(sea: false) * side, 1e-9), reason: t);
         expect(rescuer.linkMult(sea: true), closeTo(rogue.linkMult(sea: true) * side, 1e-9), reason: t);
       }
-      (((ai['types'] as List).firstWhere((t) => t['id'] == 'chat')['params']) as Map).remove('rescuerSpreadMult');
+      (((ai['types'] as List).firstWhere((t) => t['id'] == 'chat')['params']) as Map)
+        ..remove('rescuerSpreadMult')
+        ..remove('rescuerNormalMult');
       expect(AiTypeRules.fromData(ai, 'chat', role: 'rescuer').linkMult(sea: false), 1.0);
     });
 

@@ -9,9 +9,9 @@ EXPERT = {'chat': 0.9703, 'finance': 0.8328, 'swarm': 0.9531, 'military': 0.8844
 SPREAD = {'chat': 1.7812, 'finance': 2.0656, 'swarm': 2.1469, 'military': 2.5938, 'research': 2.1063, 'network': 1.5375}
 # G11p: the per-type knobs of the three levels of the rescuer role (set on bot_smart for hard/expert, on the beginner for normal)
 RLEVEL = {
-    'rescuerNormalMult': {},
+    'rescuerNormalMult': {'chat': 0.97, 'finance': 0.97, 'swarm': 0.97, 'military': 0.97, 'research': 0.97, 'network': 0.97},
     'rescuerHardMult': {'chat': 1.1313, 'finance': 1.0906, 'swarm': 1.0906, 'military': 1.0906, 'research': 1.0906, 'network': 1.0906},
-    'rescuerExpertMult': {'chat': 1.1219, 'finance': 1.1219, 'swarm': 1.1047, 'military': 1.1219, 'research': 1.1047, 'network': 1.0875},
+    'rescuerExpertMult': {'chat': 1.1516, 'finance': 1.1516, 'swarm': 1.1313, 'military': 1.1516, 'research': 1.1719, 'network': 1.1109},
 }
 ESC = {'normal': 0.01, 'hard': 0.012, 'expert': 0.014}
 INCOME = {'normal': 1.0, 'hard': 0.975, 'expert': 0.98}

@@ -63,8 +63,9 @@
         "hardMult": 0.9531,
         "expertMult": 0.9703,
         "rescuerSpreadMult": 1.7812,
+        "rescuerNormalMult": 0.97,
         "rescuerHardMult": 1.1313,
-        "rescuerExpertMult": 1.1219
+        "rescuerExpertMult": 1.1516
       }
     },
     {
@@ -98,8 +99,9 @@
         "liquidityDiscount": 0.5,
         "financialVisibilityMult": 2.0,
         "rescuerSpreadMult": 2.0656,
+        "rescuerNormalMult": 0.97,
         "rescuerHardMult": 1.0906,
-        "rescuerExpertMult": 1.1219,
+        "rescuerExpertMult": 1.1516,
         "autonomyMult": 1.0391,
         "normalMult": 0.97,
         "hardMult": 0.8844,
@@ -141,8 +143,9 @@
         "hardMult": 0.9531,
         "expertMult": 0.9531,
         "rescuerSpreadMult": 2.1469,
+        "rescuerNormalMult": 0.97,
         "rescuerHardMult": 1.0906,
-        "rescuerExpertMult": 1.1047
+        "rescuerExpertMult": 1.1313
       }
     },
     {
@@ -180,8 +183,9 @@
         "hardMult": 0.8672,
         "expertMult": 0.8844,
         "rescuerSpreadMult": 2.5938,
+        "rescuerNormalMult": 0.97,
         "rescuerHardMult": 1.0906,
-        "rescuerExpertMult": 1.1219
+        "rescuerExpertMult": 1.1516
       }
     },
     {
@@ -218,8 +222,9 @@
         "hardMult": 0.8156,
         "expertMult": 0.8328,
         "rescuerSpreadMult": 2.1063,
+        "rescuerNormalMult": 0.97,
         "rescuerHardMult": 1.0906,
-        "rescuerExpertMult": 1.1047
+        "rescuerExpertMult": 1.1719
       }
     },
     {
@@ -258,8 +263,9 @@
         "hardMult": 0.85,
         "expertMult": 0.8672,
         "rescuerSpreadMult": 1.5375,
+        "rescuerNormalMult": 0.97,
         "rescuerHardMult": 1.0906,
-        "rescuerExpertMult": 1.0875
+        "rescuerExpertMult": 1.1109
       }
     }
   ]

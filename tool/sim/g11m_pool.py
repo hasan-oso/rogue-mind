@@ -12,6 +12,7 @@ types = ['chat', 'finance', 'swarm', 'military', 'research', 'network']
 bots = ['bot_smart', 'bot_none']
 sets = ''
 smart = ''
+ads = False  # G12: --ads lets the bots use the in-match rewarded buttons (+10 points, delay the opponent, intelligence report)
 for i, a in enumerate(rest):
     if a == '--types':
         types = rest[i + 1].split(',')
@@ -21,6 +22,8 @@ for i, a in enumerate(rest):
         sets = rest[i + 1]
     if a == '--smart':
         smart = rest[i + 1]
+    if a == '--ads':
+        ads = True
 diffs = ['normal', 'hard', 'expert']
 TARGET = {
     'bot_smart': {'normal': (55, 65), 'hard': (35, 45), 'expert': (15, 25)},
@@ -34,6 +37,8 @@ def run(t, seed):
         cmd += f' --set "{sets}"'
     if smart:
         cmd += f' --smart {smart}'
+    if ads:
+        cmd += ' --ads'
     out = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', shell=True).stdout
     res = {}
     for l in out.splitlines():

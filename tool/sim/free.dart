@@ -519,10 +519,11 @@ Cell runCell({
           _actions(e, role, bot, rnd);
           if (role == 'rescuer') _rescuerOps(e, bot, rnd);
         case 'bot_none':
+          // G12: an alarmed beginner looks at the map before he shops (a cut is paid once, from whatever he has), then buys with the rest
+          if (role == 'rescuer' && day % _nb(role, 'ops_every') == 0) _rescuerOps(e, bot, rnd);
           if (day % _nb(role, 'every') == 0) _beginnerBuy(e, abilities, role, rnd);
           // the beginner reads the situation like the good player (the same choice of actions) but only every few days
           if (day % _nb(role, 'act_every') == 0) _actions(e, role, 'bot_smart', rnd);
-          if (role == 'rescuer' && day % _nb(role, 'ops_every') == 0) _rescuerOps(e, bot, rnd);
           if (type == 'finance' && role == 'rogue_ai') _liquidity(e, abilities, bestFirst: false, rnd: rnd);
         case 'bot_smart':
           if (smartOpts['ability_actions'] == 1) _abilityActions(e, abilities, role, smart: true);
