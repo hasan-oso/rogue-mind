@@ -156,7 +156,7 @@ Uydurma kurumlarla kurgusal bir hikâye: gerçek şirket yok, gerçek çatışma
 Play يقبل اللقطات الأفقية للألعاب الأفقية؛ العموديّة لمن يريد معرضاً بالإطار.
 
 ## 7. حزمة الإصدار (الاختبار)
-- الملف `build\app\outputs\bundle\release\app-release.aab` — versionName `0.5.0-test`، versionCode **138**، 52,584,439 بايت.
+- الملف `build\app\outputs\bundle\release\app-release.aab` — versionName `0.5.0-test`، versionCode **139**، 52,664,230 بايت.
 - verify: PASSED (16 وحدة تجريبية، 0 حية)؛ موقَّعة بمفتاح الرفع `%USERPROFILE%\keys\zerooversight-upload.jks`.
 
 ## 8. تخطيط البانر (D90، حُدّث G11l)
