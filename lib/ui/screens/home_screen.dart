@@ -22,7 +22,7 @@ import 'progress_screen.dart';
 import 'scenario_select_screen.dart';
 import 'settings_screen.dart';
 
-const kVersionLabel = 'v0.5.0';
+const kVersionLabel = 'v1.0.0';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

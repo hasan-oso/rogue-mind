@@ -149,14 +149,15 @@ Uydurma kurumlarla kurgusal bir hikâye: gerçek şirket yok, gerçek çatışma
 ## 6. رسومات المتجر (انظر STORE_KIT §3 للمواصفات)
 | الأصل | المسار | الأبعاد |
 |---|---|---|
-| الأيقونة | `store\icon-512.png` | 512×512 |
-| الرسمة المميزة | `store\feature-graphic-1024x500.png` | 1024×500 |
-| لقطات أفقية (6 × 3 لغات) | `store\screenshots\<ar|en|tr>\landscape\NN_*.png` | 1920×1080 |
+| الأيقونة | `docs\store\icon-512.png` | 512×512 |
+| الرسمة المميزة (en/ar/tr) | `docs\store\feature-graphic-<lang>.png` | 1024×500 |
+| لقطات هاتف (8 × 3 لغات، G15) | `docs\store\phone\<ar|en|tr>\NN_*.png` | 1920×1080 |
+| لقطات لوحي 7 / 10 بوصة (3 لكل لغة) | `docs\store\tablet7\…` · `tablet10\…` | 1920×1200 · 2560×1600 |
 | لقطات عمودية بإطار وعنوان (6 × 3 لغات) | `store\screenshots\<ar|en|tr>\portrait\NN_*.png` | 1080×1920 |
 Play يقبل اللقطات الأفقية للألعاب الأفقية؛ العموديّة لمن يريد معرضاً بالإطار.
 
 ## 7. حزمة الإصدار (الاختبار)
-- الملف `build\app\outputs\bundle\release\app-release.aab` — versionName `0.5.0-test`، versionCode **142**، 52,690,276 بايت.
+- الملف `build\app\outputs\bundle\release\app-release.aab` — versionName `1.0.0-test`، versionCode **144**، 52,627,662 بايت (G15؛ قيم الحقول الجاهزة للنسخ: `docs/PLAY_CONSOLE_FILL.md`).
 - verify: PASSED (16 وحدة تجريبية، 0 حية)؛ موقَّعة بمفتاح الرفع `%USERPROFILE%\keys\zerooversight-upload.jks`.
 
 ## 8. تخطيط البانر (D90، حُدّث G11l)

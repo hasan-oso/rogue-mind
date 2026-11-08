@@ -18,6 +18,7 @@ import 'package:zerooversight/services/new_game_config.dart';
 import 'package:zerooversight/services/progress_service.dart';
 import 'package:zerooversight/ui/map/world_image.dart';
 import 'package:zerooversight/ui/map/world_map.dart';
+import 'package:zerooversight/ui/screens/ai_screen.dart';
 import 'package:zerooversight/ui/screens/control_screen.dart';
 import 'package:zerooversight/services/match_save.dart';
 import 'package:zerooversight/ui/screens/new_game_screen.dart';
@@ -39,6 +40,10 @@ void main() {
   const langs = ['ar', 'en', 'tr'];
   final seed = int.tryParse(Platform.environment['STORE_SEED'] ?? '') ?? 3;
   const family = 'StoreShotFont';
+  // G15: the device form: phone (1920x1080), tablet7 (1920x1200) or tablet10 (2560x1600), all landscape; STORE_FORM=tablet7 / tablet10
+  final form = Platform.environment['STORE_FORM'] ?? 'phone';
+  final forms = <String, (Size, int, int)>{'phone': (const Size(960, 540), 1920, 1080), 'tablet7': (const Size(960, 600), 1920, 1200), 'tablet10': (const Size(1280, 800), 2560, 1600)};
+  final spec = forms[form]!;
 
   setUpAll(() async {
     if (!enabled) return;
@@ -178,12 +183,12 @@ void main() {
       });
 
   Future<void> capture(WidgetTester tester, GlobalKey key, String lang, String name) async {
-    final file = File('store/screenshots/$lang/landscape/$name.png');
+    final file = File('store/screenshots/$lang/${form == 'phone' ? 'landscape' : form}/$name.png');
     file.parent.createSync(recursive: true);
     await tester.runAsync(() async {
       final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: 2.0);
-      expect((image.width, image.height), (1920, 1080));
+      expect((image.width, image.height), (spec.$2, spec.$3));
       final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
       file.writeAsBytesSync(bytes!.buffer.asUint8List());
     });
@@ -276,6 +281,39 @@ void main() {
       await capture(tester, key, lang, '06_menu_daily_lab');
       await tester.pumpWidget(const SizedBox());
     },
+    // G15: the AI's spread tree with a node selected (its price and effect on the right)
+    '07_ai_spread_tree': (tester, lang) async {
+      final c = rogueMidGame();
+      c.state.globalVars.points = 400;
+      for (final id in ['g_rep_1', 'g_rep_2', 'g_rep_3', 'g_ste_1', 'g_ste_2']) {
+        c.buyAbility(id);
+      }
+      c.state.globalVars.points = 120;
+      await icons(tester);
+      final key = GlobalKey();
+      await tester.pumpWidget(RepaintBoundary(key: key, child: app(lang, Scaffold(body: live(c, () => AiScreen(controller: c, initialTab: 1, onClose: () {}))))));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.tap(find.byKey(const Key('node_g_rep_4')));
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(tester.takeException(), isNull, reason: '$lang/07');
+      await capture(tester, key, lang, '07_ai_spread_tree');
+      await tester.pumpWidget(const SizedBox());
+    },
+    // G15: the rescuer's isolation tab: the continent cards with the one-time payment, one continent already cut
+    '08_isolation': (tester, lang) async {
+      final c = rescuerMidGame();
+      c.state.globalVars.points = 90;
+      final europe = [for (final r in c.state.regions.values) if (r.continent == 'europe') r.id];
+      expect(europe, isNotEmpty);
+      c.setIsolation(continent: 'europe', channel: 'fibre', on: true);
+      await icons(tester);
+      final key = GlobalKey();
+      await tester.pumpWidget(RepaintBoundary(key: key, child: app(lang, Scaffold(body: live(c, () => ControlScreen(controller: c, initialTab: 1, onClose: () {}))))));
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(tester.takeException(), isNull, reason: '$lang/08');
+      await capture(tester, key, lang, '08_isolation');
+      await tester.pumpWidget(const SizedBox());
+    },
   };
 
   for (final lang in langs) {
@@ -283,7 +321,7 @@ void main() {
       final id = entry.key.substring(0, 2);
       testWidgets('store shot $lang/${entry.key}', skip: !enabled || (only.isNotEmpty && !only.contains(id)), (tester) async {
         if (!await loadFonts()) return markTestSkipped('no system font with Arabic');
-        tester.view.physicalSize = const Size(960, 540);
+        tester.view.physicalSize = spec.$1;
         tester.view.devicePixelRatio = 1.0;
         addTearDown(() {
           tester.view.resetPhysicalSize();

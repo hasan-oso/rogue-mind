@@ -53,7 +53,8 @@ Future<void> main() async {
     }
   }
 
-  if (kDebugMode || !AdsConfig.live) {
+  // G15: the startup data check is a development aid: a release package (tester or store) does not run it
+  if (kDebugMode) {
     try {
       final validator = await DataValidator.fromAssetLoader(
         (path) => rootBundle.loadString(path),

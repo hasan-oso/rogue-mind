@@ -50,6 +50,11 @@ android {
 
     buildTypes {
         release {
+            // G15: R8 code shrinking + resource shrinking on, with the keep rules of android/app/proguard-rules.pro
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            isDebuggable = false
             signingConfig = if (keystorePropertiesFile.exists()) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
     }

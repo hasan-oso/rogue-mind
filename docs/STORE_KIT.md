@@ -16,7 +16,7 @@
 |---|---|---|
 | الأيقونة | `store\icon-512.png` | 512×512 PNG بلا شفافية؛ السداسي والموجات #4CC3FF والخطان #8E6CF6 (هي أيقونة التطبيق نفسها) |
 | الرسمة المميزة | `store\feature-graphic-1024x500.png` (en) و`-ar` و`-tr` | 1024×500؛ الشعار + الاسم + شعار قصير؛ بلا لقطات أجهزة |
-| لقطات أفقية | `store\screenshots\<ar\|en\|tr>\landscape\NN_*.png` | **1920×1080**، 6 لكل لغة = 18؛ لقطات حقيقية للبناء الحالي (لا رسم ولا تركيب) |
+| لقطات أفقية | `store\screenshots\<ar\|en\|tr>\landscape\NN_*.png` | **1920×1080**، 8 لكل لغة = 24؛ لقطات حقيقية للبناء الحالي (لا رسم ولا تركيب). **G15:** النسخ الجاهزة لـPlay (24-bit بلا شفافية) في `docs\store\` (`python tool\export_play_assets.py`) مع لقطات اللوحي 7/10 بوصة (`STORE_FORM=tablet7|tablet10`) |
 | لقطات عمودية | `store\screenshots\<ar\|en\|tr>\portrait\NN_*.png` | **1080×1920**، 6 لكل لغة = 18؛ إطار بعنوان وعلامة الاسم حول اللقطة الأفقية نفسها (لأن اللعبة أفقية فقط) |
 
 المشاهد الست: 01 المنقذ في مباراة جارية · 02 الذكاء المتمرد في مباراة جارية · 03 قرار/ضربة كبرى · 04 القدرات · 05 شاشة العالم · 06 لوحة المختبر في معالج المباراة (القائمة الرئيسية قائمة أزرار بلا واجهة للتحدي اليومي فلم تُصوَّر). العناوين على الإطار العمودي (en): Contain the spread before control is lost / Or play the AI and slip past oversight / Every decision has a price, every strike a warning / Two roles, ten paths, fifty-two abilities / Read the whole world at a glance / Set up your lab before every match (ar وtr في `tool/gen_store_graphics.py`).

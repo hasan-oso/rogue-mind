@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../config/ads_config.dart';
+import '../../config/dev_flags.dart';
 import '../../ads/ad_service.dart' show BannerState;
 import '../../ads/ads_hub.dart';
 import '../../ads/banner_slot.dart';
@@ -118,6 +119,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         onTap: () => _showPrivacyPolicy(context),
                       ),
                       const Divider(height: 1),
+                      // G15: the consent form's privacy options (UMP), only for players the consent rules cover (EEA / UK)
+                      ListenableBuilder(
+                        listenable: AdsHub.service,
+                        builder: (context, _) => AdsHub.service.privacyOptionsRequired
+                            ? Column(children: [
+                                ListTile(
+                                  key: const Key('settings_privacy_options'),
+                                  leading: const Icon(Icons.tune, color: AppColors.primary),
+                                  title: Text(l10n.settingsPrivacyoptionsBtn),
+                                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                                  onTap: () => AdsHub.service.showPrivacyOptions(),
+                                ),
+                                const Divider(height: 1),
+                              ])
+                            : const SizedBox.shrink(),
+                      ),
                       ListTile(
                         leading: const Icon(Icons.info, color: AppColors.primary),
                         title: Text(l10n.settingsCreditsBtn),
@@ -155,6 +172,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     },
                   ),
                   const SizedBox(height: AppSizes.space16),
+                  // G15: "unlock everything" exists only in a development build (--dart-define=DEV_TOOLS=true), never in the testers' package
+                  if (kDevTools) ...[
                   Card(
                     color: AppColors.surfaceElevated,
                     child: ListTile(
@@ -174,22 +193,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       },
                     ),
                   ),
-                  const SizedBox(height: AppSizes.space16),
-                  Card(
-                    color: AppColors.surfaceElevated,
-                    child: ListTile(
-                      leading: const Icon(Icons.receipt_long, color: AppColors.bubble),
-                      title: Text(l10n.settingsEconomyAudit),
-                      subtitle: Text(l10n.settingsEconomyAuditSub),
-                      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const EconomyLogScreen()),
-                        );
-                      },
+                    const SizedBox(height: AppSizes.space16),
+                    Card(
+                      color: AppColors.surfaceElevated,
+                      child: ListTile(
+                        leading: const Icon(Icons.receipt_long, color: AppColors.bubble),
+                        title: Text(l10n.settingsEconomyAudit),
+                        subtitle: Text(l10n.settingsEconomyAuditSub),
+                        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(builder: (_) => const EconomyLogScreen()),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: AppSizes.space16),
+                    const SizedBox(height: AppSizes.space16),
+                  ],
                 ],
 
                 // Version Footer
