@@ -53,3 +53,16 @@ ads_live.local.json
 /build/
 
 .claude/worktrees/
+
+# G16: never published (keys, local config, build output, anything secret-looking)
+*.jks
+*.keystore
+key.properties
+local.properties
+build/
+.dart_tool/
+.idea/
+*.iml
+*secret*
+*token*
+build/perf_phone_*
