@@ -35,11 +35,11 @@ IARC (إجابات «لا» كلها، النتيجة المتوقعة 3+) وDat
 الملف `site/privacy-rogue-mind.html` (صفحة واحدة بثلاث لغات: #en #ar #tr) بالاسم الجديد، حُدِّث 2026-11-06 ليذكر البانر. الرابط المعتمد في Play: `https://youapp2026-a11y.github.io/privacy-rogue-mind.html`.
 
 خطوات النشر (يفعلها المالك؛ لا حاجة لأي مفتاح):
-1. في GitHub (حساب `youapp2026-a11y`): «New repository» باسم **`youapp2026-a11y.github.io`** (بالضبط)، عامّ (Public)، بلا README.
+1. المستودع `youapp2026-a11y.github.io` **موجود أصلاً** وفيه سياسة خصوصية للعبة أخرى (`privacy.html`): لا تنشئه ولا تستبدل ملفاً فيه؛ أضف ملفاً جديداً باسم `privacy-rogue-mind.html` فقط.
 2. من جذر مشروع اللعبة:
 ```powershell
 git clone https://github.com/youapp2026-a11y/youapp2026-a11y.github.io.git ..\pages
-Copy-Item siteprivacy-rogue-mind.html ..pagesprivacy-rogue-mind.html
+Copy-Item site\privacy-rogue-mind.html ..\pages\privacy-rogue-mind.html
 cd ..\pages
 git add privacy-rogue-mind.html
 git commit -m "Rogue Mind privacy policy"
