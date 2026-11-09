@@ -32,23 +32,23 @@ python tool/gen_store_graphics.py all                                  # الأ�
 IARC (إجابات «لا» كلها، النتيجة المتوقعة 3+) وData safety (مطابقة لـD35: الموقع التقريبي والتفاعل والتشخيص ومعرّف الجهاز عبر AdMob فقط) والفئة المستهدفة 13+ بلا «Designed for Families»: STORE_SUBMISSION §3–§5.
 
 ## 5. سياسة الخصوصية ونشرها على GitHub Pages
-الملف `site/privacy.html` (صفحة واحدة بثلاث لغات: #en #ar #tr) بالاسم الجديد، حُدِّث 2026-11-06 ليذكر البانر. الرابط المعتمد في Play: `https://youapp2026-a11y.github.io/privacy.html`.
+الملف `site/privacy-rogue-mind.html` (صفحة واحدة بثلاث لغات: #en #ar #tr) بالاسم الجديد، حُدِّث 2026-11-06 ليذكر البانر. الرابط المعتمد في Play: `https://youapp2026-a11y.github.io/privacy-rogue-mind.html`.
 
 خطوات النشر (يفعلها المالك؛ لا حاجة لأي مفتاح):
 1. في GitHub (حساب `youapp2026-a11y`): «New repository» باسم **`youapp2026-a11y.github.io`** (بالضبط)، عامّ (Public)، بلا README.
 2. من جذر مشروع اللعبة:
 ```powershell
 git clone https://github.com/youapp2026-a11y/youapp2026-a11y.github.io.git ..\pages
-Copy-Item site\privacy.html ..\pages\privacy.html
+Copy-Item siteprivacy-rogue-mind.html ..pagesprivacy-rogue-mind.html
 cd ..\pages
-git add privacy.html
+git add privacy-rogue-mind.html
 git commit -m "Rogue Mind privacy policy"
 git push origin main
 ```
 3. على GitHub: المستودع ← «Settings» ← «Pages» ← «Build and deployment» ← Source: **Deploy from a branch**، Branch: **main**، المجلد **/ (root)** ← Save. انتظر 1–10 دقائق حتى يظهر «Your site is live at …».
 4. افتح الرابط في المتصفح وتحقق: العنوان «Rogue Mind — Privacy Policy»، والروابط #ar و#tr تعمل، وبريد التواصل صحيح، وسطر البانر ظاهر. ثم الصق الرابط في Play Console (App content ← Privacy policy) وفي صفحة المتجر.
 5. إن كان اسم الحساب أو الرابط مختلفاً فعدّله في `docs/STORE_SUBMISSION.md` والدليلين فقط: التطبيق لا يحمل الرابط (زر «سياسة الخصوصية» في الإعدادات يعرض النص داخل نافذة)، فلا شيء يُعدَّل في `lib/` ولا حاجة لبناء جديد.
-تحديث الصفحة لاحقاً: عدّل `site/privacy.html`، حدّث تاريخ «آخر تحديث» في اللغات الثلاث، ثم أعد الخطوتين 2 (commit/push) فقط.
+تحديث الصفحة لاحقاً: عدّل `site/privacy-rogue-mind.html`، حدّث تاريخ «آخر تحديث» في اللغات الثلاث، ثم أعد الخطوتين 2 (commit/push) فقط.
 
 ## 6. الاختبار المغلق (12 مختبراً × 14 يوماً، D40)
 الخطوات والقوائم والدعوة والاستبيان والخطة: `docs/INTERNAL_TEST.md`. البناء المستعمل `test` فقط طوال الاختبار.

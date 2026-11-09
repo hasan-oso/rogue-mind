@@ -161,9 +161,9 @@ Uydurma kurumlarla kurgusal bir hikâye: gerçek şirket yok, gerçek çatışma
 ## 6. «Policy» ← «App content»
 ### 6.1 Privacy policy
 ```text
-https://youapp2026-a11y.github.io/privacy.html
+https://youapp2026-a11y.github.io/privacy-rogue-mind.html
 ```
-(الملف `site/privacy.html` بالثلاث لغات؛ النشر على GitHub Pages: `docs/STORE_KIT.md` §5. يجب أن يعمل الرابط قبل الحفظ.)
+(الملف `site/privacy-rogue-mind.html` بالثلاث لغات؛ النشر على GitHub Pages: `docs/STORE_KIT.md` §5. يجب أن يعمل الرابط قبل الحفظ.)
 
 ### 6.2 Ads
 - «Does your app contain ads?» → **Yes, my app contains ads** (Google AdMob: بانر صغير، إعلان مكافأة اختياري، إعلان بملء الشاشة عند مغادرة شاشة النتيجة فقط).

@@ -48,7 +48,7 @@
 ستظهر بعد الإنشاء قائمة «Set up your app» بمهام مرقمة (Set privacy policy، App access، Ads، Content rating، Target audience، Data safety، Government apps، Financial features، Health…، ثم Store listing). أنجزها بالترتيب الآتي (كل الإجابات جاهزة للنسخ في `docs/PLAY_CONSOLE_FILL.md` §6–§8):
 ```
 [ Set up your app ]                                   0 of N tasks
-  [ ] Set privacy policy ................. https://youapp2026-a11y.github.io/privacy.html
+  [ ] Set privacy policy ................. https://youapp2026-a11y.github.io/privacy-rogue-mind.html
   [ ] App access ......................... All functionality available without special access
   [ ] Ads ................................ Yes, my app contains ads
   [ ] Content rating ..................... (questionnaire IARC, all "No")  → Everyone / PEGI 3

@@ -9,7 +9,7 @@
 | الفئة | ألعاب ← استراتيجية (Game › Strategy) |
 | الفئة العمرية المستهدفة | 13 سنة فأكثر (13–15، 16–17، 18+) — **ليست** ضمن «Designed for Families» |
 | تصنيف المحتوى المتوقع (IARC) | Everyone / PEGI 3 / USK 0 (انظر §3) |
-| رابط الخصوصية | `https://youapp2026-a11y.github.io/privacy.html` (الملف `site/privacy.html`؛ النشر: STORE_KIT §5) |
+| رابط الخصوصية | `https://youapp2026-a11y.github.io/privacy-rogue-mind.html` (الملف `site/privacy-rogue-mind.html`؛ النشر: STORE_KIT §5) |
 | بريد المطوّر | youapp2026@gmail.com |
 
 ## 1. نصوص المتجر

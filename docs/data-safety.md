@@ -46,5 +46,5 @@
   - Target age group: **13 and older** (General audience).
   - Designed for Families: **No** (Do not opt into Designed for Families to avoid restricted ad networks).
 - **Content Rating (IARC)**: Everyone / PEGI 3 (No violence, no profanity, no gambling, no simulated betting).
-- **Privacy Policy URL**: Hosted on GitHub Pages: `https://youapp2026-a11y.github.io/privacy.html` (or project repo URL).
+- **Privacy Policy URL**: Hosted on GitHub Pages: `https://youapp2026-a11y.github.io/privacy-rogue-mind.html` (or project repo URL).
 
