@@ -847,7 +847,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get setupLabBorrow => 'Reklamla özellik ödünç al';
+  String get setupLabBorrow =>
+      'Kilitli bir özelliği tek maç için dene (reklam)';
 
   @override
   String setupLabPicked(Object n) {
@@ -916,7 +917,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchBarBreached => 'Ele geçirilen';
 
   @override
-  String get matchBarContained => 'Kontrol altında';
+  String get matchBarContained => 'Kontrol altına alındı';
 
   @override
   String get matchBarSelected => 'Seçili bölge';
@@ -962,7 +963,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aiRuleLabel => 'Özel kuralı';
 
   @override
-  String get aiStatCapability => 'Yetenek';
+  String get aiStatCapability => 'Yetenek · şu anki gücün';
 
   @override
   String get aiStatStealth => 'Gizlilik';
@@ -971,7 +972,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aiStatAttention => 'Dünyanın dikkati';
 
   @override
-  String get aiStatAutonomy => 'Özerklik';
+  String get aiStatAutonomy => 'Özerklik · nihai hedefin';
 
   @override
   String get aiBarSpread => 'Yayılma';
@@ -980,7 +981,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aiBarVisibility => 'Görünürlük';
 
   @override
-  String get aiBarCapability => 'Yetenek';
+  String get aiBarCapability => 'Yetenek (gücün)';
 
   @override
   String get aiSelectHint =>
@@ -1571,7 +1572,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dünyanın ele geçirilmemiş kısmı, nüfusa göre';
 
   @override
-  String get aiworldContainmentTitle => 'İnsan kuşatması';
+  String get aiworldContainmentTitle => 'İnsanlar seni sınırlıyor';
 
   @override
   String get aiworldContainNone => 'Henüz keşfedilmedi';
@@ -2052,6 +2053,70 @@ class AppLocalizationsTr extends AppLocalizations {
   String settingsBannerIdle(Object why) {
     return 'Banner: istenmedi ($why)';
   }
+
+  @override
+  String matchAbilitiesAvailable(Object n) {
+    return 'Alınabilir yetenek: $n';
+  }
+
+  @override
+  String get homeHintResearch =>
+      'Araştırma: laboratuvar özelliklerini bununla alırsın';
+
+  @override
+  String get homeHintEnergy =>
+      'Enerji: her maç bir tane harcar, 30 dakikada bir yenilenir';
+
+  @override
+  String get homeHintNext => 'Sonraki: yeni bir enerjinin ne zaman döneceği';
+
+  @override
+  String get homeHintButton => 'Açıklama';
+
+  @override
+  String lessonAName(Object name) {
+    return 'Bu derste adın $name.';
+  }
+
+  @override
+  String get adsFirstNoticeTitle => 'Kısa bir reklam';
+
+  @override
+  String get adsFirstNoticeBody =>
+      'Kısa bir reklam başlayacak. Sonuna kadar izle, sonra köşedeki X düğmesiyle kapat. Hiçbir şey yüklemen gerekmez.';
+
+  @override
+  String get popCapability => 'Yetenek';
+
+  @override
+  String get popStealth => 'Gizlilik';
+
+  @override
+  String get popAttention => 'Dikkat';
+
+  @override
+  String get popAutonomy => 'Özerklik';
+
+  @override
+  String get popCountermeasures => 'İnsan kuşatması';
+
+  @override
+  String get popContainment => 'Sınırlama';
+
+  @override
+  String get popLoss => 'Tehlike';
+
+  @override
+  String get popTrust => 'Güven';
+
+  @override
+  String get popOversight => 'Gözetim';
+
+  @override
+  String get popPoints => 'Puan';
+
+  @override
+  String get popAuthority => 'Yetki';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

@@ -149,6 +149,7 @@ void main() {
         addTearDown(() => ws['preparingBelowRate'] = old);
         final c = rogue();
         c.state.globalVars.countermeasureProgress = 30;
+        c.state.day = 25; // G17: the AI player is discovered from day 20 on a quiet match (normal)
         days(c, 14);
         await icons(tester);
         await tester.pumpWidget(aiSheet(c, tab: 1));
@@ -161,6 +162,7 @@ void main() {
         final c = rogue();
         for (var i = 0; i < 14; i++) {
           c.state.globalVars.countermeasureProgress = 20.0 + i;
+          c.state.day = 25; // G17: the AI player is discovered from day 20 on a quiet match (normal)
           days(c, 1);
         }
         await icons(tester);
@@ -183,6 +185,7 @@ void main() {
         final c = rogue();
         for (var i = 0; i < 14; i++) {
           c.state.globalVars.countermeasureProgress = 5.0 + 0.1 * i;
+          c.state.day = 25; // G17: the AI player is discovered from day 20 on a quiet match (normal)
           days(c, 1);
         }
         await icons(tester);

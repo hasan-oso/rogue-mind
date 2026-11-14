@@ -16,9 +16,9 @@
       "id": "launch",
       "icon": "globe",
       "name": {
-        "ar": "الانطلاقة",
+        "ar": "البداية",
         "tr": "Başlangıç",
-        "en": "Launch"
+        "en": "Start"
       },
       "options": [
         {
@@ -93,9 +93,9 @@
       "id": "economy",
       "icon": "points",
       "name": {
-        "ar": "الاقتصاد",
-        "tr": "Ekonomi",
-        "en": "Economy"
+        "ar": "النقاط",
+        "tr": "Puanlar",
+        "en": "Points"
       },
       "options": [
         {
@@ -164,9 +164,9 @@
       "id": "shield",
       "icon": "tab_resist",
       "name": {
-        "ar": "الحماية",
-        "tr": "Koruma",
-        "en": "Protection"
+        "ar": "الأمان",
+        "tr": "Güvenlik",
+        "en": "Safety"
       },
       "options": [
         {
@@ -248,9 +248,9 @@
       "id": "tempo",
       "icon": "fast_forward",
       "name": {
-        "ar": "الإيقاع",
-        "tr": "Tempo",
-        "en": "Tempo"
+        "ar": "السرعة",
+        "tr": "Hız",
+        "en": "Speed"
       },
       "options": [
         {
@@ -319,9 +319,9 @@
       "id": "intel",
       "icon": "intel",
       "name": {
-        "ar": "الاستخبارات",
-        "tr": "İstihbarat",
-        "en": "Intelligence"
+        "ar": "المعلومات",
+        "tr": "Bilgi",
+        "en": "Info"
       },
       "options": [
         {

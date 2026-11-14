@@ -1,3 +1,4 @@
+import '../ads/first_ad_notice.dart';
 import '../ads/ad_service.dart';
 import '../ads/ads_hub.dart';
 import 'progress_service.dart';
@@ -33,6 +34,7 @@ class MenuAds {
     _busy = true;
     var earned = false;
     try {
+      await FirstAdNotice.ensure(); // G17: once in the player's life, before the first rewarded ad
       earned = await AdsHub.service.showRewarded(RewardedKind.matchHook);
     } catch (_) {
       earned = false;

@@ -24,7 +24,11 @@
         "decisionGapDays": 12,
         "startBaseOversight": 15,
         "startBaseTrust": 10,
-        "undetectedBelowPct": 2
+        "undetectedBelowPct": 2,
+        "discoveryMinDayNormal": 20,
+        "discoveryMinDayHard": 15,
+        "discoveryMinDayExpert": 10,
+        "discoveryVisibleAttention": 35
     },
     "actions": [
         {

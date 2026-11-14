@@ -282,7 +282,14 @@ class LessonController extends ChangeNotifier {
         return;
       }
     }
-    if (s.done != null && s.done!(ctx)) advance();
+    if (s.done != null && s.done!(ctx)) {
+      advance();
+      return;
+    }
+    // G17: the clock stands still in every step that is showing; it moves only while a step waits for days to pass (pending) or
+    // when the step itself asks for it (the "tap x1" step ends the moment it runs). A window that closed and gave the old speed
+    // back, or any other touch of the speed, is undone here.
+    if (!_pending && ctx.c.speed != 0) ctx.c.setSpeed(0);
   }
 
   /// The "Got it" button of an explaining step.

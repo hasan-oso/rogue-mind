@@ -70,6 +70,23 @@ void main() {
       expect(find.byKey(const Key('lesson_progress')), findsOneWidget);
       expect(find.text(l.lessonProgress(d.lesson.groupNumber, plan.groups)), findsOneWidget);
       if (d.step.lit.isNotEmpty) d.expectLitReachable();
+      // G17: an element in the top band of the screen gets its bubble under it, never over the rest of the top row (the AI screen's tabs)
+      if (d.step.lit.isNotEmpty && find.byKey(const Key('lesson_bubble')).evaluate().isNotEmpty) {
+        final union = d.shapes().map((x) => x.bounds).reduce((a, b) => a.expandToInclude(b));
+        if (union.center.dy < d.screen.height * 0.30) {
+          expect(tester.getRect(find.byKey(const Key('lesson_bubble'))).top, greaterThanOrEqualTo(union.bottom - 1), reason: 'the bubble of $id sits under its element');
+        }
+      }
+      if (id == 'a_country') expect(text, contains('Zevex-42'), reason: 'G17: the first step names the AI');
+
+      // G17: the clock stands still while a step is showing; a window that closes and gives the old speed back is undone at once
+      expect(d.c.speed, 0, reason: 'the clock stands still while $id shows');
+      if (id != 'a_speed') {
+        d.c.setSpeed(1);
+        await d.frame();
+        expect(d.c.speed, 0, reason: 'a speed given back by a closing window is taken away again ($id)');
+        expect(d.stepId, id);
+      }
 
       // a touch on a dark place does nothing
       final dark = d.darkPoint();

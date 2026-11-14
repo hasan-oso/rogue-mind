@@ -841,7 +841,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get setupLabBorrow => 'استعر ميزة بإعلان';
+  String get setupLabBorrow => 'جرّب ميزة مقفلة لمباراة واحدة (إعلان)';
 
   @override
   String setupLabPicked(Object n) {
@@ -909,7 +909,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchBarBreached => 'مخترَق';
 
   @override
-  String get matchBarContained => 'محتوى';
+  String get matchBarContained => 'تم احتواؤه';
 
   @override
   String get matchBarSelected => 'المنطقة المحددة';
@@ -955,7 +955,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiRuleLabel => 'قاعدته الخاصة';
 
   @override
-  String get aiStatCapability => 'القدرة';
+  String get aiStatCapability => 'القدرة · قوتك الحالية';
 
   @override
   String get aiStatStealth => 'التخفي';
@@ -964,7 +964,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiStatAttention => 'انتباه العالم';
 
   @override
-  String get aiStatAutonomy => 'الاستقلال';
+  String get aiStatAutonomy => 'الاستقلال · هدفك النهائي';
 
   @override
   String get aiBarSpread => 'الانتشار';
@@ -973,7 +973,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiBarVisibility => 'الظهور';
 
   @override
-  String get aiBarCapability => 'القدرة';
+  String get aiBarCapability => 'القدرة (قوتك)';
 
   @override
   String get aiSelectHint => 'اختر عقدة لترى أثرها قبل الشراء';
@@ -1561,7 +1561,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'الجزء غير المخترَق من العالم، موزوناً بالسكان';
 
   @override
-  String get aiworldContainmentTitle => 'الاحتواء البشري';
+  String get aiworldContainmentTitle => 'البشر يحتوونك';
 
   @override
   String get aiworldContainNone => 'لم يُكتشف بعد';
@@ -2033,6 +2033,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsBannerIdle(Object why) {
     return 'البانر: لم يُطلب ($why)';
   }
+
+  @override
+  String matchAbilitiesAvailable(Object n) {
+    return 'قدرات متاحة: $n';
+  }
+
+  @override
+  String get homeHintResearch => 'الأبحاث: تشتري بها ميزات المختبر';
+
+  @override
+  String get homeHintEnergy =>
+      'الطاقة: كل مباراة تستهلك واحدة وتتجدد كل 30 دقيقة';
+
+  @override
+  String get homeHintNext => 'التالية بعد: متى تعود طاقة جديدة';
+
+  @override
+  String get homeHintButton => 'شرح';
+
+  @override
+  String lessonAName(Object name) {
+    return 'اسمك في هذا الدرس $name.';
+  }
+
+  @override
+  String get adsFirstNoticeTitle => 'إعلان قصير';
+
+  @override
+  String get adsFirstNoticeBody =>
+      'سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X في الزاوية. لا تحتاج إلى تثبيت أي شيء.';
+
+  @override
+  String get popCapability => 'القدرة';
+
+  @override
+  String get popStealth => 'التخفي';
+
+  @override
+  String get popAttention => 'الانتباه';
+
+  @override
+  String get popAutonomy => 'الاستقلال';
+
+  @override
+  String get popCountermeasures => 'احتواء البشر';
+
+  @override
+  String get popContainment => 'الاحتواء';
+
+  @override
+  String get popLoss => 'الخطر';
+
+  @override
+  String get popTrust => 'الثقة';
+
+  @override
+  String get popOversight => 'الرقابة';
+
+  @override
+  String get popPoints => 'النقاط';
+
+  @override
+  String get popAuthority => 'السلطة';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

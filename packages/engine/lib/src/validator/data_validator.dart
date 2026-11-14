@@ -432,7 +432,7 @@ class DataValidator {
       'closeSeaOversight', 'closeBorderOversight', 'closeBorderContainment', 'economyStart', 'economyRecover',
       'economyPointsWeight', 'harshTrustGate', 'breachPresence', 'breachBubbleValue', 'statusAlertOversight',
       'maxLocalActions', 'campaignBubbleValue', 'discoveryBubbleValue', 'decisionMinDay', 'decisionGapDays', 'startBaseOversight', 'startBaseTrust',
-      'undetectedBelowPct',
+      'undetectedBelowPct', 'discoveryMinDayNormal', 'discoveryMinDayHard', 'discoveryMinDayExpert', 'discoveryVisibleAttention',
     ];
     final rules = act['rules'] as Map<String, dynamic>? ?? const {};
     for (final k in ruleKeys) {

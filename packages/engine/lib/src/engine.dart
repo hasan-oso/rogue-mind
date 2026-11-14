@@ -758,6 +758,18 @@ class Engine {
     return [ActionPerformed(actionId: actionId, regionId: regionId), ...rebellion];
   }
 
+  /// G17: the adversary has not been discovered yet. Its progress is under `undetectedBelowPct`; and, for the AI player, the human
+  /// response is also held back as "undetected" until the first day of the level (`discoveryMinDay*`: normal 20, hard 15, expert 10)
+  /// unless the player did something visible (the world's attention reached `discoveryVisibleAttention`). The baseline drift of the
+  /// countermeasures alone used to cross the 2% line on day 4 of a quiet match.
+  bool get adversaryUndetected {
+    final progress = state.role == 'rescuer' ? state.globalVars.lossOfControl : state.globalVars.countermeasureProgress;
+    if (progress < (rules['undetectedBelowPct'] as num).toDouble()) return true;
+    if (state.role == 'rescuer' || !isFree) return false;
+    final minDay = (rules[switch (difficulty) { 'hard' => 'discoveryMinDayHard', 'expert' => 'discoveryMinDayExpert', _ => 'discoveryMinDayNormal' }] as num).toInt();
+    return state.day < minDay && state.globalVars.attention < (rules['discoveryVisibleAttention'] as num).toDouble();
+  }
+
   /// Second chance (ads_config endOfMatch.secondChance): after a loss by loss of control / complete countermeasures
   /// (never a time-out) the match reopens once, with the loss variable pulled back.
   List<EngineEvent> _applySecondChance() {
@@ -1259,8 +1271,7 @@ class Engine {
 
     // 6b. G11i: the day the AI is discovered (the adversary starts to move) is a special moment: a bubble over its strongest country
     if (isFree && !state.discoveryDone) {
-      final progress = state.role == 'rescuer' ? state.globalVars.lossOfControl : state.globalVars.countermeasureProgress;
-      if (progress >= (rules['undetectedBelowPct'] as num).toDouble()) {
+      if (!adversaryUndetected) {
         state.discoveryDone = true;
         final held = state.regions.values.where((r) => state.breachedRegionIds.contains(r.id) && (state.role != 'rescuer' || r.isRevealed)).toList()
           ..sort((a, b) => b.aiPresence.compareTo(a.aiPresence));

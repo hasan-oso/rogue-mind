@@ -128,6 +128,7 @@ void main() {
       phone(tester);
       final c = rogue();
       c.state.globalVars.countermeasureProgress = 30;
+      c.state.day = 25; // G17: the AI player is discovered from day 20 on a quiet match (normal)
       for (var i = 0; i < 14; i++) {
         if (c.pendingEvent != null) c.chooseEventChoice(c.pendingEvent!['id'] as String, 0);
         c.stepDay();

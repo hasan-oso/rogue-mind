@@ -134,6 +134,7 @@ void main() {
     final c = free('free_rogue');
     await openMatch(tester, c);
     c.state.globalVars.countermeasureProgress = 40; // the humans have started to move: undetected is over
+    c.state.day = 25; // G17: the AI player is discovered from day 20 on a quiet match (normal)
     c.setSpeed(1);
     c.stepDay();
     await frames(tester);

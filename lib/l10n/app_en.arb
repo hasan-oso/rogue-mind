@@ -512,7 +512,7 @@
       }
     }
   },
-  "setupLabBorrow": "Borrow a feature with an ad",
+  "setupLabBorrow": "Try a locked feature for one match (ad)",
   "setupLabPicked": "{n} of 5",
   "@setupLabPicked": {
     "description": "setup.lab_picked",
@@ -600,13 +600,13 @@
   "aiClose": "Close",
   "aiTypeLabel": "Type",
   "aiRuleLabel": "Its special rule",
-  "aiStatCapability": "Capability",
+  "aiStatCapability": "Capability · your power now",
   "aiStatStealth": "Stealth",
   "aiStatAttention": "World attention",
-  "aiStatAutonomy": "Autonomy",
+  "aiStatAutonomy": "Autonomy · your final goal",
   "aiBarSpread": "Spread",
   "aiBarVisibility": "Visibility",
-  "aiBarCapability": "Capability",
+  "aiBarCapability": "Capability (your power)",
   "aiSelectHint": "Pick a node to see its effect before buying",
   "aiUpgrade": "Upgrade",
   "aiStateOwned": "Owned",
@@ -995,7 +995,7 @@
   "aiworldDaysLeft": "Days left",
   "aiworldHealthy": "Healthy world",
   "aiworldHealthyNote": "The part of the world you have not breached, by population",
-  "aiworldContainmentTitle": "Human containment",
+  "aiworldContainmentTitle": "Humans are containing you",
   "aiworldContainNone": "Not discovered yet",
   "aiworldContainPreparing": "Being prepared",
   "aiworldContainFar": "> 10 years",
@@ -1295,6 +1295,41 @@
       }
     }
   },
+  "matchAbilitiesAvailable": "Abilities to buy: {n}",
+  "@matchAbilitiesAvailable": {
+    "description": "match.abilities_available",
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "homeHintResearch": "Research: you buy lab features with it",
+  "homeHintEnergy": "Energy: each match uses one and it refills every 30 minutes",
+  "homeHintNext": "Next in: when a new energy comes back",
+  "homeHintButton": "Explain",
+  "lessonAName": "Your name in this lesson is {name}.",
+  "@lessonAName": {
+    "description": "lesson.a_name",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "adsFirstNoticeTitle": "A short ad",
+  "adsFirstNoticeBody": "A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything.",
+  "popCapability": "Capability",
+  "popStealth": "Stealth",
+  "popAttention": "Attention",
+  "popAutonomy": "Autonomy",
+  "popCountermeasures": "Human containment",
+  "popContainment": "Containment",
+  "popLoss": "Danger",
+  "popTrust": "Trust",
+  "popOversight": "Oversight",
+  "popPoints": "Points",
+  "popAuthority": "Authority",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",

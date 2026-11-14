@@ -1,3 +1,4 @@
+import '../ads/first_ad_notice.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
@@ -26,6 +27,15 @@ enum AdWatchOutcome {
 
   /// The ad completed but the engine refused the reward (e.g. its own cap): nothing is granted.
   rejected,
+}
+
+/// G17: one floating number after a decision: the variable ([key]: capability, stealth, attention, autonomy, countermeasures,
+/// containment, loss, trust, oversight, points, authority), its whole-number change, and whether it is good news for the player.
+class EffectPop {
+  const EffectPop(this.key, this.delta, this.good);
+  final String key;
+  final int delta;
+  final bool good;
 }
 
 /// G14: the reason an ad button is refused ([MatchController.adBlockInfo]).
@@ -287,6 +297,21 @@ class MatchController extends ChangeNotifier {
 
   bool get isRescuer => _engine.state.role == 'rescuer';
 
+  /// G17: how many abilities the player can buy right now (not owned, prerequisites held, no conflict, enough points): the number the
+  /// bottom button shows instead of repeating the points.
+  int get affordableAbilityCount {
+    var n = 0;
+    final owned = state.ownedAbilityIds;
+    for (final a in GameRepository.instance.abilitiesForRole(state.role)) {
+      final id = a['id'] as String;
+      if (owned.contains(id)) continue;
+      if (((a['requires'] as List?) ?? const []).any((r) => !owned.contains(r as String))) continue;
+      if (((a['conflicts'] as List?) ?? const []).any((r) => owned.contains(r as String))) continue;
+      if (state.globalVars.points >= abilityCost(id)) n++;
+    }
+    return n;
+  }
+
   /// A free-play match (docs/G11_SPEC.md): not one of the six scenarios.
   bool get isFree => _engine.isFree;
 
@@ -459,7 +484,7 @@ class MatchController extends ChangeNotifier {
 
   /// The adversary has not started to move yet (its bar is under `undetectedBelowPct`): the bar then shows the attention
   /// of the world, which keeps moving, instead of a silent 0%.
-  bool get adversaryUndetected => opponentProgress < (_engine.rules['undetectedBelowPct'] as num).toDouble();
+  bool get adversaryUndetected => _engine.adversaryUndetected;
 
   /// World attention 0..100.
   double get attention => state.globalVars.attention.clamp(0.0, 100.0);
@@ -973,8 +998,53 @@ class MatchController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// G17: what a decision just changed, as floating numbers ("+4 Capability"): the largest changes (at most four) of the variables the
+  /// player follows. Each decision replaces the list and bumps [popSeq] (the match screen starts the animation on a new number).
+  List<EffectPop> pops = const [];
+  int popSeq = 0;
+
+  Map<String, double> _snapshot() {
+    final g = state.globalVars;
+    return {
+      'capability': g.aiCapability,
+      'stealth': g.aiStealth,
+      'attention': g.attention,
+      'autonomy': g.autonomyProgress,
+      'countermeasures': g.countermeasureProgress,
+      'containment': g.containmentProgress,
+      'loss': g.lossOfControl,
+      'trust': g.publicTrust,
+      'oversight': g.oversightGlobal,
+      'points': g.points * pointsScale,
+      'authority': g.authority,
+    };
+  }
+
+  /// Whether a rise of [key] is good for the player's role.
+  bool _goodWhenUp(String key) {
+    if (isRescuer) return const {'containment', 'trust', 'oversight', 'points', 'authority'}.contains(key);
+    return const {'capability', 'stealth', 'autonomy', 'trust', 'points', 'loss'}.contains(key);
+  }
+
+  void _recordPops(Map<String, double> before) {
+    final after = _snapshot();
+    final shown = <EffectPop>[];
+    for (final k in after.keys) {
+      if (isRescuer && (k == 'countermeasures')) continue;
+      if (!isRescuer && (k == 'containment' || k == 'authority')) continue;
+      final d = after[k]! - before[k]!;
+      if (d.abs() < 0.5) continue;
+      shown.add(EffectPop(k, d.round(), d > 0 == _goodWhenUp(k)));
+    }
+    shown.sort((a, b) => b.delta.abs().compareTo(a.delta.abs()));
+    pops = shown.take(4).toList();
+    if (pops.isNotEmpty) popSeq++;
+  }
+
   void chooseEventChoice(String eventId, int choiceIndex) {
+    final before = _snapshot();
     _engine.apply(ChooseEvent(eventId, choiceIndex));
+    _recordPops(before);
     AudioService.instance.playTap();
     // The engine owns the pending decision: once answered it is consumed and cannot come back (A15).
     _pendingEvent = _engine.state.pendingEvent;
@@ -1007,6 +1077,7 @@ class MatchController extends ChangeNotifier {
 
     var earned = false;
     try {
+      await FirstAdNotice.ensure(); // G17: once in the player's life, before the first rewarded ad (the day clock waits: an ad is busy)
       earned = await AdsHub.service.showRewarded(RewardedKind.matchHook);
     } catch (_) {
       earned = false;

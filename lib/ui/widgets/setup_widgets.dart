@@ -76,64 +76,112 @@ class SetupCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final locked = lockText != null;
     final color = accent ?? AppColors.primary;
-    final iconBox = compact ? 52.0 : 72.0;
+    // G17: no text of a card is cut: nothing has an ellipsis or a line limit, and the whole content (footer included) is scaled down to
+    // the card when the screen is short (a test at 450 / 540 / 720 dp in the three languages refuses a cut text or a scale under 0.7)
+    Widget contentFor(double iconBox) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(
+          height: iconBox,
+          width: iconBox,
+          child: Stack(alignment: Alignment.center, children: [
+            CustomPaint(size: Size(iconBox, iconBox), painter: _HexPainter(color, selected)),
+            SvgIcon(iconId, size: iconBox * 0.5, color: selected ? color : AppColors.text),
+            if (locked) PositionedDirectional(end: 0, top: 0, child: Container(padding: const EdgeInsets.all(3), decoration: const BoxDecoration(color: AppColors.sea, shape: BoxShape.circle), child: const SvgIcon('lock', size: 14, color: AppColors.warning))),
+          ]),
+        ),
+        SizedBox(height: compact ? AppSizes.space4 : AppSizes.space8),
+        Text(title, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: compact ? AppSizes.fontBody : AppSizes.fontTitle, color: AppColors.text)),
+        const SizedBox(height: AppSizes.space4),
+        Text(body, textAlign: TextAlign.center, style: TextStyle(fontSize: compact ? AppSizes.fontCaption : AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.35)),
+        if (lines.isNotEmpty) ...[
+          const SizedBox(height: AppSizes.space8),
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(line, textAlign: TextAlign.center, style: TextStyle(fontSize: AppSizes.fontCaption, color: selected ? AppColors.text : AppColors.textSecondary)), // G11k: readable on the lit card
+            ),
+        ],
+        if (locked) ...[
+          const SizedBox(height: AppSizes.space4),
+          Text(lockText!, textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning, fontWeight: FontWeight.bold)),
+        ],
+        if (info != null) ...[
+          const SizedBox(height: AppSizes.space4),
+          Text(info!, key: const Key('trial_on'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.bubble, fontWeight: FontWeight.bold)),
+        ],
+        if (footer != null) ...[const SizedBox(height: AppSizes.space8), footer!],
+      ],
+    );
     return GlassPanel(
       selected: selected,
       dim: locked,
       accent: color,
       padding: EdgeInsets.all(compact ? AppSizes.space8 : AppSizes.space12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-              onTap: locked ? null : onTap,
-              child: Opacity(
-                opacity: locked ? 0.65 : 1,
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: iconBox,
-                      width: iconBox,
-                      child: Stack(alignment: Alignment.center, children: [
-                        CustomPaint(size: Size(iconBox, iconBox), painter: _HexPainter(color, selected)),
-                        SvgIcon(iconId, size: iconBox * 0.5, color: selected ? color : AppColors.text),
-                        if (locked) PositionedDirectional(end: 0, top: 0, child: Container(padding: const EdgeInsets.all(3), decoration: const BoxDecoration(color: AppColors.sea, shape: BoxShape.circle), child: const SvgIcon('lock', size: 14, color: AppColors.warning))),
-                      ]),
-                    ),
-                    SizedBox(height: compact ? AppSizes.space4 : AppSizes.space8),
-                    Text(title, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.bold, fontSize: compact ? AppSizes.fontBody : AppSizes.fontTitle, color: AppColors.text)),
-                    const SizedBox(height: AppSizes.space4),
-                    Text(body, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? AppSizes.fontCaption : AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.35)),
-                    if (lines.isNotEmpty) ...[
-                      const SizedBox(height: AppSizes.space8),
-                      for (final line in lines)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 2),
-                          child: Text(line, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: AppSizes.fontCaption, color: selected ? AppColors.text : AppColors.textSecondary)), // G11k: readable on the lit card
-                        ),
-                    ],
-                    if (locked) ...[
-                      const SizedBox(height: AppSizes.space4),
-                      Text(lockText!, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning, fontWeight: FontWeight.bold)),
-                    ],
-                    if (info != null) ...[
-                      const SizedBox(height: AppSizes.space4),
-                      Text(info!, key: const Key('trial_on'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.bubble, fontWeight: FontWeight.bold)),
-                    ],
-                  ],
-                  ),
-                ),
-              ),
+      child: LayoutBuilder(
+        builder: (context, box) => InkWell(
+          borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+          onTap: locked ? null : onTap,
+          child: Opacity(
+            opacity: locked ? 0.65 : 1,
+            child: FittedBox(
+              key: const Key('setup_card_fit'),
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topCenter,
+              // G17: on a short card the icon is smaller, so the text keeps its size
+              child: SizedBox(width: box.maxWidth, child: contentFor(compact ? 52.0 : (box.maxHeight < 330 ? 44.0 : 72.0))),
             ),
           ),
-          if (footer != null) ...[const SizedBox(height: AppSizes.space4), footer!],
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// G17: one small chip of the AI-type row (icon and name only, a lock badge when locked): six fit in one row at any phone size; the
+/// selected type's text lives in the details panel under the row, where it has the whole width and is never cut.
+class TypeChip extends StatelessWidget {
+  const TypeChip({super.key, required this.iconId, required this.title, required this.selected, required this.viewed, required this.locked, required this.onTap});
+  final String iconId;
+  final String title;
+  final bool selected;
+  final bool viewed;
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = AppColors.primary;
+    return GlassPanel(
+      selected: selected || viewed,
+      dim: locked && !viewed,
+      accent: color,
+      padding: const EdgeInsets.symmetric(horizontal: AppSizes.space4, vertical: AppSizes.space4),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
+        onTap: onTap,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: 44,
+              width: 44,
+              child: Stack(alignment: Alignment.center, children: [
+                CustomPaint(size: const Size(44, 44), painter: _HexPainter(color, selected)),
+                SvgIcon(iconId, size: 22, color: selected ? color : AppColors.text),
+                if (locked) PositionedDirectional(end: 0, top: 0, child: Container(padding: const EdgeInsets.all(2), decoration: const BoxDecoration(color: AppColors.sea, shape: BoxShape.circle), child: const SvgIcon('lock', size: 12, color: AppColors.warning))),
+              ]),
+            ),
+            const SizedBox(height: 2),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(title, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: selected ? AppColors.text : AppColors.textSecondary)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

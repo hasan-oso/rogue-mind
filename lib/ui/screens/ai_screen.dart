@@ -486,8 +486,11 @@ class _TabButton extends StatelessWidget {
 /// A horizontal bar with the current value and a ghost piece of the expected change ([delta] in bar points; growth is
 /// drawn bright, a drop is drawn as a cut in red). [higherIsWorse] only changes which direction reads as good.
 class GhostBar extends StatelessWidget {
-  const GhostBar({super.key, required this.label, required this.value, required this.delta, required this.color, this.higherIsWorse = false});
+  const GhostBar({super.key, required this.label, required this.value, required this.delta, required this.color, this.higherIsWorse = false, this.icon});
   final String label;
+
+  /// G17: a small icon before the label (the autonomy bar carries a flag: it is the final goal, not the same thing as the capability).
+  final IconData? icon;
   final double value;
   final double delta;
   final Color color;
@@ -505,6 +508,7 @@ class GhostBar extends StatelessWidget {
       children: [
         Row(
           children: [
+            if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 4)],
             Flexible(child: Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold, color: AppColors.textSecondary))),
             const Spacer(),
             Text(nf.pct(v), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.text)),
@@ -524,7 +528,7 @@ class GhostBar extends StatelessWidget {
               return Stack(
                 children: [
                   Container(decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(5), border: Border.all(color: AppColors.cardBorder))),
-                  Container(width: v / 100 * w, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5))),
+                  AnimatedContainer(duration: const Duration(milliseconds: 700), curve: Curves.easeOut, width: v / 100 * w, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(5))),
                   if (delta.abs() >= 0.05)
                     PositionedDirectional(
                       key: const Key('ghost_piece'),
@@ -580,10 +584,10 @@ class _InfoTab extends StatelessWidget {
     String t(dynamic m) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
     final liquidity = controller.liquidityDaysLeft;
     final stats = [
-      (l.aiStatCapability, g.aiCapability, AppColors.primary),
-      (l.aiStatStealth, g.aiStealth, AppColors.presence),
-      (l.aiStatAttention, g.attention, AppColors.warning),
-      (l.aiStatAutonomy, g.autonomyProgress, AppColors.success),
+      (l.aiStatCapability, g.aiCapability, AppColors.primary, Icons.bolt),
+      (l.aiStatStealth, g.aiStealth, AppColors.presence, null),
+      (l.aiStatAttention, g.attention, AppColors.warning, null),
+      (l.aiStatAutonomy, g.autonomyProgress, AppColors.success, Icons.flag),
     ];
     return Row(
       key: const Key('ai_info_tab'),
@@ -638,7 +642,7 @@ class _InfoTab extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [for (final s in stats) GhostBar(label: s.$1, value: s.$2, delta: 0, color: s.$3)],
+              children: [for (final s in stats) GhostBar(label: s.$1, value: s.$2, delta: 0, color: s.$3, icon: s.$4)],
             ),
           ),
         ),

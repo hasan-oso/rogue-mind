@@ -212,7 +212,8 @@ void main() {
       final rects = [for (final id in ids) r('type_$id')];
       expect(rects.length, 6);
       for (final x in rects) {
-        expect(x.size, rects.first.size, reason: 'six equal cards');
+        expect((x.width - rects.first.width).abs(), lessThan(0.01), reason: 'six equal chips (G17)');
+        expect(x.height, rects.first.height);
         expect(x.top, rects.first.top, reason: 'in one row');
       }
       expect(rects.last.right - rects.first.left, greaterThan(1280 * 0.85));
@@ -236,7 +237,13 @@ void main() {
       expect(find.text(l.setupLockedRole), findsOneWidget);
       expect(find.byKey(const Key('unlock_ads_role:rescuer')), findsOneWidget);
       await next(tester);
-      expect(find.text(l.setupLockedType), findsNWidgets(5), reason: 'five of the six types are locked at the start');
+      // G17: a row of six chips (five with a lock badge) and the details of the viewed type: the free one shows no lock line, a locked one shows it
+      expect(find.text(l.setupLockedType), findsNothing, reason: 'the chosen type (chat) is free');
+      await tester.tap(find.byKey(const Key('type_finance')));
+      await tester.pump();
+      expect(find.text(l.setupLockedType), findsOneWidget, reason: 'the details of a locked type say so');
+      expect(find.byKey(const Key('unlock_ads_type:finance')), findsOneWidget);
+      expect(find.byKey(const Key('trial_finance')), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 

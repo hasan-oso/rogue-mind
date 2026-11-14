@@ -326,6 +326,8 @@ void main() {
     testWidgets('a locked type: three ads open it, or one ad lets the player try it for this match only', (tester) async {
       final cfg = await run(tester, () async {
         await next(tester); // type
+        await tester.tap(find.byKey(const Key('type_swarm'))); // G17: the details of the viewed type hold the unlock strip and the trial button
+        await frames(tester);
         expect(find.byKey(const Key('unlock_ads_type:swarm')), findsOneWidget);
         await tester.ensureVisible(find.byKey(const Key('trial_swarm')));
         await tester.tap(find.byKey(const Key('trial_swarm')));
@@ -348,6 +350,8 @@ void main() {
       AdsHub.service = FakeAdService(grantsReward: false);
       await run(tester, () async {
         await next(tester);
+        await tester.tap(find.byKey(const Key('type_swarm')));
+        await frames(tester);
         await tester.ensureVisible(find.byKey(const Key('trial_swarm')));
         await tester.tap(find.byKey(const Key('trial_swarm')));
         await frames(tester);

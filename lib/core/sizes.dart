@@ -18,6 +18,11 @@ abstract final class AppSizes {
   static const double minTouch = 48.0;
 
   // Banner strip (G11i): a reserved band of the standard 320x50 banner, and the gap kept from any button.
+  /// G17: a news headline stays on the bar at least this long (real seconds) before the next one replaces it.
+  static const int newsMinShowSec = 6;
+
+  /// G17: how long the floating numbers of a decision stay on screen (ms).
+  static const int effectPopMs = 2800;
   static const double bannerHeight = 50.0;
   static const double bannerWidth = 320.0;
   static const double bannerGap = 8.0;

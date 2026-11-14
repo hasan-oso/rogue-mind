@@ -93,7 +93,7 @@ class LessonPlans {
       LessonStep(
         id: 'a_country', // l10n-ok: step id
         group: 1,
-        text: (l, nf, x) => l.lessonACountry,
+        text: (l, nf, x) => '${l.lessonAName(x.c.aiName)}\n${l.lessonACountry}', // l10n-ok: G17 the name of the AI first, so it is not taken for another AI
         lit: [RegionLit((_) => startRegion)],
         onlyRegion: (_) => startRegion,
         done: (x) => x.pendingBase == startRegion,

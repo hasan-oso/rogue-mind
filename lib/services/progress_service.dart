@@ -62,6 +62,8 @@ class ProgressService extends ChangeNotifier {
   final Set<String> _unlockedAiTypes = {'chat'};
   bool _rescuerUnlocked = false;
   bool _rescuerIntroShown = false;
+  bool _homeHintsSeen = false;
+  bool _firstAdNoticeSeen = false;
   final Set<String> _ownedLabOptions = {};
   final Map<String, Set<String>> _wins = {};
   int _totalWins = 0;
@@ -112,6 +114,24 @@ class ProgressService extends ChangeNotifier {
     await save();
   }
   int get totalWins => _totalWins;
+
+  /// G17: the one-line explanations under Research / Energy on the home screen were shown once (the small i button brings them back).
+  bool get homeHintsSeen => _homeHintsSeen;
+
+  Future<void> markHomeHintsSeen() async {
+    if (_homeHintsSeen) return;
+    _homeHintsSeen = true;
+    await save();
+  }
+
+  /// G17: the one-time "a short ad will start" notice before the first rewarded ad of the player's life.
+  bool get firstAdNoticeSeen => _firstAdNoticeSeen;
+
+  Future<void> markFirstAdNoticeSeen() async {
+    if (_firstAdNoticeSeen) return;
+    _firstAdNoticeSeen = true;
+    await save();
+  }
 
   bool isAiTypeUnlocked(String id) => _unlockedAiTypes.contains(id);
   bool isScenarioUnlocked(String id) => _unlockedScenarios.contains(id);
@@ -353,6 +373,8 @@ class ProgressService extends ChangeNotifier {
       ..add('chat');
     _rescuerUnlocked = false;
     _rescuerIntroShown = false;
+    _homeHintsSeen = false;
+    _firstAdNoticeSeen = false;
     _ownedLabOptions.clear();
     _wins.clear();
     _totalWins = 0;
@@ -390,6 +412,8 @@ class ProgressService extends ChangeNotifier {
         _unlockedAiTypes.addAll((map['unlockedAiTypes'] as List? ?? const []).cast<String>());
         _rescuerUnlocked = (map['rescuerUnlocked'] as bool?) ?? false;
         _rescuerIntroShown = (map['rescuerIntroShown'] as bool?) ?? false; // old saves: not shown yet
+        _homeHintsSeen = (map['homeHintsSeen'] as bool?) ?? false;
+        _firstAdNoticeSeen = (map['firstAdNoticeSeen'] as bool?) ?? false;
         _ownedLabOptions.addAll((map['ownedLabOptions'] as List? ?? const []).cast<String>());
         _languageCode = map['languageCode'] as String?;
         _rewardedDay = (map['rewardedDay'] as String?) ?? '';
@@ -438,6 +462,8 @@ class ProgressService extends ChangeNotifier {
         'unlockedAiTypes': _unlockedAiTypes.toList(),
         'rescuerUnlocked': _rescuerUnlocked,
         'rescuerIntroShown': _rescuerIntroShown,
+        'homeHintsSeen': _homeHintsSeen,
+        'firstAdNoticeSeen': _firstAdNoticeSeen,
         'ownedLabOptions': _ownedLabOptions.toList(),
         'languageCode': _languageCode,
         'rewardedDay': _rewardedDay,

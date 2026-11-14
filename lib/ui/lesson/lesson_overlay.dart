@@ -272,6 +272,9 @@ class RenderLessonSpotlight extends RenderBox with RenderObjectWithChildMixin<Re
       (size.width - u.right, right),
       (u.left, left),
     ]..sort((a, b) => b.$1.compareTo(a.$1));
+    // G17: an element in the top band (the tabs, the points, the day) gets its bubble UNDER it: beside it the bubble would sit on the
+    // rest of the top row (the tabs of the AI screen) and above it there is no room
+    if (u.center.dy < size.height * 0.30) cands.sort((a, b) => (identical(a.$2, below) ? 0 : 1).compareTo(identical(b.$2, below) ? 0 : 1));
     final obstacles = [...holes.map((h) => h.inflate(AppSizes.space8)), ..._avoid.map((r) => r.shift(-o))];
     final screen = Offset.zero & size;
     bool fits(Rect r) => screen.deflate(m - 0.5).contains(r.topLeft) && screen.deflate(m - 0.5).contains(r.bottomRight) && obstacles.every((h) => !h.overlaps(r));

@@ -22,6 +22,7 @@ import 'rescuer_world_screen.dart';
 import '../widgets/region_sheet.dart';
 import '../widgets/abilities_sheet.dart';
 import '../widgets/ad_reason.dart';
+import '../widgets/effect_pops.dart';
 import '../widgets/world_sheet.dart';
 import '../widgets/adversary_sheet.dart';
 import '../widgets/news_log_sheet.dart';
@@ -762,6 +763,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
     required VoidCallback onTap,
     Key? key,
     int flex = 2,
+    bool glow = false,
   }) {
     return Expanded(
       flex: flex,
@@ -775,7 +777,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
           decoration: BoxDecoration(
             color: AppColors.surfaceElevated,
             borderRadius: BorderRadius.circular(AppSizes.radiusMedium),
-            border: Border.all(color: color.withValues(alpha: 0.7), width: 1.5),
+            border: Border.all(color: glow ? AppColors.bubble : color.withValues(alpha: 0.7), width: glow ? 2.5 : 1.5),
+            boxShadow: glow ? [BoxShadow(color: AppColors.bubble.withValues(alpha: 0.55), blurRadius: 12, spreadRadius: 1)] : null, // G17: enough points to buy something
           ),
           child: Row(
             children: [
@@ -810,7 +813,9 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   /// investigated / selected / isolated). In the scenarios the adversary button sits at its end (the bottom row is [abilities | banner | world]).
   Widget _infoStrip(AppLocalizations l, NumFmt nf, MatchState state, double height) {
     final lang = Localizations.localeOf(context).languageCode;
-    final sel = _controller.selectedRegionId == null ? null : state.regions[_controller.selectedRegionId!];
+    // G17: right after "Start here" the cell shows the base country and the player's presence in it (not "tap a country")
+    final selId = _controller.selectedRegionId ?? _controller.baseRegionId;
+    final sel = selId == null ? null : state.regions[selId];
     final scenario = !(_controller.isFreeRogue || _controller.isFreeRescuer);
     Widget cell(Key key, String title, String value, Color color) => Expanded(
           child: Container(
@@ -896,7 +901,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
               icon: Icons.psychology,
               color: AppColors.secondary,
               title: _controller.isFreeRescuer ? l.matchBtnControl : l.matchBtnAi,
-              subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
+              subtitle: l.matchAbilitiesAvailable(nf.n(_controller.affordableAbilityCount)), // G17: not the points again
+              glow: _controller.affordableAbilityCount > 0,
               onTap: _controller.isFreeRescuer ? _openControlScreen : _openAiScreen,
             )
           else
@@ -905,7 +911,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
               icon: Icons.hub,
               color: themeAccent,
               title: l.matchBtnAbilities(nf.n(state.ownedAbilityIds.length)),
-              subtitle: nf.n(state.globalVars.points * _controller.pointsScale),
+              subtitle: l.matchAbilitiesAvailable(nf.n(_controller.affordableAbilityCount)),
+              glow: _controller.affordableAbilityCount > 0,
               onTap: _openAbilitiesSheet,
             ),
           const SizedBox(width: AppSizes.bannerGap),
@@ -1006,6 +1013,15 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                     ),
                   ),
                 ),
+
+                // G17: the numbers a decision just changed float up under the top bar
+                if (!widget.learn)
+                  PositionedDirectional(
+                    top: inset.top + topHeight + 12,
+                    start: 0,
+                    end: 0,
+                    child: EffectPopsOverlay(controller: _controller),
+                  ),
 
                 // Choosing the first base (rescuer, day 0): a card under the top bar asks for a region and a confirmation
                 if (_choosingStart)

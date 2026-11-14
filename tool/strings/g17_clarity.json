@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "note": "G17: clarity texts (tester report): the abilities counter of the bottom button, the one-line explanations on the home screen, the lesson's AI name, the one-time ad notice, and the floating effect numbers after a decision.",
+  "keys": {
+    "match.abilities_available": {
+      "ar": "قدرات متاحة: {n}",
+      "tr": "Alınabilir yetenek: {n}",
+      "en": "Abilities to buy: {n}"
+    },
+    "home.hint_research": {
+      "ar": "الأبحاث: تشتري بها ميزات المختبر",
+      "tr": "Araştırma: laboratuvar özelliklerini bununla alırsın",
+      "en": "Research: you buy lab features with it"
+    },
+    "home.hint_energy": {
+      "ar": "الطاقة: كل مباراة تستهلك واحدة وتتجدد كل 30 دقيقة",
+      "tr": "Enerji: her maç bir tane harcar, 30 dakikada bir yenilenir",
+      "en": "Energy: each match uses one and it refills every 30 minutes"
+    },
+    "home.hint_next": {
+      "ar": "التالية بعد: متى تعود طاقة جديدة",
+      "tr": "Sonraki: yeni bir enerjinin ne zaman döneceği",
+      "en": "Next in: when a new energy comes back"
+    },
+    "home.hint_button": {
+      "ar": "شرح",
+      "tr": "Açıklama",
+      "en": "Explain"
+    },
+    "lesson.a_name": {
+      "ar": "اسمك في هذا الدرس {name}.",
+      "tr": "Bu derste adın {name}.",
+      "en": "Your name in this lesson is {name}."
+    },
+    "ads.first_notice_title": {
+      "ar": "إعلان قصير",
+      "tr": "Kısa bir reklam",
+      "en": "A short ad"
+    },
+    "ads.first_notice_body": {
+      "ar": "سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X في الزاوية. لا تحتاج إلى تثبيت أي شيء.",
+      "tr": "Kısa bir reklam başlayacak. Sonuna kadar izle, sonra köşedeki X düğmesiyle kapat. Hiçbir şey yüklemen gerekmez.",
+      "en": "A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything."
+    },
+    "pop.capability": {
+      "ar": "القدرة",
+      "tr": "Yetenek",
+      "en": "Capability"
+    },
+    "pop.stealth": {
+      "ar": "التخفي",
+      "tr": "Gizlilik",
+      "en": "Stealth"
+    },
+    "pop.attention": {
+      "ar": "الانتباه",
+      "tr": "Dikkat",
+      "en": "Attention"
+    },
+    "pop.autonomy": {
+      "ar": "الاستقلال",
+      "tr": "Özerklik",
+      "en": "Autonomy"
+    },
+    "pop.countermeasures": {
+      "ar": "احتواء البشر",
+      "tr": "İnsan kuşatması",
+      "en": "Human containment"
+    },
+    "pop.containment": {
+      "ar": "الاحتواء",
+      "tr": "Sınırlama",
+      "en": "Containment"
+    },
+    "pop.loss": {
+      "ar": "الخطر",
+      "tr": "Tehlike",
+      "en": "Danger"
+    },
+    "pop.trust": {
+      "ar": "الثقة",
+      "tr": "Güven",
+      "en": "Trust"
+    },
+    "pop.oversight": {
+      "ar": "الرقابة",
+      "tr": "Gözetim",
+      "en": "Oversight"
+    },
+    "pop.points": {
+      "ar": "النقاط",
+      "tr": "Puan",
+      "en": "Points"
+    },
+    "pop.authority": {
+      "ar": "السلطة",
+      "tr": "Yetki",
+      "en": "Authority"
+    }
+  }
+}

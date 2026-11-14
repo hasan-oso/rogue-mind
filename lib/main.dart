@@ -1,3 +1,4 @@
+import 'ads/first_ad_notice.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:engine/engine.dart';
@@ -103,6 +104,7 @@ class ZeroOversightApp extends StatelessWidget {
       builder: (context, _) {
         final langCode = ProgressService.instance.languageCode;
         return MaterialApp(
+          navigatorKey: appNavigatorKey, // G17: the one-time ad notice is shown through it
           onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appName,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.darkTheme,

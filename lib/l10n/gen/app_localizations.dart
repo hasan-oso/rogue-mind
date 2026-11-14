@@ -1615,7 +1615,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupLabBorrow.
   ///
   /// In en, this message translates to:
-  /// **'Borrow a feature with an ad'**
+  /// **'Try a locked feature for one match (ad)'**
   String get setupLabBorrow;
 
   /// setup.lab_picked
@@ -1819,7 +1819,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiStatCapability.
   ///
   /// In en, this message translates to:
-  /// **'Capability'**
+  /// **'Capability · your power now'**
   String get aiStatCapability;
 
   /// No description provided for @aiStatStealth.
@@ -1837,7 +1837,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiStatAutonomy.
   ///
   /// In en, this message translates to:
-  /// **'Autonomy'**
+  /// **'Autonomy · your final goal'**
   String get aiStatAutonomy;
 
   /// No description provided for @aiBarSpread.
@@ -1855,7 +1855,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiBarCapability.
   ///
   /// In en, this message translates to:
-  /// **'Capability'**
+  /// **'Capability (your power)'**
   String get aiBarCapability;
 
   /// No description provided for @aiSelectHint.
@@ -2899,7 +2899,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiworldContainmentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Human containment'**
+  /// **'Humans are containing you'**
   String get aiworldContainmentTitle;
 
   /// No description provided for @aiworldContainNone.
@@ -3723,6 +3723,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Banner: not requested ({why})'**
   String settingsBannerIdle(Object why);
+
+  /// match.abilities_available
+  ///
+  /// In en, this message translates to:
+  /// **'Abilities to buy: {n}'**
+  String matchAbilitiesAvailable(Object n);
+
+  /// No description provided for @homeHintResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research: you buy lab features with it'**
+  String get homeHintResearch;
+
+  /// No description provided for @homeHintEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy: each match uses one and it refills every 30 minutes'**
+  String get homeHintEnergy;
+
+  /// No description provided for @homeHintNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next in: when a new energy comes back'**
+  String get homeHintNext;
+
+  /// No description provided for @homeHintButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain'**
+  String get homeHintButton;
+
+  /// lesson.a_name
+  ///
+  /// In en, this message translates to:
+  /// **'Your name in this lesson is {name}.'**
+  String lessonAName(Object name);
+
+  /// No description provided for @adsFirstNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A short ad'**
+  String get adsFirstNoticeTitle;
+
+  /// No description provided for @adsFirstNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything.'**
+  String get adsFirstNoticeBody;
+
+  /// No description provided for @popCapability.
+  ///
+  /// In en, this message translates to:
+  /// **'Capability'**
+  String get popCapability;
+
+  /// No description provided for @popStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth'**
+  String get popStealth;
+
+  /// No description provided for @popAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention'**
+  String get popAttention;
+
+  /// No description provided for @popAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Autonomy'**
+  String get popAutonomy;
+
+  /// No description provided for @popCountermeasures.
+  ///
+  /// In en, this message translates to:
+  /// **'Human containment'**
+  String get popCountermeasures;
+
+  /// No description provided for @popContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Containment'**
+  String get popContainment;
+
+  /// No description provided for @popLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger'**
+  String get popLoss;
+
+  /// No description provided for @popTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust'**
+  String get popTrust;
+
+  /// No description provided for @popOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversight'**
+  String get popOversight;
+
+  /// No description provided for @popPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get popPoints;
+
+  /// No description provided for @popAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority'**
+  String get popAuthority;
 
   /// abilities.tab_count
   ///

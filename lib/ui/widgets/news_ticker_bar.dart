@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../core/icons.dart';
 import '../../core/sizes.dart';
@@ -6,14 +8,62 @@ import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
 
-class NewsTickerBar extends StatelessWidget {
-  const NewsTickerBar({super.key, required this.controller, this.onTap, this.embedded = false});
+/// G17: a headline stays on the bar at least [AppSizes.newsMinShowSec] seconds of real time (at x4 the news used to flip before it could be
+/// read); the newest one replaces it when that time is up. A tap still opens the full log.
+class NewsTickerBar extends StatefulWidget {
+  const NewsTickerBar({super.key, required this.controller, this.onTap, this.embedded = false, this.now});
+
+  /// The clock (tests move it).
+  final DateTime Function()? now;
 
   /// G11l: inside the top row (no borders of its own, as tall as the row lets it be).
   final bool embedded;
 
   final MatchController controller;
   final VoidCallback? onTap;
+
+  @override
+  State<NewsTickerBar> createState() => _NewsTickerBarState();
+}
+
+class _NewsTickerBarState extends State<NewsTickerBar> {
+  String? _shown;
+  DateTime? _since;
+  Timer? _later;
+
+  MatchController get controller => widget.controller;
+  bool get embedded => widget.embedded;
+  VoidCallback? get onTap => widget.onTap;
+  DateTime _now() => (widget.now ?? DateTime.now)();
+
+  @override
+  void dispose() {
+    _later?.cancel();
+    super.dispose();
+  }
+
+  /// The headline to show now: the fresh one if the shown one has had its time, else the shown one (and a timer to look again).
+  String _held(String fresh) {
+    final shown = _shown;
+    final since = _since;
+    if (shown == null || since == null) {
+      _shown = fresh;
+      _since = _now();
+      return fresh;
+    }
+    if (fresh == shown) return shown;
+    final left = Duration(seconds: AppSizes.newsMinShowSec) - _now().difference(since);
+    if (left <= Duration.zero) {
+      _shown = fresh;
+      _since = _now();
+      return fresh;
+    }
+    _later?.cancel();
+    _later = Timer(left + const Duration(milliseconds: 50), () {
+      if (mounted) setState(() {});
+    });
+    return shown;
+  }
 
   String _generateNewsText(BuildContext context) {
     final langCode = Localizations.localeOf(context).languageCode;
@@ -73,7 +123,7 @@ class NewsTickerBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final newsText = _generateNewsText(context);
+    final newsText = _held(_generateNewsText(context));
 
     return InkWell(
       onTap: onTap,
@@ -121,12 +171,14 @@ class NewsTickerBar extends StatelessWidget {
             Expanded(
               child: Text(
                 newsText,
+                key: const Key('news_text'),
                 style: const TextStyle(
-                  fontSize: 10,
+                  fontSize: 11,
                   color: AppColors.text,
                   fontWeight: FontWeight.w500,
+                  height: 1.15,
                 ),
-                maxLines: 1,
+                maxLines: embedded ? 2 : 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

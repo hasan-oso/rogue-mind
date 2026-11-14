@@ -146,6 +146,9 @@ class _NewGameScreenState extends State<NewGameScreen> {
       _Step.lab: l.setupStepLab,
     };
     final last = _step == steps.last;
+    // G17: with the keyboard up (the name step) the screen gives the field all the room: no banner, and the field and the random button
+    // share one row, so the field is always above the keyboard
+    final keyboard = _step == _Step.name && MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
       body: SetupBackdrop(
         child: SafeArea(
@@ -170,12 +173,13 @@ class _NewGameScreenState extends State<NewGameScreen> {
                               borderRadius: BorderRadius.circular(AppSizes.radiusPill),
                               border: Border.all(color: steps[i] == _step ? AppColors.primary : Colors.white.withValues(alpha: 0.15)),
                             ),
-                            child: Text(
-                              labels[steps[i]]!,
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: steps[i] == _step ? AppColors.sea : AppColors.textSecondary),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown, // G17: the step name is never cut: it shrinks to the pill
+                              child: Text(
+                                labels[steps[i]]!,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: steps[i] == _step ? AppColors.sea : AppColors.textSecondary),
+                              ),
                             ),
                           ),
                         ),
@@ -184,7 +188,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
                     ],
                   ),
                   const SizedBox(height: AppSizes.space8),
-                  Expanded(child: _content(context, l)),
+                  Expanded(child: _content(context, l, keyboard)),
                   if (!last || _step != _Step.lab) const SizedBox(height: AppSizes.space8),
                   if (_step != _Step.lab)
                     Row(
@@ -196,7 +200,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
                     )
                   else
                     Align(alignment: AlignmentDirectional.centerStart, child: OutlinedButton(key: const Key('setup_back'), onPressed: () => _go(-1), child: Text(l.setupBack))),
-                  const BannerSlot(),
+                  if (!keyboard) const BannerSlot(),
                 ],
               ),
             ),
@@ -222,7 +226,10 @@ class _NewGameScreenState extends State<NewGameScreen> {
         ),
       );
 
-  Widget _content(BuildContext context, AppLocalizations l) {
+  /// G17: the type whose details the type step shows (the chosen one unless the player looks at a locked one).
+  String? _viewType;
+
+  Widget _content(BuildContext context, AppLocalizations l, [bool keyboard = false]) {
     final lang = Localizations.localeOf(context).languageCode;
     switch (_step) {
       case _Step.role:
@@ -251,33 +258,93 @@ class _NewGameScreenState extends State<NewGameScreen> {
         ]);
       case _Step.type:
         final types = repo.aiTypes;
-        Widget card(Map<String, dynamic> t, bool compact) {
-          final id = t['id'] as String;
-          final locked = !(progress.isAiTypeUnlocked(id) || _config.trialTypeId == id);
-          return SetupCard(
-            key: Key('type_$id'),
-            iconId: 'type_$id',
-            title: _t(t['name'], lang),
-            body: _t(t['tagline'], lang),
-            compact: compact,
-            selected: _config.aiTypeId == id,
-            lockText: locked ? l.setupLockedType : null,
-            info: _config.trialTypeId == id && !progress.isAiTypeUnlocked(id) ? l.setupTrialOn : null,
-            footer: locked ? _typeFooter(id) : null,
-            onTap: () => setState(() => _config.aiTypeId = id),
-          );
-        }
-        return LayoutBuilder(builder: (context, box) {
-          if (box.maxWidth >= 900) {
-            return _row([for (final t in types) card(t, true)], maxHeight: 400);
-          }
-          final half = (types.length / 2).ceil();
-          return Column(children: [
-            Expanded(child: _row([for (final t in types.take(half)) card(t, true)], maxHeight: 400)),
+        bool lockedType(String id) => !(progress.isAiTypeUnlocked(id) || _config.trialTypeId == id);
+        // G17: a row of six small chips (icon + name) and, under it, the details of the viewed type with the whole width for its text
+        final viewId = _viewType ?? _config.aiTypeId;
+        final view = types.firstWhere((t) => t['id'] == viewId, orElse: () => types.first);
+        final vid = view['id'] as String;
+        final vLocked = lockedType(vid);
+        final rule = view['rule'] as Map<String, dynamic>?;
+        return Column(
+          children: [
+            SizedBox(
+              height: 92,
+              child: Row(children: [
+                for (var i = 0; i < types.length; i++) ...[
+                  if (i > 0) const SizedBox(width: AppSizes.space8),
+                  Expanded(
+                    child: TypeChip(
+                      key: Key('type_${types[i]['id']}'),
+                      iconId: 'type_${types[i]['id']}',
+                      title: _t(types[i]['name'], lang),
+                      selected: _config.aiTypeId == types[i]['id'],
+                      viewed: vid == types[i]['id'],
+                      locked: lockedType(types[i]['id'] as String),
+                      onTap: () => setState(() {
+                        _viewType = types[i]['id'] as String;
+                        if (!lockedType(types[i]['id'] as String)) _config.aiTypeId = types[i]['id'] as String;
+                      }),
+                    ),
+                  ),
+                ],
+              ]),
+            ),
             const SizedBox(height: AppSizes.space8),
-            Expanded(child: _row([for (final t in types.skip(half)) card(t, true)], maxHeight: 400)),
-          ]);
-        });
+            Expanded(
+              child: GlassPanel(
+                key: const Key('type_detail'),
+                selected: _config.aiTypeId == vid,
+                dim: vLocked,
+                accent: AppColors.primary,
+                padding: const EdgeInsets.all(AppSizes.space12),
+                child: LayoutBuilder(
+                  builder: (context, box) => FittedBox(
+                    key: const Key('type_detail_fit'),
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.topStart,
+                    child: SizedBox(
+                      width: box.maxWidth,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 3,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(_t(view['name'], lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontTitle, color: AppColors.text)),
+                                const SizedBox(height: AppSizes.space4),
+                                Text(_t(view['tagline'], lang), style: const TextStyle(fontSize: AppSizes.fontBody, color: AppColors.textSecondary, height: 1.35)),
+                                if (rule != null) ...[
+                                  const SizedBox(height: AppSizes.space8),
+                                  Text(_t(rule['name'], lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: AppSizes.fontBodySmall, color: AppColors.bubble)),
+                                  Text(_t(rule['description'], lang), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.text, height: 1.35)),
+                                ],
+                                if (vLocked) ...[
+                                  const SizedBox(height: AppSizes.space8),
+                                  Text(l.setupLockedType, style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.warning, fontWeight: FontWeight.bold)),
+                                ],
+                                if (_config.trialTypeId == vid && !progress.isAiTypeUnlocked(vid)) ...[
+                                  const SizedBox(height: AppSizes.space4),
+                                  Text(l.setupTrialOn, key: const Key('trial_on'), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.bubble, fontWeight: FontWeight.bold)),
+                                ],
+                              ],
+                            ),
+                          ),
+                          if (vLocked) ...[
+                            const SizedBox(width: AppSizes.space12),
+                            Expanded(flex: 2, child: _typeFooter(vid)),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
       case _Step.difficulty:
         final diffs = [
           ('normal', l.setupDiffNormal, l.setupDiffNormalDesc, [l.setupDiffNormalL1, l.setupDiffNormalL2, l.setupDiffNormalL3], 'research'),
@@ -313,50 +380,55 @@ class _NewGameScreenState extends State<NewGameScreen> {
             ),
           );
         }
+        final nameField = TextField(
+          key: const Key('name_field'),
+          controller: _name,
+          maxLength: AiNames.maxLength,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: keyboard ? 24 : 30, fontWeight: FontWeight.bold, color: AppColors.text),
+          decoration: InputDecoration(
+            hintText: l.setupNameHint,
+            hintStyle: TextStyle(color: AppColors.textMuted, fontSize: keyboard ? 20 : 24),
+            filled: true,
+            fillColor: Colors.black.withValues(alpha: 0.25),
+            counterText: '',
+            isDense: keyboard,
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), borderSide: const BorderSide(color: AppColors.primary)),
+          ),
+          onChanged: (v) {
+            final s = AiNames.sanitize(v);
+            if (s != v) {
+              _name.value = TextEditingValue(text: s, selection: TextSelection.collapsed(offset: s.length));
+            }
+          },
+        );
+        final randomButton = OutlinedButton.icon(
+          key: const Key('name_random'),
+          onPressed: _randomName,
+          icon: const SvgIcon('bubble', size: 20, color: AppColors.bubble),
+          label: Text(l.setupNameRandom),
+          style: OutlinedButton.styleFrom(minimumSize: Size(keyboard ? 160 : 220, 48), foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
+        );
         return Center(
           child: SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: GlassPanel(
-              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space24, vertical: AppSizes.space16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l.setupNameLabel, style: const TextStyle(fontSize: AppSizes.fontBody, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
-                  const SizedBox(height: AppSizes.space8),
-                  TextField(
-                    key: const Key('name_field'),
-                    controller: _name,
-                    maxLength: AiNames.maxLength,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: AppColors.text),
-                    decoration: InputDecoration(
-                      hintText: l.setupNameHint,
-                      hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 24),
-                      filled: true,
-                      fillColor: Colors.black.withValues(alpha: 0.25),
-                      counterText: '',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppSizes.radiusMedium), borderSide: const BorderSide(color: AppColors.primary)),
-                    ),
-                    onChanged: (v) {
-                      final s = AiNames.sanitize(v);
-                      if (s != v) {
-                        _name.value = TextEditingValue(text: s, selection: TextSelection.collapsed(offset: s.length));
-                      }
-                    },
-                  ),
-                  const SizedBox(height: AppSizes.space12),
-                  OutlinedButton.icon(
-                    key: const Key('name_random'),
-                    onPressed: _randomName,
-                    icon: const SvgIcon('bubble', size: 20, color: AppColors.bubble),
-                    label: Text(l.setupNameRandom),
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(220, 48), foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble)),
-                  ),
-                ],
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: GlassPanel(
+                padding: EdgeInsets.symmetric(horizontal: AppSizes.space24, vertical: keyboard ? AppSizes.space8 : AppSizes.space16),
+                child: keyboard
+                    ? Row(children: [Expanded(child: nameField), const SizedBox(width: AppSizes.space12), randomButton])
+                    : Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l.setupNameLabel, style: const TextStyle(fontSize: AppSizes.fontBody, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                          const SizedBox(height: AppSizes.space8),
+                          nameField,
+                          const SizedBox(height: AppSizes.space12),
+                          randomButton,
+                        ],
+                      ),
               ),
             ),
-          ),
           ),
         );
       case _Step.lab:

@@ -852,7 +852,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get setupLabBorrow => 'Borrow a feature with an ad';
+  String get setupLabBorrow => 'Try a locked feature for one match (ad)';
 
   @override
   String setupLabPicked(Object n) {
@@ -967,7 +967,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiRuleLabel => 'Its special rule';
 
   @override
-  String get aiStatCapability => 'Capability';
+  String get aiStatCapability => 'Capability · your power now';
 
   @override
   String get aiStatStealth => 'Stealth';
@@ -976,7 +976,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiStatAttention => 'World attention';
 
   @override
-  String get aiStatAutonomy => 'Autonomy';
+  String get aiStatAutonomy => 'Autonomy · your final goal';
 
   @override
   String get aiBarSpread => 'Spread';
@@ -985,7 +985,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiBarVisibility => 'Visibility';
 
   @override
-  String get aiBarCapability => 'Capability';
+  String get aiBarCapability => 'Capability (your power)';
 
   @override
   String get aiSelectHint => 'Pick a node to see its effect before buying';
@@ -1574,7 +1574,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The part of the world you have not breached, by population';
 
   @override
-  String get aiworldContainmentTitle => 'Human containment';
+  String get aiworldContainmentTitle => 'Humans are containing you';
 
   @override
   String get aiworldContainNone => 'Not discovered yet';
@@ -2056,6 +2056,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsBannerIdle(Object why) {
     return 'Banner: not requested ($why)';
   }
+
+  @override
+  String matchAbilitiesAvailable(Object n) {
+    return 'Abilities to buy: $n';
+  }
+
+  @override
+  String get homeHintResearch => 'Research: you buy lab features with it';
+
+  @override
+  String get homeHintEnergy =>
+      'Energy: each match uses one and it refills every 30 minutes';
+
+  @override
+  String get homeHintNext => 'Next in: when a new energy comes back';
+
+  @override
+  String get homeHintButton => 'Explain';
+
+  @override
+  String lessonAName(Object name) {
+    return 'Your name in this lesson is $name.';
+  }
+
+  @override
+  String get adsFirstNoticeTitle => 'A short ad';
+
+  @override
+  String get adsFirstNoticeBody =>
+      'A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything.';
+
+  @override
+  String get popCapability => 'Capability';
+
+  @override
+  String get popStealth => 'Stealth';
+
+  @override
+  String get popAttention => 'Attention';
+
+  @override
+  String get popAutonomy => 'Autonomy';
+
+  @override
+  String get popCountermeasures => 'Human containment';
+
+  @override
+  String get popContainment => 'Containment';
+
+  @override
+  String get popLoss => 'Danger';
+
+  @override
+  String get popTrust => 'Trust';
+
+  @override
+  String get popOversight => 'Oversight';
+
+  @override
+  String get popPoints => 'Points';
+
+  @override
+  String get popAuthority => 'Authority';
 
   @override
   String abilitiesTabCount(Object a, Object b) {

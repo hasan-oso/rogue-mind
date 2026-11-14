@@ -16,6 +16,36 @@
       "ar": "عقل متمرد",
       "tr": "ASİ ZİHİN",
       "en": "ROGUE MIND"
+    },
+    "setup.lab_borrow": {
+      "ar": "جرّب ميزة مقفلة لمباراة واحدة (إعلان)",
+      "tr": "Kilitli bir özelliği tek maç için dene (reklam)",
+      "en": "Try a locked feature for one match (ad)"
+    },
+    "match.bar_contained": {
+      "ar": "تم احتواؤه",
+      "tr": "Kontrol altına alındı",
+      "en": "Contained"
+    },
+    "aiworld.containment_title": {
+      "ar": "البشر يحتوونك",
+      "tr": "İnsanlar seni sınırlıyor",
+      "en": "Humans are containing you"
+    },
+    "ai.stat_capability": {
+      "ar": "القدرة · قوتك الحالية",
+      "tr": "Yetenek · şu anki gücün",
+      "en": "Capability · your power now"
+    },
+    "ai.stat_autonomy": {
+      "ar": "الاستقلال · هدفك النهائي",
+      "tr": "Özerklik · nihai hedefin",
+      "en": "Autonomy · your final goal"
+    },
+    "ai.bar_capability": {
+      "ar": "القدرة (قوتك)",
+      "tr": "Yetenek (gücün)",
+      "en": "Capability (your power)"
     }
   }
 }

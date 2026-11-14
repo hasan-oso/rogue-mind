@@ -61,11 +61,9 @@ class HomeScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         // Top Bar: Currencies & Quick Language Switcher
-                        Wrap(
-                          spacing: AppSizes.space8,
-                          runSpacing: AppSizes.space8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
+                        _CurrencyHints(
+                          progress: progress,
+                          pills: [
                             _CurrencyPill(
                               icon: AppIcons.currencyResearch,
                               amount: progress.research,
@@ -361,6 +359,63 @@ class _QuickLangSwitcher extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// G17: the currencies of the home screen with a one-line explanation under them the first time (Research: what it buys; Energy: what a
+/// match costs and how it refills; Next in: when the next one comes). A small i button brings the lines back whenever the player wants.
+class _CurrencyHints extends StatefulWidget {
+  const _CurrencyHints({required this.progress, required this.pills});
+  final ProgressService progress;
+  final List<Widget> pills;
+
+  @override
+  State<_CurrencyHints> createState() => _CurrencyHintsState();
+}
+
+class _CurrencyHintsState extends State<_CurrencyHints> {
+  late bool _show = !widget.progress.homeHintsSeen;
+
+  @override
+  void initState() {
+    super.initState();
+    // the first showing counts as seen: the next visit starts without the lines (the i button shows them again)
+    if (_show) WidgetsBinding.instance.addPostFrameCallback((_) => widget.progress.markHomeHintsSeen());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    Widget line(Key key, String text) => Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text(text, key: key, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary, height: 1.3)),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: AppSizes.space8,
+          runSpacing: AppSizes.space8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            ...widget.pills,
+            IconButton(
+              key: const Key('home_hint_button'),
+              tooltip: l.homeHintButton,
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: AppSizes.minTouch, minHeight: AppSizes.minTouch),
+              icon: Icon(Icons.info_outline, size: 20, color: _show ? AppColors.primary : AppColors.textSecondary),
+              onPressed: () => setState(() => _show = !_show),
+            ),
+          ],
+        ),
+        if (_show) ...[
+          line(const Key('home_hint_research'), l.homeHintResearch),
+          line(const Key('home_hint_energy'), l.homeHintEnergy),
+          line(const Key('home_hint_next'), l.homeHintNext),
+        ],
+      ],
     );
   }
 }
