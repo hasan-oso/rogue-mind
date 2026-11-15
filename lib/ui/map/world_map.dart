@@ -128,6 +128,24 @@ class _WorldMapWidgetState extends State<WorldMapWidget> with TickerProviderStat
   /// Full names and full-detail outlines appear once the player zooms in past 1.7x of the fitted view.
   void _onTransform() {
     if (_fitting) return;
+    // G18: a pinch may carry the scale under the smallest zoom (minScale only slows it), which left the map as a small picture in the
+    // corner with an empty sea around it: the scale never goes under the fitted one and the view never leaves the map
+    final m = _transform.value;
+    final scale = m.entry(0, 0);
+    if (_fit0 > 0 && _viewport != Size.zero && scale < _fit0 - 1e-6) {
+      final map = WorldGeometry.size;
+      // keep the point that was at the centre of the view at the centre
+      final cx = (_viewport.width / 2 - m.entry(0, 3)) / scale;
+      final cy = (_viewport.height / 2 - m.entry(1, 3)) / scale;
+      final tx = (_viewport.width / 2 - cx * _fit0).clamp(_viewport.width - map.width * _fit0, 0.0);
+      final ty = (_viewport.height / 2 - cy * _fit0).clamp(_viewport.height - map.height * _fit0, 0.0);
+      _fitting = true;
+      _transform.value = Matrix4.identity()
+        ..translateByDouble(tx, ty, 0, 1)
+        ..scaleByDouble(_fit0, _fit0, 1, 1);
+      _fitting = false;
+      return;
+    }
     // entry(0,0) is the x scale; getMaxScaleOnAxis also counts the z axis (always 1.0), which made every phone (fitted
     // scale 0.39) count as zoomed in: full names and full-detail outlines all the time
     final zoomed = _transform.value.entry(0, 0) > _fit0 * 1.7;
