@@ -1,6 +1,6 @@
 """
 Rogue Mind — Store Graphics (G12).
-  python tool/gen_store_graphics.py icon      -> store/icon-512.png   (add --mipmaps to also rewrite the launcher icons)
+  python tool/gen_store_graphics.py icon      -> runs tool/gen_logo.py (store/icon-512.png from docs/store/brand/rogue-mind-icon-A.svg + launcher icons)
   python tool/gen_store_graphics.py feature   -> store/feature-graphic-1024x500.png (en) and -ar / -tr variants
   python tool/gen_store_graphics.py shots     -> store/screenshots/<lang>/portrait/*.png (1080x1920 frame + caption) from the real
                                                  1920x1080 captures store/screenshots/<lang>/landscape/*.png written by
@@ -50,17 +50,14 @@ def draw_hexagon(draw, center, radius, fill=None, outline=None, width=1):
     draw.polygon(points, fill=fill, outline=outline, width=width)
 
 
-def draw_signal_emblem(draw, cx, cy, radius):
-    draw_hexagon(draw, (cx, cy), radius, fill=CARD_COLOR, outline=ACCENT_CYAN, width=max(2, int(radius * 0.04)))
-    draw_hexagon(draw, (cx, cy), int(radius * 0.8), fill=None, outline=CARD_BORDER, width=max(1, int(radius * 0.02)))
-    for r_scale, angle_span in [(0.25, 60), (0.42, 75), (0.60, 90)]:
-        arc_r = radius * r_scale
-        bbox = [cx - arc_r, cy - arc_r - arc_r * 0.3, cx + arc_r, cy + arc_r - arc_r * 0.3]
-        draw.arc(bbox, start=270 - angle_span // 2, end=270 + angle_span // 2, fill=ACCENT_CYAN, width=max(2, int(radius * 0.05)))
-    draw.ellipse([cx - radius * 0.12, cy - radius * 0.12 + radius * 0.2, cx + radius * 0.12, cy + radius * 0.12 + radius * 0.2], fill=ACCENT_CYAN)
-    w = radius * 0.03
-    draw.line([cx - radius * 0.5, cy + radius * 0.1, cx + radius * 0.5, cy - radius * 0.2], fill=ACCENT_PURPLE, width=max(2, int(w * 1.5)))
-    draw.line([cx - radius * 0.35, cy + radius * 0.25, cx + radius * 0.35, cy - radius * 0.05], fill=ACCENT_PURPLE, width=max(1, int(w)))
+LOGO_PNG = os.path.join(REPO_ROOT, "assets", "icons", "logo.png")  # rounded square rendered from the brand SVG by tool/gen_logo.py
+
+
+def paste_logo(im, cx, cy, radius):
+    logo = Image.open(LOGO_PNG).convert("RGBA")
+    side = int(radius * 2)
+    logo = logo.resize((side, side), Image.Resampling.LANCZOS)
+    im.paste(logo, (int(cx - radius), int(cy - radius)), logo)
 
 
 def is_arabic(text):
@@ -74,24 +71,9 @@ def shape_text(text, lang=None):
 
 
 def generate_icon_512():
-    size = 512
-    im = Image.new("RGB", (size, size), BG_COLOR)
-    draw = ImageDraw.Draw(im)
-    for r in range(60, 260, 40):
-        draw.ellipse([size // 2 - r, size // 2 - r, size // 2 + r, size // 2 + r], outline=(20, 36, 56), width=1)
-    draw_signal_emblem(draw, size // 2, size // 2, radius=190)
-    os.makedirs(STORE_DIR, exist_ok=True)
-    out_path = os.path.join(STORE_DIR, "icon-512.png")
-    im.save(out_path, format="PNG")
-    print(f"Generated: {out_path}")
-    if "--mipmaps" not in sys.argv:
-        return
-    densities = {"mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96, "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192}
-    for folder, dim in densities.items():
-        res_dir = os.path.join(MIPMAP_DIR, folder)
-        os.makedirs(res_dir, exist_ok=True)
-        im.resize((dim, dim), Image.Resampling.LANCZOS).save(os.path.join(res_dir, "ic_launcher.png"), format="PNG")
-    print("Generated Android mipmap launcher icons.")
+    """The icon (store/icon-512.png, docs/store/icon-512.png, launcher mipmaps) is rendered straight from the brand SVG."""
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(REPO_ROOT, "tool", "gen_logo.py")], check=True)
 
 
 def generate_feature_graphic():
@@ -111,7 +93,7 @@ def generate_feature_graphic():
             draw.line([(0, gy), (w, gy)], fill=(18, 32, 52), width=1)
         for gx in range(0, w, 40):
             draw.line([(gx, 0), (gx, h)], fill=(18, 32, 52), width=1)
-        draw_signal_emblem(draw, 804 if rtl else 220, 250, radius=140)
+        paste_logo(im, 804 if rtl else 220, 250, radius=140)
         font_title = get_font("segoeuib.ttf", 80 if rtl else 72)
         font_sub = get_font("segoeuib.ttf", 34)
         t_text, s_text = shape_text(title, lang), shape_text(tagline, lang)

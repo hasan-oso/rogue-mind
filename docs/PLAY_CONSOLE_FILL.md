@@ -140,7 +140,7 @@ Uydurma kurumlarla kurgusal bir hikâye: gerçek şirket yok, gerçek çatışma
 ## 4. الرسومات (من `docs/store/`، مفحوصة بـ `python tool/export_play_assets.py`؛ القائمة الكاملة بالأبعاد والأحجام: `docs/store/MANIFEST.md`)
 | حقل Play | الملف | المواصفة |
 |---|---|---|
-| App icon | `docs/store/icon-512.png` | 512×512 PNG |
+| App icon | `docs/store/icon-512.png` (logo A; brand sources in `docs/store/brand/`, regenerate with `python tool/gen_logo.py`) | 512×512 PNG, full bleed, no alpha |
 | Feature graphic (en / ar / tr) | `docs/store/feature-graphic-en.png` · `-ar.png` · `-tr.png` | 1024×500، 24-bit بلا شفافية |
 | Phone screenshots (لكل لغة، 8) | `docs/store/phone/<en أو ar أو tr>/01…08_*.png` | 1920×1080 أفقية، 24-bit بلا شفافية |
 | 7-inch tablet screenshots (لكل لغة، 3) | `docs/store/tablet7/<lang>/*.png` | 1920×1200 |

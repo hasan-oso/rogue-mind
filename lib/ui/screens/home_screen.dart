@@ -79,29 +79,16 @@ class HomeScreen extends StatelessWidget {
 
                         const Spacer(),
 
-                        // High-tech Cyber Hexagon Emblem & Titles
+                        // Logo & titles
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.all(AppSizes.space16),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: AppColors.surfaceElevated,
-                                border: Border.all(color: AppColors.primary.withValues(alpha: 0.4), width: 2),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.primary.withValues(alpha: 0.15),
-                                    blurRadius: 18,
-                                    spreadRadius: 2,
-                                  ),
-                                ],
-                              ),
-                              child: const Icon(
-                                AppIcons.roleRescuer,
-                                size: 52,
-                                color: AppColors.primary,
-                              ),
+                            Image.asset(
+                              'assets/icons/logo.png',
+                              key: const ValueKey('home_logo'),
+                              width: 88,
+                              height: 88,
+                              filterQuality: FilterQuality.medium,
                             ),
                             const SizedBox(width: AppSizes.space16),
                             Expanded(
