@@ -36,7 +36,7 @@ class LoadingScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SvgIcon('globe', size: 72, color: AppColors.primary),
+                  Image.asset('assets/icons/logo.png', width: 72, height: 72, filterQuality: FilterQuality.medium),
                   const SizedBox(height: AppSizes.space16),
                   Text(
                     l.homeTitle,
