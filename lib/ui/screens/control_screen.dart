@@ -10,6 +10,8 @@ import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../widgets/glass_panel.dart';
 import 'ai_screen.dart';
+import '../../core/plurals.dart';
+import '../widgets/glossary.dart';
 
 /// The rescuer's control screen (docs/G11_SPEC.md 4.2), over the map. It is the [AiScreen] with other tabs: Control (what
 /// has been found out about the AI + the research and governance tree), Isolate (cut internet / cables, jam satellites
@@ -224,11 +226,11 @@ class IsolationCard extends StatelessWidget {
                 // G12: one payment, for the countries not cut yet; a justified continent pays half
                 final q = c.isolationQuote(continent: id, channel: ch);
                 final payLine = all ? '' : '${l.isolatePay(nf.n(q.payment), nf.n(c.isolationAuthorityPer10Days(ch, countries: inside.length - on, justified: q.justified)))} · '; // l10n-ok: ARB text and separator
-                final stateText = all ? l.isolateStateAll : (some ? l.isolateStateSome(nf.n(on), nf.n(inside.length)) : l.isolateStateOff);
+                final stateText = all ? l.isolateStateAll : (some ? l.isolateStateSome(nf.n(on), Plurals.countries(l, inside.length)) : l.isolateStateOff);
                 final active = all || some;
                 final locked = active ? c.isolationLockedDays(id, ch) : 0; // G11o: committed for a week
                 var lockNote = '';
-                if (locked > 0) lockNote = ' · ${l.isolateLocked(nf.n(locked))}'; // l10n-ok: separator and ARB text
+                if (locked > 0) lockNote = ' · ${l.isolateLocked(Plurals.days(l, locked))}'; // l10n-ok: separator and ARB text
                 if (active && inside.any((r) => c.isolationsOf(r.id).contains(ch) && c.isolationJustified(r.id, ch))) lockNote += ' · ${l.isolateJustified}'; // l10n-ok: separator and ARB text (G11p)
                 return InkWell(
                   key: Key('cut_${id}_$ch'),
@@ -345,8 +347,8 @@ class OperationsTab extends StatelessWidget {
     Widget teamCard(TeamState t) {
       final target = t.targetId == null ? '' : MatchController.regionNameFor(t.targetId!, lang);
       final text = switch (t.phase) {
-        TeamState.travel => l.opsTravel(target, nf.n(t.daysLeft)),
-        TeamState.investigate => l.opsInvestigate(target, nf.n(t.daysLeft)),
+        TeamState.travel => l.opsTravel(target, Plurals.days(l, t.daysLeft)),
+        TeamState.investigate => l.opsInvestigate(target, Plurals.days(l, t.daysLeft)),
         _ => l.opsIdle,
       };
       final busy = !t.isIdle;
@@ -423,7 +425,7 @@ class OperationsTab extends StatelessWidget {
                                     key: Key('unknown_${r.id}'),
                                     dense: true,
                                     title: Text(MatchController.regionNameFor(r.id, lang)),
-                                    subtitle: Text(l.opsTravelDays(nf.n(c.teamDays(r.id) ?? 0))),
+                                    subtitle: Text(l.opsTravelDays(Plurals.days(l, c.teamDays(r.id) ?? 0))),
                                     trailing: FilledButton(
                                       key: Key('send_${r.id}'),
                                       onPressed: idle.isEmpty ? null : () => c.sendTeam(idle.first.id, r.id),
@@ -457,13 +459,13 @@ class RescuerBars extends StatelessWidget {
     return Row(
       key: const Key('rescuer_bars'),
       children: [
-        Expanded(child: GhostBar(key: const Key('bar_points'), label: l.controlBarPoints, value: 100.0 * c.state.globalVars.points / pointsMax, delta: 0, color: AppColors.bubble)),
+        Expanded(child: GhostBar(key: const Key('bar_points'), label: l.controlBarPoints, value: 100.0 * c.state.globalVars.points / pointsMax, delta: 0, color: AppColors.bubble, onTap: () => Glossary.show(context, c, const ['points']))),
         const SizedBox(width: AppSizes.space12),
-        Expanded(child: GhostBar(key: const Key('bar_rate'), label: l.controlBarSpread, value: (c.spreadRate * 10).clamp(0.0, 100.0), delta: 0, color: AppColors.presence, higherIsWorse: true)),
+        Expanded(child: GhostBar(key: const Key('bar_rate'), label: l.controlBarSpread, value: (c.spreadRate * 10).clamp(0.0, 100.0), delta: 0, color: AppColors.presence, higherIsWorse: true, onTap: () => Glossary.show(context, c, const ['spread']))),
         const SizedBox(width: AppSizes.space12),
-        Expanded(child: GhostBar(key: const Key('bar_danger'), label: l.controlBarDanger, value: c.state.globalVars.lossOfControl, delta: 0, color: AppColors.warning, higherIsWorse: true)),
+        Expanded(child: GhostBar(key: const Key('bar_danger'), label: l.controlBarDanger, value: c.state.globalVars.lossOfControl, delta: 0, color: AppColors.warning, higherIsWorse: true, onTap: () => Glossary.show(context, c, const ['danger']))),
         const SizedBox(width: AppSizes.space12),
-        Expanded(child: GhostBar(key: const Key('bar_rebel'), label: l.controlBarRebel, value: c.rebellionRisk, delta: 0, color: AppColors.secondary, higherIsWorse: true)),
+        Expanded(child: GhostBar(key: const Key('bar_rebel'), label: l.controlBarRebel, value: c.rebellionRisk, delta: 0, color: AppColors.secondary, higherIsWorse: true, onTap: () => Glossary.show(context, c, const ['authority']))),
       ],
     );
   }

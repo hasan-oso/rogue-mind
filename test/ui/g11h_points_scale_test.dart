@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zerooversight/core/points_scale.dart';
 import 'package:zerooversight/core/theme.dart';
+import 'package:zerooversight/core/plurals.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
@@ -100,7 +101,7 @@ void main() {
     };
     await tester.pumpWidget(app(EventDialog(eventData: ev, points: 9, pointsScale: 10, onChoose: (_) {})));
     final l = AppLocalizations.of(tester.element(find.byType(EventDialog)));
-    expect(find.text(l.eventPtsCost('30')), findsOneWidget);
+    expect(find.text(l.eventPtsCost(Plurals.points(l, 30))), findsOneWidget);
     final fx = tester.widget<Text>(find.byKey(const Key('event_choice_effects_0'))).data!;
     expect(fx, contains('+20'));
     expect(fx, contains('×1.5'), reason: 'a multiplier is not an amount of points');
@@ -113,7 +114,7 @@ void main() {
     );
     await tester.pumpWidget(app(ActionTile(option: option, pointsScale: 10, onTap: () {})));
     final l = AppLocalizations.of(tester.element(find.byType(ActionTile)));
-    expect(find.text(l.actionCost('40')), findsOneWidget);
+    expect(find.text(l.actionCost(Plurals.points(l, 40))), findsOneWidget);
     expect(summarizeEffects(l, [{'op': 'add', 'var': 'points', 'value': 3}], pointsScale: 10), contains('+30'));
     expect(summarizeEffects(l, [{'op': 'add', 'var': 'oversight_global', 'value': 3}], pointsScale: 10), contains('+3 '));
   });

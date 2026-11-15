@@ -7,6 +7,7 @@ import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
 import 'effect_summary.dart';
+import '../../core/plurals.dart';
 
 /// A13 item 7: the adversary's progress, the reasons behind it, and the optional ad spots.
 class AdversarySheet extends StatelessWidget {
@@ -355,7 +356,7 @@ class _ReasonsCard extends StatelessWidget {
     if (trend != null) {
       final delta = trend.$1;
       final sign = delta < 0 ? '−' : '+';
-      trendText = l10n.adversaryTrendText('$sign${nf.d1(delta.abs())}', nf.n(trend.$2));
+      trendText = l10n.adversaryTrendText('$sign${nf.d1(delta.abs())}', Plurals.days(l10n, trend.$2));
       trendColor = delta > 0 ? AppColors.warning : AppColors.success;
     }
 

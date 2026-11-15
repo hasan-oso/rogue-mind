@@ -38,9 +38,9 @@
       "en": "A short ad"
     },
     "ads.first_notice_body": {
-      "ar": "سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X في الزاوية. لا تحتاج إلى تثبيت أي شيء.",
-      "tr": "Kısa bir reklam başlayacak. Sonuna kadar izle, sonra köşedeki X düğmesiyle kapat. Hiçbir şey yüklemen gerekmez.",
-      "en": "A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything."
+      "ar": "سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X. قد يكون الزر في أي زاوية علوية، وقد يتأخر ظهوره بضع ثوانٍ، وقد يتألف الإعلان من أكثر من مقطع. لا تحتاج إلى تثبيت أي شيء.",
+      "tr": "Kısa bir reklam başlayacak. Sonuna kadar izle, sonra X düğmesiyle kapat. Düğme üstteki köşelerden herhangi birinde olabilir, birkaç saniye geç çıkabilir ve reklam birden fazla klipten oluşabilir. Hiçbir şey yüklemen gerekmez.",
+      "en": "A short ad will start. Watch it to the end, then close it with the X button. The button may be in any top corner, may appear a few seconds late, and the ad may be made of more than one clip. You do not need to install anything."
     },
     "pop.capability": {
       "ar": "القدرة",

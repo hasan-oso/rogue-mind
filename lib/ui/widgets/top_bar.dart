@@ -27,7 +27,13 @@ class MatchTopBar extends StatelessWidget {
     this.onLockedSpeed,
     this.fastSpeeds = true,
     this.note,
+    this.onPointsTap,
+    this.onAuthorityTap,
   });
+
+  /// G18: a touch on the points or the authority shows its one-line glossary entry.
+  final VoidCallback? onPointsTap;
+  final VoidCallback? onAuthorityTap;
 
   /// The x2 / x4 buttons (they open with an ad): a lesson leaves them out, it shows no ad at all.
   final bool fastSpeeds;
@@ -152,7 +158,10 @@ class MatchTopBar extends StatelessWidget {
           const SizedBox(width: AppSizes.space8),
 
           if (authority != null) ...[
-            Container(
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onAuthorityTap,
+              child: Container(
               key: const Key('topbar_authority'),
               padding: const EdgeInsets.symmetric(
                 horizontal: 6,
@@ -188,11 +197,15 @@ class MatchTopBar extends StatelessWidget {
                 ],
               ),
             ),
+            ),
             const SizedBox(width: AppSizes.space4),
           ],
 
           // Points pill
-          Container(
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onPointsTap,
+            child: Container(
             key: const Key('topbar_points'),
             padding: const EdgeInsets.symmetric(
               horizontal: AppSizes.space8,
@@ -229,6 +242,7 @@ class MatchTopBar extends StatelessWidget {
                 ),
               ],
             ),
+          ),
           ),
         ],
       ),

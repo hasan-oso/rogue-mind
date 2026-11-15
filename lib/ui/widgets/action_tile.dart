@@ -4,6 +4,7 @@ import '../../core/theme.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../services/match_controller.dart';
+import '../../core/plurals.dart';
 
 /// One action row (D75): name, one plain sentence, the cost, a "harsh" mark, and why it is unavailable when it is.
 /// Used by the region sheet (local actions) and the adversary screen (strategic actions).
@@ -23,7 +24,7 @@ class ActionTile extends StatelessWidget {
       case 'points': // l10n-ok: block code, not text
         return l.actionBlockPoints;
       case 'cooldown': // l10n-ok: block code, not text
-        return l.actionWait(nf.n(o.cooldownLeft));
+        return l.actionWait(Plurals.days(l, o.cooldownLeft));
       case 'once': // l10n-ok: block code, not text
         return l.actionBlockOnce;
       case 'trust': // l10n-ok: block code, not text
@@ -101,7 +102,7 @@ class ActionTile extends StatelessWidget {
                           borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                         ),
                         child: Text(
-                          l.actionCost(nf.n(option.cost * pointsScale)),
+                          l.actionCost(Plurals.points(l, option.cost * pointsScale)),
                           style: const TextStyle(
                             fontSize: AppSizes.fontCaption,
                             fontWeight: FontWeight.bold,

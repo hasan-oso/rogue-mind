@@ -6,6 +6,7 @@ import '../../core/num_format.dart';
 import '../../core/points_scale.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'effect_summary.dart';
+import '../../core/plurals.dart';
 
 /// The three visual states of an ability node.
 enum _NodeState { locked, available, active }
@@ -518,7 +519,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                 )
               else
                 Text(
-                  l10n.abilitiesPts(nf.n(cost * _pts)),
+                  l10n.abilitiesPts(Plurals.points(l10n, cost * _pts)),
                   style: TextStyle(
                     fontSize: AppSizes.fontCaption,
                     fontWeight: FontWeight.bold,
@@ -596,11 +597,11 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
       final value = (action['value'] as num?) ?? 0;
       final label = effectVarLabel(l10n, (action['var'] as String?) ?? '', regional: true);
       final x = '${nf.signed(value)} $label';
-      final c = nf.n(((action['costPoints'] as num?) ?? 0) * _pts);
-      final d = nf.n((action['cooldownDays'] as num?) ?? 0);
+      final c = ((action['costPoints'] as num?) ?? 0) * _pts;
+      final d = (action['cooldownDays'] as num?) ?? 0;
       actionLine = action['adjacencyRequired'] == true
-          ? l10n.abilitiesActionLineAdjacent(x, c, d)
-          : l10n.abilitiesActionLine(x, c, d);
+          ? l10n.abilitiesActionLineAdjacent(x, Plurals.points(l10n, c), Plurals.days(l10n, d))
+          : l10n.abilitiesActionLine(x, Plurals.points(l10n, c), Plurals.days(l10n, d));
     }
 
     final nothingToShow = effects.isEmpty && rateLines.isEmpty && actionLine == null;
@@ -647,12 +648,17 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
                         ),
                       ),
                       const Spacer(),
-                      Text(
-                        l10n.abilitiesPts(nf.n(cost * _pts)),
-                        style: const TextStyle(
-                          fontSize: AppSizes.fontTitle,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.bubble,
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown, // G18: "10 points" is longer than "10": it shrinks, never overflows
+                          child: Text(
+                            l10n.abilitiesPts(Plurals.points(l10n, cost * _pts)),
+                            style: const TextStyle(
+                              fontSize: AppSizes.fontTitle,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.bubble,
+                            ),
+                          ),
                         ),
                       ),
                     ],
@@ -744,7 +750,7 @@ class _AbilitiesSheetState extends State<AbilitiesSheet> {
         break;
       case _NodeState.available:
         if (widget.points < cost) {
-          label = l10n.abilitiesBtnNeedMore(nf.n(((cost - widget.points) * _pts).ceil()));
+          label = l10n.abilitiesBtnNeedMore(Plurals.points(l10n, ((cost - widget.points) * _pts).ceil()));
         } else {
           label = l10n.abilitiesBtnActivate(nf.n(cost * _pts));
           enabled = true;

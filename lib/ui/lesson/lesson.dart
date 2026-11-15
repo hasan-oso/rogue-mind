@@ -256,8 +256,13 @@ class LessonController extends ChangeNotifier {
   /// Begins the first step.
   void begin() => _enter();
 
+  /// G18: a step's button takes no touch for this long after the step appears (a tap meant for the previous step cannot skip this one).
+  static int settleMs = 450;
+  DateTime _enteredAt = DateTime.fromMillisecondsSinceEpoch(0);
+
   void _enter() {
     _entered = true;
+    _enteredAt = DateTime.now();
     final s = step;
     ctx._revealed.clear();
     s.onEnter?.call(ctx);
@@ -295,6 +300,7 @@ class LessonController extends ChangeNotifier {
   /// The "Got it" button of an explaining step.
   void gotIt() {
     if (_ended || _closing || _pending || step.isAction) return;
+    if (DateTime.now().difference(_enteredAt).inMilliseconds < settleMs) return;
     advance();
   }
 

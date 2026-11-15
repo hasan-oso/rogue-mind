@@ -8,7 +8,7 @@
 |---|---|
 | معرّف الحزمة | `com.zirave.roguemind` |
 | الملف | `build\app\outputs\bundle\release\app-release.aab` |
-| versionName / versionCode | `1.0.0-test` / **145** |
+| versionName / versionCode | `1.0.0-test` / **147** |
 | الحجم | 52,672,570 بايت (≈ 50.2 MB) |
 | SHA-256 (أول 16) | `1489A096F35305DF` |
 | الإعلانات | وحدات Google **التجريبية** فقط (`ADS_MODE=test`، `ALLOW_LIVE=NO`) |
@@ -86,8 +86,8 @@
   Releases tab: [ Create new release ]
 ```
 1. «Create new release».
-2. في «App bundles» اسحب `app-release.aab` (القسم 0). ستظهر بعد الرفع: `Version code 145`، `Version name 1.0.0-test`، `Package name com.zirave.roguemind`، `Supported devices` (≈ آلاف الأجهزة).
-3. «Release name»: يُملأ تلقائياً `145 (1.0.0-test)`؛ اتركه.
+2. في «App bundles» اسحب `app-release.aab` (القسم 0). ستظهر بعد الرفع: `Version code 147`، `Version name 1.0.0-test`، `Package name com.zirave.roguemind`، `Supported devices` (≈ آلاف الأجهزة).
+3. «Release name»: يُملأ تلقائياً `147 (1.0.0-test)`؛ اتركه.
 4. «Release notes» (انسخ كما هي):
 ```
 <en-US>

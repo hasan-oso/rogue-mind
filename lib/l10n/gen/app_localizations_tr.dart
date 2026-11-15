@@ -79,7 +79,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String homeStreak(Object n) {
-    return '$n günlük seri';
+    return '$n seri';
   }
 
   @override
@@ -170,7 +170,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statLossOfControl => 'Kontrol Kaybı';
 
   @override
-  String get statPublicTrust => 'Kamu Güveni';
+  String get statPublicTrust => 'Güven';
 
   @override
   String get statOversightGlobal => 'Gözetim';
@@ -182,7 +182,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statAiStealth => 'Gizlilik';
 
   @override
-  String get statAttention => 'Dikkat';
+  String get statAttention => 'Dünya dikkati';
 
   @override
   String get statContainmentProgress => 'Sınırlama';
@@ -191,7 +191,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statAutonomyProgress => 'Özerklik';
 
   @override
-  String get statCountermeasureProgress => 'Karşı Önlemler';
+  String get statCountermeasureProgress => 'İnsan kuşatması';
 
   @override
   String get regionAiPresence => 'Varlık';
@@ -232,7 +232,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String regionActionCooldown(Object n) {
-    return '$n gün sonra hazır';
+    return '$n sonra hazır';
   }
 
   @override
@@ -282,7 +282,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String eventCost(Object n) {
-    return 'Maliyet: $n puan';
+    return 'Maliyet: $n';
   }
 
   @override
@@ -293,7 +293,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String eventUpcoming(Object n) {
-    return '$n gün sonra kriz';
+    return '$n sonra kriz';
   }
 
   @override
@@ -349,7 +349,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String bubblePoints(Object n) {
-    return '+$n puan';
+    return '+$n';
   }
 
   @override
@@ -428,7 +428,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adHookResearchBoost => 'Puan Desteği';
 
   @override
-  String get adHookDelayOpponent => 'Rakibi Geciktir';
+  String get adHookDelayOpponent => 'Rakibi 7 gün geciktir';
 
   @override
   String get adHookIntelReport => 'İstihbarat Raporu';
@@ -446,7 +446,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get adAdvisorDesc => '3 dakika boyunca +%30 puan';
 
   @override
-  String get adDoubleReward => 'Ödülü İkiye Katla';
+  String get adDoubleReward => 'Ödülü ikiye katla';
 
   @override
   String get adSecondChance => 'İkinci Şans';
@@ -597,7 +597,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String effectDays(Object n) {
-    return '$n gün';
+    return '$n';
   }
 
   @override
@@ -623,12 +623,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String actionCost(Object n) {
-    return '$n puan';
+    return '$n';
   }
 
   @override
   String actionWait(Object n) {
-    return '$n gün bekle';
+    return '$n bekle';
   }
 
   @override
@@ -662,7 +662,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get newslogKindBreach => 'İlk iz';
 
   @override
-  String get topbarUndetected => 'Henüz keşfedilmedi: dikkat';
+  String get topbarUndetected => 'Henüz keşfedilmedi: dünya dikkati';
 
   @override
   String get startChooseTitle => 'Başlangıç bölgeni seç';
@@ -839,7 +839,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get setupLabHint =>
-      'Her yuva için bir seçenek seç. Seçmeden de başlayabilirsin.';
+      'Her yuva için bir seçenek seç (isteğe bağlı):\nBaşlangıç: maçın başında kazandığın puan ya da ülkeler.\nPuanlar: daha çok gelir ya da ucuz yetenekler.\nGüvenlik: işler kötüleşirse koruma.\nHız: daha yavaş rakip ya da daha hızlı ilerleme.\nBilgi: erken uyarı ve daha geniş görüş.';
 
   @override
   String setupLabCost(Object n) {
@@ -969,7 +969,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aiStatStealth => 'Gizlilik';
 
   @override
-  String get aiStatAttention => 'Dünyanın dikkati';
+  String get aiStatAttention => 'Dünya dikkati';
 
   @override
   String get aiStatAutonomy => 'Özerklik · nihai hedefin';
@@ -978,7 +978,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aiBarSpread => 'Yayılma';
 
   @override
-  String get aiBarVisibility => 'Görünürlük';
+  String get aiBarVisibility => 'Dünya dikkati';
 
   @override
   String get aiBarCapability => 'Yetenek (gücün)';
@@ -1001,7 +1001,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String aiCost(Object n) {
-    return '$n puan';
+    return '$n';
   }
 
   @override
@@ -1022,7 +1022,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String aiLiquidityWait(Object n) {
-    return 'Likidite $n gün sonra';
+    return 'Likidite $n sonra';
   }
 
   @override
@@ -1193,12 +1193,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String opsTravel(Object region, Object d) {
-    return '$region bölgesine gidiyor: $d gün';
+    return '$region bölgesine gidiyor: $d';
   }
 
   @override
   String opsInvestigate(Object region, Object d) {
-    return '$region bölgesini araştırıyor: $d gün';
+    return '$region bölgesini araştırıyor: $d';
   }
 
   @override
@@ -1209,7 +1209,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String opsTravelDays(Object n) {
-    return '$n gün';
+    return '$n';
   }
 
   @override
@@ -1321,7 +1321,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String rworldDataUnknown(Object n) {
-    return '$n ülke hâlâ bilinmiyor (???)';
+    return '$n hâlâ bilinmiyor (???)';
   }
 
   @override
@@ -1332,7 +1332,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rworldKnown => 'Araştırılan ülkeler';
 
   @override
-  String get energyFreeDay => 'İlk gün bedava';
+  String get energyFreeDay => 'İlk gün: sınırsız maç';
 
   @override
   String energyNext(Object time) {
@@ -1434,13 +1434,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scenRoleRogue => 'Yapay zekâ';
 
   @override
-  String get setupTrial => 'Reklamla bir kez dene';
+  String get setupTrial => 'Türü tek maç için dene (reklam)';
 
   @override
   String get setupTrialOn => 'Tek maçlık deneme';
 
   @override
-  String get setupEnergyNeeded => 'Maçı başlatacak enerji yok';
+  String get setupEnergyNeeded =>
+      'Maçı başlatacak enerji yok: yenilenmesini bekle ya da reklamla doldur';
 
   @override
   String get setupBorrowPick =>
@@ -1531,7 +1532,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String adPlusPoints(Object n) {
-    return '+$n puan';
+    return '+$n';
   }
 
   @override
@@ -1585,7 +1586,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String aiworldContainEta(Object n) {
-    return 'Tahmini süre: $n gün';
+    return 'Tahmini süre: $n';
   }
 
   @override
@@ -1599,18 +1600,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get windowDiscoveryRogue =>
-      'Dünya seni fark etti. Artık insanlar peşinde: izlerini sil ya da hızlan.';
+      'Dünya seni fark etti ve insanlar seni sınırlamaya başladı.\nŞimdi: «Yapay zekâ»yı, sonra «Direnç»i aç ve dünya dikkatini düşürmek için gizlilik yetenekleri al, ya da «Yayılma» ile daha hızlı ilerle.\nHiçbir şey yapmazsan: insan kuşatması her gün ilerler, sonunda seni durdururlar.';
 
   @override
   String get windowDiscoveryRescuer =>
-      'Sistem tespit edildi ve artık izleniyor: özerkliğe ulaşmadan kuşat.';
+      'Yapay zekâ tespit edildi ve özerkliğe doğru ilerliyor.\nŞimdi: «Kontrol»ü aç; «Operasyonlar»dan ülkeleri açmak için ekip gönder, «Yalıtım»dan bağlantıları kes.\nHiçbir şey yapmazsan: yapay zekâ yayılmaya devam eder, otoriten düşer ve kaybedersin.';
 
   @override
   String get isolateStateAll => 'Tüm ülkeler';
 
   @override
   String isolateStateSome(Object n, Object m) {
-    return '$n / $m ülke';
+    return '$n / $m';
   }
 
   @override
@@ -1728,7 +1729,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String worldtabsDownDelay(Object n) {
-    return 'Gecikme etkin: $n gün kaldı';
+    return 'Gecikme etkin: $n kaldı';
   }
 
   @override
@@ -1802,7 +1803,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String worldtabsAiRate(Object n) {
-    return 'Hız: günde $n puan';
+    return 'Hız: günde $n';
   }
 
   @override
@@ -1829,7 +1830,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get learnCardRescuerBody =>
-      'Yapay zekâyı araştır, yalıt, sınırla. Otoriteyi, ekipleri ve kesintileri öğren.';
+      'Kurtarıcı ol: yapay zekâyı araştırma ekipleriyle bul, bağlantılarını kes. «Otorite» insanların sana güvenidir, biterse kaybedersin; «ekipler» ülkelere gönderdiklerindir.';
 
   @override
   String get learnOpenTitle => 'Kurtarıcı açıldı';
@@ -1845,7 +1846,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String isolateLocked(Object n) {
-    return '$n gün bağlı';
+    return '$n bağlı';
   }
 
   @override
@@ -1911,11 +1912,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lessonANode =>
-      'Parlayan düğüme dokun. Bu bir yetenek: fiyatı ve etkisi yanda görünür.';
+      'Parlayan düğüme dokun. Bu bir yetenek: bedeli ve etkisi görünür. İlk olarak onu seçtik: komşu ülkeye geçmek büyümenin ve daha çok puan kazanmanın en hızlı yolu.';
 
   @override
   String lessonAUpgrade(Object price) {
-    return 'Aşağıdaki üç çubuk bu yeteneğin neyi değiştireceğini gösterir: ne kadar yayıldığını, ne kadar göründüğünü ve ne kadar güçlü olduğunu. Bedeli $price puan. «Geliştir»e bas.';
+    return 'Aşağıdaki üç çubuk bu yeteneğin neyi değiştireceğini gösterir: ne kadar yayıldığını, dünyanın seni ne kadar fark ettiğini ve ne kadar güçlü olduğunu. Bedeli $price. «Geliştir»e bas.';
   }
 
   @override
@@ -1934,7 +1935,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String lessonAStrike(Object days) {
-    return 'Bazen insanlar büyük bir saldırı hazırlar. Vurmadan $days gün önce burada bir uyarı başlığı çıkar. Oku ve hazırlan.';
+    return 'Bazen insanlar büyük bir saldırı hazırlar. Vurmadan $days önce burada bir uyarı başlığı çıkar. Oku ve hazırlan.';
   }
 
   @override
@@ -1973,12 +1974,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String lessonRResult(Object days, Object country) {
-    return '$days gün sonra ekibin $country ülkesine ulaştı. Artık gizem değil: yapay zekânın orada ne kadar yayıldığını görebilirsin.';
+    return '$days sonra ekibin $country ülkesine ulaştı. Artık gizem değil: yapay zekânın orada ne kadar yayıldığını görebilirsin.';
   }
 
   @override
   String lessonRIsolate(Object pay, Object auth) {
-    return 'Yapay zekânın geçmesini engellemek için bu kıtanın bağlantılarını kesebilirsin. Karttaki satırı oku: $pay puan bir kez, otorite −$auth / 10 gün. Yalıtmak için dokun.';
+    return 'Yapay zekânın geçmesini engellemek için bu kıtanın bağlantılarını kesebilirsin. Karttaki satırı oku: $pay bir kez, otorite −$auth / 10 gün. Yalıtmak için dokun.';
   }
 
   @override
@@ -1989,7 +1990,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String lessonRBuy(Object price) {
-    return 'Onu $price puana satın al. Bu yetenekler yapay zekâyı sınırlamana ve insanları sakinleştirmene yardım eder.';
+    return 'Onu $price karşılığında satın al. İlk olarak onu seçtik: insanları sakinleştirir, otoriteni korur ve yapay zekâyı sınırlamayı kolaylaştırır.';
   }
 
   @override
@@ -2065,7 +2066,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeHintEnergy =>
-      'Enerji: her maç bir tane harcar, 30 dakikada bir yenilenir';
+      'Enerji: her maç bir tane harcar, 30 dakikada bir yenilenir. Biterse bekle ya da reklamla doldur.';
 
   @override
   String get homeHintNext => 'Sonraki: yeni bir enerjinin ne zaman döneceği';
@@ -2083,7 +2084,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get adsFirstNoticeBody =>
-      'Kısa bir reklam başlayacak. Sonuna kadar izle, sonra köşedeki X düğmesiyle kapat. Hiçbir şey yüklemen gerekmez.';
+      'Kısa bir reklam başlayacak. Sonuna kadar izle, sonra X düğmesiyle kapat. Düğme üstteki köşelerden herhangi birinde olabilir, birkaç saniye geç çıkabilir ve reklam birden fazla klipten oluşabilir. Hiçbir şey yüklemen gerekmez.';
 
   @override
   String get popCapability => 'Yetenek';
@@ -2092,7 +2093,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get popStealth => 'Gizlilik';
 
   @override
-  String get popAttention => 'Dikkat';
+  String get popAttention => 'Dünya dikkati';
 
   @override
   String get popAutonomy => 'Özerklik';
@@ -2117,6 +2118,126 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get popAuthority => 'Yetki';
+
+  @override
+  String get matchPausedTitle => 'Maç duraklatıldı';
+
+  @override
+  String get matchPausedBody =>
+      'Uygulamadan çıktın ya da ekran kapandı, saat durdu. Hazır olunca «Devam et»e bas.';
+
+  @override
+  String get matchContinueBtn => 'Devam et';
+
+  @override
+  String get lessonEndTitle => 'Ders bitti';
+
+  @override
+  String get lessonEndBody =>
+      'Ders bitti. Sonu görebilmen için kalan günleri hızlandıracağız.';
+
+  @override
+  String get lessonEndBtn => 'Haydi';
+
+  @override
+  String get windowDiscoveryRescuerTitle => 'Yapay zekâ tespit edildi';
+
+  @override
+  String get homeLabLine => 'Laboratuvar: maçtan önce bir özellik hazırla';
+
+  @override
+  String get glossClose => 'Tamam';
+
+  @override
+  String get glossUpGood => 'Artması senin lehine';
+
+  @override
+  String get glossUpBad => 'Artması senin aleyhine';
+
+  @override
+  String get glossSpread => 'Yayılma: yapay zekânın ulaştığı ülkelerin oranı.';
+
+  @override
+  String get glossPresence => 'Varlık: yapay zekânın tek bir ülkedeki gücü.';
+
+  @override
+  String get glossAttention =>
+      'Dünya dikkati: insanların yapay zekâyı ne kadar fark ettiği.';
+
+  @override
+  String get glossCapability =>
+      'Yetenek: yapay zekânın şu anki gücü; her şeyi hızlandırır.';
+
+  @override
+  String get glossStealth =>
+      'Gizlilik: yapay zekânın izlerini insanlardan ne kadar sakladığı.';
+
+  @override
+  String get glossAutonomy =>
+      'Özerklik: yapay zekânın nihai hedefine ilerlemesi; %100\'de kazanır.';
+
+  @override
+  String get glossOversight =>
+      'Gözetim: hükümetlerin ve kurumların yapay zekâyı ne kadar izlediği.';
+
+  @override
+  String get glossTrust => 'Güven: insanların güven düzeyi.';
+
+  @override
+  String get glossHumanContainment =>
+      'İnsan kuşatması: insanların yapay zekâyı durdurmaya ilerlemesi; %100\'de kaybedersin.';
+
+  @override
+  String get glossContainment =>
+      'Sınırlama: yapay zekâyı sınırlamadaki ilerlemen; %100\'de kazanırsın.';
+
+  @override
+  String get glossDanger =>
+      'Tehlike: yapay zekânın kaçmaya ne kadar yaklaştığı; %80\'de kaybedersin.';
+
+  @override
+  String get glossAuthority =>
+      'Otorite: insanların harekete geçme gücüne güveni; sıfırda kaybedersin.';
+
+  @override
+  String get glossPoints => 'Puan: yeteneklere ve eylemlere harcarsın.';
+
+  @override
+  String get resultNoteAutonomy =>
+      'Özerklik, ülke sayısıyla değil yeteneklerinin ilerlemesiyle ölçülür; bu yüzden tek bir ülkedeyken bile %100 olabilir.';
+
+  @override
+  String get resultNoteContainment =>
+      '%100 sınırlama, ilerlemenin tamamlandığı anlamına gelir; sınırlanan ülke sayısı değil.';
+
+  @override
+  String get adsConfirmTitle => 'Kısa reklam';
+
+  @override
+  String adsConfirmSpeed(Object x) {
+    return 'Yalnızca bu maç için $x hız, kısa bir reklamdan sonra.';
+  }
+
+  @override
+  String get adsConfirmWatch => 'Reklamı izle';
+
+  @override
+  String get adsConfirmNo => 'Hayır';
+
+  @override
+  String adsDoubleFromTo(Object a, Object b) {
+    return '+$a → +$b';
+  }
+
+  @override
+  String get hintDismiss => 'Anladım';
+
+  @override
+  String get glossaryTapHint => 'Anlamını görmek için bir göstergeye dokun';
+
+  @override
+  String get setupTypeTapHint =>
+      'Açıklamasını okumak için bir türe dokun, kilitli olsa bile';
 
   @override
   String abilitiesTabCount(Object a, Object b) {
@@ -2147,7 +2268,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String abilitiesBtnNeedMore(Object n) {
-    return '$n puan daha gerekli';
+    return '$n daha gerekli';
   }
 
   @override
@@ -2225,7 +2346,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String abilitiesRateCmReducePct(Object n) {
-    return '−$n% karşı önlem ilerlemesi';
+    return '−%$n insan kuşatmasının ilerlemesi';
   }
 
   @override
@@ -2240,12 +2361,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String abilitiesActionLine(Object x, Object cost, Object days) {
-    return 'Hedefli eylemin kilidini açar: tek bir bölgede $x. Maliyet: $cost puan, bekleme süresi: $days gün.';
+    return 'Hedefli eylemin kilidini açar: tek bir bölgede $x. Maliyet: $cost, bekleme süresi: $days.';
   }
 
   @override
   String abilitiesActionLineAdjacent(Object x, Object cost, Object days) {
-    return 'Hedefli eylemin kilidini açar: komşu bir bölgede $x. Maliyet: $cost puan, bekleme süresi: $days gün.';
+    return 'Hedefli eylemin kilidini açar: komşu bir bölgede $x. Maliyet: $cost, bekleme süresi: $days.';
   }
 
   @override
@@ -2259,7 +2380,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kontrol kaybı (yapay zekânın hâkimiyeti)';
 
   @override
-  String get adversaryProgressRogue => 'Karşı önlemler';
+  String get adversaryProgressRogue => 'İnsan kuşatması';
 
   @override
   String adversaryLimitLabel(Object n) {
@@ -2282,7 +2403,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String adversaryTrendText(Object n, Object d) {
-    return '$d günde $n%';
+    return '$d içinde $n%';
   }
 
   @override
@@ -2445,7 +2566,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String abilitiesPts(Object n) {
-    return '$n PUAN';
+    return '$n';
   }
 
   @override
@@ -2463,7 +2584,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String eventPtsCost(Object n) {
-    return '$n PUAN';
+    return '$n';
   }
 
   @override
@@ -2548,10 +2669,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get resultRewardsEarned => 'Kazanılan Ödüller';
 
   @override
-  String get resultDoubleBtn => 'ÖDÜLLERİ İKİYE KATLA';
+  String get resultDoubleBtn => 'Ödülü ikiye katla';
 
   @override
-  String get resultSecondChanceBtn => 'İKİNCİ ŞANS';
+  String get resultSecondChanceBtn => 'İkinci şans (maçı 15 gün geri alır)';
 
   @override
   String get resultContinueBtn => 'ÜSSE DÖN';

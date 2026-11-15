@@ -14,6 +14,7 @@ import '../../services/match_controller.dart';
 import '../map/world_geometry.dart';
 import 'glass_panel.dart';
 import 'hook_ad_button.dart';
+import '../../core/plurals.dart';
 
 /// G11m: the pieces the two World screens share (the AI's [WorldSheet] and the rescuer's RescuerWorldScreen): the tab button, the
 /// mini map, the presence-over-days chart, the two "what speeds it up / slows it down" lines and the "delay the opponent" button.
@@ -339,7 +340,6 @@ class NotesCard extends StatelessWidget {
 
 /// The ARB text of a [ContainmentNotes] pair.
 ({String up, String down}) noteTexts(AppLocalizations l, ContainmentNotes n, {required bool rescuer}) {
-  final nf = NumFmt.latin();
   return (
     up: switch (n.up) {
       SpeedUp.attentionHigh => l.worldtabsUpAttention,
@@ -349,7 +349,7 @@ class NotesCard extends StatelessWidget {
       SpeedUp.nothing => l.worldtabsUpNothing,
     },
     down: switch (n.down) {
-      SlowDown.delayActive => l.worldtabsDownDelay(nf.n(n.delayDays)),
+      SlowDown.delayActive => l.worldtabsDownDelay(Plurals.days(l, n.delayDays)),
       SlowDown.stealthHigh => rescuer ? l.worldtabsDownStealthRescuer : l.worldtabsDownStealthAi,
       SlowDown.worldCalm => l.worldtabsDownCalm,
       SlowDown.manyUnknown => l.worldtabsDownUnknown,

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "note": "G18: glossary lines, discovery window title of the rescuer, ad confirm, result notes.",
+  "keys": {
+    "window.discovery_rescuer_title": {
+      "ar": "رُصد الذكاء",
+      "tr": "Yapay zekâ tespit edildi",
+      "en": "The AI was spotted"
+    },
+    "home.lab_line": {
+      "ar": "المختبر: جهّز ميزة قبل المباراة",
+      "tr": "Laboratuvar: maçtan önce bir özellik hazırla",
+      "en": "Lab: prepare a feature before the match"
+    },
+    "gloss.close": {
+      "ar": "حسناً",
+      "tr": "Tamam",
+      "en": "OK"
+    },
+    "gloss.up_good": {
+      "ar": "ارتفاعه في صالحك",
+      "tr": "Artması senin lehine",
+      "en": "Higher is in your favour"
+    },
+    "gloss.up_bad": {
+      "ar": "ارتفاعه ضدك",
+      "tr": "Artması senin aleyhine",
+      "en": "Higher is against you"
+    },
+    "gloss.spread": {
+      "ar": "الانتشار: نسبة بلدان العالم التي وصل إليها الذكاء.",
+      "tr": "Yayılma: yapay zekânın ulaştığı ülkelerin oranı.",
+      "en": "Spread: the share of the world's countries the AI has reached."
+    },
+    "gloss.presence": {
+      "ar": "الحضور: قوة الذكاء في بلد واحد.",
+      "tr": "Varlık: yapay zekânın tek bir ülkedeki gücü.",
+      "en": "Presence: the AI's strength in one country."
+    },
+    "gloss.attention": {
+      "ar": "انتباه العالم: كم يلاحظ الناس الذكاء ويتحدثون عنه.",
+      "tr": "Dünya dikkati: insanların yapay zekâyı ne kadar fark ettiği.",
+      "en": "World attention: how much people notice the AI and talk about it."
+    },
+    "gloss.capability": {
+      "ar": "القدرة: قوة الذكاء الحالية؛ تسرّع كل شيء.",
+      "tr": "Yetenek: yapay zekânın şu anki gücü; her şeyi hızlandırır.",
+      "en": "Capability: the AI's current power; it speeds everything up."
+    },
+    "gloss.stealth": {
+      "ar": "التخفي: مدى إخفاء الذكاء لآثاره عن البشر.",
+      "tr": "Gizlilik: yapay zekânın izlerini insanlardan ne kadar sakladığı.",
+      "en": "Stealth: how well the AI hides its tracks from humans."
+    },
+    "gloss.autonomy": {
+      "ar": "الاستقلال: تقدّم الذكاء نحو هدفه النهائي؛ عند 100% يفوز.",
+      "tr": "Özerklik: yapay zekânın nihai hedefine ilerlemesi; %100'de kazanır.",
+      "en": "Autonomy: the AI's progress to its final goal; at 100% it wins."
+    },
+    "gloss.oversight": {
+      "ar": "الرقابة: مدى مراقبة الحكومات والمؤسسات للذكاء.",
+      "tr": "Gözetim: hükümetlerin ve kurumların yapay zekâyı ne kadar izlediği.",
+      "en": "Oversight: how closely governments and institutions watch the AI."
+    },
+    "gloss.trust": {
+      "ar": "الثقة: مدى ثقة الناس بالذكاء وبالجهات التي تواجهه.",
+      "tr": "Güven: insanların güven düzeyi.",
+      "en": "Trust: how much people trust."
+    },
+    "gloss.human_containment": {
+      "ar": "احتواء البشر: تقدّم البشر نحو إيقاف الذكاء؛ عند 100% يخسر.",
+      "tr": "İnsan kuşatması: insanların yapay zekâyı durdurmaya ilerlemesi; %100'de kaybedersin.",
+      "en": "Human containment: humanity's progress to stop the AI; at 100% you lose."
+    },
+    "gloss.containment": {
+      "ar": "الاحتواء: تقدّمك نحو احتواء الذكاء؛ عند 100% تفوز.",
+      "tr": "Sınırlama: yapay zekâyı sınırlamadaki ilerlemen; %100'de kazanırsın.",
+      "en": "Containment: your progress to contain the AI; at 100% you win."
+    },
+    "gloss.danger": {
+      "ar": "الخطر: مدى اقتراب الذكاء من الإفلات؛ عند 80% تخسر.",
+      "tr": "Tehlike: yapay zekânın kaçmaya ne kadar yaklaştığı; %80'de kaybedersin.",
+      "en": "Danger: how close the AI is to breaking free; at 80% you lose."
+    },
+    "gloss.authority": {
+      "ar": "السلطة: ثقة الناس بقدرتك على التصرف؛ عند الصفر تخسر.",
+      "tr": "Otorite: insanların harekete geçme gücüne güveni; sıfırda kaybedersin.",
+      "en": "Authority: people's trust in your power to act; at zero you lose."
+    },
+    "gloss.points": {
+      "ar": "النقاط: تنفقها على القدرات والإجراءات.",
+      "tr": "Puan: yeteneklere ve eylemlere harcarsın.",
+      "en": "Points: you spend them on abilities and actions."
+    },
+    "result.note_autonomy": {
+      "ar": "الاستقلال يُقاس بتقدّم قدراتك لا بعدد البلدان؛ لذلك قد يبلغ 100% وأنت في بلد واحد فقط.",
+      "tr": "Özerklik, ülke sayısıyla değil yeteneklerinin ilerlemesiyle ölçülür; bu yüzden tek bir ülkedeyken bile %100 olabilir.",
+      "en": "Autonomy is measured by the progress of your abilities, not by the number of countries; so it can reach 100% with just one country."
+    },
+    "result.note_containment": {
+      "ar": "الاحتواء 100% يعني اكتمال تقدّم الاحتواء، وليس عدد البلدان المحتواة.",
+      "tr": "%100 sınırlama, ilerlemenin tamamlandığı anlamına gelir; sınırlanan ülke sayısı değil.",
+      "en": "100% containment means the containment progress is complete, not the number of contained countries."
+    },
+    "ads.confirm_title": {
+      "ar": "إعلان قصير",
+      "tr": "Kısa reklam",
+      "en": "A short ad"
+    },
+    "ads.confirm_speed": {
+      "ar": "سرعة {x} لهذه المباراة فقط، بعد إعلان قصير.",
+      "tr": "Yalnızca bu maç için {x} hız, kısa bir reklamdan sonra.",
+      "en": "{x} speed for this match only, after a short ad."
+    },
+    "ads.confirm_watch": {
+      "ar": "شاهد الإعلان",
+      "tr": "Reklamı izle",
+      "en": "Watch the ad"
+    },
+    "ads.confirm_no": {
+      "ar": "لا",
+      "tr": "Hayır",
+      "en": "No"
+    },
+    "ads.double_from_to": {
+      "ar": "من +{a} إلى +{b}",
+      "tr": "+{a} → +{b}",
+      "en": "from +{a} to +{b}"
+    },
+    "hint.dismiss": {
+      "ar": "فهمت",
+      "tr": "Anladım",
+      "en": "Got it"
+    },
+    "glossary.tap_hint": {
+      "ar": "المس أي مؤشر لتعرف معناه",
+      "tr": "Anlamını görmek için bir göstergeye dokun",
+      "en": "Tap any indicator to see what it means"
+    },
+    "setup.type_tap_hint": {
+      "ar": "المس أي نوع لتقرأ وصفه، حتى المقفل منها",
+      "tr": "Açıklamasını okumak için bir türe dokun, kilitli olsa bile",
+      "en": "Touch any type to read what it is, even a locked one"
+    }
+  }
+}

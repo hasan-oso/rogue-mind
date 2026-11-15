@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zerooversight/core/svg_icon.dart';
 import 'package:zerooversight/core/theme.dart';
+import 'package:zerooversight/core/plurals.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
@@ -159,7 +160,7 @@ void main() {
     await tester.pump();
     expect((tester.widget<Text>(find.byKey(const Key('ai_detail_name')))).data, contains('نسخ'));
     final cost = c.abilityCost('g_rep_1');
-    expect(find.text('$cost نقطة'), findsOneWidget);
+    expect(find.text(Plurals.points(AppLocalizations.of(tester.element(find.byType(AiScreen))), cost)), findsOneWidget);
     expect(find.byKey(const Key('ghost_piece')), findsWidgets, reason: 'the ghost shows the expected effect before buying');
 
     // g_rep_2 is locked until g_rep_1 is owned: the upgrade button is not offered for it

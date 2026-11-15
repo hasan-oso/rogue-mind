@@ -243,7 +243,7 @@ void main() {
       await pumpResult(tester, c, ending: 'win')();
       final research = ProgressService.instance.research;
 
-      await tester.tap(find.text(AppLocalizations.of(tester.element(find.byType(MatchResultScreen))).resultDoubleBtn));
+      await tester.tap(find.byKey(const Key('result_double_label')));
       await frames(tester);
 
       expect(ProgressService.instance.research, research);
@@ -255,13 +255,12 @@ void main() {
       final c = controllerAt();
       await pumpResult(tester, c, ending: 'win')();
       final research = ProgressService.instance.research;
-      final label = AppLocalizations.of(tester.element(find.byType(MatchResultScreen))).resultDoubleBtn;
 
-      await tester.tap(find.text(label));
+      await tester.tap(find.byKey(const Key('result_double_label')));
       await frames(tester);
 
       expect(ProgressService.instance.research, greaterThan(research));
-      expect(find.text(label), findsNothing); // the button is gone: once per match
+      expect(find.byKey(const Key('result_double_label')), findsNothing); // the button is gone: once per match
       await leave(tester);
     });
   });

@@ -165,8 +165,17 @@ class _NewGameScreenState extends State<NewGameScreen> {
                       const SizedBox(width: AppSizes.space16),
                       for (var i = 0; i < steps.length; i++) ...[
                         Expanded(
-                          child: Container(
+                          child: GestureDetector(
+                            // G18: the pills answer the first touch (a step is reached by touching its name)
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () {
+                              final target = steps[i];
+                              if (target != _step) setState(() => _step = target);
+                            },
+                            child: Container(
                             key: Key('step_${steps[i].name}'),
+                            constraints: const BoxConstraints(minHeight: 40),
+                            alignment: Alignment.center,
                             padding: const EdgeInsets.symmetric(vertical: 6),
                             decoration: BoxDecoration(
                               color: steps[i] == _step ? AppColors.primary : Colors.white.withValues(alpha: 0.06),
@@ -181,6 +190,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
                                 style: TextStyle(fontSize: AppSizes.fontBodySmall, fontWeight: FontWeight.bold, color: steps[i] == _step ? AppColors.sea : AppColors.textSecondary),
                               ),
                             ),
+                          ),
                           ),
                         ),
                         if (i < steps.length - 1) const SizedBox(width: AppSizes.space4),
@@ -447,7 +457,7 @@ class _NewGameScreenState extends State<NewGameScreen> {
           key: Key('trial_$typeId'),
           style: OutlinedButton.styleFrom(foregroundColor: AppColors.bubble, side: const BorderSide(color: AppColors.bubble), visualDensity: VisualDensity.compact),
           onPressed: _adBusy || !MenuAds.available ? null : () => _trialAd(typeId),
-          child: Text(l.setupTrial, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold)),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.setupTrial, style: const TextStyle(fontSize: AppSizes.fontCaption, fontWeight: FontWeight.bold))),
         ),
       ),
     ]);

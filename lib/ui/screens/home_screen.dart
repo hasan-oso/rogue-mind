@@ -233,6 +233,11 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
+                            // G18: one plain line for the lab button
+                            Padding(
+                              padding: const EdgeInsets.only(top: AppSizes.space8),
+                              child: Text(l.homeLabLine, key: const Key('home_lab_line'), textAlign: TextAlign.center, style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary)),
+                            ),
                           ],
                         ),
                       ),

@@ -46,6 +46,19 @@ class Immersive with WidgetsBindingObserver {
     });
   }
 
+  static Timer? _later2;
+
+  /// G18: after ANY ad closes: the full screen and the hidden system buttons come back at once, again when the ad's window has settled,
+  /// and once more late (some devices bring the bars back a second after the ad).
+  static void afterAd() {
+    apply();
+    reapplyLater(const Duration(milliseconds: 300));
+    _later2?.cancel();
+    _later2 = Timer(const Duration(milliseconds: 1500), () {
+      apply();
+    });
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {

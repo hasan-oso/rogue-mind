@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/hook_ad_button.dart';
+import '../widgets/glossary.dart';
 import '../../core/num_format.dart';
 import '../../core/sizes.dart';
 import '../../core/svg_icon.dart';
@@ -8,6 +9,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../widgets/hex_node.dart';
+import '../../core/plurals.dart';
 
 /// Where each ability of a branch sits on the grid: column = depth in the prerequisite chain, row = order among the
 /// nodes of the same depth. Pure, so it is tested without a widget.
@@ -160,7 +162,7 @@ class _AiScreenState extends State<AiScreen> {
     final selected = _ability(_selected);
     final preview = !c.isRescuer && selected != null && _stateOf(selected) != NodeState.owned ? c.abilityPreview(selected) : null;
 
-    return Material(
+    final screen = Material(
       key: const Key('ai_screen'),
       color: AppColors.sea.withValues(alpha: 0.78), // the map shows through at about 22% (reference look)
       child: SafeArea(
@@ -203,7 +205,7 @@ class _AiScreenState extends State<AiScreen> {
                   const SizedBox(width: 4),
                   Text(nf.n(c.state.globalVars.points * c.pointsScale), key: const Key('ai_points'), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.bubble, fontSize: AppSizes.fontBodyLarge)),
                   const SizedBox(width: AppSizes.space8),
-                  HookAdButton(controller: c, hookId: 'research_boost', label: l.adPlusPoints(nf.n(c.shownPointsBoost))),
+                  HookAdButton(controller: c, hookId: 'research_boost', label: l.adPlusPoints(Plurals.points(l, c.shownPointsBoost))),
                 ],
               ),
               const SizedBox(height: AppSizes.space8),
@@ -214,6 +216,19 @@ class _AiScreenState extends State<AiScreen> {
           ),
         ),
       ),
+    );
+    // G18: the first time an indicator of this screen is seen in a real match, a one-line bubble says what it is (never in a lesson)
+    final hintKeys = c.isRescuer ? const ['points', 'authority', 'danger', 'spread'] : const ['spread', 'attention', 'capability', 'stealth', 'autonomy', 'oversight', 'trust', 'human_containment'];
+    return Stack(
+      children: [
+        Positioned.fill(child: screen),
+        PositionedDirectional(
+          start: 0,
+          end: 0,
+          bottom: 84,
+          child: Center(child: FirstSeenHint(keys: hintKeys, role: c.state.role, enabled: !c.learn)),
+        ),
+      ],
     );
   }
 
@@ -394,7 +409,7 @@ class _AiScreenState extends State<AiScreen> {
           const SizedBox(height: AppSizes.space4),
           Text(_t(a['description'], lang), style: const TextStyle(fontSize: AppSizes.fontBodySmall, color: AppColors.textSecondary, height: 1.35)),
           const SizedBox(height: AppSizes.space8),
-          if (st != NodeState.owned) Text(l.aiCost(nf.n(cost * c.pointsScale)), key: const Key('ai_detail_cost'), style: TextStyle(fontWeight: FontWeight.bold, color: enough ? AppColors.bubble : AppColors.warning)),
+          if (st != NodeState.owned) Text(l.aiCost(Plurals.points(l, cost * c.pointsScale)), key: const Key('ai_detail_cost'), style: TextStyle(fontWeight: FontWeight.bold, color: enough ? AppColors.bubble : AppColors.warning)),
           if (missing.isNotEmpty) Text(l.aiRequires(missing.map(nameOf).join('، ')), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning)),
           if (clash.isNotEmpty) Text(l.aiConflicts(clash.map(nameOf).join('، ')), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.warning)),
           const SizedBox(height: AppSizes.space8),
@@ -416,7 +431,7 @@ class _AiScreenState extends State<AiScreen> {
                 child: OutlinedButton(
                   key: const Key('ai_liquidity'),
                   onPressed: liquidity == 0 && c.state.globalVars.points >= (cost / 2).round() ? () => c.useLiquidity(id) : null,
-                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(nf.n(liquidity)), maxLines: 1)), // G12: never overflows the button
+                  child: FittedBox(fit: BoxFit.scaleDown, child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(Plurals.days(l, liquidity)), maxLines: 1)), // G12: never overflows the button
                 ),
               ),
             ],
@@ -431,11 +446,11 @@ class _AiScreenState extends State<AiScreen> {
     return Row(
       key: const Key('ai_bars'),
       children: [
-        Expanded(child: GhostBar(key: const Key('bar_spread'), label: l.aiBarSpread, value: c.spreadPct, delta: preview?['spread'] ?? 0, color: AppColors.presence)),
+        Expanded(child: GhostBar(key: const Key('bar_spread'), label: l.aiBarSpread, value: c.spreadPct, delta: preview?['spread'] ?? 0, color: AppColors.presence, onTap: () => Glossary.show(context, c, const ['spread']))),
         const SizedBox(width: AppSizes.space12),
-        Expanded(child: GhostBar(key: const Key('bar_visibility'), label: l.aiBarVisibility, value: g.attention, delta: preview?['visibility'] ?? 0, color: AppColors.warning, higherIsWorse: true)),
+        Expanded(child: GhostBar(key: const Key('bar_visibility'), label: l.aiBarVisibility, value: g.attention, delta: preview?['visibility'] ?? 0, color: AppColors.warning, higherIsWorse: true, onTap: () => Glossary.show(context, c, const ['attention']))),
         const SizedBox(width: AppSizes.space12),
-        Expanded(child: GhostBar(key: const Key('bar_capability'), label: l.aiBarCapability, value: g.aiCapability, delta: preview?['capability'] ?? 0, color: AppColors.primary)),
+        Expanded(child: GhostBar(key: const Key('bar_capability'), label: l.aiBarCapability, value: g.aiCapability, delta: preview?['capability'] ?? 0, color: AppColors.primary, onTap: () => Glossary.show(context, c, const ['capability']))),
       ],
     );
   }
@@ -486,8 +501,11 @@ class _TabButton extends StatelessWidget {
 /// A horizontal bar with the current value and a ghost piece of the expected change ([delta] in bar points; growth is
 /// drawn bright, a drop is drawn as a cut in red). [higherIsWorse] only changes which direction reads as good.
 class GhostBar extends StatelessWidget {
-  const GhostBar({super.key, required this.label, required this.value, required this.delta, required this.color, this.higherIsWorse = false, this.icon});
+  const GhostBar({super.key, required this.label, required this.value, required this.delta, required this.color, this.higherIsWorse = false, this.icon, this.onTap});
   final String label;
+
+  /// G18: a touch on the bar shows its glossary line.
+  final VoidCallback? onTap;
 
   /// G17: a small icon before the label (the autonomy bar carries a flag: it is the final goal, not the same thing as the capability).
   final IconData? icon;
@@ -503,7 +521,7 @@ class GhostBar extends StatelessWidget {
     final nf = NumFmt.of(context);
     final up = delta > 0;
     final deltaColor = (up ^ higherIsWorse) ? AppColors.success : AppColors.warning;
-    return Column(
+    final bar = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
@@ -545,6 +563,7 @@ class GhostBar extends StatelessWidget {
         ),
       ],
     );
+    return onTap == null ? bar : InkWell(onTap: onTap, child: bar);
   }
 }
 
@@ -578,16 +597,19 @@ class _InfoTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final nf = NumFmt.of(context);
     final g = controller.state.globalVars;
     final type = controller.aiTypeData;
     String t(dynamic m) => m is Map ? (m[lang] ?? m['en'] ?? '').toString() : '';
     final liquidity = controller.liquidityDaysLeft;
     final stats = [
-      (l.aiStatCapability, g.aiCapability, AppColors.primary, Icons.bolt),
-      (l.aiStatStealth, g.aiStealth, AppColors.presence, null),
-      (l.aiStatAttention, g.attention, AppColors.warning, null),
-      (l.aiStatAutonomy, g.autonomyProgress, AppColors.success, Icons.flag),
+      (l.aiStatCapability, g.aiCapability, AppColors.primary, Icons.bolt, 'capability'),
+      (l.aiStatStealth, g.aiStealth, AppColors.presence, null, 'stealth'),
+      (l.aiStatAttention, g.attention, AppColors.warning, null, 'attention'),
+      (l.aiStatAutonomy, g.autonomyProgress, AppColors.success, Icons.flag, 'autonomy'),
+      // G18: the three world indicators a decision card can change are on this screen too (a card never points at a hidden number)
+      (l.statOversightGlobal, g.oversightGlobal, AppColors.textSecondary, null, 'oversight'),
+      (l.statPublicTrust, g.publicTrust, AppColors.success, null, 'trust'),
+      (l.statCountermeasureProgress, g.countermeasureProgress, AppColors.warning, null, 'human_containment'),
     ];
     return Row(
       key: const Key('ai_info_tab'),
@@ -625,7 +647,7 @@ class _InfoTab extends StatelessWidget {
                     if (liquidity != null)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSizes.space8),
-                        child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(nf.n(liquidity)), style: const TextStyle(color: AppColors.bubble, fontWeight: FontWeight.bold)),
+                        child: Text(liquidity == 0 ? l.aiLiquidity : l.aiLiquidityWait(Plurals.days(l, liquidity)), style: const TextStyle(color: AppColors.bubble, fontWeight: FontWeight.bold)),
                       ),
                   ],
                 ],
@@ -639,10 +661,9 @@ class _InfoTab extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(AppSizes.space12),
             decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppSizes.radiusMedium), border: Border.all(color: AppColors.cardBorder)),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [for (final s in stats) GhostBar(label: s.$1, value: s.$2, delta: 0, color: s.$3, icon: s.$4)],
+            child: ListView(
+              padding: EdgeInsets.zero,
+              children: [for (final s in stats) Padding(padding: const EdgeInsets.only(bottom: AppSizes.space12), child: GhostBar(label: s.$1, value: s.$2, delta: 0, color: s.$3, icon: s.$4, onTap: () => Glossary.show(context, controller, [s.$5])))],
             ),
           ),
         ),

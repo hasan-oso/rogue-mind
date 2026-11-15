@@ -122,7 +122,7 @@ void main() {
 
     // A15: numeric effect under each choice
     expect(find.byKey(const Key('event_choice_effects_0')), findsOneWidget);
-    expect(find.text('+5 Points · −3 Public Trust'), findsOneWidget);
+    expect(find.text('+5 Points · −3 Trust'), findsOneWidget);
     expect(find.text('No immediate effect'), findsOneWidget);
 
     await tester.tap(find.text('Investigate'));

@@ -128,6 +128,8 @@ void main() {
     // the closing run: the match is played out to its eased win and a real result screen
     for (var i = 0; i < 400 && find.byType(MatchResultScreen).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 100));
+      // G18: the window «the lesson is over, the rest of the days will be sped up» comes first; its button starts the closing run
+      if (find.byKey(const Key('lesson_end_ok')).evaluate().isNotEmpty) await tester.tap(find.byKey(const Key('lesson_end_ok')));
     }
     expect(find.byType(MatchResultScreen), findsOneWidget, reason: 'a real result screen');
     expect(d.c.isFinished, isTrue);
@@ -367,6 +369,8 @@ void main() {
       await d.gotIt();
       for (var i = 0; i < 400 && find.byType(MatchResultScreen).evaluate().isEmpty; i++) {
         await tester.pump(const Duration(milliseconds: 100));
+        // G18: the window «the lesson is over, the rest of the days will be sped up» comes first; its button starts the closing run
+        if (find.byKey(const Key('lesson_end_ok')).evaluate().isNotEmpty) await tester.tap(find.byKey(const Key('lesson_end_ok')));
       }
       expect(find.byType(MatchResultScreen), findsOneWidget);
       final after = (p.research, p.totalWins, p.rescuerUnlocked, p.unlockedAiTypes.length, p.unlockedScenarios.length, p.energy.current(DateTime.now()));

@@ -265,7 +265,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('+4 Capability'), findsOneWidget);
-      expect(find.text('−3 Attention'), findsOneWidget);
+      expect(find.text('−3 World attention'), findsOneWidget);
       expect(find.text('+2 Autonomy'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: AppSizes.effectPopMs));
       expect(find.byKey(const Key('effect_pops')), findsNothing);
@@ -347,7 +347,7 @@ void main() {
       expect(find.byKey(const Key('home_hint_research')), findsOneWidget);
       expect(find.byKey(const Key('home_hint_energy')), findsOneWidget);
       expect(find.byKey(const Key('home_hint_next')), findsOneWidget);
-      expect((tester.widget<Text>(find.byKey(const Key('home_hint_energy')))).data, 'Energy: each match uses one and it refills every 30 minutes');
+      expect((tester.widget<Text>(find.byKey(const Key('home_hint_energy')))).data, lookupAppLocalizations(const Locale('en')).homeHintEnergy);
       expect(ProgressService.instance.homeHintsSeen, isTrue);
 
       await tester.pumpWidget(const SizedBox());
@@ -374,7 +374,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const Key('first_ad_notice')), findsOneWidget);
-      expect(find.text('A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything.'), findsOneWidget);
+      expect(find.text(lookupAppLocalizations(const Locale('en')).adsFirstNoticeBody), findsOneWidget);
       expect(done, isFalse, reason: 'the ad waits for the button');
       await tester.tap(find.byKey(const Key('first_ad_notice_ok')));
       await tester.pump();
@@ -390,7 +390,7 @@ void main() {
     });
 
     test('Arabic and Turkish texts exist', () {
-      expect(lookupAppLocalizations(const Locale('ar')).adsFirstNoticeBody, 'سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X في الزاوية. لا تحتاج إلى تثبيت أي شيء.');
+      expect(lookupAppLocalizations(const Locale('ar')).adsFirstNoticeBody, contains('في أي زاوية علوية'));
       expect(lookupAppLocalizations(const Locale('tr')).adsFirstNoticeBody, contains('X'));
     });
   });

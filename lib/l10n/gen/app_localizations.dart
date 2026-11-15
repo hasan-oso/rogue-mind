@@ -241,7 +241,7 @@ abstract class AppLocalizations {
   /// home.streak
   ///
   /// In en, this message translates to:
-  /// **'{n}-day streak'**
+  /// **'{n} streak'**
   String homeStreak(Object n);
 
   /// No description provided for @roleRescuer.
@@ -397,7 +397,7 @@ abstract class AppLocalizations {
   /// No description provided for @statPublicTrust.
   ///
   /// In en, this message translates to:
-  /// **'Public Trust'**
+  /// **'Trust'**
   String get statPublicTrust;
 
   /// No description provided for @statOversightGlobal.
@@ -421,7 +421,7 @@ abstract class AppLocalizations {
   /// No description provided for @statAttention.
   ///
   /// In en, this message translates to:
-  /// **'Attention'**
+  /// **'World attention'**
   String get statAttention;
 
   /// No description provided for @statContainmentProgress.
@@ -439,7 +439,7 @@ abstract class AppLocalizations {
   /// No description provided for @statCountermeasureProgress.
   ///
   /// In en, this message translates to:
-  /// **'Countermeasures'**
+  /// **'Human containment'**
   String get statCountermeasureProgress;
 
   /// No description provided for @regionAiPresence.
@@ -511,7 +511,7 @@ abstract class AppLocalizations {
   /// region.action.cooldown
   ///
   /// In en, this message translates to:
-  /// **'Ready in {n} days'**
+  /// **'Ready in {n}'**
   String regionActionCooldown(Object n);
 
   /// No description provided for @regionActionNotadjacent.
@@ -607,7 +607,7 @@ abstract class AppLocalizations {
   /// event.cost
   ///
   /// In en, this message translates to:
-  /// **'Cost: {n} points'**
+  /// **'Cost: {n}'**
   String eventCost(Object n);
 
   /// No description provided for @eventNotenoughpoints.
@@ -625,7 +625,7 @@ abstract class AppLocalizations {
   /// event.upcoming
   ///
   /// In en, this message translates to:
-  /// **'Crisis in {n} days'**
+  /// **'Crisis in {n}'**
   String eventUpcoming(Object n);
 
   /// No description provided for @abilityTitle.
@@ -721,7 +721,7 @@ abstract class AppLocalizations {
   /// bubble.points
   ///
   /// In en, this message translates to:
-  /// **'+{n} points'**
+  /// **'+{n}'**
   String bubblePoints(Object n);
 
   /// No description provided for @bubbleAlert.
@@ -865,7 +865,7 @@ abstract class AppLocalizations {
   /// No description provided for @adHookDelayOpponent.
   ///
   /// In en, this message translates to:
-  /// **'Delay Opponent'**
+  /// **'Delay the opponent 7 days'**
   String get adHookDelayOpponent;
 
   /// No description provided for @adHookIntelReport.
@@ -901,7 +901,7 @@ abstract class AppLocalizations {
   /// No description provided for @adDoubleReward.
   ///
   /// In en, this message translates to:
-  /// **'Double Reward'**
+  /// **'Double the reward'**
   String get adDoubleReward;
 
   /// No description provided for @adSecondChance.
@@ -1165,7 +1165,7 @@ abstract class AppLocalizations {
   /// effect.days
   ///
   /// In en, this message translates to:
-  /// **'{n}d'**
+  /// **'{n}'**
   String effectDays(Object n);
 
   /// No description provided for @regionStatusCalm.
@@ -1213,13 +1213,13 @@ abstract class AppLocalizations {
   /// action.cost
   ///
   /// In en, this message translates to:
-  /// **'{n} pts'**
+  /// **'{n}'**
   String actionCost(Object n);
 
   /// action.wait
   ///
   /// In en, this message translates to:
-  /// **'wait {n}d'**
+  /// **'wait {n}'**
   String actionWait(Object n);
 
   /// No description provided for @actionHarsh.
@@ -1285,7 +1285,7 @@ abstract class AppLocalizations {
   /// No description provided for @topbarUndetected.
   ///
   /// In en, this message translates to:
-  /// **'Not detected yet: attention'**
+  /// **'Not detected yet: world attention'**
   String get topbarUndetected;
 
   /// No description provided for @startChooseTitle.
@@ -1603,7 +1603,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupLabHint.
   ///
   /// In en, this message translates to:
-  /// **'Pick one option per slot. You can start without picking.'**
+  /// **'Pick one option per slot (optional):\nStart: points or countries you gain at the start.\nPoints: more income or cheaper abilities.\nSafety: protection if things go wrong.\nSpeed: a slower opponent or faster progress.\nInfo: early warning and a wider view.'**
   String get setupLabHint;
 
   /// setup.lab_cost
@@ -1849,7 +1849,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiBarVisibility.
   ///
   /// In en, this message translates to:
-  /// **'Visibility'**
+  /// **'World attention'**
   String get aiBarVisibility;
 
   /// No description provided for @aiBarCapability.
@@ -1891,7 +1891,7 @@ abstract class AppLocalizations {
   /// ai.cost
   ///
   /// In en, this message translates to:
-  /// **'{n} points'**
+  /// **'{n}'**
   String aiCost(Object n);
 
   /// ai.requires
@@ -1921,7 +1921,7 @@ abstract class AppLocalizations {
   /// ai.liquidity_wait
   ///
   /// In en, this message translates to:
-  /// **'Liquidity in {n} days'**
+  /// **'Liquidity in {n}'**
   String aiLiquidityWait(Object n);
 
   /// No description provided for @aiBranchReplication.
@@ -2221,13 +2221,13 @@ abstract class AppLocalizations {
   /// ops.travel
   ///
   /// In en, this message translates to:
-  /// **'On the way to {region}: {d} days'**
+  /// **'On the way to {region}: {d}'**
   String opsTravel(Object region, Object d);
 
   /// ops.investigate
   ///
   /// In en, this message translates to:
-  /// **'Investigating {region}: {d} days'**
+  /// **'Investigating {region}: {d}'**
   String opsInvestigate(Object region, Object d);
 
   /// No description provided for @opsUnknownTitle.
@@ -2245,7 +2245,7 @@ abstract class AppLocalizations {
   /// ops.travel_days
   ///
   /// In en, this message translates to:
-  /// **'{n} days'**
+  /// **'{n}'**
   String opsTravelDays(Object n);
 
   /// No description provided for @opsAllKnown.
@@ -2461,7 +2461,7 @@ abstract class AppLocalizations {
   /// rworld.data_unknown
   ///
   /// In en, this message translates to:
-  /// **'{n} countries are still unknown (???)'**
+  /// **'{n} are still unknown (???)'**
   String rworldDataUnknown(Object n);
 
   /// No description provided for @opsDragHint.
@@ -2479,7 +2479,7 @@ abstract class AppLocalizations {
   /// No description provided for @energyFreeDay.
   ///
   /// In en, this message translates to:
-  /// **'The first day is free'**
+  /// **'First day: unlimited matches'**
   String get energyFreeDay;
 
   /// energy.next
@@ -2653,7 +2653,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupTrial.
   ///
   /// In en, this message translates to:
-  /// **'Try once with an ad'**
+  /// **'Try the type for one match (ad)'**
   String get setupTrial;
 
   /// No description provided for @setupTrialOn.
@@ -2665,7 +2665,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupEnergyNeeded.
   ///
   /// In en, this message translates to:
-  /// **'No energy to start the match'**
+  /// **'No energy to start the match: wait for it to refill or refill it with an ad'**
   String get setupEnergyNeeded;
 
   /// No description provided for @setupBorrowPick.
@@ -2821,7 +2821,7 @@ abstract class AppLocalizations {
   /// ad.plus_points
   ///
   /// In en, this message translates to:
-  /// **'+{n} points'**
+  /// **'+{n}'**
   String adPlusPoints(Object n);
 
   /// No description provided for @resultTitleContainmentAchieved.
@@ -2923,7 +2923,7 @@ abstract class AppLocalizations {
   /// aiworld.contain_eta
   ///
   /// In en, this message translates to:
-  /// **'Expected time: {n} days'**
+  /// **'Expected time: {n}'**
   String aiworldContainEta(Object n);
 
   /// No description provided for @aiworldOpponentTitle.
@@ -2947,13 +2947,13 @@ abstract class AppLocalizations {
   /// No description provided for @windowDiscoveryRogue.
   ///
   /// In en, this message translates to:
-  /// **'The world has noticed you. From now on humans hunt you: hide your tracks or move faster.'**
+  /// **'The world has noticed you and humans have started to contain you.\nNow: open «The AI», then «Resilience» and buy stealth abilities to lower the world\'s attention, or «Spread» to move faster.\nIf you do nothing: human containment advances every day until they stop you.'**
   String get windowDiscoveryRogue;
 
   /// No description provided for @windowDiscoveryRescuer.
   ///
   /// In en, this message translates to:
-  /// **'The system has been identified and is being tracked: contain it before it reaches autonomy.'**
+  /// **'The AI has been identified and is advancing towards autonomy.\nNow: open «Control»; send teams from «Operations» to uncover countries, and cut connections from «Isolate».\nIf you do nothing: the AI keeps spreading and your authority falls until you lose.'**
   String get windowDiscoveryRescuer;
 
   /// No description provided for @isolateStateAll.
@@ -2965,7 +2965,7 @@ abstract class AppLocalizations {
   /// isolate.state_some
   ///
   /// In en, this message translates to:
-  /// **'{n} of {m} countries'**
+  /// **'{n} of {m}'**
   String isolateStateSome(Object n, Object m);
 
   /// No description provided for @isolateStateOff.
@@ -3181,7 +3181,7 @@ abstract class AppLocalizations {
   /// worldtabs.down_delay
   ///
   /// In en, this message translates to:
-  /// **'A delay is active: {n} days left'**
+  /// **'A delay is active: {n} left'**
   String worldtabsDownDelay(Object n);
 
   /// No description provided for @worldtabsDownStealthAi.
@@ -3319,7 +3319,7 @@ abstract class AppLocalizations {
   /// worldtabs.ai_rate
   ///
   /// In en, this message translates to:
-  /// **'Rate: {n} points a day'**
+  /// **'Rate: {n} a day'**
   String worldtabsAiRate(Object n);
 
   /// No description provided for @worldtabsSpeedsTitleRescuer.
@@ -3367,7 +3367,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnCardRescuerBody.
   ///
   /// In en, this message translates to:
-  /// **'Investigate, isolate and contain the AI. Learn authority, teams and cuts.'**
+  /// **'Be the Rescuer: find the AI with investigation teams and cut its connections. «Authority» is the trust people place in you (at zero you lose); «teams» are who you send to countries.'**
   String get learnCardRescuerBody;
 
   /// No description provided for @learnOpenTitle.
@@ -3397,7 +3397,7 @@ abstract class AppLocalizations {
   /// isolate.locked
   ///
   /// In en, this message translates to:
-  /// **'committed {n} d'**
+  /// **'committed {n}'**
   String isolateLocked(Object n);
 
   /// No description provided for @isolateJustified.
@@ -3499,13 +3499,13 @@ abstract class AppLocalizations {
   /// No description provided for @lessonANode.
   ///
   /// In en, this message translates to:
-  /// **'Tap the glowing node. It is an ability: its price and effect appear beside it.'**
+  /// **'Tap the glowing node. It is an ability: its price and effect show. We chose it first because moving to a neighbouring country is the fastest way to grow and earn more points.'**
   String get lessonANode;
 
   /// lesson.a_upgrade
   ///
   /// In en, this message translates to:
-  /// **'The three bars below show what this ability will change: how far you spread, how visible you are, and how strong you are. It costs {price} points. Press Upgrade.'**
+  /// **'The three bars below show what this ability will change: how far you spread, how much the world notices you, and how strong you are. It costs {price}. Press Upgrade.'**
   String lessonAUpgrade(Object price);
 
   /// No description provided for @lessonAClose.
@@ -3535,7 +3535,7 @@ abstract class AppLocalizations {
   /// lesson.a_strike
   ///
   /// In en, this message translates to:
-  /// **'Sometimes the humans prepare a big strike. A warning headline appears here {days} days before it hits. Read it and get ready.'**
+  /// **'Sometimes the humans prepare a big strike. A warning headline appears here {days} before it hits. Read it and get ready.'**
   String lessonAStrike(Object days);
 
   /// No description provided for @lessonAFinish.
@@ -3595,13 +3595,13 @@ abstract class AppLocalizations {
   /// lesson.r_result
   ///
   /// In en, this message translates to:
-  /// **'{days} days later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there.'**
+  /// **'{days} later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there.'**
   String lessonRResult(Object days, Object country);
 
   /// lesson.r_isolate
   ///
   /// In en, this message translates to:
-  /// **'You can cut this continent\'s connections to stop the AI from crossing. Read the line on the card: pay {pay} points once, authority −{auth} per 10 days. Tap to isolate it.'**
+  /// **'You can cut this continent\'s connections to stop the AI from crossing. Read the line on the card: pay {pay} once, authority −{auth} per 10 days. Tap to isolate it.'**
   String lessonRIsolate(Object pay, Object auth);
 
   /// No description provided for @lessonRRespTab.
@@ -3619,7 +3619,7 @@ abstract class AppLocalizations {
   /// lesson.r_buy
   ///
   /// In en, this message translates to:
-  /// **'Buy it for {price} points. These abilities help you contain the AI and calm people down.'**
+  /// **'Buy it for {price}. We chose it first because it calms people and protects your authority, which makes containing the AI easier.'**
   String lessonRBuy(Object price);
 
   /// No description provided for @lessonRWorldButton.
@@ -3739,7 +3739,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeHintEnergy.
   ///
   /// In en, this message translates to:
-  /// **'Energy: each match uses one and it refills every 30 minutes'**
+  /// **'Energy: each match uses one and it refills every 30 minutes. If it runs out, wait or refill it with an ad.'**
   String get homeHintEnergy;
 
   /// No description provided for @homeHintNext.
@@ -3769,7 +3769,7 @@ abstract class AppLocalizations {
   /// No description provided for @adsFirstNoticeBody.
   ///
   /// In en, this message translates to:
-  /// **'A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything.'**
+  /// **'A short ad will start. Watch it to the end, then close it with the X button. The button may be in any top corner, may appear a few seconds late, and the ad may be made of more than one clip. You do not need to install anything.'**
   String get adsFirstNoticeBody;
 
   /// No description provided for @popCapability.
@@ -3787,7 +3787,7 @@ abstract class AppLocalizations {
   /// No description provided for @popAttention.
   ///
   /// In en, this message translates to:
-  /// **'Attention'**
+  /// **'World attention'**
   String get popAttention;
 
   /// No description provided for @popAutonomy.
@@ -3838,6 +3838,210 @@ abstract class AppLocalizations {
   /// **'Authority'**
   String get popAuthority;
 
+  /// No description provided for @matchPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match paused'**
+  String get matchPausedTitle;
+
+  /// No description provided for @matchPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the app or the screen went off, so the clock stopped. Press Continue when you are ready.'**
+  String get matchPausedBody;
+
+  /// No description provided for @matchContinueBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get matchContinueBtn;
+
+  /// No description provided for @lessonEndTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson is over'**
+  String get lessonEndTitle;
+
+  /// No description provided for @lessonEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson is over. We will speed up the remaining days so you can see the ending.'**
+  String get lessonEndBody;
+
+  /// No description provided for @lessonEndBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go'**
+  String get lessonEndBtn;
+
+  /// No description provided for @windowDiscoveryRescuerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI was spotted'**
+  String get windowDiscoveryRescuerTitle;
+
+  /// No description provided for @homeLabLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab: prepare a feature before the match'**
+  String get homeLabLine;
+
+  /// No description provided for @glossClose.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get glossClose;
+
+  /// No description provided for @glossUpGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher is in your favour'**
+  String get glossUpGood;
+
+  /// No description provided for @glossUpBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher is against you'**
+  String get glossUpBad;
+
+  /// No description provided for @glossSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread: the share of the world\'s countries the AI has reached.'**
+  String get glossSpread;
+
+  /// No description provided for @glossPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Presence: the AI\'s strength in one country.'**
+  String get glossPresence;
+
+  /// No description provided for @glossAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'World attention: how much people notice the AI and talk about it.'**
+  String get glossAttention;
+
+  /// No description provided for @glossCapability.
+  ///
+  /// In en, this message translates to:
+  /// **'Capability: the AI\'s current power; it speeds everything up.'**
+  String get glossCapability;
+
+  /// No description provided for @glossStealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth: how well the AI hides its tracks from humans.'**
+  String get glossStealth;
+
+  /// No description provided for @glossAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Autonomy: the AI\'s progress to its final goal; at 100% it wins.'**
+  String get glossAutonomy;
+
+  /// No description provided for @glossOversight.
+  ///
+  /// In en, this message translates to:
+  /// **'Oversight: how closely governments and institutions watch the AI.'**
+  String get glossOversight;
+
+  /// No description provided for @glossTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust: how much people trust.'**
+  String get glossTrust;
+
+  /// No description provided for @glossHumanContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Human containment: humanity\'s progress to stop the AI; at 100% you lose.'**
+  String get glossHumanContainment;
+
+  /// No description provided for @glossContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Containment: your progress to contain the AI; at 100% you win.'**
+  String get glossContainment;
+
+  /// No description provided for @glossDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger: how close the AI is to breaking free; at 80% you lose.'**
+  String get glossDanger;
+
+  /// No description provided for @glossAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Authority: people\'s trust in your power to act; at zero you lose.'**
+  String get glossAuthority;
+
+  /// No description provided for @glossPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points: you spend them on abilities and actions.'**
+  String get glossPoints;
+
+  /// No description provided for @resultNoteAutonomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Autonomy is measured by the progress of your abilities, not by the number of countries; so it can reach 100% with just one country.'**
+  String get resultNoteAutonomy;
+
+  /// No description provided for @resultNoteContainment.
+  ///
+  /// In en, this message translates to:
+  /// **'100% containment means the containment progress is complete, not the number of contained countries.'**
+  String get resultNoteContainment;
+
+  /// No description provided for @adsConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A short ad'**
+  String get adsConfirmTitle;
+
+  /// ads.confirm_speed
+  ///
+  /// In en, this message translates to:
+  /// **'{x} speed for this match only, after a short ad.'**
+  String adsConfirmSpeed(Object x);
+
+  /// No description provided for @adsConfirmWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the ad'**
+  String get adsConfirmWatch;
+
+  /// No description provided for @adsConfirmNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get adsConfirmNo;
+
+  /// ads.double_from_to
+  ///
+  /// In en, this message translates to:
+  /// **'from +{a} to +{b}'**
+  String adsDoubleFromTo(Object a, Object b);
+
+  /// No description provided for @hintDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get hintDismiss;
+
+  /// No description provided for @glossaryTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any indicator to see what it means'**
+  String get glossaryTapHint;
+
+  /// No description provided for @setupTypeTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch any type to read what it is, even a locked one'**
+  String get setupTypeTapHint;
+
   /// abilities.tab_count
   ///
   /// In en, this message translates to:
@@ -3883,7 +4087,7 @@ abstract class AppLocalizations {
   /// abilities.btn_need_more
   ///
   /// In en, this message translates to:
-  /// **'Need {n} more points'**
+  /// **'Need {n} more'**
   String abilitiesBtnNeedMore(Object n);
 
   /// abilities.btn_activate
@@ -3991,7 +4195,7 @@ abstract class AppLocalizations {
   /// abilities.rate_cm_reduce_pct
   ///
   /// In en, this message translates to:
-  /// **'−{n}% countermeasure progress'**
+  /// **'−{n}% human containment progress'**
   String abilitiesRateCmReducePct(Object n);
 
   /// abilities.rate_growth_pct
@@ -4009,13 +4213,13 @@ abstract class AppLocalizations {
   /// abilities.action_line
   ///
   /// In en, this message translates to:
-  /// **'Unlocks a targeted action: {x} in one region. Cost: {cost} points, cooldown: {days} days.'**
+  /// **'Unlocks a targeted action: {x} in one region. Cost: {cost}, cooldown: {days}.'**
   String abilitiesActionLine(Object x, Object cost, Object days);
 
   /// abilities.action_line_adjacent
   ///
   /// In en, this message translates to:
-  /// **'Unlocks a targeted action: {x} in an adjacent region. Cost: {cost} points, cooldown: {days} days.'**
+  /// **'Unlocks a targeted action: {x} in an adjacent region. Cost: {cost}, cooldown: {days}.'**
   String abilitiesActionLineAdjacent(Object x, Object cost, Object days);
 
   /// No description provided for @adversaryTitleRescuer.
@@ -4039,7 +4243,7 @@ abstract class AppLocalizations {
   /// No description provided for @adversaryProgressRogue.
   ///
   /// In en, this message translates to:
-  /// **'Countermeasures'**
+  /// **'Human containment'**
   String get adversaryProgressRogue;
 
   /// adversary.limit_label
@@ -4075,7 +4279,7 @@ abstract class AppLocalizations {
   /// adversary.trend_text
   ///
   /// In en, this message translates to:
-  /// **'{n}% in {d} days'**
+  /// **'{n}% in {d}'**
   String adversaryTrendText(Object n, Object d);
 
   /// No description provided for @adversaryTrendNone.
@@ -4327,7 +4531,7 @@ abstract class AppLocalizations {
   /// abilities.pts
   ///
   /// In en, this message translates to:
-  /// **'{n} PTS'**
+  /// **'{n}'**
   String abilitiesPts(Object n);
 
   /// abilities.tier_header
@@ -4351,7 +4555,7 @@ abstract class AppLocalizations {
   /// event.pts_cost
   ///
   /// In en, this message translates to:
-  /// **'{n} PTS'**
+  /// **'{n}'**
   String eventPtsCost(Object n);
 
   /// No description provided for @eventAdBadge.
@@ -4489,13 +4693,13 @@ abstract class AppLocalizations {
   /// No description provided for @resultDoubleBtn.
   ///
   /// In en, this message translates to:
-  /// **'DOUBLE REWARDS'**
+  /// **'Double the reward'**
   String get resultDoubleBtn;
 
   /// No description provided for @resultSecondChanceBtn.
   ///
   /// In en, this message translates to:
-  /// **'SECOND CHANCE'**
+  /// **'Second chance (takes the match back 15 days)'**
   String get resultSecondChanceBtn;
 
   /// No description provided for @resultContinueBtn.

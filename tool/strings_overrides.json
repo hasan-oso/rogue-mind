@@ -46,6 +46,281 @@
       "ar": "القدرة (قوتك)",
       "tr": "Yetenek (gücün)",
       "en": "Capability (your power)"
+    },
+    "event.cost": {
+      "ar": "التكلفة: {n}",
+      "tr": "Maliyet: {n}",
+      "en": "Cost: {n}"
+    },
+    "bubble.points": {
+      "ar": "+{n}",
+      "tr": "+{n}",
+      "en": "+{n}"
+    },
+    "action.cost": {
+      "ar": "{n}",
+      "tr": "{n}",
+      "en": "{n}"
+    },
+    "ai.cost": {
+      "ar": "{n}",
+      "tr": "{n}",
+      "en": "{n}"
+    },
+    "ad.plus_points": {
+      "ar": "+{n}",
+      "tr": "+{n}",
+      "en": "+{n}"
+    },
+    "worldtabs.ai_rate": {
+      "ar": "المعدل: {n} كل يوم",
+      "tr": "Hız: günde {n}",
+      "en": "Rate: {n} a day"
+    },
+    "abilities.btn_need_more": {
+      "ar": "تحتاج {n} إضافية",
+      "tr": "{n} daha gerekli",
+      "en": "Need {n} more"
+    },
+    "abilities.pts": {
+      "ar": "{n}",
+      "tr": "{n}",
+      "en": "{n}"
+    },
+    "event.pts_cost": {
+      "ar": "{n}",
+      "tr": "{n}",
+      "en": "{n}"
+    },
+    "lesson.a_upgrade": {
+      "ar": "الأشرطة الثلاثة تُظهر ما ستغيّره هذه القدرة: مدى انتشارك، وانتباه العالم لك، ومدى قوتك. تكلفتها {price}. اضغط «طوّر».",
+      "tr": "Aşağıdaki üç çubuk bu yeteneğin neyi değiştireceğini gösterir: ne kadar yayıldığını, dünyanın seni ne kadar fark ettiğini ve ne kadar güçlü olduğunu. Bedeli {price}. «Geliştir»e bas.",
+      "en": "The three bars below show what this ability will change: how far you spread, how much the world notices you, and how strong you are. It costs {price}. Press Upgrade."
+    },
+    "lesson.r_buy": {
+      "ar": "اشترِها بـ {price}. اخترناها أولاً لأنها تهدئ الناس وتحمي سلطتك، وبها يسهل احتواء الذكاء.",
+      "tr": "Onu {price} karşılığında satın al. İlk olarak onu seçtik: insanları sakinleştirir, otoriteni korur ve yapay zekâyı sınırlamayı kolaylaştırır.",
+      "en": "Buy it for {price}. We chose it first because it calms people and protects your authority, which makes containing the AI easier."
+    },
+    "lesson.r_isolate": {
+      "ar": "يمكنك قطع اتصالات هذه القارة لمنع الذكاء من العبور. اقرأ السطر على البطاقة: دفعة {pay} مرة واحدة، والسلطة −{auth} كل 10 أيام. المس لتعزلها.",
+      "tr": "Yapay zekânın geçmesini engellemek için bu kıtanın bağlantılarını kesebilirsin. Karttaki satırı oku: {pay} bir kez, otorite −{auth} / 10 gün. Yalıtmak için dokun.",
+      "en": "You can cut this continent's connections to stop the AI from crossing. Read the line on the card: pay {pay} once, authority −{auth} per 10 days. Tap to isolate it."
+    },
+    "abilities.action_line": {
+      "ar": "يتيح إجراءً موجَّهاً: {x} في منطقة واحدة. التكلفة: {cost}، فترة التهدئة: {days}.",
+      "tr": "Hedefli eylemin kilidini açar: tek bir bölgede {x}. Maliyet: {cost}, bekleme süresi: {days}.",
+      "en": "Unlocks a targeted action: {x} in one region. Cost: {cost}, cooldown: {days}."
+    },
+    "abilities.action_line_adjacent": {
+      "ar": "يتيح إجراءً موجَّهاً: {x} في منطقة مجاورة. التكلفة: {cost}، فترة التهدئة: {days}.",
+      "tr": "Hedefli eylemin kilidini açar: komşu bir bölgede {x}. Maliyet: {cost}, bekleme süresi: {days}.",
+      "en": "Unlocks a targeted action: {x} in an adjacent region. Cost: {cost}, cooldown: {days}."
+    },
+    "home.streak": {
+      "ar": "سلسلة {n}",
+      "tr": "{n} seri",
+      "en": "{n} streak"
+    },
+    "region.action.cooldown": {
+      "ar": "جاهز بعد {n}",
+      "tr": "{n} sonra hazır",
+      "en": "Ready in {n}"
+    },
+    "event.upcoming": {
+      "ar": "أزمة بعد {n}",
+      "tr": "{n} sonra kriz",
+      "en": "Crisis in {n}"
+    },
+    "effect.days": {
+      "ar": "{n}",
+      "tr": "{n}",
+      "en": "{n}"
+    },
+    "action.wait": {
+      "ar": "انتظار {n}",
+      "tr": "{n} bekle",
+      "en": "wait {n}"
+    },
+    "ai.liquidity_wait": {
+      "ar": "السيولة بعد {n}",
+      "tr": "Likidite {n} sonra",
+      "en": "Liquidity in {n}"
+    },
+    "ops.travel": {
+      "ar": "في الطريق إلى {region}: {d}",
+      "tr": "{region} bölgesine gidiyor: {d}",
+      "en": "On the way to {region}: {d}"
+    },
+    "ops.investigate": {
+      "ar": "يحقق في {region}: {d}",
+      "tr": "{region} bölgesini araştırıyor: {d}",
+      "en": "Investigating {region}: {d}"
+    },
+    "ops.travel_days": {
+      "ar": "{n}",
+      "tr": "{n}",
+      "en": "{n}"
+    },
+    "aiworld.contain_eta": {
+      "ar": "الزمن المتوقع: {n}",
+      "tr": "Tahmini süre: {n}",
+      "en": "Expected time: {n}"
+    },
+    "worldtabs.down_delay": {
+      "ar": "تأخير فعّال: بقي {n}",
+      "tr": "Gecikme etkin: {n} kaldı",
+      "en": "A delay is active: {n} left"
+    },
+    "isolate.locked": {
+      "ar": "ملتزم {n}",
+      "tr": "{n} bağlı",
+      "en": "committed {n}"
+    },
+    "adversary.trend_text": {
+      "ar": "{n}% خلال {d}",
+      "tr": "{d} içinde {n}%",
+      "en": "{n}% in {d}"
+    },
+    "lesson.a_strike": {
+      "ar": "أحياناً يجهّز البشر ضربة كبيرة. يظهر هنا عنوان تحذير قبل {days} من وقوعها. اقرأه واستعد.",
+      "tr": "Bazen insanlar büyük bir saldırı hazırlar. Vurmadan {days} önce burada bir uyarı başlığı çıkar. Oku ve hazırlan.",
+      "en": "Sometimes the humans prepare a big strike. A warning headline appears here {days} before it hits. Read it and get ready."
+    },
+    "lesson.r_result": {
+      "ar": "بعد {days} وصل فريقك إلى {country}. لم يعد لغزاً: الآن ترى إلى أي مدى انتشر الذكاء هناك.",
+      "tr": "{days} sonra ekibin {country} ülkesine ulaştı. Artık gizem değil: yapay zekânın orada ne kadar yayıldığını görebilirsin.",
+      "en": "{days} later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there."
+    },
+    "rworld.data_unknown": {
+      "ar": "{n} ما زالت مجهولة (؟؟؟)",
+      "tr": "{n} hâlâ bilinmiyor (???)",
+      "en": "{n} are still unknown (???)"
+    },
+    "isolate.state_some": {
+      "ar": "{n} من {m}",
+      "tr": "{n} / {m}",
+      "en": "{n} of {m}"
+    },
+    "stat.attention": {
+      "ar": "انتباه العالم",
+      "tr": "Dünya dikkati",
+      "en": "World attention"
+    },
+    "ai.bar_visibility": {
+      "ar": "انتباه العالم",
+      "tr": "Dünya dikkati",
+      "en": "World attention"
+    },
+    "pop.attention": {
+      "ar": "انتباه العالم",
+      "tr": "Dünya dikkati",
+      "en": "World attention"
+    },
+    "ai.stat_attention": {
+      "ar": "انتباه العالم",
+      "tr": "Dünya dikkati",
+      "en": "World attention"
+    },
+    "topbar.undetected": {
+      "ar": "لم يُكتشف بعد: انتباه العالم",
+      "tr": "Henüz keşfedilmedi: dünya dikkati",
+      "en": "Not detected yet: world attention"
+    },
+    "stat.countermeasure_progress": {
+      "ar": "احتواء البشر",
+      "tr": "İnsan kuşatması",
+      "en": "Human containment"
+    },
+    "adversary.progress_rogue": {
+      "ar": "احتواء البشر",
+      "tr": "İnsan kuşatması",
+      "en": "Human containment"
+    },
+    "pop.countermeasures": {
+      "ar": "احتواء البشر",
+      "tr": "İnsan kuşatması",
+      "en": "Human containment"
+    },
+    "abilities.rate_cm_reduce_pct": {
+      "ar": "−{n}% تقدّم احتواء البشر",
+      "tr": "−%{n} insan kuşatmasının ilerlemesi",
+      "en": "−{n}% human containment progress"
+    },
+    "cat.stealth": {
+      "ar": "التخفي",
+      "tr": "Gizlilik",
+      "en": "Stealth"
+    },
+    "stat.public_trust": {
+      "ar": "الثقة",
+      "tr": "Güven",
+      "en": "Trust"
+    },
+    "result.double_btn": {
+      "ar": "ضاعف المكافأة",
+      "tr": "Ödülü ikiye katla",
+      "en": "Double the reward"
+    },
+    "ad.double_reward": {
+      "ar": "ضاعف المكافأة",
+      "tr": "Ödülü ikiye katla",
+      "en": "Double the reward"
+    },
+    "ad.hook.delay_opponent": {
+      "ar": "أخّر الخصم 7 أيام",
+      "tr": "Rakibi 7 gün geciktir",
+      "en": "Delay the opponent 7 days"
+    },
+    "result.second_chance_btn": {
+      "ar": "فرصة ثانية (تُرجع المباراة 15 يوماً)",
+      "tr": "İkinci şans (maçı 15 gün geri alır)",
+      "en": "Second chance (takes the match back 15 days)"
+    },
+    "setup.trial": {
+      "ar": "جرّب النوع لمباراة واحدة (إعلان)",
+      "tr": "Türü tek maç için dene (reklam)",
+      "en": "Try the type for one match (ad)"
+    },
+    "energy.free_day": {
+      "ar": "اليوم الأول: مباريات بلا حد",
+      "tr": "İlk gün: sınırsız maç",
+      "en": "First day: unlimited matches"
+    },
+    "setup.energy_needed": {
+      "ar": "لا طاقة لبدء المباراة: انتظر تجدد الطاقة أو املأها بإعلان",
+      "tr": "Maçı başlatacak enerji yok: yenilenmesini bekle ya da reklamla doldur",
+      "en": "No energy to start the match: wait for it to refill or refill it with an ad"
+    },
+    "home.hint_energy": {
+      "ar": "الطاقة: كل مباراة تستهلك واحدة وتتجدد كل 30 دقيقة. إن نفدت فانتظر أو املأها بإعلان.",
+      "tr": "Enerji: her maç bir tane harcar, 30 dakikada bir yenilenir. Biterse bekle ya da reklamla doldur.",
+      "en": "Energy: each match uses one and it refills every 30 minutes. If it runs out, wait or refill it with an ad."
+    },
+    "setup.lab_hint": {
+      "ar": "اختر خياراً لكل خانة (اختياري):\nالبداية: نقاط أو بلدان تكسبها في أول المباراة.\nالنقاط: دخل أكبر أو قدرات أرخص.\nالأمان: حماية إن ساءت الأمور.\nالسرعة: خصم أبطأ أو تقدّم أسرع.\nالمعلومات: تحذير مبكر ورؤية أوسع.",
+      "tr": "Her yuva için bir seçenek seç (isteğe bağlı):\nBaşlangıç: maçın başında kazandığın puan ya da ülkeler.\nPuanlar: daha çok gelir ya da ucuz yetenekler.\nGüvenlik: işler kötüleşirse koruma.\nHız: daha yavaş rakip ya da daha hızlı ilerleme.\nBilgi: erken uyarı ve daha geniş görüş.",
+      "en": "Pick one option per slot (optional):\nStart: points or countries you gain at the start.\nPoints: more income or cheaper abilities.\nSafety: protection if things go wrong.\nSpeed: a slower opponent or faster progress.\nInfo: early warning and a wider view."
+    },
+    "learn.card_rescuer_body": {
+      "ar": "كن المنقذ: ابحث عن الذكاء بفرق التحقيق واقطع اتصالاته. «السلطة» هي ثقة الناس بك فإن نفدت خسرت، و«الفرق» هم من ترسلهم إلى البلدان.",
+      "tr": "Kurtarıcı ol: yapay zekâyı araştırma ekipleriyle bul, bağlantılarını kes. «Otorite» insanların sana güvenidir, biterse kaybedersin; «ekipler» ülkelere gönderdiklerindir.",
+      "en": "Be the Rescuer: find the AI with investigation teams and cut its connections. «Authority» is the trust people place in you (at zero you lose); «teams» are who you send to countries."
+    },
+    "window.discovery_rogue": {
+      "ar": "العالم لاحظ وجودك، وبدأ البشر يحتوونك.\nالآن: افتح «الذكاء» ثم «المقاومة» واشترِ قدرات التخفي لتخفض انتباه العالم، أو «الانتشار» لتتقدم أسرع.\nإن لم تفعل شيئاً: يتقدم احتواء البشر كل يوم حتى يوقفوك.",
+      "tr": "Dünya seni fark etti ve insanlar seni sınırlamaya başladı.\nŞimdi: «Yapay zekâ»yı, sonra «Direnç»i aç ve dünya dikkatini düşürmek için gizlilik yetenekleri al, ya da «Yayılma» ile daha hızlı ilerle.\nHiçbir şey yapmazsan: insan kuşatması her gün ilerler, sonunda seni durdururlar.",
+      "en": "The world has noticed you and humans have started to contain you.\nNow: open «The AI», then «Resilience» and buy stealth abilities to lower the world's attention, or «Spread» to move faster.\nIf you do nothing: human containment advances every day until they stop you."
+    },
+    "window.discovery_rescuer": {
+      "ar": "تم التعرف على الذكاء، وهو يتقدم نحو الاستقلال.\nالآن: افتح «التحكم»؛ أرسل فرقاً من «العمليات» لكشف البلدان، واقطع الاتصالات من «العزل».\nإن لم تفعل شيئاً: يواصل الذكاء الانتشار وتهبط سلطتك حتى تخسر.",
+      "tr": "Yapay zekâ tespit edildi ve özerkliğe doğru ilerliyor.\nŞimdi: «Kontrol»ü aç; «Operasyonlar»dan ülkeleri açmak için ekip gönder, «Yalıtım»dan bağlantıları kes.\nHiçbir şey yapmazsan: yapay zekâ yayılmaya devam eder, otoriten düşer ve kaybedersin.",
+      "en": "The AI has been identified and is advancing towards autonomy.\nNow: open «Control»; send teams from «Operations» to uncover countries, and cut connections from «Isolate».\nIf you do nothing: the AI keeps spreading and your authority falls until you lose."
+    },
+    "lesson.a_node": {
+      "ar": "المس العقدة المضيئة. إنها قدرة: يظهر سعرها وأثرها. اخترناها أولاً لأن الانتقال إلى بلد مجاور هو أسرع طريق لتكبر وتكسب نقاطاً أكثر.",
+      "tr": "Parlayan düğüme dokun. Bu bir yetenek: bedeli ve etkisi görünür. İlk olarak onu seçtik: komşu ülkeye geçmek büyümenin ve daha çok puan kazanmanın en hızlı yolu.",
+      "en": "Tap the glowing node. It is an ability: its price and effect show. We chose it first because moving to a neighbouring country is the fastest way to grow and earn more points."
     }
   }
 }

@@ -23,6 +23,9 @@ abstract final class AppSizes {
 
   /// G17: how long the floating numbers of a decision stay on screen (ms).
   static const int effectPopMs = 2800;
+
+  /// G18: the real time between the closing of a window and the opening of the next one.
+  static const int windowGapMs = 2000;
   static const double bannerHeight = 50.0;
   static const double bannerWidth = 320.0;
   static const double bannerGap = 8.0;

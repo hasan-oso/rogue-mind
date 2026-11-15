@@ -6,6 +6,7 @@ import 'package:zerooversight/ads/ads_hub.dart';
 import 'package:zerooversight/ads/fake_ad_service.dart';
 import 'package:zerooversight/core/svg_icon.dart';
 import 'package:zerooversight/core/theme.dart';
+import 'package:zerooversight/core/plurals.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/containment_notes.dart';
@@ -230,7 +231,7 @@ void main() {
       await tester.pumpWidget(aiSheet(c, tab: 1));
       await tester.pump();
       expect(find.text(l.worldtabsUpAttention), findsOneWidget);
-      expect(find.text(l.worldtabsDownDelay('5')), findsOneWidget);
+      expect(find.text(l.worldtabsDownDelay(Plurals.days(l, 5))), findsOneWidget);
     });
 
     group('the "delay the opponent" button', () {
@@ -423,7 +424,7 @@ void main() {
       });
       await tester.pump();
       expect(c.state.cooldowns['opponent_paused_days'], greaterThan(0));
-      expect(find.text(loc(tester, RescuerWorldScreen).worldtabsDownDelay('${c.state.cooldowns['opponent_paused_days']}')), findsOneWidget);
+      expect(find.text(loc(tester, RescuerWorldScreen).worldtabsDownDelay(Plurals.days(loc(tester, RescuerWorldScreen), c.state.cooldowns['opponent_paused_days']!))), findsOneWidget);
     });
 
     testWidgets('the Data tab: known countries by presence, the unknown ones last, and the chart of the known presence', (tester) async {

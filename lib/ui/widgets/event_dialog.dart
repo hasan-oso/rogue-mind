@@ -5,6 +5,9 @@ import '../../core/icons.dart';
 import '../../core/num_format.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'effect_summary.dart';
+import '../../core/plurals.dart';
+import 'glossary.dart';
+import '../../services/match_controller.dart';
 
 /// Decision window (G10f): only events with choices open it; news never does.
 class EventDialog extends StatelessWidget {
@@ -17,6 +20,7 @@ class EventDialog extends StatelessWidget {
     this.onAdHook,
     this.adHookEnabled = true,
     this.adHookReason,
+    this.controller,
   });
 
   final Map<String, dynamic> eventData;
@@ -32,6 +36,20 @@ class EventDialog extends StatelessWidget {
 
   /// G14: the short reason the ad is refused (shown beside the disabled button), null when it works.
   final String? adHookReason;
+
+  /// G18: with a controller every decision card has an "i" that explains the indicators its effects name (one line each).
+  final MatchController? controller;
+
+  /// The glossary concepts named by the effects of a choice (in order, without repeats).
+  static List<String> _glossKeys(List<dynamic> effects) {
+    final out = <String>[];
+    for (final e in effects) {
+      final m = (e as Map).cast<String, dynamic>();
+      final k = Glossary.keyOfVar(m['var'] as String);
+      if (k != null && !out.contains(k)) out.add(k);
+    }
+    return out;
+  }
 
   String _getLocalized(dynamic textObj, String langCode, String fallback) {
     if (textObj is Map) {
@@ -184,6 +202,15 @@ class EventDialog extends StatelessWidget {
                                     ],
                                   ),
                                 ),
+                                if (controller != null && _glossKeys(choice['effects'] as List? ?? const []).isNotEmpty)
+                                  IconButton(
+                                    key: Key('event_choice_info_$idx'),
+                                    tooltip: l10n.glossaryTapHint,
+                                    visualDensity: VisualDensity.compact,
+                                    constraints: const BoxConstraints(minWidth: AppSizes.minTouch, minHeight: AppSizes.minTouch),
+                                    icon: const Icon(Icons.info_outline, size: 20, color: AppColors.bubble),
+                                    onPressed: () => Glossary.show(context, controller!, _glossKeys(choice['effects'] as List? ?? const [])),
+                                  ),
                                 if (cost > 0)
                                   Container(
                                     margin: const EdgeInsetsDirectional.only(start: 6),
@@ -193,7 +220,7 @@ class EventDialog extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(AppSizes.radiusSmall),
                                     ),
                                     child: Text(
-                                      l10n.eventPtsCost(nf.n(cost * pointsScale)),
+                                      l10n.eventPtsCost(Plurals.points(l10n, cost * pointsScale)),
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,

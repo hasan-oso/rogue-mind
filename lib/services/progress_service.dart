@@ -63,6 +63,7 @@ class ProgressService extends ChangeNotifier {
   bool _rescuerUnlocked = false;
   bool _rescuerIntroShown = false;
   bool _homeHintsSeen = false;
+  final Set<String> _seenIndicators = <String>{};
   bool _firstAdNoticeSeen = false;
   final Set<String> _ownedLabOptions = {};
   final Map<String, Set<String>> _wins = {};
@@ -121,6 +122,14 @@ class ProgressService extends ChangeNotifier {
   Future<void> markHomeHintsSeen() async {
     if (_homeHintsSeen) return;
     _homeHintsSeen = true;
+    await save();
+  }
+
+  /// G18: the indicators whose one-line bubble was shown (each is shown once in the player's life, outside the lesson).
+  bool indicatorSeen(String key) => _seenIndicators.contains(key);
+
+  Future<void> markIndicatorSeen(String key) async {
+    if (!_seenIndicators.add(key)) return;
     await save();
   }
 
@@ -374,6 +383,7 @@ class ProgressService extends ChangeNotifier {
     _rescuerUnlocked = false;
     _rescuerIntroShown = false;
     _homeHintsSeen = false;
+    _seenIndicators.clear();
     _firstAdNoticeSeen = false;
     _ownedLabOptions.clear();
     _wins.clear();
@@ -413,6 +423,9 @@ class ProgressService extends ChangeNotifier {
         _rescuerUnlocked = (map['rescuerUnlocked'] as bool?) ?? false;
         _rescuerIntroShown = (map['rescuerIntroShown'] as bool?) ?? false; // old saves: not shown yet
         _homeHintsSeen = (map['homeHintsSeen'] as bool?) ?? false;
+        _seenIndicators
+          ..clear()
+          ..addAll(((map['seenIndicators'] as List?) ?? const []).cast<String>());
         _firstAdNoticeSeen = (map['firstAdNoticeSeen'] as bool?) ?? false;
         _ownedLabOptions.addAll((map['ownedLabOptions'] as List? ?? const []).cast<String>());
         _languageCode = map['languageCode'] as String?;
@@ -463,6 +476,7 @@ class ProgressService extends ChangeNotifier {
         'rescuerUnlocked': _rescuerUnlocked,
         'rescuerIntroShown': _rescuerIntroShown,
         'homeHintsSeen': _homeHintsSeen,
+        'seenIndicators': _seenIndicators.toList(),
         'firstAdNoticeSeen': _firstAdNoticeSeen,
         'ownedLabOptions': _ownedLabOptions.toList(),
         'languageCode': _languageCode,

@@ -9,7 +9,7 @@ void main() {
 
   test('match screen opens windows from exactly the documented places', () {
     const f = 'lib/ui/screens/match_screen.dart';
-    expect(count(f, 'showDialog<void>('), 2, reason: 'decision dialog + the full-screen sheets helper');
+    expect(count(f, 'showDialog<void>('), 4, reason: 'decision dialog + the full-screen sheets helper + the resume card (G18) + the end-of-lesson window (G18)');
     expect(count(f, 'showModalBottomSheet<void>('), 1, reason: 'region sheet (user tap only)');
     expect(count(f, 'OverlayEntry('), 1, reason: 'the guided tour');
     expect(count(f, 'Navigator.of(context).push<bool>('), 1, reason: 'the result screen');
@@ -33,6 +33,8 @@ void main() {
     offenders.removeWhere((o) => o.contains('home_screen.dart'));
     // G11n: the "The rescuer is open" window of the setup wizard (a menu screen, never inside a match)
     offenders.removeWhere((o) => o.contains('new_game_screen.dart'));
+    // G18: the one-line glossary window (a touch on an indicator, held clock) and the first-seen bubble
+    offenders.removeWhere((o) => o.contains('glossary.dart'));
     expect(offenders, isEmpty);
   });
 }

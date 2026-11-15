@@ -1,4 +1,5 @@
 import '../../l10n/gen/app_localizations.dart';
+import '../../core/plurals.dart';
 
 /// Localized label of an effect `var` (global stat, points, or region stat).
 String effectVarLabel(AppLocalizations l, String varName, {required bool regional}) {
@@ -69,7 +70,7 @@ String _term(AppLocalizations l, Map<String, dynamic> fx, double pointsScale) {
   }
 
   final days = fx['durationDays'] as int?;
-  final suffix = days != null ? ' (${l.effectDays(days)})' : '';
+  final suffix = days != null ? ' (${l.effectDays(Plurals.days(l, days))})' : '';
   return '$amount $label$suffix';
 }
 

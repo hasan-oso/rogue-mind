@@ -23,7 +23,7 @@
   "homeLabBtn": "The Lab",
   "homeSettingsBtn": "Settings",
   "homeResumeBtn": "Resume Match",
-  "homeStreak": "{n}-day streak",
+  "homeStreak": "{n} streak",
   "@homeStreak": {
     "description": "home.streak",
     "placeholders": {
@@ -100,14 +100,14 @@
   },
   "matchWarningLoss": "Warning: close to the loss limit",
   "statLossOfControl": "Loss of Control",
-  "statPublicTrust": "Public Trust",
+  "statPublicTrust": "Trust",
   "statOversightGlobal": "Oversight",
   "statAiCapability": "Capability",
   "statAiStealth": "Stealth",
-  "statAttention": "Attention",
+  "statAttention": "World attention",
   "statContainmentProgress": "Containment",
   "statAutonomyProgress": "Autonomy",
-  "statCountermeasureProgress": "Countermeasures",
+  "statCountermeasureProgress": "Human containment",
   "regionAiPresence": "AI Presence",
   "regionOversight": "Oversight",
   "regionTrust": "Trust",
@@ -135,7 +135,7 @@
       }
     }
   },
-  "regionActionCooldown": "Ready in {n} days",
+  "regionActionCooldown": "Ready in {n}",
   "@regionActionCooldown": {
     "description": "region.action.cooldown",
     "placeholders": {
@@ -159,7 +159,7 @@
   "eventKindCrisis": "Crisis",
   "eventKindOpportunity": "Opportunity",
   "eventKindDecision": "Decision",
-  "eventCost": "Cost: {n} points",
+  "eventCost": "Cost: {n}",
   "@eventCost": {
     "description": "event.cost",
     "placeholders": {
@@ -170,7 +170,7 @@
   },
   "eventNotenoughpoints": "Not enough points",
   "eventMilestone": "Milestone",
-  "eventUpcoming": "Crisis in {n} days",
+  "eventUpcoming": "Crisis in {n}",
   "@eventUpcoming": {
     "description": "event.upcoming",
     "placeholders": {
@@ -218,7 +218,7 @@
   "catCapability": "Capability",
   "catInfluence": "Influence",
   "catResilience": "Resilience",
-  "bubblePoints": "+{n} points",
+  "bubblePoints": "+{n}",
   "@bubblePoints": {
     "description": "bubble.points",
     "placeholders": {
@@ -274,13 +274,13 @@
   "adDailylimit": "Daily limit reached",
   "adFailed": "The video didn't finish. Nothing was spent.",
   "adHookResearchBoost": "Point Boost",
-  "adHookDelayOpponent": "Delay Opponent",
+  "adHookDelayOpponent": "Delay the opponent 7 days",
   "adHookIntelReport": "Intel Report",
   "adHookQuickResponse": "Quick Response",
   "adHookEventReroll": "Reroll Event",
   "adAdvisor": "Temporary Advisor",
   "adAdvisorDesc": "+30% points for 3 minutes",
-  "adDoubleReward": "Double Reward",
+  "adDoubleReward": "Double the reward",
   "adSecondChance": "Second Chance",
   "adSecondChanceDesc": "Return to the match from the brink (once)",
   "adRewardedinterstitialIntro": "A short video for +1 research?",
@@ -397,7 +397,7 @@
       }
     }
   },
-  "effectDays": "{n}d",
+  "effectDays": "{n}",
   "@effectDays": {
     "description": "effect.days",
     "placeholders": {
@@ -413,7 +413,7 @@
   "regionActionsTitle": "Actions here",
   "regionActionsNone": "No fitting action for this region now.",
   "regionEconomy": "Economy",
-  "actionCost": "{n} pts",
+  "actionCost": "{n}",
   "@actionCost": {
     "description": "action.cost",
     "placeholders": {
@@ -422,7 +422,7 @@
       }
     }
   },
-  "actionWait": "wait {n}d",
+  "actionWait": "wait {n}",
   "@actionWait": {
     "description": "action.wait",
     "placeholders": {
@@ -441,7 +441,7 @@
   "newslogKindAction": "Your move",
   "newslogKindOpponent": "Adversary",
   "newslogKindBreach": "Breach",
-  "topbarUndetected": "Not detected yet: attention",
+  "topbarUndetected": "Not detected yet: world attention",
   "startChooseTitle": "Choose your starting region",
   "startChooseHint": "Tap a region to be your first base: it is revealed and gains oversight and trust.",
   "startChooseConfirm": "Confirm: {name}",
@@ -502,7 +502,7 @@
   "setupNameRandom": "Random",
   "setupAgencyName": "The Agency",
   "setupAgencyNote": "The rescuer is the oversight agency; its name is fixed.",
-  "setupLabHint": "Pick one option per slot. You can start without picking.",
+  "setupLabHint": "Pick one option per slot (optional):\nStart: points or countries you gain at the start.\nPoints: more income or cheaper abilities.\nSafety: protection if things go wrong.\nSpeed: a slower opponent or faster progress.\nInfo: early warning and a wider view.",
   "setupLabCost": "{n} research",
   "@setupLabCost": {
     "description": "setup.lab_cost",
@@ -605,14 +605,14 @@
   "aiStatAttention": "World attention",
   "aiStatAutonomy": "Autonomy · your final goal",
   "aiBarSpread": "Spread",
-  "aiBarVisibility": "Visibility",
+  "aiBarVisibility": "World attention",
   "aiBarCapability": "Capability (your power)",
   "aiSelectHint": "Pick a node to see its effect before buying",
   "aiUpgrade": "Upgrade",
   "aiStateOwned": "Owned",
   "aiStateAvailable": "Available",
   "aiStateLocked": "Locked",
-  "aiCost": "{n} points",
+  "aiCost": "{n}",
   "@aiCost": {
     "description": "ai.cost",
     "placeholders": {
@@ -641,7 +641,7 @@
   },
   "aiNotEnough": "Not enough points",
   "aiLiquidity": "Liquidity: half price",
-  "aiLiquidityWait": "Liquidity in {n} days",
+  "aiLiquidityWait": "Liquidity in {n}",
   "@aiLiquidityWait": {
     "description": "ai.liquidity_wait",
     "placeholders": {
@@ -769,7 +769,7 @@
     }
   },
   "opsIdle": "Ready",
-  "opsTravel": "On the way to {region}: {d} days",
+  "opsTravel": "On the way to {region}: {d}",
   "@opsTravel": {
     "description": "ops.travel",
     "placeholders": {
@@ -781,7 +781,7 @@
       }
     }
   },
-  "opsInvestigate": "Investigating {region}: {d} days",
+  "opsInvestigate": "Investigating {region}: {d}",
   "@opsInvestigate": {
     "description": "ops.investigate",
     "placeholders": {
@@ -795,7 +795,7 @@
   },
   "opsUnknownTitle": "Unknown countries (???)",
   "opsSend": "Send",
-  "opsTravelDays": "{n} days",
+  "opsTravelDays": "{n}",
   "@opsTravelDays": {
     "description": "ops.travel_days",
     "placeholders": {
@@ -839,7 +839,7 @@
   "rworldColOversight": "Oversight",
   "rworldColTrust": "Trust",
   "rworldColEconomy": "Economy",
-  "rworldDataUnknown": "{n} countries are still unknown (???)",
+  "rworldDataUnknown": "{n} are still unknown (???)",
   "@rworldDataUnknown": {
     "description": "rworld.data_unknown",
     "placeholders": {
@@ -850,7 +850,7 @@
   },
   "opsDragHint": "Drag a team onto a country, or tap Send.",
   "rworldKnown": "Countries investigated",
-  "energyFreeDay": "The first day is free",
+  "energyFreeDay": "First day: unlimited matches",
   "energyNext": "Next in {time}",
   "@energyNext": {
     "description": "energy.next",
@@ -930,9 +930,9 @@
   "scenPlay": "Play",
   "scenRoleRescuer": "Rescuer",
   "scenRoleRogue": "AI",
-  "setupTrial": "Try once with an ad",
+  "setupTrial": "Try the type for one match (ad)",
   "setupTrialOn": "One-match trial",
-  "setupEnergyNeeded": "No energy to start the match",
+  "setupEnergyNeeded": "No energy to start the match: wait for it to refill or refill it with an ad",
   "setupBorrowPick": "Pick a feature you do not own to borrow for this match only",
   "setupBorrowUsed": "You borrowed a feature for this match",
   "adReveal": "Reveal the country now",
@@ -974,7 +974,7 @@
   "resultReasonTimeExpired": "Time ran out before the goal was reached.",
   "resultReasonAutonomyAchieved": "The AI reached autonomy: autonomy progress hit 100%.",
   "resultReasonCountermeasuresCompleted": "Humans completed the countermeasures: their progress hit 100%.",
-  "adPlusPoints": "+{n} points",
+  "adPlusPoints": "+{n}",
   "@adPlusPoints": {
     "description": "ad.plus_points",
     "placeholders": {
@@ -999,7 +999,7 @@
   "aiworldContainNone": "Not discovered yet",
   "aiworldContainPreparing": "Being prepared",
   "aiworldContainFar": "> 10 years",
-  "aiworldContainEta": "Expected time: {n} days",
+  "aiworldContainEta": "Expected time: {n}",
   "@aiworldContainEta": {
     "description": "aiworld.contain_eta",
     "placeholders": {
@@ -1011,10 +1011,10 @@
   "aiworldOpponentTitle": "Rogue AI progress",
   "windowFirstBreachTitle": "First breach",
   "windowDiscoveryTitle": "Discovered",
-  "windowDiscoveryRogue": "The world has noticed you. From now on humans hunt you: hide your tracks or move faster.",
-  "windowDiscoveryRescuer": "The system has been identified and is being tracked: contain it before it reaches autonomy.",
+  "windowDiscoveryRogue": "The world has noticed you and humans have started to contain you.\nNow: open «The AI», then «Resilience» and buy stealth abilities to lower the world's attention, or «Spread» to move faster.\nIf you do nothing: human containment advances every day until they stop you.",
+  "windowDiscoveryRescuer": "The AI has been identified and is advancing towards autonomy.\nNow: open «Control»; send teams from «Operations» to uncover countries, and cut connections from «Isolate».\nIf you do nothing: the AI keeps spreading and your authority falls until you lose.",
   "isolateStateAll": "All countries",
-  "isolateStateSome": "{n} of {m} countries",
+  "isolateStateSome": "{n} of {m}",
   "@isolateStateSome": {
     "description": "isolate.state_some",
     "placeholders": {
@@ -1083,7 +1083,7 @@
   "worldtabsUpOversight": "Global oversight is high",
   "worldtabsUpMeasures": "Your measures are working",
   "worldtabsUpNothing": "Nothing in particular speeds it up now",
-  "worldtabsDownDelay": "A delay is active: {n} days left",
+  "worldtabsDownDelay": "A delay is active: {n} left",
   "@worldtabsDownDelay": {
     "description": "worldtabs.down_delay",
     "placeholders": {
@@ -1114,7 +1114,7 @@
   "worldtabsChartKnownTitle": "Known presence over the days",
   "worldtabsChartEmpty": "No data yet",
   "worldtabsAiEtaTitle": "Expected time to contain the AI",
-  "worldtabsAiRate": "Rate: {n} points a day",
+  "worldtabsAiRate": "Rate: {n} a day",
   "@worldtabsAiRate": {
     "description": "worldtabs.ai_rate",
     "placeholders": {
@@ -1130,12 +1130,12 @@
   "learnCardAiTitle": "The AI",
   "learnCardAiBody": "Spread across the world without being caught. Learn the clock, the abilities and the AI screen.",
   "learnCardRescuerTitle": "The rescuer",
-  "learnCardRescuerBody": "Investigate, isolate and contain the AI. Learn authority, teams and cuts.",
+  "learnCardRescuerBody": "Be the Rescuer: find the AI with investigation teams and cut its connections. «Authority» is the trust people place in you (at zero you lose); «teams» are who you send to countries.",
   "learnOpenTitle": "The rescuer is open",
   "learnOpenBody": "The agency advises a short lesson first.",
   "learnOpenLearn": "Learn",
   "learnOpenPlay": "Play directly",
-  "isolateLocked": "committed {n} d",
+  "isolateLocked": "committed {n}",
   "@isolateLocked": {
     "description": "isolate.locked",
     "placeholders": {
@@ -1171,8 +1171,8 @@
   "lessonAStrip": "Three boxes. «Breached»: the countries your AI has entered. «Selected region»: the country you touched. «Contained»: the countries where the humans pushed your AI back.",
   "lessonAAiButton": "Now open the AI screen with this button. This is where you make your AI stronger.",
   "lessonATabs": "These tabs hold your abilities: Spread, Abilities and Resilience. Each ability is a node you can buy.",
-  "lessonANode": "Tap the glowing node. It is an ability: its price and effect appear beside it.",
-  "lessonAUpgrade": "The three bars below show what this ability will change: how far you spread, how visible you are, and how strong you are. It costs {price} points. Press Upgrade.",
+  "lessonANode": "Tap the glowing node. It is an ability: its price and effect show. We chose it first because moving to a neighbouring country is the fastest way to grow and earn more points.",
+  "lessonAUpgrade": "The three bars below show what this ability will change: how far you spread, how much the world notices you, and how strong you are. It costs {price}. Press Upgrade.",
   "@lessonAUpgrade": {
     "description": "lesson.a_upgrade",
     "placeholders": {
@@ -1185,7 +1185,7 @@
   "lessonAWorldButton": "Now open the World screen.",
   "lessonACircle": "The circle shows how much of the world is still healthy, not yet taken by your AI.",
   "lessonAContain": "This bar is the human containment: how close the humans are to stopping you. Keep it low.",
-  "lessonAStrike": "Sometimes the humans prepare a big strike. A warning headline appears here {days} days before it hits. Read it and get ready.",
+  "lessonAStrike": "Sometimes the humans prepare a big strike. A warning headline appears here {days} before it hits. Read it and get ready.",
   "@lessonAStrike": {
     "description": "lesson.a_strike",
     "placeholders": {
@@ -1211,7 +1211,7 @@
       }
     }
   },
-  "lessonRResult": "{days} days later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there.",
+  "lessonRResult": "{days} later your team reached {country}. It is not a mystery any more: now you can see how far the AI has spread there.",
   "@lessonRResult": {
     "description": "lesson.r_result",
     "placeholders": {
@@ -1223,7 +1223,7 @@
       }
     }
   },
-  "lessonRIsolate": "You can cut this continent's connections to stop the AI from crossing. Read the line on the card: pay {pay} points once, authority −{auth} per 10 days. Tap to isolate it.",
+  "lessonRIsolate": "You can cut this continent's connections to stop the AI from crossing. Read the line on the card: pay {pay} once, authority −{auth} per 10 days. Tap to isolate it.",
   "@lessonRIsolate": {
     "description": "lesson.r_isolate",
     "placeholders": {
@@ -1237,7 +1237,7 @@
   },
   "lessonRRespTab": "Now open the Response tab.",
   "lessonRNode": "Tap the glowing ability.",
-  "lessonRBuy": "Buy it for {price} points. These abilities help you contain the AI and calm people down.",
+  "lessonRBuy": "Buy it for {price}. We chose it first because it calms people and protects your authority, which makes containing the AI easier.",
   "@lessonRBuy": {
     "description": "lesson.r_buy",
     "placeholders": {
@@ -1305,7 +1305,7 @@
     }
   },
   "homeHintResearch": "Research: you buy lab features with it",
-  "homeHintEnergy": "Energy: each match uses one and it refills every 30 minutes",
+  "homeHintEnergy": "Energy: each match uses one and it refills every 30 minutes. If it runs out, wait or refill it with an ad.",
   "homeHintNext": "Next in: when a new energy comes back",
   "homeHintButton": "Explain",
   "lessonAName": "Your name in this lesson is {name}.",
@@ -1318,10 +1318,10 @@
     }
   },
   "adsFirstNoticeTitle": "A short ad",
-  "adsFirstNoticeBody": "A short ad will start. Watch it to the end, then close it with the X button in the corner. You do not need to install anything.",
+  "adsFirstNoticeBody": "A short ad will start. Watch it to the end, then close it with the X button. The button may be in any top corner, may appear a few seconds late, and the ad may be made of more than one clip. You do not need to install anything.",
   "popCapability": "Capability",
   "popStealth": "Stealth",
-  "popAttention": "Attention",
+  "popAttention": "World attention",
   "popAutonomy": "Autonomy",
   "popCountermeasures": "Human containment",
   "popContainment": "Containment",
@@ -1330,6 +1330,59 @@
   "popOversight": "Oversight",
   "popPoints": "Points",
   "popAuthority": "Authority",
+  "matchPausedTitle": "Match paused",
+  "matchPausedBody": "You left the app or the screen went off, so the clock stopped. Press Continue when you are ready.",
+  "matchContinueBtn": "Continue",
+  "lessonEndTitle": "The lesson is over",
+  "lessonEndBody": "The lesson is over. We will speed up the remaining days so you can see the ending.",
+  "lessonEndBtn": "Go",
+  "windowDiscoveryRescuerTitle": "The AI was spotted",
+  "homeLabLine": "Lab: prepare a feature before the match",
+  "glossClose": "OK",
+  "glossUpGood": "Higher is in your favour",
+  "glossUpBad": "Higher is against you",
+  "glossSpread": "Spread: the share of the world's countries the AI has reached.",
+  "glossPresence": "Presence: the AI's strength in one country.",
+  "glossAttention": "World attention: how much people notice the AI and talk about it.",
+  "glossCapability": "Capability: the AI's current power; it speeds everything up.",
+  "glossStealth": "Stealth: how well the AI hides its tracks from humans.",
+  "glossAutonomy": "Autonomy: the AI's progress to its final goal; at 100% it wins.",
+  "glossOversight": "Oversight: how closely governments and institutions watch the AI.",
+  "glossTrust": "Trust: how much people trust.",
+  "glossHumanContainment": "Human containment: humanity's progress to stop the AI; at 100% you lose.",
+  "glossContainment": "Containment: your progress to contain the AI; at 100% you win.",
+  "glossDanger": "Danger: how close the AI is to breaking free; at 80% you lose.",
+  "glossAuthority": "Authority: people's trust in your power to act; at zero you lose.",
+  "glossPoints": "Points: you spend them on abilities and actions.",
+  "resultNoteAutonomy": "Autonomy is measured by the progress of your abilities, not by the number of countries; so it can reach 100% with just one country.",
+  "resultNoteContainment": "100% containment means the containment progress is complete, not the number of contained countries.",
+  "adsConfirmTitle": "A short ad",
+  "adsConfirmSpeed": "{x} speed for this match only, after a short ad.",
+  "@adsConfirmSpeed": {
+    "description": "ads.confirm_speed",
+    "placeholders": {
+      "x": {
+        "type": "Object"
+      }
+    }
+  },
+  "adsConfirmWatch": "Watch the ad",
+  "adsConfirmNo": "No",
+  "adsDoubleFromTo": "from +{a} to +{b}",
+  "@adsDoubleFromTo": {
+    "description": "ads.double_from_to",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      },
+      "b": {
+        "type": "Object"
+      }
+    }
+  },
+  "hintDismiss": "Got it",
+  "glossaryTapHint": "Tap any indicator to see what it means",
+  "setupTypeTapHint": "Touch any type to read what it is, even a locked one",
   "abilitiesTabCount": "{a}/{b}",
   "@abilitiesTabCount": {
     "description": "abilities.tab_count",
@@ -1364,7 +1417,7 @@
       }
     }
   },
-  "abilitiesBtnNeedMore": "Need {n} more points",
+  "abilitiesBtnNeedMore": "Need {n} more",
   "@abilitiesBtnNeedMore": {
     "description": "abilities.btn_need_more",
     "placeholders": {
@@ -1478,7 +1531,7 @@
       }
     }
   },
-  "abilitiesRateCmReducePct": "−{n}% countermeasure progress",
+  "abilitiesRateCmReducePct": "−{n}% human containment progress",
   "@abilitiesRateCmReducePct": {
     "description": "abilities.rate_cm_reduce_pct",
     "placeholders": {
@@ -1505,7 +1558,7 @@
       }
     }
   },
-  "abilitiesActionLine": "Unlocks a targeted action: {x} in one region. Cost: {cost} points, cooldown: {days} days.",
+  "abilitiesActionLine": "Unlocks a targeted action: {x} in one region. Cost: {cost}, cooldown: {days}.",
   "@abilitiesActionLine": {
     "description": "abilities.action_line",
     "placeholders": {
@@ -1520,7 +1573,7 @@
       }
     }
   },
-  "abilitiesActionLineAdjacent": "Unlocks a targeted action: {x} in an adjacent region. Cost: {cost} points, cooldown: {days} days.",
+  "abilitiesActionLineAdjacent": "Unlocks a targeted action: {x} in an adjacent region. Cost: {cost}, cooldown: {days}.",
   "@abilitiesActionLineAdjacent": {
     "description": "abilities.action_line_adjacent",
     "placeholders": {
@@ -1538,7 +1591,7 @@
   "adversaryTitleRescuer": "The rogue AI",
   "adversaryTitleRogue": "Human response",
   "adversaryProgressRescuer": "Loss of control (the AI's grip)",
-  "adversaryProgressRogue": "Countermeasures",
+  "adversaryProgressRogue": "Human containment",
   "adversaryLimitLabel": "Loss threshold: {n}%",
   "@adversaryLimitLabel": {
     "description": "adversary.limit_label",
@@ -1552,7 +1605,7 @@
   "adversaryReasonsRescuer": "The AI gains autonomy as its capability grows, its stealth hides it, and your control slips.",
   "adversaryReasonsRogue": "Countermeasures advance as humans tighten oversight, attention rises, and public trust turns into demands for action.",
   "adversaryTrendTitle": "Trend",
-  "adversaryTrendText": "{n}% in {d} days",
+  "adversaryTrendText": "{n}% in {d}",
   "@adversaryTrendText": {
     "description": "adversary.trend_text",
     "placeholders": {
@@ -1728,7 +1781,7 @@
       }
     }
   },
-  "abilitiesPts": "{n} PTS",
+  "abilitiesPts": "{n}",
   "@abilitiesPts": {
     "description": "abilities.pts",
     "placeholders": {
@@ -1759,7 +1812,7 @@
     }
   },
   "abilitiesNoneSelected": "No ability selected",
-  "eventPtsCost": "{n} PTS",
+  "eventPtsCost": "{n}",
   "@eventPtsCost": {
     "description": "event.pts_cost",
     "placeholders": {
@@ -1845,8 +1898,8 @@
   "resultFinalContainment": "Final Containment",
   "resultFinalAutonomy": "Final Autonomy",
   "resultRewardsEarned": "Rewards Earned",
-  "resultDoubleBtn": "DOUBLE REWARDS",
-  "resultSecondChanceBtn": "SECOND CHANCE",
+  "resultDoubleBtn": "Double the reward",
+  "resultSecondChanceBtn": "Second chance (takes the match back 15 days)",
   "resultContinueBtn": "CONTINUE TO MENU",
   "resultAdTag": "AD",
   "adsTestBanner": "TEST ADS"

@@ -4,6 +4,7 @@ import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../screens/ai_screen.dart';
 import 'lesson.dart';
+import '../../core/plurals.dart';
 
 /// The two interactive lessons (G12a): their match scripts (what the engine forces on which day, see [TutorialScript]) and their
 /// steps, in the order of the real screens. Ids and a few days only: every number a text shows (a price, an authority effect, the days
@@ -165,7 +166,7 @@ class LessonPlans {
       LessonStep(
         id: 'a_upgrade', // l10n-ok: step id
         group: 9,
-        text: (l, nf, x) => l.lessonAUpgrade(nf.n(x.c.abilityCost(x.varS('node')) * x.c.pointsScale)),
+        text: (l, nf, x) => l.lessonAUpgrade(Plurals.points(l, x.c.abilityCost(x.varS('node')) * x.c.pointsScale)),
         lit: const [KeyLit(Key('ai_upgrade')), KeyLit(Key('ai_bars'))],
         done: (x) => x.c.state.ownedAbilityIds.contains(x.vars['node']),
       ),
@@ -200,7 +201,7 @@ class LessonPlans {
       LessonStep(
         id: 'a_strike', // l10n-ok: step id
         group: 13,
-        text: (l, nf, x) => l.lessonAStrike(nf.n(GameRepository.instance.strikeWarnDays)),
+        text: (l, nf, x) => l.lessonAStrike(Plurals.days(l, GameRepository.instance.strikeWarnDays)),
         onEnter: (x) => x.closeScreens(),
         runUntil: (x) => x.c.strikeWarned,
         lit: const [KeyLit(Key('btn_newslog'))],
@@ -282,7 +283,7 @@ class LessonPlans {
       LessonStep(
         id: 'r_result', // l10n-ok: step id
         group: 7,
-        text: (l, nf, x) => l.lessonRResult(nf.n(x.c.state.day - (x.vars['sentDay'] as int? ?? x.c.state.day)), MatchController.regionNameFor(target(x), l.localeName)),
+        text: (l, nf, x) => l.lessonRResult(Plurals.days(l, x.c.state.day - (x.vars['sentDay'] as int? ?? x.c.state.day)), MatchController.regionNameFor(target(x), l.localeName)),
         onEnter: (x) {
           x.vars['sentDay'] = x.c.state.day;
           x.closeScreens();
@@ -299,7 +300,7 @@ class LessonPlans {
           final cont = continent(x);
           final inside = x.c.state.regions.values.where((r) => r.continent == cont).length;
           final q = x.c.isolationQuote(continent: cont, channel: 'fibre');
-          return l.lessonRIsolate(nf.n(q.payment), nf.n(x.c.isolationAuthorityPer10Days('fibre', countries: inside, justified: q.justified)));
+          return l.lessonRIsolate(Plurals.points(l, q.payment), nf.n(x.c.isolationAuthorityPer10Days('fibre', countries: inside, justified: q.justified)));
         },
         onEnter: (x) {
           x.c.inject(TutorialAffordIsolation(continent(x), 'fibre'));
@@ -332,7 +333,7 @@ class LessonPlans {
       LessonStep(
         id: 'r_buy', // l10n-ok: step id
         group: 9,
-        text: (l, nf, x) => l.lessonRBuy(nf.n(x.c.abilityCost(x.varS('node')) * x.c.pointsScale)),
+        text: (l, nf, x) => l.lessonRBuy(Plurals.points(l, x.c.abilityCost(x.varS('node')) * x.c.pointsScale)),
         lit: const [KeyLit(Key('ai_upgrade'))],
         done: (x) => x.c.state.ownedAbilityIds.contains(x.vars['node']),
       ),

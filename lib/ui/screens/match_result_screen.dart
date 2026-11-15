@@ -405,6 +405,16 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                             ),
                           ),
                         ),
+                        // G18: one line that explains a number that can look contradictory (100% with one country)
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSizes.space4),
+                          child: Text(
+                            isRescuer ? l10n.resultNoteContainment : l10n.resultNoteAutonomy,
+                            key: const Key('result_note'),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted, height: 1.3),
+                          ),
+                        ),
 
                         const SizedBox(height: AppSizes.space12),
 
@@ -426,10 +436,12 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                             label: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  l10n.resultDoubleBtn,
+                                Flexible(child: Text(
+                                  '${l10n.resultDoubleBtn} (${l10n.adsDoubleFromTo(nf.n(_researchReward), nf.n(_researchReward * 2))})', // l10n-ok: label and its exact grant
+                                  key: const Key('result_double_label'),
+                                  textAlign: TextAlign.center,
                                   style: const TextStyle(fontWeight: FontWeight.bold),
-                                ),
+                                )),
                                 const SizedBox(width: AppSizes.space8),
                                 const _AdTag(),
                               ],
@@ -467,9 +479,12 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                             label: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  l10n.resultSecondChanceBtn,
-                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                Flexible(
+                                  child: Text(
+                                    l10n.resultSecondChanceBtn,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                  ),
                                 ),
                                 const SizedBox(width: AppSizes.space8),
                                 const _AdTag(),

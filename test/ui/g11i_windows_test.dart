@@ -114,6 +114,8 @@ void main() {
       expect(find.byKey(const Key('info_window_first_breach')), findsNothing);
       // another window may follow (the discovery): answer whatever is pending
       for (var i = 0; i < 3 && c.pendingInfo != null; i++) {
+        await tester.pump(const Duration(milliseconds: 2500)); // G18: the next window opens 2 seconds after the previous one closed
+        await frames(tester);
         await tester.tap(find.byKey(Key('info_ok_${c.pendingInfo!.id}')));
         await frames(tester);
       }

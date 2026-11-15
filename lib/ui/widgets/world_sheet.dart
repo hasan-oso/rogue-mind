@@ -12,6 +12,7 @@ import '../../services/match_controller.dart';
 import '../../services/containment_notes.dart';
 import 'glass_panel.dart';
 import 'world_tabs_kit.dart';
+import '../../core/plurals.dart';
 
 /// The "World" screen of the AI role (docs/G11_SPEC.md 4.1, G11i, G11m): three tabs.
 ///  1. World: a big ring with the healthy share of the world (what is not breached, weighted by population) and three numbers
@@ -256,7 +257,7 @@ class _OpponentStrip extends StatelessWidget {
           status = l.aiworldContainFar;
           color = AppColors.bubble;
         case ContainmentState.eta:
-          status = l.aiworldContainEta(nf.n(v.days));
+          status = l.aiworldContainEta(Plurals.days(l, v.days));
           color = AppColors.warning;
       }
     }

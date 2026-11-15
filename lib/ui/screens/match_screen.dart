@@ -15,6 +15,7 @@ import '../../services/match_save.dart';
 import '../../services/new_game_config.dart';
 import '../../services/region_edge.dart';
 import '../../services/progress_service.dart';
+import '../widgets/glossary.dart';
 import '../widgets/top_bar.dart';
 import 'ai_screen.dart';
 import 'control_screen.dart';
@@ -162,6 +163,25 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   bool _infoOpen = false;
   bool _reportOpen = false;
 
+  /// G18: one window at a time, and the next one opens only [AppSizes.windowGapMs] real milliseconds after the previous one closed; the
+  /// day clock is held (not just paused) while any window is pending, open or waiting for its turn.
+  Timer? _gateTimer;
+
+  bool _gateFlag = true;
+
+  void _windowClosed() {
+    _gateFlag = false;
+    _gateTimer?.cancel();
+    _gateTimer = Timer(const Duration(milliseconds: AppSizes.windowGapMs), () {
+      _gateTimer = null;
+      _gateFlag = true;
+      if (mounted) _onControllerUpdate();
+    });
+  }
+
+  /// Open once [AppSizes.windowGapMs] of real time have passed since the last window closed (a timer, not a clock reading).
+  bool get _gateOpen => _gateFlag;
+
   /// The intelligence report window (G11j): the countries the ad uncovered and what was found in each; closing it takes the
   /// player back to the map, which zooms on them.
   void _showReport(RewardReport report) {
@@ -191,6 +211,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
       ),
       onClosed: () {
         _reportOpen = false;
+        _windowClosed();
         if (!mounted) return;
         if (_controller.pendingReport != null) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -219,7 +240,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
       () => _WelcomeCard(
         cardKey: Key('info_window_${info.id}'),
         okKey: Key('info_ok_${info.id}'),
-        title: strike ? text(info.title) : (first ? l.windowFirstBreachTitle : l.windowDiscoveryTitle),
+        title: strike ? text(info.title) : (first ? l.windowFirstBreachTitle : (_controller.isRescuer ? l.windowDiscoveryRescuerTitle : l.windowDiscoveryTitle)),
         body: body,
         okLabel: l.setupOk,
         onOk: () {
@@ -229,6 +250,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
       ),
       onClosed: () {
         _infoOpen = false;
+        _windowClosed();
         if (!mounted) return;
         if (_controller.pendingInfo != null) {
           // the next window of the queue (the discovery after the first breach) opens now, without the clock running in between
@@ -318,8 +340,25 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   /// The explained part is over: the rest of the match is played out at a quicker pace, to its (eased) win and the result screen.
   void _lessonClosingRun() {
     _lessonCloseScreens();
-    _controller.tutorialFinish();
-    _controller.setSpeed(1);
+    // G18: before the match plays itself out to its end the player is told so (and presses a button), never surprised
+    final l = AppLocalizations.of(context);
+    _controller.setSpeed(0);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        key: const Key('lesson_end_window'),
+        title: Text(l.lessonEndTitle),
+        content: Text(l.lessonEndBody),
+        actions: [
+          FilledButton(key: const Key('lesson_end_ok'), onPressed: () => Navigator.of(ctx).pop(), child: Text(l.lessonEndBtn)),
+        ],
+      ),
+    ).then((_) {
+      if (!mounted) return;
+      _controller.tutorialFinish();
+      _controller.setSpeed(1);
+    });
   }
 
   /// Opens the AI, Control or World screen of a step on its tab (or only switches the tab when it is already open).
@@ -400,16 +439,63 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   /// Leaving the app: the match stops by itself and is saved (docs/G11_SPEC.md 3.2).
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) return;
-    if (!_controller.isFinished) {
-      _controller.setSpeed(0);
-      unawaited(_controller.saveNow());
+    if (widget.learn) {
+      if (state != AppLifecycleState.resumed) _controller.setSpeed(0);
+      return;
     }
+    if (state != AppLifecycleState.resumed) {
+      // G18: leaving the app, switching the screen off, anything but "resumed": the clock stops and the match is saved
+      if (!_controller.isFinished) {
+        if (_controller.speed > 0) _awayPrevSpeed = _controller.speed;
+        _controller.setSpeed(0);
+        unawaited(_controller.saveNow());
+      }
+      return;
+    }
+    final prev = _awayPrevSpeed;
+    _awayPrevSpeed = null;
+    if (prev == null || _controller.isFinished || _choosingStart || _sequence) return;
+    if (_controller.adRecently) {
+      // the app came back from a full-screen ad: the match goes on as it was
+      _controller.setSpeed(prev);
+      return;
+    }
+    _showResumeCard(prev);
+  }
+
+  int? _awayPrevSpeed;
+  bool _resumeCardOpen = false;
+
+  /// G18: the match came back from the background paused; it goes on only when the player presses "Continue".
+  void _showResumeCard(int prev) {
+    if (_resumeCardOpen || !mounted) return;
+    _resumeCardOpen = true;
+    _controller.holdClock(true);
+    final l = AppLocalizations.of(context);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        key: const Key('resume_card'),
+        title: Text(l.matchPausedTitle),
+        content: Text(l.matchPausedBody),
+        actions: [
+          FilledButton(key: const Key('resume_continue'), onPressed: () => Navigator.of(ctx).pop(), child: Text(l.matchContinueBtn)),
+        ],
+      ),
+    ).then((_) {
+      _resumeCardOpen = false;
+      if (!mounted) return;
+      _controller.holdClock(false);
+      _onControllerUpdate();
+      if (!_controller.isFinished) _controller.setSpeed(_controller.stalledByAbsence ? 1 : prev);
+    });
   }
 
   @override
   void dispose() {
     _speedNoteTimer?.cancel();
+    _gateTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     if (_ownsController && !_controller.isFinished) unawaited(_controller.saveNow());
     _lessonEntry?.remove();
@@ -425,6 +511,13 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
   void _onControllerUpdate() {
     if (!mounted) return;
+    final queued = _queuedSpeed;
+    if (queued != null && !_controller.clockHeld && _gateOpen) {
+      _queuedSpeed = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_unlockSpeed(queued));
+      });
+    }
     AudioService.instance.setDangerFromProgress(_controller.opponentProgress);
     // a lesson shows no window of free play (first breach, discovery, a strike, a report): the lesson says what they mean
     if (widget.learn) {
@@ -436,10 +529,20 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
       }
     }
     _lesson?.poke(); // the lesson looks again at what its step waits for
+    if (!widget.learn && _controller.stalledByAbsence && !_resumeCardOpen) _showResumeCard(1); // G18: the timer woke up late (the app was away)
 
     // G10f: windows only for decisions (events with choices) and for the end of the match; news is in the news bar.
     final ev = _controller.pendingEvent;
-    if (ev != null && !_dialogOpen) {
+    final infoPending = _controller.pendingInfo;
+    final reportPending = _controller.pendingReport;
+    final anyOpen = _dialogOpen || _infoOpen || _reportOpen || _resumeCardOpen;
+    // G18: the clock stands still while any window is pending, open or waiting for its turn (never in a lesson: it has no windows)
+    if (!widget.learn) _controller.holdClock(anyOpen || ev != null || infoPending != null || reportPending != null);
+    final gate = _gateOpen;
+    if (!gate && (ev != null || infoPending != null || reportPending != null)) {
+      // the timer of _windowClosed opens the gate; nothing else to schedule
+    }
+    if (ev != null && !_dialogOpen && !_infoOpen && !_reportOpen && !_resumeCardOpen && (gate || widget.learn)) {
       _dialogOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -453,19 +556,24 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
             onChoose: (idx) {
               Navigator.of(ctx).pop();
               _dialogOpen = false;
+              _windowClosed();
               _controller.chooseEventChoice(ev['id'] as String, idx);
             },
+            controller: _controller,
             adHookEnabled: ev['adHook'] != null && _controller.adBlock(ev['adHook'] as String) == null,
             adHookReason: ev['adHook'] == null ? null : adReasonText(AppLocalizations.of(context), _controller, ev['adHook'] as String), // G14
             onAdHook: () => _controller.watchAdFor(ev['adHook'] as String),
           ),
-        ).then((_) => _dialogOpen = false);
+        ).then((_) {
+          _dialogOpen = false;
+          _windowClosed();
+        });
       });
     }
 
     // G11i: the info windows of free play (first breach, discovery): one at a time, the clock waits for the answer
     final info = _controller.pendingInfo;
-    if (info != null && !_infoOpen && !_dialogOpen && !_controller.isFinished && !_sequence && !_choosingStart) {
+    if (info != null && !_infoOpen && !_dialogOpen && !_reportOpen && !_resumeCardOpen && gate && !_controller.isFinished && !_sequence && !_choosingStart) {
       _infoOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -475,7 +583,7 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
 
     // G11j: the report of a paid reward (the intelligence report lists the countries it uncovered)
     final report = _controller.pendingReport;
-    if (report != null && !_reportOpen && !_dialogOpen && !_controller.isFinished) {
+    if (report != null && !_reportOpen && !_dialogOpen && !_infoOpen && !_resumeCardOpen && gate && !_controller.isFinished) {
       _reportOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -575,13 +683,35 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
   }
 
   /// A locked speed was tapped: x2 by an ad, x4 by a second ad once x2 is open (placements 1 and 2).
+  int? _queuedSpeed;
+
   Future<void> _unlockSpeed(int speed) async {
+    // G18: a tap that meets a window (or the gap that follows one) is not swallowed: the request waits and runs once it is closed
+    if (_controller.clockHeld || !_gateOpen) {
+      _queuedSpeed = speed;
+      return;
+    }
     final target = speed == 4 && !_controller.isSpeedUnlocked(2) ? 2 : speed;
     final refused = _controller.adBlockInfo('speed_x$target');
     if (refused != null) {
       _showSpeedNote(adReasonOf(AppLocalizations.of(context), refused));
       return;
     }
+    // G18: before the ad, say exactly what it grants
+    final l = AppLocalizations.of(context);
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('speed_ad_confirm'),
+        title: Text(l.adsConfirmTitle),
+        content: Text(l.adsConfirmSpeed('×$target')), // l10n-ok: the speed symbol
+        actions: [
+          TextButton(key: const Key('speed_ad_no'), onPressed: () => Navigator.of(ctx).pop(false), child: Text(l.adsConfirmNo)),
+          FilledButton(key: const Key('speed_ad_yes'), onPressed: () => Navigator.of(ctx).pop(true), child: Text(l.adsConfirmWatch)),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
     final outcome = await _controller.watchAdFor('speed_x$target');
     if (outcome == AdWatchOutcome.granted && mounted) _controller.setSpeed(target);
   }
@@ -1008,6 +1138,8 @@ class _MatchScreenState extends State<MatchScreen> with WidgetsBindingObserver {
                       fastSpeeds: !widget.learn, // x2 / x4 open with an ad: a lesson shows no ad
                       lockedSpeeds: {for (final s in const [2, 4]) if (!_controller.isSpeedUnlocked(s)) s},
                       onLockedSpeed: _unlockSpeed,
+                      onPointsTap: () => Glossary.show(context, _controller, const ['points']),
+                      onAuthorityTap: () => Glossary.show(context, _controller, const ['authority']),
                       onSpeedChanged: (s) => _controller.setSpeed(s),
                       onTogglePause: () => _controller.togglePause(),
                     ),

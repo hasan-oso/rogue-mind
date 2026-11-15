@@ -14,6 +14,7 @@ import '../../services/game_repository.dart';
 import '../../services/match_controller.dart';
 import '../map/world_geometry.dart';
 import '../map/world_network.dart';
+import '../../core/plurals.dart';
 
 /// The five filters of the intelligence map (docs/G11_SPEC.md 4.2).
 enum IntelFilter { presence, oversight, trust, cables, teams }
@@ -343,7 +344,7 @@ class AiTab extends StatelessWidget {
       ContainmentState.notDiscovered => (l.aiworldContainNone, AppColors.success),
       ContainmentState.preparing => (l.aiworldContainPreparing, AppColors.bubble),
       ContainmentState.far => (l.aiworldContainFar, AppColors.bubble),
-      ContainmentState.eta => (l.aiworldContainEta(nf.n(view.days)), AppColors.success),
+      ContainmentState.eta => (l.aiworldContainEta(Plurals.days(l, view.days)), AppColors.success),
     };
     final notes = rescuerNotes(
       oversightGlobal: s.globalVars.oversightGlobal,
@@ -439,7 +440,7 @@ class AiTab extends StatelessWidget {
                         // G12b: on a narrow phone both texts shrink with an ellipsis instead of overflowing the card
                         Flexible(child: Text('${l.rworldContainment} ${nf.pct(c.ownProgress)}', maxLines: 1, overflow: TextOverflow.ellipsis, key: const Key('rworld_ai_progress'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary))), // l10n-ok: ARB text + number
                         const SizedBox(width: AppSizes.space8),
-                        Flexible(child: Text(l.worldtabsAiRate(nf.d1(view.ratePerDay)), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, key: const Key('rworld_ai_rate'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary))),
+                        Flexible(child: Text(l.worldtabsAiRate(Plurals.points(l, view.ratePerDay)), maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, key: const Key('rworld_ai_rate'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textSecondary))),
                       ]),
                     ],
                   ),
@@ -622,7 +623,7 @@ class DataTab extends StatelessWidget {
                 if (unknown.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
-                    child: Text(l.rworldDataUnknown(nf.n(unknown.length)), key: const Key('data_unknown'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
+                    child: Text(l.rworldDataUnknown(Plurals.countries(l, unknown.length)), key: const Key('data_unknown'), style: const TextStyle(fontSize: AppSizes.fontCaption, color: AppColors.textMuted)),
                   ),
               ],
             ),

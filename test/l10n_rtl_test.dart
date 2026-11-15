@@ -58,7 +58,7 @@ void main() {
         return const SizedBox();
       })));
     }
-    expect(out['en'], '−3 Public Trust');
+    expect(out['en'], '−3 Trust');
     expect(out['tr'], contains('Güven'));
     expect(out['ar'], contains('الثقة'));
     expect({out['ar'], out['tr'], out['en']}.length, 3);

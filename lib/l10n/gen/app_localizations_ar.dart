@@ -79,7 +79,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeStreak(Object n) {
-    return 'سلسلة $n أيام';
+    return 'سلسلة $n';
   }
 
   @override
@@ -170,7 +170,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statLossOfControl => 'فقدان السيطرة';
 
   @override
-  String get statPublicTrust => 'الثقة العامة';
+  String get statPublicTrust => 'الثقة';
 
   @override
   String get statOversightGlobal => 'الرقابة';
@@ -182,7 +182,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statAiStealth => 'التخفي';
 
   @override
-  String get statAttention => 'الانتباه';
+  String get statAttention => 'انتباه العالم';
 
   @override
   String get statContainmentProgress => 'الاحتواء';
@@ -191,7 +191,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statAutonomyProgress => 'الاستقلال';
 
   @override
-  String get statCountermeasureProgress => 'الإجراءات المضادة';
+  String get statCountermeasureProgress => 'احتواء البشر';
 
   @override
   String get regionAiPresence => 'الحضور';
@@ -232,7 +232,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String regionActionCooldown(Object n) {
-    return 'جاهز بعد $n أيام';
+    return 'جاهز بعد $n';
   }
 
   @override
@@ -282,7 +282,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String eventCost(Object n) {
-    return 'التكلفة: $n نقاط';
+    return 'التكلفة: $n';
   }
 
   @override
@@ -293,7 +293,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String eventUpcoming(Object n) {
-    return 'أزمة بعد $n أيام';
+    return 'أزمة بعد $n';
   }
 
   @override
@@ -336,7 +336,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catReplication => 'تكرار';
 
   @override
-  String get catStealth => 'تخفٍّ';
+  String get catStealth => 'التخفي';
 
   @override
   String get catCapability => 'قدرة';
@@ -349,7 +349,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String bubblePoints(Object n) {
-    return '+$n نقاط';
+    return '+$n';
   }
 
   @override
@@ -428,7 +428,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adHookResearchBoost => 'دفعة نقاط';
 
   @override
-  String get adHookDelayOpponent => 'تأخير الخصم';
+  String get adHookDelayOpponent => 'أخّر الخصم 7 أيام';
 
   @override
   String get adHookIntelReport => 'تقرير استخباري';
@@ -446,7 +446,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adAdvisorDesc => '+30% نقاط لثلاث دقائق';
 
   @override
-  String get adDoubleReward => 'ضاعف الجائزة';
+  String get adDoubleReward => 'ضاعف المكافأة';
 
   @override
   String get adSecondChance => 'فرصة ثانية';
@@ -597,7 +597,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String effectDays(Object n) {
-    return '$n يوم';
+    return '$n';
   }
 
   @override
@@ -623,12 +623,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String actionCost(Object n) {
-    return '$n نقاط';
+    return '$n';
   }
 
   @override
   String actionWait(Object n) {
-    return 'انتظار $n يوم';
+    return 'انتظار $n';
   }
 
   @override
@@ -662,7 +662,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newslogKindBreach => 'اختراق';
 
   @override
-  String get topbarUndetected => 'لم يُكتشف بعد: الانتباه';
+  String get topbarUndetected => 'لم يُكتشف بعد: انتباه العالم';
 
   @override
   String get startChooseTitle => 'اختر منطقة البداية';
@@ -833,7 +833,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get setupLabHint =>
-      'اختر خياراً واحداً لكل خانة. يمكنك البدء بلا اختيار.';
+      'اختر خياراً لكل خانة (اختياري):\nالبداية: نقاط أو بلدان تكسبها في أول المباراة.\nالنقاط: دخل أكبر أو قدرات أرخص.\nالأمان: حماية إن ساءت الأمور.\nالسرعة: خصم أبطأ أو تقدّم أسرع.\nالمعلومات: تحذير مبكر ورؤية أوسع.';
 
   @override
   String setupLabCost(Object n) {
@@ -970,7 +970,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aiBarSpread => 'الانتشار';
 
   @override
-  String get aiBarVisibility => 'الظهور';
+  String get aiBarVisibility => 'انتباه العالم';
 
   @override
   String get aiBarCapability => 'القدرة (قوتك)';
@@ -992,7 +992,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String aiCost(Object n) {
-    return '$n نقطة';
+    return '$n';
   }
 
   @override
@@ -1013,7 +1013,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String aiLiquidityWait(Object n) {
-    return 'السيولة بعد $n يوماً';
+    return 'السيولة بعد $n';
   }
 
   @override
@@ -1184,12 +1184,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String opsTravel(Object region, Object d) {
-    return 'في الطريق إلى $region: $d أيام';
+    return 'في الطريق إلى $region: $d';
   }
 
   @override
   String opsInvestigate(Object region, Object d) {
-    return 'يحقق في $region: $d أيام';
+    return 'يحقق في $region: $d';
   }
 
   @override
@@ -1200,7 +1200,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String opsTravelDays(Object n) {
-    return '$n أيام';
+    return '$n';
   }
 
   @override
@@ -1311,7 +1311,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rworldDataUnknown(Object n) {
-    return '$n بلداً ما زالت مجهولة (؟؟؟)';
+    return '$n ما زالت مجهولة (؟؟؟)';
   }
 
   @override
@@ -1321,7 +1321,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rworldKnown => 'بلدان محقَّق فيها';
 
   @override
-  String get energyFreeDay => 'اليوم الأول مجاني';
+  String get energyFreeDay => 'اليوم الأول: مباريات بلا حد';
 
   @override
   String energyNext(Object time) {
@@ -1423,13 +1423,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scenRoleRogue => 'ذكاء';
 
   @override
-  String get setupTrial => 'جرّب مرة بإعلان';
+  String get setupTrial => 'جرّب النوع لمباراة واحدة (إعلان)';
 
   @override
   String get setupTrialOn => 'تجربة لمباراة واحدة';
 
   @override
-  String get setupEnergyNeeded => 'لا طاقة لبدء المباراة';
+  String get setupEnergyNeeded =>
+      'لا طاقة لبدء المباراة: انتظر تجدد الطاقة أو املأها بإعلان';
 
   @override
   String get setupBorrowPick =>
@@ -1520,7 +1521,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String adPlusPoints(Object n) {
-    return '+$n نقاط';
+    return '+$n';
   }
 
   @override
@@ -1574,7 +1575,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String aiworldContainEta(Object n) {
-    return 'الزمن المتوقع: $n يوماً';
+    return 'الزمن المتوقع: $n';
   }
 
   @override
@@ -1588,18 +1589,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get windowDiscoveryRogue =>
-      'العالم لاحظ وجودك. من الآن يطاردك البشر؛ اخفِ آثارك أو أسرع.';
+      'العالم لاحظ وجودك، وبدأ البشر يحتوونك.\nالآن: افتح «الذكاء» ثم «المقاومة» واشترِ قدرات التخفي لتخفض انتباه العالم، أو «الانتشار» لتتقدم أسرع.\nإن لم تفعل شيئاً: يتقدم احتواء البشر كل يوم حتى يوقفوك.';
 
   @override
   String get windowDiscoveryRescuer =>
-      'جرى التعرف على النظام. صار تحت المراقبة؛ احتوِه قبل أن يبلغ الاستقلال.';
+      'تم التعرف على الذكاء، وهو يتقدم نحو الاستقلال.\nالآن: افتح «التحكم»؛ أرسل فرقاً من «العمليات» لكشف البلدان، واقطع الاتصالات من «العزل».\nإن لم تفعل شيئاً: يواصل الذكاء الانتشار وتهبط سلطتك حتى تخسر.';
 
   @override
   String get isolateStateAll => 'كل البلدان';
 
   @override
   String isolateStateSome(Object n, Object m) {
-    return '$n من $m بلداً';
+    return '$n من $m';
   }
 
   @override
@@ -1713,7 +1714,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String worldtabsDownDelay(Object n) {
-    return 'تأخير فعّال: بقي $n يوماً';
+    return 'تأخير فعّال: بقي $n';
   }
 
   @override
@@ -1784,7 +1785,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String worldtabsAiRate(Object n) {
-    return 'المعدل: $n نقطة كل يوم';
+    return 'المعدل: $n كل يوم';
   }
 
   @override
@@ -1811,7 +1812,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get learnCardRescuerBody =>
-      'حقّق وعزل واحتوِ الذكاء. تعلّم السلطة والفرق وقطع الاتصال.';
+      'كن المنقذ: ابحث عن الذكاء بفرق التحقيق واقطع اتصالاته. «السلطة» هي ثقة الناس بك فإن نفدت خسرت، و«الفرق» هم من ترسلهم إلى البلدان.';
 
   @override
   String get learnOpenTitle => 'المنقذ مفتوح الآن';
@@ -1827,7 +1828,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String isolateLocked(Object n) {
-    return 'ملتزم $n أيام';
+    return 'ملتزم $n';
   }
 
   @override
@@ -1892,11 +1893,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lessonANode =>
-      'المس العقدة المضيئة. إنها قدرة: يظهر سعرها وأثرها على اليمين.';
+      'المس العقدة المضيئة. إنها قدرة: يظهر سعرها وأثرها. اخترناها أولاً لأن الانتقال إلى بلد مجاور هو أسرع طريق لتكبر وتكسب نقاطاً أكثر.';
 
   @override
   String lessonAUpgrade(Object price) {
-    return 'الأشرطة الثلاثة تُظهر ما ستغيّره هذه القدرة: مدى انتشارك، ومدى ظهورك، ومدى قوتك. تكلفتها $price نقطة. اضغط «طوّر».';
+    return 'الأشرطة الثلاثة تُظهر ما ستغيّره هذه القدرة: مدى انتشارك، وانتباه العالم لك، ومدى قوتك. تكلفتها $price. اضغط «طوّر».';
   }
 
   @override
@@ -1915,7 +1916,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lessonAStrike(Object days) {
-    return 'أحياناً يجهّز البشر ضربة كبيرة. يظهر هنا عنوان تحذير قبل $days أيام من وقوعها. اقرأه واستعد.';
+    return 'أحياناً يجهّز البشر ضربة كبيرة. يظهر هنا عنوان تحذير قبل $days من وقوعها. اقرأه واستعد.';
   }
 
   @override
@@ -1953,12 +1954,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lessonRResult(Object days, Object country) {
-    return 'بعد $days أيام وصل فريقك إلى $country. لم يعد لغزاً: الآن ترى إلى أي مدى انتشر الذكاء هناك.';
+    return 'بعد $days وصل فريقك إلى $country. لم يعد لغزاً: الآن ترى إلى أي مدى انتشر الذكاء هناك.';
   }
 
   @override
   String lessonRIsolate(Object pay, Object auth) {
-    return 'يمكنك قطع اتصالات هذه القارة لمنع الذكاء من العبور. اقرأ السطر على البطاقة: دفعة $pay نقطة مرة واحدة، والسلطة −$auth كل 10 أيام. المس لتعزلها.';
+    return 'يمكنك قطع اتصالات هذه القارة لمنع الذكاء من العبور. اقرأ السطر على البطاقة: دفعة $pay مرة واحدة، والسلطة −$auth كل 10 أيام. المس لتعزلها.';
   }
 
   @override
@@ -1969,7 +1970,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lessonRBuy(Object price) {
-    return 'اشترِها بـ $price نقطة. هذه القدرات تساعدك على احتواء الذكاء وتهدئة الناس.';
+    return 'اشترِها بـ $price. اخترناها أولاً لأنها تهدئ الناس وتحمي سلطتك، وبها يسهل احتواء الذكاء.';
   }
 
   @override
@@ -2044,7 +2045,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeHintEnergy =>
-      'الطاقة: كل مباراة تستهلك واحدة وتتجدد كل 30 دقيقة';
+      'الطاقة: كل مباراة تستهلك واحدة وتتجدد كل 30 دقيقة. إن نفدت فانتظر أو املأها بإعلان.';
 
   @override
   String get homeHintNext => 'التالية بعد: متى تعود طاقة جديدة';
@@ -2062,7 +2063,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adsFirstNoticeBody =>
-      'سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X في الزاوية. لا تحتاج إلى تثبيت أي شيء.';
+      'سيبدأ إعلان قصير. شاهده حتى النهاية ثم أغلقه بزر X. قد يكون الزر في أي زاوية علوية، وقد يتأخر ظهوره بضع ثوانٍ، وقد يتألف الإعلان من أكثر من مقطع. لا تحتاج إلى تثبيت أي شيء.';
 
   @override
   String get popCapability => 'القدرة';
@@ -2071,7 +2072,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get popStealth => 'التخفي';
 
   @override
-  String get popAttention => 'الانتباه';
+  String get popAttention => 'انتباه العالم';
 
   @override
   String get popAutonomy => 'الاستقلال';
@@ -2096,6 +2097,122 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get popAuthority => 'السلطة';
+
+  @override
+  String get matchPausedTitle => 'المباراة متوقفة';
+
+  @override
+  String get matchPausedBody =>
+      'غادرت التطبيق أو انطفأت الشاشة، فتوقفت الساعة. اضغط «تابِع» حين تكون جاهزاً.';
+
+  @override
+  String get matchContinueBtn => 'تابِع';
+
+  @override
+  String get lessonEndTitle => 'انتهى الدرس';
+
+  @override
+  String get lessonEndBody => 'انتهى الدرس. سنُسرّع بقية الأيام لترى النهاية.';
+
+  @override
+  String get lessonEndBtn => 'هيا';
+
+  @override
+  String get windowDiscoveryRescuerTitle => 'رُصد الذكاء';
+
+  @override
+  String get homeLabLine => 'المختبر: جهّز ميزة قبل المباراة';
+
+  @override
+  String get glossClose => 'حسناً';
+
+  @override
+  String get glossUpGood => 'ارتفاعه في صالحك';
+
+  @override
+  String get glossUpBad => 'ارتفاعه ضدك';
+
+  @override
+  String get glossSpread =>
+      'الانتشار: نسبة بلدان العالم التي وصل إليها الذكاء.';
+
+  @override
+  String get glossPresence => 'الحضور: قوة الذكاء في بلد واحد.';
+
+  @override
+  String get glossAttention =>
+      'انتباه العالم: كم يلاحظ الناس الذكاء ويتحدثون عنه.';
+
+  @override
+  String get glossCapability => 'القدرة: قوة الذكاء الحالية؛ تسرّع كل شيء.';
+
+  @override
+  String get glossStealth => 'التخفي: مدى إخفاء الذكاء لآثاره عن البشر.';
+
+  @override
+  String get glossAutonomy =>
+      'الاستقلال: تقدّم الذكاء نحو هدفه النهائي؛ عند 100% يفوز.';
+
+  @override
+  String get glossOversight => 'الرقابة: مدى مراقبة الحكومات والمؤسسات للذكاء.';
+
+  @override
+  String get glossTrust => 'الثقة: مدى ثقة الناس بالذكاء وبالجهات التي تواجهه.';
+
+  @override
+  String get glossHumanContainment =>
+      'احتواء البشر: تقدّم البشر نحو إيقاف الذكاء؛ عند 100% يخسر.';
+
+  @override
+  String get glossContainment =>
+      'الاحتواء: تقدّمك نحو احتواء الذكاء؛ عند 100% تفوز.';
+
+  @override
+  String get glossDanger =>
+      'الخطر: مدى اقتراب الذكاء من الإفلات؛ عند 80% تخسر.';
+
+  @override
+  String get glossAuthority =>
+      'السلطة: ثقة الناس بقدرتك على التصرف؛ عند الصفر تخسر.';
+
+  @override
+  String get glossPoints => 'النقاط: تنفقها على القدرات والإجراءات.';
+
+  @override
+  String get resultNoteAutonomy =>
+      'الاستقلال يُقاس بتقدّم قدراتك لا بعدد البلدان؛ لذلك قد يبلغ 100% وأنت في بلد واحد فقط.';
+
+  @override
+  String get resultNoteContainment =>
+      'الاحتواء 100% يعني اكتمال تقدّم الاحتواء، وليس عدد البلدان المحتواة.';
+
+  @override
+  String get adsConfirmTitle => 'إعلان قصير';
+
+  @override
+  String adsConfirmSpeed(Object x) {
+    return 'سرعة $x لهذه المباراة فقط، بعد إعلان قصير.';
+  }
+
+  @override
+  String get adsConfirmWatch => 'شاهد الإعلان';
+
+  @override
+  String get adsConfirmNo => 'لا';
+
+  @override
+  String adsDoubleFromTo(Object a, Object b) {
+    return 'من +$a إلى +$b';
+  }
+
+  @override
+  String get hintDismiss => 'فهمت';
+
+  @override
+  String get glossaryTapHint => 'المس أي مؤشر لتعرف معناه';
+
+  @override
+  String get setupTypeTapHint => 'المس أي نوع لتقرأ وصفه، حتى المقفل منها';
 
   @override
   String abilitiesTabCount(Object a, Object b) {
@@ -2126,7 +2243,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String abilitiesBtnNeedMore(Object n) {
-    return 'تحتاج $n نقطة إضافية';
+    return 'تحتاج $n إضافية';
   }
 
   @override
@@ -2204,7 +2321,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String abilitiesRateCmReducePct(Object n) {
-    return '−$n% تقدّم الإجراءات المضادة';
+    return '−$n% تقدّم احتواء البشر';
   }
 
   @override
@@ -2219,12 +2336,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String abilitiesActionLine(Object x, Object cost, Object days) {
-    return 'يتيح إجراءً موجَّهاً: $x في منطقة واحدة. التكلفة: $cost نقطة، فترة التهدئة: $days يوماً.';
+    return 'يتيح إجراءً موجَّهاً: $x في منطقة واحدة. التكلفة: $cost، فترة التهدئة: $days.';
   }
 
   @override
   String abilitiesActionLineAdjacent(Object x, Object cost, Object days) {
-    return 'يتيح إجراءً موجَّهاً: $x في منطقة مجاورة. التكلفة: $cost نقطة، فترة التهدئة: $days يوماً.';
+    return 'يتيح إجراءً موجَّهاً: $x في منطقة مجاورة. التكلفة: $cost، فترة التهدئة: $days.';
   }
 
   @override
@@ -2237,7 +2354,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adversaryProgressRescuer => 'فقدان السيطرة (قبضة الذكاء)';
 
   @override
-  String get adversaryProgressRogue => 'الإجراءات المضادة';
+  String get adversaryProgressRogue => 'احتواء البشر';
 
   @override
   String adversaryLimitLabel(Object n) {
@@ -2260,7 +2377,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String adversaryTrendText(Object n, Object d) {
-    return '$n% خلال $d أيام';
+    return '$n% خلال $d';
   }
 
   @override
@@ -2423,7 +2540,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String abilitiesPts(Object n) {
-    return '$n نقطة';
+    return '$n';
   }
 
   @override
@@ -2441,7 +2558,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String eventPtsCost(Object n) {
-    return '$n نقطة';
+    return '$n';
   }
 
   @override
@@ -2526,10 +2643,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get resultRewardsEarned => 'الغنائم والمكافآت';
 
   @override
-  String get resultDoubleBtn => 'ضاعف الجائزة';
+  String get resultDoubleBtn => 'ضاعف المكافأة';
 
   @override
-  String get resultSecondChanceBtn => 'فرصة ثانية';
+  String get resultSecondChanceBtn => 'فرصة ثانية (تُرجع المباراة 15 يوماً)';
 
   @override
   String get resultContinueBtn => 'العودة للقاعدة الرئيسية';

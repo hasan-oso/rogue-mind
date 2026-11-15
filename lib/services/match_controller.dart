@@ -214,7 +214,7 @@ class MatchController extends ChangeNotifier {
   double _paceMult = 1.0;
   void tutorialFinish() {
     _paceMult = 2.0;
-    if (_speed > 0 && !isFinished && !_eventOpen) _startTicker();
+    if (_speed > 0 && !isFinished && !_eventOpen && !_hold) _startTicker();
   }
 
   /// G12a: a strike was announced (its headline is on the news bar).
@@ -268,6 +268,11 @@ class MatchController extends ChangeNotifier {
 
   /// An ad is being shown or loaded: the day clock is stopped and every ad button is disabled.
   bool get adBusy => _adBusy;
+
+  DateTime? _lastAdEnd;
+
+  /// G18: an ad is running or ended a moment ago (the app's "resumed" after a full-screen ad is not an absence of the player).
+  bool get adRecently => _adBusy || (_lastAdEnd != null && DateTime.now().difference(_lastAdEnd!).inSeconds < 6);
 
   /// Why the ad button of [hookId] cannot be used now, or null when it can (drives the disabled state of the buttons).
   /// G13: the AI type refuses the second chance (chat: "people do not forgive being deceived twice").
@@ -955,7 +960,8 @@ class MatchController extends ChangeNotifier {
     if (_speed == newSpeed || !isSpeedUnlocked(newSpeed)) return;
     _speed = newSpeed;
     _ticker?.cancel();
-    if (_speed > 0 && !isFinished && !_eventOpen) {
+    if (_speed > 0) _stalled = false;
+    if (_speed > 0 && !isFinished && !_eventOpen && !_hold) {
       _startTicker();
     }
     notifyListeners();
@@ -1048,7 +1054,7 @@ class MatchController extends ChangeNotifier {
     AudioService.instance.playTap();
     // The engine owns the pending decision: once answered it is consumed and cannot come back (A15).
     _pendingEvent = _engine.state.pendingEvent;
-    if (_pendingEvent == null && _speed > 0 && !isFinished) {
+    if (_pendingEvent == null && _speed > 0 && !isFinished && !_hold) {
       _startTicker();
     }
     notifyListeners();
@@ -1083,6 +1089,7 @@ class MatchController extends ChangeNotifier {
       earned = false;
     } finally {
       _adBusy = false;
+      _lastAdEnd = DateTime.now();
       _gate.recordShown();
     }
 
@@ -1141,7 +1148,7 @@ class MatchController extends ChangeNotifier {
 
   /// After a granted second chance the engine reopened the match: restart the day clock.
   void resumeAfterSecondChance() {
-    if (_speed > 0 && !isFinished && !_eventOpen) _startTicker();
+    if (_speed > 0 && !isFinished && !_eventOpen && !_hold) _startTicker();
   }
 
   void _startTicker() {
@@ -1150,13 +1157,61 @@ class MatchController extends ChangeNotifier {
     final baseDurationSec = tutorial?.dayDurationSec ?? (repo.balanceConstants['dayDurationSec'] as num?)?.toDouble() ?? 3.0;
     final intervalMs = ((baseDurationSec / _speed / _paceMult) * 1000).round();
 
-    _ticker = Timer.periodic(Duration(milliseconds: intervalMs), (_) => stepDay());
+    _lastTick = DateTime.now();
+    _ticker = Timer.periodic(Duration(milliseconds: intervalMs), (_) {
+      // G18: a timer that wakes up long after it was due (the phone slept, the app was frozen in the background) never plays the days it
+      // missed: the clock stops and the screen asks the player to continue
+      final now = DateTime.now();
+      final late = now.difference(_lastTick).inMilliseconds > intervalMs * 3 + 2000;
+      _lastTick = now;
+      if (late) {
+        _ticker?.cancel();
+        _speed = 0;
+        _stalled = true;
+        notifyListeners();
+        return;
+      }
+      stepDay();
+    });
   }
+
+  DateTime _lastTick = DateTime.now();
+  bool _stalled = false;
+
+  /// G18: the clock stopped by itself because the app was away (see the late-timer guard): the screen shows "Continue".
+  bool get stalledByAbsence => _stalled;
+  void clearStall() => _stalled = false;
+
+  final Set<String> _holds = <String>{};
+  bool get _hold => _holds.isNotEmpty;
+
+  /// G18: a window is pending or open (decision, discovery, strike, report, the gap between two windows, a glossary line): the day clock
+  /// stands still whatever the speed is, and goes on by itself when the last holder lets go. [who] names the holder.
+  void holdClock(bool hold, {String who = 'screen'}) {
+    final before = _hold;
+    if (hold) {
+      _holds.add(who);
+    } else {
+      _holds.remove(who);
+    }
+    if (before == _hold) return;
+    if (_hold) {
+      _ticker?.cancel();
+    } else if (_speed > 0 && !isFinished && !_eventOpen && !_adBusy) {
+      _startTicker();
+    }
+  }
+
+  bool get clockHeld => _hold;
 
   /// Advances one simulated day and surfaces at most one event for it (A15).
   @visibleForTesting
   void stepDay() {
     if (_adBusy) return;
+    if (_hold) {
+      _ticker?.cancel();
+      return;
+    }
     if (isFinished) {
       _ticker?.cancel();
       if (endingId == 'win' || endingId == 'narrowWin') {

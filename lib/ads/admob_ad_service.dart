@@ -447,7 +447,7 @@ class AdMobAdService extends AdService {
             onAdDismissedFullScreenContent: (_) {
               run.dismissed();
               // a full-screen ad takes the system bars back: hide them again (G10 immersive)
-              Immersive.reapplyLater(const Duration(milliseconds: 300));
+              Immersive.afterAd();
             },
             onAdFailedToShowFullScreenContent: (_, error) => run.failedToShow('$error'),
           );
@@ -521,7 +521,7 @@ class AdMobAdService extends AdService {
               onAdDismissedFullScreenContent: (_) {
               run.dismissed();
               // a full-screen ad takes the system bars back: hide them again (G10 immersive)
-              Immersive.reapplyLater(const Duration(milliseconds: 300));
+              Immersive.afterAd();
             },
               onAdFailedToShowFullScreenContent: (_, error) => run.failedToShow('$error'),
             );
@@ -547,7 +547,7 @@ class AdMobAdService extends AdService {
             onAdDismissedFullScreenContent: (_) {
               run.dismissed();
               // a full-screen ad takes the system bars back: hide them again (G10 immersive)
-              Immersive.reapplyLater(const Duration(milliseconds: 300));
+              Immersive.afterAd();
             },
             onAdFailedToShowFullScreenContent: (_, error) => run.failedToShow('$error'),
           );

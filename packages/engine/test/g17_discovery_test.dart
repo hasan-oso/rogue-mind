@@ -57,6 +57,26 @@ void main() {
     expect(e.state.discoveryDone, isTrue);
   });
 
+  test('G18 item 22: a discovery before day 20 on Normal happens only when the attention really is at 35 or more', () {
+    final e = rogue('normal');
+    for (var d = 0; d < 9; d++) {
+      e.step();
+      expect(e.adversaryUndetected, isTrue, reason: 'day ${e.state.day}: attention ${e.state.globalVars.attention}');
+    }
+    // the player does something visible on day 10: the attention climbs 5 points a day
+    var seenAt = -1.0;
+    for (var d = 0; d < 8; d++) {
+      e.state.globalVars.attention = (e.state.globalVars.attention + 5).clamp(0, 100).toDouble();
+      e.step();
+      if (!e.adversaryUndetected) {
+        seenAt = e.state.globalVars.attention;
+        break;
+      }
+    }
+    expect(e.state.day, lessThan(20));
+    expect(seenAt, greaterThanOrEqualTo(35.0));
+  });
+
   test('the rescuer is unaffected: the AI is discovered as soon as its progress crosses the line', () {
     final e = Engine(data: data, scenarioId: 'free_rescuer', seed: 3, aiTypeId: 'chat');
     e.apply(ChooseStartRegion(e.state.regions.keys.first));

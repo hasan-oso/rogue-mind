@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zerooversight/ads/ad_service.dart';
 import 'package:zerooversight/ads/ads_hub.dart';
 import 'package:zerooversight/core/theme.dart';
+import 'package:zerooversight/core/plurals.dart';
 import 'package:zerooversight/l10n/gen/app_localizations.dart';
 import 'package:zerooversight/services/audio_service.dart';
 import 'package:zerooversight/services/game_repository.dart';
@@ -347,7 +348,7 @@ void main() {
       await tester.pumpWidget(app(ControlScreen(controller: c)));
       await tester.pump();
       final l = AppLocalizations.of(tester.element(find.byType(ControlScreen)));
-      expect(find.text(l.adPlusPoints('8')), findsOneWidget);
+      expect(find.text(l.adPlusPoints(Plurals.points(l, 8))), findsOneWidget);
       c.setSpeed(0);
       await tester.pumpWidget(const SizedBox());
     });

@@ -249,6 +249,28 @@ class RenderLessonSpotlight extends RenderBox with RenderObjectWithChildMixin<Re
     (c.parentData! as BoxParentData).offset = _bubbleAt;
   }
 
+  /// The rectangles (in this layer's coordinates) of the text the app draws under the lesson: what the bubble must not hide.
+  List<Rect> _textRects(Offset origin) {
+    final out = <Rect>[];
+    void visit(RenderObject r) {
+      if (identical(r, this)) return;
+      if (r is RenderOffstage && r.offstage) return;
+      if (r is RenderParagraph && r.hasSize && r.size.width > 6 && r.size.height > 4 && r.text.toPlainText().trim().isNotEmpty) {
+        try {
+          out.add((r.localToGlobal(Offset.zero) & r.size).shift(-origin));
+        } catch (_) {}
+      }
+      r.visitChildren(visit);
+    }
+
+    try {
+      for (final v in RendererBinding.instance.renderViews) {
+        visit(v);
+      }
+    } catch (_) {}
+    return out;
+  }
+
   void _place(Size cs) {
     const m = AppSizes.lessonMargin;
     const gap = AppSizes.lessonBubbleGap;
@@ -279,10 +301,32 @@ class RenderLessonSpotlight extends RenderBox with RenderObjectWithChildMixin<Re
     final screen = Offset.zero & size;
     bool fits(Rect r) => screen.deflate(m - 0.5).contains(r.topLeft) && screen.deflate(m - 0.5).contains(r.bottomRight) && obstacles.every((h) => !h.overlaps(r));
     Rect? chosen;
-    for (final (_, r) in cands) {
-      if (fits(r)) {
-        chosen = r;
-        break;
+    // G18: the bubble never covers text of the screen under it (the text it explains included): among every position that is clear of the
+    // lit elements and of the Skip button, the one that hides the least text and is nearest to the element wins
+    final texts = _textRects(o);
+    var bestCost = double.infinity;
+    for (var y = m; y <= size.height - m - cs.height + 0.5; y += 16) {
+      for (var x = m; x <= size.width - m - cs.width + 0.5; x += 16) {
+        final r = Rect.fromLTWH(x, y, cs.width, cs.height);
+        if (obstacles.any((h) => h.overlaps(r))) continue;
+        var hidden = 0.0;
+        for (final t in texts) {
+          final i = t.intersect(r);
+          if (i.width > 0 && i.height > 0) hidden += i.width * i.height;
+        }
+        final cost = hidden * 4 + (r.center - u.center).distance;
+        if (cost < bestCost) {
+          bestCost = cost;
+          chosen = r;
+        }
+      }
+    }
+    if (chosen == null) {
+      for (final (_, r) in cands) {
+        if (fits(r)) {
+          chosen = r;
+          break;
+        }
       }
     }
     if (chosen == null) {

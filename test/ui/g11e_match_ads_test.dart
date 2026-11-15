@@ -125,6 +125,8 @@ void main() {
       await frames(tester);
       await tester.tap(find.byKey(const Key('speed_2')));
       await frames(tester);
+      await tester.tap(find.byKey(const Key('speed_ad_yes'))); // G18: the dialog says what the ad grants first
+      await frames(tester);
       expect(c.isSpeedUnlocked(2), isTrue);
       expect(c.speed, 2);
       c.setSpeed(0); // stops the day clock before the widget goes

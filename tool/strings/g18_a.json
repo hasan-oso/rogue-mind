@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "note": "G18 strings",
+  "keys": {
+    "match.paused_title": {
+      "ar": "المباراة متوقفة",
+      "tr": "Maç duraklatıldı",
+      "en": "Match paused"
+    },
+    "match.paused_body": {
+      "ar": "غادرت التطبيق أو انطفأت الشاشة، فتوقفت الساعة. اضغط «تابِع» حين تكون جاهزاً.",
+      "tr": "Uygulamadan çıktın ya da ekran kapandı, saat durdu. Hazır olunca «Devam et»e bas.",
+      "en": "You left the app or the screen went off, so the clock stopped. Press Continue when you are ready."
+    },
+    "match.continue_btn": {
+      "ar": "تابِع",
+      "tr": "Devam et",
+      "en": "Continue"
+    },
+    "lesson.end_title": {
+      "ar": "انتهى الدرس",
+      "tr": "Ders bitti",
+      "en": "The lesson is over"
+    },
+    "lesson.end_body": {
+      "ar": "انتهى الدرس. سنُسرّع بقية الأيام لترى النهاية.",
+      "tr": "Ders bitti. Sonu görebilmen için kalan günleri hızlandıracağız.",
+      "en": "The lesson is over. We will speed up the remaining days so you can see the ending."
+    },
+    "lesson.end_btn": {
+      "ar": "هيا",
+      "tr": "Haydi",
+      "en": "Go"
+    }
+  }
+}
