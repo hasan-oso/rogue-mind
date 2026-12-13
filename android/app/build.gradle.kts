@@ -35,6 +35,8 @@ android {
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob app id: Google's TEST id unless a live build passes ORG_GRADLE_PROJECT_ADMOB_APP_ID (tool/build_release.ps1, -Mode live only).
+        manifestPlaceholders["admobAppId"] = (project.findProperty("ADMOB_APP_ID") as String?) ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {

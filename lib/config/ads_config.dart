@@ -43,12 +43,19 @@ class AdsConfig {
 
   // Live units are ONLY embedded inside the conditional branch when live == true.
   // When live == false, constant folding and tree-shaking drop these strings entirely.
-  static const String rewardedId = live ? 'ca-app-pub-3940256099942544/5224354917' : _testRewarded;
-  static const String freeCoinsId = live ? 'ca-app-pub-3940256099942544/5224354917' : _testRewarded;
-  static const String rewardedInterstitialId = live ? 'ca-app-pub-3940256099942544/5354046379' : _testRewardedInterstitial;
+  // The live ids come from `--dart-define-from-file=%USERPROFILE%\keys\ads_live.local.json` (outside the repo, never committed);
+  // if a key is missing in a live build the unit falls back to Google's test unit (never an empty id).
+  static const String _liveRewarded = String.fromEnvironment('LIVE_REWARDED_ID', defaultValue: _testRewarded);
+  static const String _liveRewardedInterstitial = String.fromEnvironment('LIVE_REWARDED_INTERSTITIAL_ID', defaultValue: _testRewardedInterstitial);
+  static const String _liveInterstitial = String.fromEnvironment('LIVE_INTERSTITIAL_ID', defaultValue: _testInterstitial);
+  static const String _liveBanner = String.fromEnvironment('LIVE_BANNER_ID', defaultValue: _testBanner);
+
+  static const String rewardedId = live ? _liveRewarded : _testRewarded;
+  static const String freeCoinsId = live ? _liveRewarded : _testRewarded;
+  static const String rewardedInterstitialId = live ? _liveRewardedInterstitial : _testRewardedInterstitial;
   /// The adaptive-size banner strip (G11i): Google's test banner unit in every build but the explicit live one.
-  static const String bannerId = live ? 'ca-app-pub-3940256099942544/6300978111' : _testBanner;
-  static const String interstitialId = live ? 'ca-app-pub-3940256099942544/1033173712' : _testInterstitial;
+  static const String bannerId = live ? _liveBanner : _testBanner;
+  static const String interstitialId = live ? _liveInterstitial : _testInterstitial;
 
   // --- Consent (UMP) test switches: both stay off in every normal and store build ---
   /// `--dart-define=UMP_DEBUG_EEA=true`: the consent SDK treats the device as being in the EEA and forgets the stored

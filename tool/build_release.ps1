@@ -30,10 +30,17 @@ if ($Mode -eq "live") {
         Write-Error "CRITICAL REJECTION: Mode 'live' requires env ADS_MODE=live AND ALLOW_LIVE=YES. Aborting build."
         exit 1
     }
-    if (-not (Test-Path (Join-Path $PSScriptRoot "../ads_live.local.json"))) {
-        Write-Error "CRITICAL REJECTION: ads_live.local.json (git-ignored) is missing. Aborting build."
+    # The live ids live OUTSIDE the repo (the source guard below forbids the live publisher id inside it).
+    $liveFile = Join-Path $env:USERPROFILE "keys\ads_live.local.json"
+    if (-not (Test-Path $liveFile)) {
+        Write-Error "CRITICAL REJECTION: $liveFile is missing. Aborting build."
         exit 1
     }
+    $liveIds = Get-Content $liveFile -Raw | ConvertFrom-Json
+    foreach ($k in "LIVE_APP_ID","LIVE_BANNER_ID","LIVE_INTERSTITIAL_ID","LIVE_REWARDED_ID","LIVE_REWARDED_INTERSTITIAL_ID") {
+        if (-not $liveIds.$k) { Write-Error "CRITICAL REJECTION: $k missing in ads_live.local.json."; exit 1 }
+    }
+    $env:ORG_GRADLE_PROJECT_ADMOB_APP_ID = $liveIds.LIVE_APP_ID
 }
 
 $repoRoot = (Resolve-Path "$PSScriptRoot/..").Path
@@ -98,7 +105,7 @@ if (-not $SkipBuild) {
         Write-Host "WARNING: LIVE AD UNITS REQUESTED WITH EXPLICIT CONFIRMATION." -ForegroundColor Yellow
         $dartDefines += "--dart-define=ADS_MODE=live"
         $dartDefines += "--dart-define=ALLOW_LIVE=YES"
-        $dartDefines += "--dart-define-from-file=ads_live.local.json"
+        $dartDefines += "--dart-define-from-file=$liveFile"
     } else {
         Write-Host "Building in STRICT TEST/OFF MODE (Live ad units locked out)." -ForegroundColor Green
         $dartDefines += "--dart-define=ADS_MODE=$Mode"

@@ -74,10 +74,13 @@ void main() {
       expect(AdsConfig.androidAppId, 'ca-app-pub-3940256099942544~3347511713');
     });
 
-    test('AndroidManifest uses ONLY the Google test app id', () {
+    test('AndroidManifest uses ONLY the Google test app id unless a live build passes the placeholder', () {
       final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
-      final ids = RegExp(r'ca-app-pub-\d{16}~\d{10}').allMatches(manifest).map((m) => m.group(0)).toList();
-      expect(ids, ['ca-app-pub-3940256099942544~3347511713']);
+      expect(RegExp(r'ca-app-pub-\d{16}~\d{10}').hasMatch(manifest), isFalse, reason: 'no literal id in the manifest');
+      expect(manifest.contains(r'${admobAppId}'), isTrue);
+      final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+      final ids = RegExp(r'ca-app-pub-\d{16}~\d{10}').allMatches(gradle).map((m) => m.group(0)).toList();
+      expect(ids, ['ca-app-pub-3940256099942544~3347511713'], reason: 'the placeholder defaults to the Google test id');
     });
 
     test('live publisher id appears ONLY in tool/verify_apk_ads.py and tool/ads_guard.json (whole project)', () {
